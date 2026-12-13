@@ -1260,7 +1260,7 @@ function render(scroll,keepFocus){
  document.getElementById('fcols').innerHTML=bizFootHTML()+START_COL;
  bindLinks(document.querySelector('footer'));
  consumerMenu();
- document.documentElement.dataset.state=tok().slice(1);
+ document.documentElement.dataset.state=tok().replace(/^\/(business\/)?/,'');
  if(scroll)window.scrollTo(0,0);
  if(keepFocus){const a=document.activeElement;if(!a||a===document.body){}}
 }
@@ -1383,5 +1383,5 @@ document.getElementById('zv').addEventListener('close',()=>{const z=ZV.el();if(z
 function agtHTML(id,l,g){return `<fieldset class="agt"><legend>${esc(l)}<span>Pick any that fit</span></legend>${(g||[]).map(([h,its])=>`<div class="agg"><p class="agh">${esc(h)}</p><div class="agc">${its.map(([n,d])=>`<label class="agi"><input type="checkbox" name="${id}" value="${esc(n)}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`).join('')}</div></div>`).join('')}<label class="agi ago"><input type="checkbox" name="${id}" value="Something else"><span><b>Something else</b><small>Tell us in the field above</small></span></label></fieldset>`}
 
 </script>
-<script>(()=>{const set=()=>{let p='plum';try{if(typeof st!=='undefined'&&st.p)p=st.p}catch(e){}if(!/^(plum|harbour)$/.test(p))p=/harbour/.test(location.hash)?'harbour':'plum';const b='/media/favicon/'+p,V='?v=2';const a=(id,h)=>{const l=document.getElementById(id);if(l&&!l.href.endsWith(h))l.href=h};a('fav32',b+'_32.png'+V);a('favico',b+'.ico'+V);a('favsvg',b+'.svg'+V);a('favapple',b+'_180.png'+V);const seg=(location.pathname.match(/^\/(merchants|partners|developers)/)||[])[1];const mf=document.getElementById('manif');const want=seg?'/'+seg+'.webmanifest':'/site.webmanifest';if(mf&&mf.getAttribute('href')!==want)mf.setAttribute('href',want);const nm=document.title;for(const id of ['appname','appttl']){const e=document.getElementById(id);if(e&&nm)e.setAttribute('content',nm)}};set();addEventListener('hashchange',()=>setTimeout(set,50));document.addEventListener('click',()=>setTimeout(set,50))})()</script>
+<script>(()=>{const set=()=>{let p='plum';try{if(typeof st!=='undefined'&&st.p)p=st.p}catch(e){}if(!/^(plum|harbour)$/.test(p))p=/harbour/.test(location.hash)?'harbour':'plum';const b='/media/favicon/'+p,V='?v=2';const a=(id,h)=>{const l=document.getElementById(id);if(l&&!l.href.endsWith(h))l.href=h};a('fav32',b+'_32.png'+V);a('favico',b+'.ico'+V);a('favsvg',b+'.svg'+V);a('favapple',b+'_180.png'+V);const seg=(location.pathname.match(/^\/(?:business\/)?(merchants|partners|developers)/)||[])[1];const mf=document.getElementById('manif');const want=seg?'/'+seg+'.webmanifest':'/site.webmanifest';if(mf&&mf.getAttribute('href')!==want)mf.setAttribute('href',want);const nm=document.title;for(const id of ['appname','appttl']){const e=document.getElementById(id);if(e&&nm)e.setAttribute('content',nm)}};set();addEventListener('hashchange',()=>setTimeout(set,50));document.addEventListener('click',()=>setTimeout(set,50))})()</script>
 </body></html>
