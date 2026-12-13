@@ -58,7 +58,7 @@ const FOOT = [
   ["Products", [["Agentic Mini-Store", "/merchants"], ["Agentic Mini-Program", "/partners"], ["Agentic Dev Platform", "/developers"]]],
   ["Solutions", [["Agentic commerce", "/guides/agentic-commerce"], ["Brands", "/merchants"], ["Banks and wallets", "/guides/banks-and-wallets"], ["Telcos and super-apps", "/guides/telecommunications"], ["Agent developers", "/developers"]]],
   ["Developers", [["Documentation", "/docs"], ["API reference", "/docs/api"], ["MCP servers", "/docs/mcp"], ["SDKs", "/docs#sdks"], ["Changelog", GH + "/foyu.ai/blob/main/CHANGELOG.md"]]],
-  ["Resources", [["Guides", "/guides/agentic-commerce"], ["FAQs", "/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
+  ["Resources", [["Guides", "/guides"], ["FAQs", "/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
   ["Contact", [["Contact sales", "/contact-sales"], ["Partner with FOYU", "/partners/contact"], ["Join Now", "/merchants/join"]]],
 ];
 function footer() {
