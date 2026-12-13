@@ -12,7 +12,7 @@ const root = process.cwd();
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
-export const PERSONAS = { con: "/", mer: "/merchants", par: "/partners", dev: "/developers" };
+export const PERSONAS = { con: "/", mer: "/business/merchants", par: "/business/partners", dev: "/business/developers" };
 // The containers the page script fills. Everything else in <body> is static already.
 export const SLOTS = ["nav", "cnav", "drawer", "page", "ftag", "fcols", "fbot"];
 

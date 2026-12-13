@@ -25,7 +25,7 @@
     ["How every order is decided", "Get started", "/docs#decided", "policy engine limits passkey store seller payment"],
     ["SDKs", "Get started", "/docs#sdks", "typescript python client library github schemas examples"],
     ["Build with LLMs", "Get started", "/docs#llms", "llms.txt llms-full.txt openapi ai coding tools"],
-    ["Guide to agentic commerce", "Guides", "/guides/agentic-commerce", "what is agentic commerce shopping agents"],
+    ["Guide to agentic commerce", "Guides", "/business/guides/agentic-commerce", "what is agentic commerce shopping agents"],
     ["MCP introduction", "MCP servers", "/docs/mcp", "model context protocol remote server streamable http"],
     ["MCP for shoppers", "MCP servers", "/docs/mcp#shoppers", "shopping agent limits orders pause"],
     ["MCP for merchants", "MCP servers", "/docs/mcp#merchants", "store feed rules sandbox pause"],
@@ -43,7 +43,7 @@
     ["Reference", "API", "/docs/api#reference", "routes openapi endpoints orders propose pause agents revoke"],
     ["Rules every call follows", "API", "/docs/api#rules", "policy engine idempotency cents instructions"]
   ];
-  var JOIN = { shoppers: "/join", merchants: "/merchants/join", partners: "/partners/contact", developers: "/developers/register-interest" };
+  var JOIN = { shoppers: "/join", merchants: "/business/merchants/join", partners: "/business/partners/contact", developers: "/business/developers/register-interest" };
 
   /* Top bar and tabs */
   var top = document.createElement("header");
@@ -55,13 +55,13 @@
     '<div class="dright"><a class="btn" id="dcta" href="/app/signin">Sign in</a></div>' +
     '</div><nav class="dtabs" aria-label="Docs sections">' +
     TABS.map(function(t){ return '<a href="' + t[2] + '"' + (t[0] === page ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join("") +
-    '<span class="sp"></span><a class="ext" href="/developers">Agentic Dev Platform</a><a class="ext" href="/merchants">Agentic Mini-Store</a><a class="ext" href="/partners">Agentic Mini-Program</a></nav></div>';
+    '<span class="sp"></span><a class="ext" href="/business/developers">Agentic Dev Platform</a><a class="ext" href="/business/merchants">Agentic Mini-Store</a><a class="ext" href="/business/partners">Agentic Mini-Program</a></nav></div>';
   document.body.insertBefore(top, document.body.firstChild);
 
   /* Sidebar */
   var side = $("#dside");
   side.innerHTML = '<div class="dclose"><button type="button" class="ibtn" id="dclose" aria-label="Close docs menu">' + I.close + '</button></div>' +
-    '<a class="home" href="/developers">' + I.home + 'Developer home</a>' +
+    '<a class="home" href="/business/developers">' + I.home + 'Developer home</a>' +
     NAV.map(function(g){
       return '<div class="grp"><span class="gh">' + g.h + '</span><ul>' + g.items.map(function(it){
         return '<li><a href="' + it[1] + '" data-pg="' + it[2] + '"' + (it[3] ? ' data-persona="' + it[3] + '"' : '') + '>' + it[0] + '</a></li>';
@@ -169,7 +169,7 @@
   var f = document.createElement("footer");
   f.className = "dfoot";
   f.innerHTML = '<div class="dwrap"><div class="fin"><div><span class="wm" role="img" aria-label="Wordmark"></span><p class="sg"><span class="t1">The Agentic Commerce Stack</span><span class="t2">Powering your Business</span></p></div>' +
-    '<nav class="fl" aria-label="Footer"><a href="/merchants">Agentic Mini-Store</a><a href="/partners">Agentic Mini-Program</a><a href="/developers">Agentic Dev Platform</a><a href="/docs">Docs</a></nav></div>' +
+    '<nav class="fl" aria-label="Footer"><a href="/business/merchants">Agentic Mini-Store</a><a href="/business/partners">Agentic Mini-Program</a><a href="/business/developers">Agentic Dev Platform</a><a href="/docs">Docs</a></nav></div>' +
     '<div class="fbot"><span class="cp">© 2026</span><nav aria-label="Legal"><a href="/business/privacy">Privacy Policy</a><a href="/business/cookies">Cookie Policy</a><a href="/business/terms">Terms</a></nav><span class="wm" aria-hidden="true"></span></div></div>';
   document.body.appendChild(f);
 })();

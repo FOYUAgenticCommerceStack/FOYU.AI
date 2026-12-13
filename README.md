@@ -40,7 +40,7 @@ The site is one page script, so crawlers that do not run JavaScript would see no
 
 | File | What it does |
 |---|---|
-| [`scripts/build-pages.mjs`](scripts/build-pages.mjs) | Netlify build step. Writes `/`, `/merchants`, `/partners`, `/developers` with their own title, description, canonical, social card, schema.org data (FAQPage included) and the page text pre-drawn; moves the big script and styles to cached `/site/` files; writes `llms-full.txt` |
+| [`scripts/build-pages.mjs`](scripts/build-pages.mjs) | Netlify build step. Writes `/`, `/business/merchants`, `/business/partners`, `/business/developers` with their own title, description, canonical, social card, schema.org data (FAQPage included) and the page text pre-drawn; moves the big script and styles to cached `/site/` files; writes `llms-full.txt` |
 | [`prerender/snapshots.json`](prerender) | The pre-drawn text, refreshed by [`prerender.yml`](.github/workflows/prerender.yml) whenever `index.html` changes |
 | [`prerender/seo.json`](prerender/seo.json) | Titles and descriptions per audience |
 | [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml) | Search and AI crawlers welcome; apps and API left out |

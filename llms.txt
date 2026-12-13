@@ -23,15 +23,15 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 ## Pages
 
 - [FOYU for shoppers](https://foyu.ai/): the shopping agent on your side
-- [FOYU for merchants](https://foyu.ai/merchants): the Agentic Mini-Store
-- [FOYU for partners](https://foyu.ai/partners): the Agentic Mini-Program for banks, telcos, marketplaces and other platforms
-- [FOYU for developers](https://foyu.ai/developers): the Agentic Dev Platform
+- [FOYU for merchants](https://foyu.ai/business/merchants): the Agentic Mini-Store
+- [FOYU for partners](https://foyu.ai/business/partners): the Agentic Mini-Program for banks, telcos, marketplaces and other platforms
+- [FOYU for developers](https://foyu.ai/business/developers): the Agentic Dev Platform
 - [Documentation](https://foyu.ai/docs): start here, browse by product, SDKs, Build with LLMs
-- [Guides](https://foyu.ai/guides): every guide, by topic
-- [Guide to agentic commerce](https://foyu.ai/guides/agentic-commerce): what it is, how it works, use cases and how to start
-- [Agentic commerce for banks and wallets](https://foyu.ai/guides/banks-and-wallets)
-- [Agentic commerce for telcos and super-apps](https://foyu.ai/guides/telecommunications)
-- [Contact sales](https://foyu.ai/contact-sales)
+- [Guides](https://foyu.ai/business/guides): every guide, by topic
+- [Guide to agentic commerce](https://foyu.ai/business/guides/agentic-commerce): what it is, how it works, use cases and how to start
+- [Agentic commerce for banks and wallets](https://foyu.ai/business/guides/banks-and-wallets)
+- [Agentic commerce for telcos and super-apps](https://foyu.ai/business/guides/telecommunications)
+- [Contact sales](https://foyu.ai/business/contact-sales)
 
 ## Join
 

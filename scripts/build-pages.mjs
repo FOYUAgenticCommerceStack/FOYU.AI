@@ -1,7 +1,7 @@
 // Netlify build step (no dependencies, Node 22). Turns the one-file site into pages that search engines and AI
 // crawlers can read without running JavaScript:
-//  1. index.html, merchants.html, partners.html, developers.html (files, not folders, so /merchants is served
-//     without a redirect to /merchants/): each with its own title,
+//  1. index.html, business/merchants.html, business/partners.html, business/developers.html (files, not folders, so /business/merchants is served
+//     without a redirect to /business/merchants/): each with its own title,
 //     description, canonical link, social card and structured data (schema.org JSON-LD, FAQPage included),
 //     and the page's text pre-drawn from prerender/snapshots.json (the page script redraws it on load).
 //  2. The big inline script and styles move to /site/*.<hash>.js|css so every page shares one cached copy.

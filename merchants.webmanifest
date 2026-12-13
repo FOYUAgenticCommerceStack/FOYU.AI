@@ -1,8 +1,8 @@
 {
- "id": "/merchants",
+ "id": "/business/merchants",
  "name": "Win Orders from Agents",
  "short_name": "For Merchants",
- "start_url": "/merchants",
+ "start_url": "/business/merchants",
  "scope": "/",
  "display": "standalone",
  "background_color": "#FFFDFB",

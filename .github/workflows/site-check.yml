@@ -30,10 +30,10 @@ jobs:
         run: node scripts/build-biz.mjs --check
       # The same build Netlify runs: audience pages, shared /site/ files, llms-full.txt.
       - name: Netlify build step
-        run: node scripts/build-pages.mjs && test -s merchants.html && test -s llms-full.txt
+        run: node scripts/build-pages.mjs && test -s business/merchants.html && test -s llms-full.txt
       - name: Crawler view has the text (no JavaScript)
         run: |
-          for f in index.html merchants.html partners.html developers.html; do
+          for f in index.html business/merchants.html business/partners.html business/developers.html; do
             words=$(sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' "$f" | wc -w)
             echo "$f: $words words"; [ "$words" -gt 300 ] || { echo "::error::$f has almost no text for crawlers"; exit 1; }
             grep -q 'application/ld+json' "$f" && grep -q 'rel="canonical"' "$f" || { echo "::error::$f lacks schema or canonical"; exit 1; }
