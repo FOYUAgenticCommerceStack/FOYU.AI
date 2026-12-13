@@ -228,3 +228,23 @@ dialog.sx::backdrop{background:rgba(15,42,58,.35);backdrop-filter:blur(2px)}
 @media (min-width:881px){.dside .dclose{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .sx input::-webkit-search-cancel-button{display:none}
+/* Docs home (13 Dec 2026): Start here cards, Browse by product, Build with LLMs, Popular guides. Text only, no icon tiles. */
+.hcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 28px}
+.hcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.hcard:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--line));box-shadow:0 14px 28px -22px rgba(15,42,58,.45)}
+.hcard b{font-size:17px;font-weight:650}
+.hcard>span{font-size:15px;color:var(--body);line-height:1.5}
+.hcard em{font-style:normal;font-weight:600;color:var(--pri);font-size:15px;margin-top:auto}
+.bcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin:8px 0 28px}
+.bcols>div{border-top:1px solid var(--line);padding-top:16px}
+.bcols h3{margin:0 0 8px;font-size:17px}
+.bcols ul,.hbox ul{list-style:none;margin:0;padding:0}
+.bcols li,.hbox li{padding:5px 0;font-size:15px}
+.bcols a,.hbox a{color:var(--pri);text-decoration:none;font-weight:500}
+.bcols a:hover,.hbox a:hover{text-decoration:underline;text-underline-offset:3px}
+.hpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 18px}
+.hbox{border:1px solid var(--line);border-radius:18px;padding:26px}
+.hbox.sand{background:var(--sand);border-color:transparent}
+.hbox h2{margin:0 0 6px!important;font-size:21px!important;padding:0!important;border:0!important}
+.hbox p{font-size:15px}
+@media (max-width:640px){.hcards,.bcols,.hpair{grid-template-columns:1fr}}

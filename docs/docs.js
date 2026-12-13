@@ -13,7 +13,7 @@
   };
   var TABS = [["overview", "Overview", "/docs"], ["mcp", "MCP", "/docs/mcp"], ["api", "API", "/docs/api"]];
   var NAV = [
-    { h: "Get started", items: [["Overview", "/docs", "overview"], ["MCP or API", "/docs#choose", "overview"], ["Preview and access", "/docs#access", "overview"]] },
+    { h: "Get started", items: [["Overview", "/docs", "overview"], ["Browse by product", "/docs#products", "overview"], ["SDKs", "/docs#sdks", "overview"], ["Build with LLMs", "/docs#llms", "overview"], ["MCP or API", "/docs#choose", "overview"], ["How every order is decided", "/docs#decided", "overview"]] },
     { h: "MCP servers", items: [["Introduction", "/docs/mcp", "mcp"], ["For shoppers", "/docs/mcp#shoppers", "mcp", "shoppers"], ["For merchants", "/docs/mcp#merchants", "mcp", "merchants"], ["For partners", "/docs/mcp#partners", "mcp", "partners"], ["For developers", "/docs/mcp#developers", "mcp", "developers"]] },
     { h: "Connect an assistant", items: [["Claude", "/docs/mcp#claude", "mcp"], ["Claude Code", "/docs/mcp#claude-code", "mcp"], ["Other assistants", "/docs/mcp#other", "mcp"], ["Try it", "/docs/mcp#try", "mcp"]] },
     { h: "API", items: [["Quickstart", "/docs/api", "api"], ["Sandbox", "/docs/api#sandbox", "api"], ["Reference", "/docs/api#reference", "api"], ["Rules every call follows", "/docs/api#rules", "api"]] }
@@ -23,7 +23,9 @@
     ["MCP or API", "Get started", "/docs#choose", "compare choose oauth bearer rest"],
     ["Pick your server", "Get started", "/docs#servers", "shoppers merchants partners developers address"],
     ["How every order is decided", "Get started", "/docs#decided", "policy engine limits passkey store seller payment"],
-    ["Preview and access", "Get started", "/docs#access", "private test invite waiting list test mode"],
+    ["SDKs", "Get started", "/docs#sdks", "typescript python client library github schemas examples"],
+    ["Build with LLMs", "Get started", "/docs#llms", "llms.txt llms-full.txt openapi ai coding tools"],
+    ["Guide to agentic commerce", "Guides", "/guides/agentic-commerce", "what is agentic commerce shopping agents"],
     ["MCP introduction", "MCP servers", "/docs/mcp", "model context protocol remote server streamable http"],
     ["MCP for shoppers", "MCP servers", "/docs/mcp#shoppers", "shopping agent limits orders pause"],
     ["MCP for merchants", "MCP servers", "/docs/mcp#merchants", "store feed rules sandbox pause"],
@@ -50,7 +52,7 @@
     '<button type="button" class="ibtn" id="dmenu" aria-label="Open docs menu" aria-expanded="false" aria-controls="dside">' + I.menu + '</button>' +
     '<a class="dhome" href="/docs" aria-label="Docs home"><span class="wm" aria-hidden="true"></span><span class="lbl">Docs</span></a>' +
     '<button type="button" class="dsearch" id="dsearch" aria-label="Search docs">' + I.search + '<span>Search docs</span><kbd>⌘K</kbd></button>' +
-    '<div class="dright"><a class="btn" id="dcta" href="' + JOIN.developers + '">Get access</a></div>' +
+    '<div class="dright"><a class="btn" id="dcta" href="/app/signin">Sign in</a></div>' +
     '</div><nav class="dtabs" aria-label="Docs sections">' +
     TABS.map(function(t){ return '<a href="' + t[2] + '"' + (t[0] === page ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join("") +
     '<span class="sp"></span><a class="ext" href="/developers">Agentic Dev Platform</a><a class="ext" href="/merchants">Agentic Mini-Store</a><a class="ext" href="/partners">Agentic Mini-Program</a></nav></div>';
@@ -161,7 +163,7 @@
   });
 
   /* Persona CTA (MCP page sets it) */
-  window.docsSetJoin = function(p){ var c = $("#dcta"); if (c && JOIN[p]) c.href = JOIN[p]; };
+  window.docsSetJoin = function(){}; /* the top bar button is Sign in for everyone */
 
   /* Footer */
   var f = document.createElement("footer");

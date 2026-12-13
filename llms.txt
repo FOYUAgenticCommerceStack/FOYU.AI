@@ -26,7 +26,11 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - [FOYU for merchants](https://foyu.ai/merchants): the Agentic Mini-Store
 - [FOYU for partners](https://foyu.ai/partners): the Agentic Mini-Program for banks, telcos, marketplaces and other platforms
 - [FOYU for developers](https://foyu.ai/developers): the Agentic Dev Platform
-- [Docs overview](https://foyu.ai/docs)
+- [Documentation](https://foyu.ai/docs): start here, browse by product, SDKs, Build with LLMs
+- [Guide to agentic commerce](https://foyu.ai/guides/agentic-commerce): what it is, how it works, use cases and how to start
+- [Agentic commerce for banks and wallets](https://foyu.ai/guides/banks-and-wallets)
+- [Agentic commerce for telcos and super-apps](https://foyu.ai/guides/telecommunications)
+- [Contact sales](https://foyu.ai/contact-sales)
 
 ## Join
 

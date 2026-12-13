@@ -1,8 +1,8 @@
 # Static site: no build step. Netlify serves the repository root as-is.
 [build]
   publish = "."
-  # Writes the pre-drawn audience pages and the shared /site/ files (scripts/build-pages.mjs, no dependencies).
-  command = "node scripts/build-pages.mjs"
+  # Writes the menus into the business pages (scripts/build-biz.mjs), then the pre-drawn audience pages and the shared /site/ files (scripts/build-pages.mjs, no dependencies).
+  command = "node scripts/build-biz.mjs && node scripts/build-pages.mjs"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-site.mjs
+      - name: Business pages carry the current menus
+        run: node scripts/build-biz.mjs --check
       # The same build Netlify runs: audience pages, shared /site/ files, llms-full.txt.
       - name: Netlify build step
         run: node scripts/build-pages.mjs && test -s merchants.html && test -s llms-full.txt

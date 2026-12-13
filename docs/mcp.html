@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="/media/favicon/harbour.svg" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
-<link rel="stylesheet" href="/docs/docs.css?v=3">
+<link rel="stylesheet" href="/docs/docs.css?v=4">
 </head>
 <body data-page="mcp" data-p="developers">
 <div class="dgrid">
@@ -29,7 +29,7 @@
     <button type="button" data-p="developers" aria-pressed="true">Developer</button>
   </div>
 
-  <div class="call"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p><span class="pill">Preview</span><span id="who">Private test, invite-only. The sandbox uses fictional stores.</span></p></div>
+  <p class="lede" id="who">For developers building agents and apps. The sandbox uses fictional stores.</p>
 
   <h2 id="address">Your server address</h2>
   <p>A remote MCP server over Streamable HTTP. Your assistant signs you in with OAuth 2.1 and your passkey, so there is no API key to manage. You only ever see your own data.</p>
@@ -43,7 +43,7 @@
   </table></div>
 
   <h2 id="get-access">Get access</h2>
-  <p id="accessp">Accounts are by invitation during the private test. Already invited? Your assistant asks you to approve with your passkey the first time it connects.</p>
+  <p id="accessp">Accounts are by invitation. Already invited? Your assistant asks you to approve with your passkey the first time it connects.</p>
   <p><a class="btn" id="open" href="/developers/app/">Open the console</a> <a class="btn" id="join" href="/developers/register-interest">Join the waiting list</a></p>
 
   <h2 id="claude">Claude <span class="badge n" id="ct">Custom connector</span></h2>
@@ -92,7 +92,7 @@
   <div class="tscroll"><table class="tbl"><thead><tr><th scope="col">You see</th><th scope="col">What to do</th></tr></thead><tbody>
     <tr><td>401 or "unauthorized" before you sign in</td><td>Normal: the server waits for your assistant to sign you in. Choose Connect in your assistant.</td></tr>
     <tr><td>"Cancelled. Nothing was connected."</td><td>Your device offered an old passkey. Delete old foyu.ai passkeys in your password manager, sign in at <a href="/app/">foyu.ai/app</a> with an email code, add a new passkey, then connect again.</td></tr>
-    <tr><td>"This FOYU account isn't invited."</td><td>Accounts are by invitation in the preview. Join the waiting list above.</td></tr>
+    <tr><td>"This FOYU account isn't invited."</td><td>Accounts are by invitation. Join the waiting list above.</td></tr>
     <tr><td>A tool says "FOYU refused"</td><td>The reason follows. Most often your role can't do it, or it needs your passkey in the FOYU app.</td></tr>
     <tr><td>429 "slow down"</td><td>Each connection may make 60 calls a minute. Wait a minute.</td></tr>
   </tbody></table></div>
@@ -111,31 +111,31 @@
 </article>
 <aside class="dtoc" id="dtoc" aria-label="On this page"></aside>
 </div>
-<script src="/docs/docs.js?v=1"></script>
+<script src="/docs/docs.js?v=2"></script>
 <script>
 (function(){
   var R = "Reads", T = "Tries", C = "Changes", S = "Stops";
   var P = {
     shoppers: { path: "/mcp", name: "foyu", open: "/app/",
-      who: "Private test, invite-only. Orders are test orders: no real money moves.",
+      who: "For people who shop with an AI assistant. Your agent orders only inside the limits you sign.",
       can: "Find and compare products, order inside your signed limits, show your orders and pause your agent.",
       prompts: ["Find me a quiet desk fan under $80", "Order the second one", "What are my spending limits?"],
       tools: [["find_products", T, "Up to three picks for a request, with reasons and checks"], ["place_order", "Orders", "Orders a pick inside your signed limits; FOYU's policy engine decides"], ["get_order", R, "One order's status"], ["list_orders", R, "Your recent orders"], ["get_my_limits", R, "Your signed limits and what is left"], ["pause_all_orders", S, "Pauses your agent at once; resume only in the app"]],
       foot: "Your agent never spends above the limits you signed, and asks for your yes in the app when your limits say so. Your assistant can pause your agent but can't resume it or change your limits." },
     merchants: { path: "/merchants/mcp", name: "foyu-merchants", open: "/merchants/app/",
-      who: "Private test for invited stores. Orders are test orders: no real money moves.",
+      who: "For merchants with a Mini-Store. Your assistant only sees the stores you can open in the app.",
       can: "Read your store, draft products, ask your store agent, change stock and prices through the connection you signed, and pause your store.",
       prompts: ["How is my store doing with shopping agents?", "What stops agents from buying from my store?", "Draft products from: olive oil 500 ml S$28, 40 in stock", "Mark the olive oil out of stock"],
       tools: [["list_my_stores", R, "Your stores and your role in each"], ["get_store_home", R, "Today: orders, sales and what needs you"], ["get_store_readiness", R, "What agents still need before they can buy"], ["list_listings", R, "Products, versions, prices and stock"], ["list_store_orders", R, "Orders agents placed, no shopper names"], ["list_order_approvals", R, "Orders waiting for your yes (you answer in the app)"], ["get_payouts", R, "What FOYU Pay owes and paid (owners)"], ["get_agent_visibility", R, "How agents see you, score out of 100, best fixes"], ["get_onboarding_status", R, "Set-up progress and the store agent's questions"], ["get_feed_report", R, "Last product-feed import"], ["draft_listings", T, "Turns notes into product drafts; nothing saved"], ["ask_store_agent", T, "Your store agent prepares changes; you press Do it in the app"], ["test_agent_rules", T, "Six tricky agent requests against your price rules"], ["update_stock", C, "In or out of stock, through your signed Store connection"], ["update_price", C, "A new price, through your signed Store connection"], ["pause_store", S, "Hides the store from every agent; resume in the app"]],
       foot: "Your assistant only sees stores you can open in the app. It can't say yes to an order, refund, charge, sign terms, publish products or resume a paused store: you do that in the app with Face ID." },
     partners: { path: "/partners/mcp", name: "foyu-partners", open: "/partners/app/",
-      who: "Private test for invited partners. Reports are totals only.",
+      who: "For partners running a Mini-Program. Reports are totals only.",
       can: "Read your programmes, reports in totals, releases and card-linked offers, preview the shelf and check a sign-in token.",
       prompts: ["Give me this month's report for my programme", "What would our customers see for 'a quiet kettle'?", "Which set-up steps does my programme still need?"],
       tools: [["list_programmes", R, "Your programmes, stage and your role"], ["get_programme_report", R, "One programme's report, totals only"], ["list_programme_versions", R, "Release history"], ["list_card_offers", R, "Card-linked offers and the perk cap"], ["preview_partner_shelf", T, "What your customers would see"], ["check_partner_sign_in", T, "Checks a token from your sign-in, without using it"], ["get_mini_program_setup", R, "Hosted or embedded, and the set-up steps"], ["get_partner_report", R, "FOYU-wide totals (FOYU's owner only)"]],
       foot: "Reports never show a person's name, email or orders. Your assistant can't change settings, release a version, put an offer live, approve anything or move money." },
     developers: { path: "/developers/mcp", name: "foyu-developers", open: "/developers/app/",
-      who: "Private test, invite-only. The sandbox uses fictional stores.",
+      who: "For developers building agents and apps. The sandbox uses fictional stores.",
       can: "Search the docs and API, try the sandbox, use your Commerce Tools connections, search the Agent Store, run the safety check and see your earnings.",
       prompts: ["How is an order decided?", "Help me build an agent that restocks coffee", "Search the Agent Store for restock agents", "List my Commerce Tools connections"],
       tools: [["search_docs", R, "Search the developer docs"], ["get_api_reference", R, "Every FOYU API route"], ["sandbox_search", T, "FOYU's ranking with fictional stores"], ["check_agent_manifest", T, "Listing rules check for a manifest"], ["preview_trust_agent", T, "What a FOYU Trust agent would publish"], ["check_store_agent", T, "Seven checks on a self-hosted store agent"], ["list_commerce_tools", R, "Tools and your signed connections"], ["call_commerce_tool", C, "Read or write through a connection; writes decided by the policy engine"], ["list_tool_calls", R, "Your recent tool calls"], ["search_agents", R, "Agent Store, ranked by results, never by payment"], ["get_agent_details", R, "One agent and its safety report"], ["list_my_agents", R, "Your agents and their status"], ["certify_agent", C, "Runs the DP-17 safety check; no pass, no listing"], ["list_agent_installs", R, "Agents you switched on"], ["get_earnings", R, "Earnings per result (test mode)"]],
