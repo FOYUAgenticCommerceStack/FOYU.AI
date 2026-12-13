@@ -8,19 +8,19 @@
    "app": {"@type": "SoftwareApplication", "name": "FOYU", "applicationCategory": "ShoppingApplication", "operatingSystem": "Web", "url": "https://foyu.ai/app"}
   },
   "mer": {
-   "path": "/merchants",
+   "path": "/business/merchants",
    "title": "FOYU for Merchants | Sell to AI Shopping Agents with an Agentic Mini-Store",
    "description": "Sell to AI shopping agents on your own terms. FOYU's Agentic Mini-Store makes your offers, prices and policies readable by agents, and you decide what they can commit to.",
    "app": {"@type": "SoftwareApplication", "name": "FOYU Agentic Mini-Store", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://foyu.ai/merchants/app/"}
   },
   "par": {
-   "path": "/partners",
+   "path": "/business/partners",
    "title": "FOYU for Partners | Bring Agentic Commerce to Your Customers",
    "description": "Keep your customers when agents shop. FOYU's Agentic Mini-Program puts a shopping agent inside your app, Embedded or Hosted, with your brand, your rules and your customer relationship.",
    "app": {"@type": "SoftwareApplication", "name": "FOYU Agentic Mini-Program", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://foyu.ai/partners/app/"}
   },
   "dev": {
-   "path": "/developers",
+   "path": "/business/developers",
    "title": "FOYU for Developers | Build Commerce Agents People Can Trust",
    "description": "Build commerce agents people can trust. FOYU gives developers MCP servers, an OpenAPI 3.1 API, a sandbox and the FOYU Agent Spec, plus an Agent Store ranked by results, never by payment.",
    "app": {"@type": "SoftwareApplication", "name": "FOYU Agentic Dev Platform", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://foyu.ai/developers/app/"}

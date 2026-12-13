@@ -1,4 +1,4 @@
-// Writes the site header and footer into the static business pages (guides/*.html, contact-sales.html),
+// Writes the site header and footer into the static business pages (business/guides/*.html, business/contact-sales.html),
 // from the same menu data the home page uses (D.NAV in index.html), so the menus never drift apart.
 // Run: node scripts/build-biz.mjs          (rewrites the pages)
 //      node scripts/build-biz.mjs --check  (fails if a page is out of date; used in CI)
@@ -13,7 +13,7 @@ const m = src.match(/<script>const D=(\{.*?\});<\/script>/s);
 if (!m) throw new Error("index.html: menu data (const D=...) not found");
 const D = JSON.parse(m[1]);
 
-const PATHS = { con: "/", mer: "/merchants", par: "/partners", dev: "/developers", any: "/" };
+const PATHS = { con: "/", mer: "/business/merchants", par: "/business/partners", dev: "/business/developers", any: "/" };
 const SLUG = {
   con: { film: "how-it-works", story: "why-agentic-shopping", mocks: "use-cases", faq: "faq", form: "join" },
   any: { film: "how-it-works", story: "why-agentic-shopping", mocks: "use-cases", faq: "faq", form: "join" },
@@ -48,18 +48,18 @@ function header() {
     ? `<a class="sh-dl" href="${esc(hrefOf(M.link[0], M.link[1]))}">${esc(M.t)}</a>`
     : `<details class="sh-dd"><summary>${esc(M.t)}</summary>${M.groups.map(([g, its, hl]) => `<div class="sh-col">${groupHead(g, hl)}<ul>${its.map(item).join("")}</ul></div>`).join("")}</details>`).join("");
   return `<a class="skip" href="#main">Skip to content</a><header class="sh"><div class="sh-in"><a class="sh-logo" href="/" aria-label="Home"><img src="/media/brand/foyu-gradient.png" alt="FOYU" width="100" height="27"></a>` +
-    `<nav class="sh-nav" aria-label="Main">${btns}</nav><div class="sh-r"><a class="sh-sign" href="/app/signin">Sign in</a><a class="pill" href="/merchants/join">Join Now</a></div>` +
+    `<nav class="sh-nav" aria-label="Main">${btns}</nav><div class="sh-r"><a class="sh-sign" href="/app/signin">Sign in</a><a class="pill" href="/business/merchants/join">Join Now</a></div>` +
     `<button type="button" class="sh-burger" aria-expanded="false" aria-controls="sh-drawer" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>` +
-    `<div class="sh-panels">${panels}</div><div class="sh-drawer" id="sh-drawer" hidden>${drawer}<div class="sh-dcta"><a class="pill" href="/merchants/join">Join Now</a><a class="pill lt" href="/app/signin">Sign in</a></div></div></header>`;
+    `<div class="sh-panels">${panels}</div><div class="sh-drawer" id="sh-drawer" hidden>${drawer}<div class="sh-dcta"><a class="pill" href="/business/merchants/join">Join Now</a><a class="pill lt" href="/app/signin">Sign in</a></div></div></header>`;
 }
 
 const GH = "https://github.com/FOYUAgenticCommerceStack";
 const FOOT = [
-  ["Products", [["Agentic Mini-Store", "/merchants"], ["Agentic Mini-Program", "/partners"], ["Agentic Dev Platform", "/developers"]]],
-  ["Solutions", [["Agentic commerce", "/guides/agentic-commerce"], ["Brands", "/merchants"], ["Banks and wallets", "/guides/banks-and-wallets"], ["Telcos and super-apps", "/guides/telecommunications"], ["Agent developers", "/developers"]]],
+  ["Products", [["Agentic Mini-Store", "/business/merchants"], ["Agentic Mini-Program", "/business/partners"], ["Agentic Dev Platform", "/business/developers"]]],
+  ["Solutions", [["Agentic commerce", "/business/guides/agentic-commerce"], ["Brands", "/business/merchants"], ["Banks and wallets", "/business/guides/banks-and-wallets"], ["Telcos and super-apps", "/business/guides/telecommunications"], ["Agent developers", "/business/developers"]]],
   ["Developers", [["Documentation", "/docs"], ["API reference", "/docs/api"], ["MCP servers", "/docs/mcp"], ["SDKs", "/docs#sdks"], ["Changelog", GH + "/foyu.ai/blob/main/CHANGELOG.md"]]],
-  ["Resources", [["Guides", "/guides"], ["FAQs", "/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
-  ["Contact", [["Contact sales", "/contact-sales"], ["Partner with FOYU", "/partners/contact"], ["Join Now", "/merchants/join"]]],
+  ["Resources", [["Guides", "/business/guides"], ["FAQs", "/business/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
+  ["Contact", [["Contact sales", "/business/contact-sales"], ["Partner with FOYU", "/business/partners/contact"], ["Join Now", "/business/merchants/join"]]],
 ];
 function footer() {
   return `<footer class="sf"><div class="sf-in"><div class="sf-cols"><div class="sf-brand"><img src="/media/brand/foyu-white.png" alt="FOYU" width="97" height="26"><p class="sf-tag">The Agentic Commerce Stack</p><p class="sf-sub">Powering your business</p></div>` +
@@ -68,8 +68,8 @@ function footer() {
 }
 
 const pages = [
-  ...(existsSync(join(root, "guides")) ? readdirSync(join(root, "guides")).filter((f) => f.endsWith(".html")).map((f) => join("guides", f)) : []),
-  "contact-sales.html",
+  ...(existsSync(join(root, "business/guides")) ? readdirSync(join(root, "business/guides")).filter((f) => f.endsWith(".html")).map((f) => join("business/guides", f)) : []),
+  "business/contact-sales.html",
 ].filter((f) => existsSync(join(root, f)));
 
 const H = header(), F = footer();

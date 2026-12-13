@@ -155,7 +155,7 @@ a.sh-gh:hover{color:var(--navy)}
 @media (max-width:480px){.two{grid-template-columns:1fr}}
 .thanks:not([hidden]){display:flex;flex-direction:column;gap:12px}
 
-/* Guides hub (/guides) */
+/* Guides hub (/business/guides) */
 .hh{background:var(--sand);padding:72px 0 80px;border-bottom:1px solid var(--line)}
 .hh h1{font-size:64px;line-height:1.04;letter-spacing:-.03em;font-weight:600;margin:14px 0 18px}
 .hh .lead{max-width:640px}

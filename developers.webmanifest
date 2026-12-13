@@ -1,8 +1,8 @@
 {
- "id": "/developers",
+ "id": "/business/developers",
  "name": "Build Trusted Agents",
  "short_name": "For Developers",
- "start_url": "/developers",
+ "start_url": "/business/developers",
  "scope": "/",
  "display": "standalone",
  "background_color": "#FFFDFB",

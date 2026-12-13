@@ -3,9 +3,9 @@ const {chromium}=require('playwright');const fs=require('fs');
 const R=process.cwd()+'/';
 const wm=fs.readFileSync(R+'docs/assets/brand/wordmark-white.svg','utf8');
 const P={con:['The Shopping Agent on Your Side','foyu.ai','linear-gradient(135deg,#712150 0%,#D9467A 55%,#F0A23A 100%)',''],
-mer:['Sell to Shopping Agents, on Your Terms','foyu.ai/merchants','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Mini-Store'],
-par:['Keep Your Customers When Agents Shop','foyu.ai/partners','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Mini-Program'],
-dev:['Build Commerce Agents People Can Trust','foyu.ai/developers','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Dev Platform']};
+mer:['Sell to Shopping Agents, on Your Terms','foyu.ai/business/merchants','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Mini-Store'],
+par:['Keep Your Customers When Agents Shop','foyu.ai/business/partners','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Mini-Program'],
+dev:['Build Commerce Agents People Can Trust','foyu.ai/business/developers','linear-gradient(135deg,#004466 0%,#8A67C2 55%,#F2925C 100%)','Agentic Dev Platform']};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});
 for(const[k,[h,u,g,t]]of Object.entries(P)){
 await p.setContent(`<html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=block"><style>

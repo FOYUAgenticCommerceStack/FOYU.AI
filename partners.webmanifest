@@ -1,8 +1,8 @@
 {
- "id": "/partners",
+ "id": "/business/partners",
  "name": "Grow Sales with Agents",
  "short_name": "For Partners",
- "start_url": "/partners",
+ "start_url": "/business/partners",
  "scope": "/",
  "display": "standalone",
  "background_color": "#FFFDFB",

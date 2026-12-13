@@ -151,8 +151,8 @@
 
 # Docs: overview, MCP setup guide and API reference (static pages in docs/, shared docs.css and docs.js).
 [[redirects]]
-  from = "/guides"
-  to = "/guides/index.html"
+  from = "/business/guides"
+  to = "/business/guides/index.html"
   status = 200
   force = true
 
@@ -298,83 +298,83 @@
   status = 200
 
 [[redirects]]
-  from = "/merchants/how-it-works"
-  to = "/merchants.html"
+  from = "/business/merchants/how-it-works"
+  to = "/business/merchants.html"
   status = 200
 
 [[redirects]]
-  from = "/merchants/why-sell-to-agents"
-  to = "/merchants.html"
+  from = "/business/merchants/why-sell-to-agents"
+  to = "/business/merchants.html"
   status = 200
 
 [[redirects]]
-  from = "/merchants/agentic-mini-store"
-  to = "/merchants.html"
+  from = "/business/merchants/agentic-mini-store"
+  to = "/business/merchants.html"
   status = 200
 
 [[redirects]]
-  from = "/merchants/faq"
-  to = "/merchants.html"
+  from = "/business/merchants/faq"
+  to = "/business/merchants.html"
   status = 200
 
 [[redirects]]
-  from = "/merchants/join"
-  to = "/merchants.html"
+  from = "/business/merchants/join"
+  to = "/business/merchants.html"
   status = 200
 
 [[redirects]]
-  from = "/partners/how-it-works"
-  to = "/partners.html"
+  from = "/business/partners/how-it-works"
+  to = "/business/partners.html"
   status = 200
 
 [[redirects]]
-  from = "/partners/keep-your-customers"
-  to = "/partners.html"
+  from = "/business/partners/keep-your-customers"
+  to = "/business/partners.html"
   status = 200
 
 [[redirects]]
-  from = "/partners/agentic-mini-program"
-  to = "/partners.html"
+  from = "/business/partners/agentic-mini-program"
+  to = "/business/partners.html"
   status = 200
 
 [[redirects]]
-  from = "/partners/faq"
-  to = "/partners.html"
+  from = "/business/partners/faq"
+  to = "/business/partners.html"
   status = 200
 
 [[redirects]]
-  from = "/partners/contact"
-  to = "/partners.html"
+  from = "/business/partners/contact"
+  to = "/business/partners.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/how-it-works"
-  to = "/developers.html"
+  from = "/business/developers/how-it-works"
+  to = "/business/developers.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/why-build"
-  to = "/developers.html"
+  from = "/business/developers/why-build"
+  to = "/business/developers.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/agentic-dev-platform"
-  to = "/developers.html"
+  from = "/business/developers/agentic-dev-platform"
+  to = "/business/developers.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/tools"
-  to = "/developers.html"
+  from = "/business/developers/tools"
+  to = "/business/developers.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/faq"
-  to = "/developers.html"
+  from = "/business/developers/faq"
+  to = "/business/developers.html"
   status = 200
 
 [[redirects]]
-  from = "/developers/register-interest"
-  to = "/developers.html"
+  from = "/business/developers/register-interest"
+  to = "/business/developers.html"
   status = 200
 
 # Earlier section addresses move permanently to the new ones, so shared links keep working.
@@ -445,233 +445,233 @@
   status = 301
 
 [[redirects]]
-  from = "/merchants/joinnow"
-  to = "/merchants/join"
+  from = "/business/merchants/joinnow"
+  to = "/business/merchants/join"
   status = 301
 
 [[redirects]]
-  from = "/merchants/mockups"
-  to = "/merchants/agentic-mini-store"
+  from = "/business/merchants/mockups"
+  to = "/business/merchants/agentic-mini-store"
   status = 301
 
 [[redirects]]
-  from = "/merchants/film"
-  to = "/merchants/how-it-works"
+  from = "/business/merchants/film"
+  to = "/business/merchants/how-it-works"
   status = 301
 
 [[redirects]]
-  from = "/merchants/story"
-  to = "/merchants/why-sell-to-agents"
+  from = "/business/merchants/story"
+  to = "/business/merchants/why-sell-to-agents"
   status = 301
 
 [[redirects]]
-  from = "/merchants/devhub"
-  to = "/merchants"
+  from = "/business/merchants/devhub"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/value"
-  to = "/merchants"
+  from = "/business/merchants/value"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/how"
-  to = "/merchants"
+  from = "/business/merchants/how"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/model"
-  to = "/merchants"
+  from = "/business/merchants/model"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/resp"
-  to = "/merchants"
+  from = "/business/merchants/resp"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/control"
-  to = "/merchants"
+  from = "/business/merchants/control"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/platform"
-  to = "/merchants"
+  from = "/business/merchants/platform"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/a2a"
-  to = "/merchants"
+  from = "/business/merchants/a2a"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/merchants/status"
-  to = "/merchants"
+  from = "/business/merchants/status"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
-  from = "/partners/joinnow"
-  to = "/partners/contact"
+  from = "/business/partners/joinnow"
+  to = "/business/partners/contact"
   status = 301
 
 [[redirects]]
-  from = "/partners/mockups"
-  to = "/partners/agentic-mini-program"
+  from = "/business/partners/mockups"
+  to = "/business/partners/agentic-mini-program"
   status = 301
 
 [[redirects]]
-  from = "/partners/film"
-  to = "/partners/how-it-works"
+  from = "/business/partners/film"
+  to = "/business/partners/how-it-works"
   status = 301
 
 [[redirects]]
-  from = "/partners/story"
-  to = "/partners/keep-your-customers"
+  from = "/business/partners/story"
+  to = "/business/partners/keep-your-customers"
   status = 301
 
 [[redirects]]
-  from = "/partners/devhub"
-  to = "/partners"
+  from = "/business/partners/devhub"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/value"
-  to = "/partners"
+  from = "/business/partners/value"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/how"
-  to = "/partners"
+  from = "/business/partners/how"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/model"
-  to = "/partners"
+  from = "/business/partners/model"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/resp"
-  to = "/partners"
+  from = "/business/partners/resp"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/control"
-  to = "/partners"
+  from = "/business/partners/control"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/platform"
-  to = "/partners"
+  from = "/business/partners/platform"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/a2a"
-  to = "/partners"
+  from = "/business/partners/a2a"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/partners/status"
-  to = "/partners"
+  from = "/business/partners/status"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
-  from = "/developers/joinnow"
-  to = "/developers/register-interest"
+  from = "/business/developers/joinnow"
+  to = "/business/developers/register-interest"
   status = 301
 
 [[redirects]]
-  from = "/developers/mockups"
-  to = "/developers/agentic-dev-platform"
+  from = "/business/developers/mockups"
+  to = "/business/developers/agentic-dev-platform"
   status = 301
 
 [[redirects]]
-  from = "/developers/film"
-  to = "/developers/how-it-works"
+  from = "/business/developers/film"
+  to = "/business/developers/how-it-works"
   status = 301
 
 [[redirects]]
-  from = "/developers/story"
-  to = "/developers/why-build"
+  from = "/business/developers/story"
+  to = "/business/developers/why-build"
   status = 301
 
 [[redirects]]
-  from = "/developers/devhub"
-  to = "/developers/tools"
+  from = "/business/developers/devhub"
+  to = "/business/developers/tools"
   status = 301
 
 [[redirects]]
-  from = "/developers/value"
-  to = "/developers"
+  from = "/business/developers/value"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/how"
-  to = "/developers"
+  from = "/business/developers/how"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/model"
-  to = "/developers"
+  from = "/business/developers/model"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/resp"
-  to = "/developers"
+  from = "/business/developers/resp"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/control"
-  to = "/developers"
+  from = "/business/developers/control"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/platform"
-  to = "/developers"
+  from = "/business/developers/platform"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/a2a"
-  to = "/developers"
+  from = "/business/developers/a2a"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
-  from = "/developers/status"
-  to = "/developers"
+  from = "/business/developers/status"
+  to = "/business/developers"
   status = 301
 
 # Persona web addresses: each serves the one-page site, which opens that persona's hero.
 [[redirects]]
-  from = "/merchants"
-  to = "/merchants.html"
+  from = "/business/merchants"
+  to = "/business/merchants.html"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/partners"
-  to = "/partners.html"
+  from = "/business/partners"
+  to = "/business/partners.html"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/developers"
-  to = "/developers.html"
+  from = "/business/developers"
+  to = "/business/developers.html"
   status = 200
   force = true
 
 # Singular spellings and campaign shortcuts forward to the main addresses.
 [[redirects]]
   from = "/merchant"
-  to = "/merchants"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
   from = "/partner"
-  to = "/partners"
+  to = "/business/partners"
   status = 301
 
 [[redirects]]
   from = "/developer"
-  to = "/developers"
+  to = "/business/developers"
   status = 301
 
 [[redirects]]
@@ -686,10 +686,327 @@
 
 [[redirects]]
   from = "/sell"
-  to = "/merchants"
+  to = "/business/merchants"
   status = 301
 
 [[redirects]]
   from = "/build"
-  to = "/developers"
+  to = "/business/developers"
   status = 301
+
+# 13 Dec 2026: business pages moved under /business (Edoardo). Old addresses forward permanently.
+[[redirects]]
+  from = "/guides"
+  to = "/business/guides"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/how-it-works"
+  to = "/business/merchants/how-it-works"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/why-sell-to-agents"
+  to = "/business/merchants/why-sell-to-agents"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/agentic-mini-store"
+  to = "/business/merchants/agentic-mini-store"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/faq"
+  to = "/business/merchants/faq"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/join"
+  to = "/business/merchants/join"
+  status = 301
+
+[[redirects]]
+  from = "/partners/how-it-works"
+  to = "/business/partners/how-it-works"
+  status = 301
+
+[[redirects]]
+  from = "/partners/keep-your-customers"
+  to = "/business/partners/keep-your-customers"
+  status = 301
+
+[[redirects]]
+  from = "/partners/agentic-mini-program"
+  to = "/business/partners/agentic-mini-program"
+  status = 301
+
+[[redirects]]
+  from = "/partners/faq"
+  to = "/business/partners/faq"
+  status = 301
+
+[[redirects]]
+  from = "/partners/contact"
+  to = "/business/partners/contact"
+  status = 301
+
+[[redirects]]
+  from = "/developers/how-it-works"
+  to = "/business/developers/how-it-works"
+  status = 301
+
+[[redirects]]
+  from = "/developers/why-build"
+  to = "/business/developers/why-build"
+  status = 301
+
+[[redirects]]
+  from = "/developers/agentic-dev-platform"
+  to = "/business/developers/agentic-dev-platform"
+  status = 301
+
+[[redirects]]
+  from = "/developers/tools"
+  to = "/business/developers/tools"
+  status = 301
+
+[[redirects]]
+  from = "/developers/faq"
+  to = "/business/developers/faq"
+  status = 301
+
+[[redirects]]
+  from = "/developers/register-interest"
+  to = "/business/developers/register-interest"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/joinnow"
+  to = "/business/merchants/joinnow"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/mockups"
+  to = "/business/merchants/mockups"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/film"
+  to = "/business/merchants/film"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/story"
+  to = "/business/merchants/story"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/devhub"
+  to = "/business/merchants/devhub"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/value"
+  to = "/business/merchants/value"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/how"
+  to = "/business/merchants/how"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/model"
+  to = "/business/merchants/model"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/resp"
+  to = "/business/merchants/resp"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/control"
+  to = "/business/merchants/control"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/platform"
+  to = "/business/merchants/platform"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/a2a"
+  to = "/business/merchants/a2a"
+  status = 301
+
+[[redirects]]
+  from = "/merchants/status"
+  to = "/business/merchants/status"
+  status = 301
+
+[[redirects]]
+  from = "/partners/joinnow"
+  to = "/business/partners/joinnow"
+  status = 301
+
+[[redirects]]
+  from = "/partners/mockups"
+  to = "/business/partners/mockups"
+  status = 301
+
+[[redirects]]
+  from = "/partners/film"
+  to = "/business/partners/film"
+  status = 301
+
+[[redirects]]
+  from = "/partners/story"
+  to = "/business/partners/story"
+  status = 301
+
+[[redirects]]
+  from = "/partners/devhub"
+  to = "/business/partners/devhub"
+  status = 301
+
+[[redirects]]
+  from = "/partners/value"
+  to = "/business/partners/value"
+  status = 301
+
+[[redirects]]
+  from = "/partners/how"
+  to = "/business/partners/how"
+  status = 301
+
+[[redirects]]
+  from = "/partners/model"
+  to = "/business/partners/model"
+  status = 301
+
+[[redirects]]
+  from = "/partners/resp"
+  to = "/business/partners/resp"
+  status = 301
+
+[[redirects]]
+  from = "/partners/control"
+  to = "/business/partners/control"
+  status = 301
+
+[[redirects]]
+  from = "/partners/platform"
+  to = "/business/partners/platform"
+  status = 301
+
+[[redirects]]
+  from = "/partners/a2a"
+  to = "/business/partners/a2a"
+  status = 301
+
+[[redirects]]
+  from = "/partners/status"
+  to = "/business/partners/status"
+  status = 301
+
+[[redirects]]
+  from = "/developers/joinnow"
+  to = "/business/developers/joinnow"
+  status = 301
+
+[[redirects]]
+  from = "/developers/mockups"
+  to = "/business/developers/mockups"
+  status = 301
+
+[[redirects]]
+  from = "/developers/film"
+  to = "/business/developers/film"
+  status = 301
+
+[[redirects]]
+  from = "/developers/story"
+  to = "/business/developers/story"
+  status = 301
+
+[[redirects]]
+  from = "/developers/devhub"
+  to = "/business/developers/devhub"
+  status = 301
+
+[[redirects]]
+  from = "/developers/value"
+  to = "/business/developers/value"
+  status = 301
+
+[[redirects]]
+  from = "/developers/how"
+  to = "/business/developers/how"
+  status = 301
+
+[[redirects]]
+  from = "/developers/model"
+  to = "/business/developers/model"
+  status = 301
+
+[[redirects]]
+  from = "/developers/resp"
+  to = "/business/developers/resp"
+  status = 301
+
+[[redirects]]
+  from = "/developers/control"
+  to = "/business/developers/control"
+  status = 301
+
+[[redirects]]
+  from = "/developers/platform"
+  to = "/business/developers/platform"
+  status = 301
+
+[[redirects]]
+  from = "/developers/a2a"
+  to = "/business/developers/a2a"
+  status = 301
+
+[[redirects]]
+  from = "/developers/status"
+  to = "/business/developers/status"
+  status = 301
+
+[[redirects]]
+  from = "/merchants"
+  to = "/business/merchants"
+  status = 301
+
+[[redirects]]
+  from = "/partners"
+  to = "/business/partners"
+  status = 301
+
+[[redirects]]
+  from = "/developers"
+  to = "/business/developers"
+  status = 301
+
+[[redirects]]
+  from = "/contact-sales"
+  to = "/business/contact-sales"
+  status = 301
+
+[[redirects]]
+  from = "/guides/agentic-commerce"
+  to = "/business/guides/agentic-commerce"
+  status = 301
+
+[[redirects]]
+  from = "/guides/banks-and-wallets"
+  to = "/business/guides/banks-and-wallets"
+  status = 301
+
+[[redirects]]
+  from = "/guides/telecommunications"
+  to = "/business/guides/telecommunications"
+  status = 301
+
