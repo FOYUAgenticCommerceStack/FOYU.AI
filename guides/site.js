@@ -58,6 +58,15 @@
     links.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s) io.observe(s); });
   }
 
+  /* Guides hub: filter by topic. */
+  $$(".tabs button[data-f]").forEach(function (b, _, all) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      all.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $$(".gc[data-c]").forEach(function (c) { c.hidden = !!f && c.getAttribute("data-c") !== f; });
+    });
+  });
+
   /* Contact sales form: sends to the same sign-up service as the rest of the site. */
   var f = $("#csform");
   if (f) {

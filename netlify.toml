@@ -151,6 +151,12 @@
 
 # Docs: overview, MCP setup guide and API reference (static pages in docs/, shared docs.css and docs.js).
 [[redirects]]
+  from = "/guides"
+  to = "/guides/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/docs"
   to = "/docs/index.html"
   status = 200
