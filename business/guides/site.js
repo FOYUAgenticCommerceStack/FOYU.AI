@@ -99,4 +99,32 @@
         .catch(function () { msg.textContent = "We could not reach the server. Please try again."; btn.disabled = false; btn.textContent = "Contact sales"; });
     });
   }
+  /* Logo link: goes to the business home (Merchants, Partners or Developers) where this visit has spent the most time.
+     Time is counted per tab in sessionStorage (no cookies, nothing sent anywhere). Shared with the main site script. */
+  var AK = "foyu-aud-time", AUDS = ["merchants", "partners", "developers"];
+  function audTime() { try { return JSON.parse(sessionStorage.getItem(AK)) || {}; } catch (e) { return {}; } }
+  function pageAud() {
+    var m = /\/business\/guides\/(banks-and-wallets|telecommunications)$/.exec(location.pathname);
+    if (m) return "partners";
+    var n = { merchants: 0, partners: 0, developers: 0 };
+    $$('a[href*="role="]').forEach(function (a) { var r = /role=(merchant|partner|developer)\b/.exec(a.getAttribute("href")); if (r) n[r[1] + "s"]++; });
+    var best = null, top = 0;
+    AUDS.forEach(function (k) { if (n[k] > top) { top = n[k]; best = k; } });
+    return best;
+  }
+  var here = pageAud(), logo = $(".sh-logo");
+  function bestAud() {
+    var t = audTime(), best = here || "merchants", top = -1;
+    AUDS.forEach(function (k) { var v = t[k] || 0; if (v > top || (v === top && k === here)) { top = v; best = k; } });
+    return best;
+  }
+  function setLogo() { if (logo) { logo.href = "/business/" + bestAud(); logo.setAttribute("aria-label", "Business home"); } }
+  if (here) setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    var t = audTime(); t[here] = (t[here] || 0) + 1;
+    try { sessionStorage.setItem(AK, JSON.stringify(t)); } catch (e) {}
+    setLogo();
+  }, 1000);
+  setLogo();
+  if (logo) ["pointerdown", "focus", "mouseenter"].forEach(function (e) { logo.addEventListener(e, setLogo); });
 })();

@@ -79,6 +79,9 @@ for (const [aud, page] of Object.entries(seo.pages)) {
     if (!re.test(html)) throw new Error(`slot #${id} not found or not empty in index.html`);
     html = html.replace(re, (_, open, tag, close) => open + inner + close);
   }
+  // Business pages carry their audience on <html> from the first byte, so the header logo is the gradient one before any script runs.
+  const bizAud = /^\/business\/(merchants|partners|developers)$/.exec(page.path);
+  if (bizAud) html = html.replace('<html lang="en">', `<html lang="en" data-state="${bizAud[1]}">`);
   const out = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
   writeFileSync(join(root, out), html);
   console.log(`${out}: ${(html.length / 1024).toFixed(0)} KB, ${snap.faq.length} FAQs`);
