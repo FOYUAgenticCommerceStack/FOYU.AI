@@ -36,6 +36,7 @@ export function hrefOf(aud, hash) {
 }
 const ext = (h) => /^https?:/.test(h) ? ' rel="noopener"' : "";
 const item = ([n, s, a, h]) => { const u = hrefOf(a, h); return `<li><a href="${esc(u)}"${ext(u)}><b>${esc(n)}</b>${s ? `<span>${esc(s)}</span>` : ""}</a></li>`; };
+const metaLink = (mt) => mt ? `<a class="sh-meta" href="${esc(hrefOf(mt[2], mt[3]))}"><b>${esc(mt[0])}</b><i>Discover more ›</i></a>` : "";
 const groupHead = (g, hl) => hl ? `<a class="sh-gh" href="${esc(hrefOf(hl[0], hl[1]))}">${esc(g)}</a>` : `<p class="sh-gh">${esc(g)}</p>`;
 
 function header() {
@@ -43,10 +44,10 @@ function header() {
   const btns = D.NAV.map((M) => M.link
     ? `<a class="sh-top" href="${esc(hrefOf(M.link[0], M.link[1]))}">${esc(M.t)}</a>`
     : `<button type="button" class="sh-top" aria-expanded="false" aria-controls="sh-p-${M.id}">${esc(M.t)}</button>`).join("");
-  const panels = menus.map((M) => `<div class="sh-panel${M.tint ? " tint" : ""}" id="sh-p-${M.id}" hidden style="--w:${M.w}px;--n:${M.groups.length}">${M.groups.map(([g, its, hl]) => `<div class="sh-col">${groupHead(g, hl)}<ul>${its.map(item).join("")}</ul></div>`).join("")}</div>`).join("");
+  const panels = menus.map((M) => `<div class="sh-panel${M.tint ? " tint" : ""}" id="sh-p-${M.id}" hidden style="--w:${M.w}px;--n:${M.groups.length}">${M.groups.map(([g, its, hl, mt]) => `<div class="sh-col">${groupHead(g, hl)}${metaLink(mt)}<ul>${its.map(item).join("")}</ul></div>`).join("")}</div>`).join("");
   const drawer = D.NAV.map((M) => M.link
     ? `<a class="sh-dl" href="${esc(hrefOf(M.link[0], M.link[1]))}">${esc(M.t)}</a>`
-    : `<details class="sh-dd"><summary>${esc(M.t)}</summary>${M.groups.map(([g, its, hl]) => `<div class="sh-col">${groupHead(g, hl)}<ul>${its.map(item).join("")}</ul></div>`).join("")}</details>`).join("");
+    : `<details class="sh-dd"><summary>${esc(M.t)}</summary>${M.groups.map(([g, its, hl, mt]) => `<div class="sh-col">${groupHead(g, hl)}${metaLink(mt)}<ul>${its.map(item).join("")}</ul></div>`).join("")}</details>`).join("");
   return `<a class="skip" href="#main">Skip to content</a><header class="sh"><div class="sh-in"><a class="sh-logo" href="/" aria-label="Home"><img src="/media/brand/foyu-gradient.png" alt="FOYU" width="100" height="27"></a>` +
     `<nav class="sh-nav" aria-label="Main">${btns}</nav><div class="sh-r"><a class="sh-sign" href="/app/signin">Sign in</a><a class="pill" href="/business/merchants/join">Join Now</a></div>` +
     `<button type="button" class="sh-burger" aria-expanded="false" aria-controls="sh-drawer" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>` +
@@ -55,8 +56,8 @@ function header() {
 
 const GH = "https://github.com/FOYUAgenticCommerceStack";
 const FOOT = [
-  ["Products", [["Agentic Mini-Store", "/business/merchants"], ["Agentic Mini-Program", "/business/partners"], ["Agentic Dev Platform", "/business/developers"]]],
-  ["Solutions", [["Agentic commerce", "/business/guides/agentic-commerce"], ["Brands", "/business/merchants"], ["Banks and wallets", "/business/guides/banks-and-wallets"], ["Telcos and super-apps", "/business/guides/telecommunications"], ["Agent developers", "/business/developers"]]],
+  ["Products", [["Agentic Mini-Store", "/business/products/agentic-mini-store"], ["Agentic Mini-Program", "/business/products/agentic-mini-program"], ["Agentic Dev Platform", "/business/products/agentic-dev-platform"]]],
+  ["Solutions", [["Startups", "/business/solutions/startups"], ["Enterprises", "/business/solutions/enterprises"], ["Independent developers", "/business/solutions/independent-developers"], ["Agent labs", "/business/solutions/agent-labs"], ["Agentic commerce", "/business/guides/agentic-commerce"]]],
   ["Developers", [["Documentation", "/docs"], ["API reference", "/docs/api"], ["MCP servers", "/docs/mcp"], ["SDKs", "/docs#sdks"], ["Changelog", GH + "/foyu.ai/blob/main/CHANGELOG.md"]]],
   ["Resources", [["Guides", "/business/guides"], ["FAQs", "/business/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
   ["Contact", [["Contact sales", "/business/contact-sales"], ["Partner with FOYU", "/business/partners/contact"], ["Join Now", "/business/merchants/join"]]],
@@ -69,6 +70,7 @@ function footer() {
 
 const pages = [
   ...(existsSync(join(root, "business/guides")) ? readdirSync(join(root, "business/guides")).filter((f) => f.endsWith(".html")).map((f) => join("business/guides", f)) : []),
+  ...["business/products", "business/solutions"].flatMap((d) => existsSync(join(root, d)) ? readdirSync(join(root, d)).filter((f) => f.endsWith(".html")).map((f) => join(d, f)) : []),
   "business/contact-sales.html",
 ].filter((f) => existsSync(join(root, f)));
 
