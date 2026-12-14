@@ -71,6 +71,8 @@
   var f = $("#csform");
   if (f) {
     var AUD = { merchant: "merchant", partner: "partner", developer: "developer", other: "partner" };
+    var pre = new URLSearchParams(location.search).get("role");
+    if (pre && AUD[pre] && f.role && !f.role.value) f.role.value = pre;
     var ERR = { too_large: "Your message is too long. Please shorten it and try again.", invalid_contact: "Please enter a valid work email.", origin_not_allowed: "Please send the form from foyu.ai.", slow_down: "Please wait a minute, then try again." };
     f.addEventListener("submit", function (e) {
       e.preventDefault();

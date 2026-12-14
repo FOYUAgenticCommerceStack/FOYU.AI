@@ -1,0 +1,2 @@
+// Use-case filters on product and solution pages.
+document.querySelectorAll('.uc-tabs').forEach((tabs)=>{const list=tabs.nextElementSibling;tabs.addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));const f=b.dataset.u;list.querySelectorAll('li').forEach(li=>{li.hidden=f!=='all'&&li.dataset.u!==f})})});
