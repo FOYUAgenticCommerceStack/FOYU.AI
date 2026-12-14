@@ -50,13 +50,24 @@
   top.className = "dtop";
   top.innerHTML = '<a class="skip" href="#doc">Skip to content</a><div class="dwrap"><div class="dbar">' +
     '<button type="button" class="ibtn" id="dmenu" aria-label="Open docs menu" aria-expanded="false" aria-controls="dside">' + I.menu + '</button>' +
-    '<a class="dhome" href="/docs" aria-label="Docs home"><span class="wm" aria-hidden="true"></span><span class="lbl">Docs</span></a>' +
+    '<div class="dhome"><a class="dlogo" href="/business/developers" aria-label="Business home"><span class="wm" aria-hidden="true"></span></a><a class="lbl" href="/docs">Docs</a></div>' +
     '<button type="button" class="dsearch" id="dsearch" aria-label="Search docs">' + I.search + '<span>Search docs</span><kbd>⌘K</kbd></button>' +
     '<div class="dright"><a class="btn" id="dcta" href="/app/signin">Sign in</a></div>' +
     '</div><nav class="dtabs" aria-label="Docs sections">' +
     TABS.map(function(t){ return '<a href="' + t[2] + '"' + (t[0] === page ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join("") +
     '<span class="sp"></span><a class="ext" href="/business/developers">Agentic Dev Platform</a><a class="ext" href="/business/merchants">Agentic Mini-Store</a><a class="ext" href="/business/partners">Agentic Mini-Program</a></nav></div>';
   document.body.insertBefore(top, document.body.firstChild);
+
+  /* Logo: the business home (Merchants, Partners or Developers) where this visit spent the most time; Developers if none yet. */
+  var dlogo = top.querySelector(".dlogo");
+  function setLogo() {
+    var t = {}; try { t = JSON.parse(sessionStorage.getItem("foyu-aud-time")) || {}; } catch (e) {}
+    var best = "developers", m = 0;
+    ["developers", "merchants", "partners"].forEach(function (k) { if ((t[k] || 0) > m) { m = t[k]; best = k; } });
+    dlogo.href = "/business/" + best;
+  }
+  setLogo();
+  ["pointerdown", "focus", "mouseenter"].forEach(function (e) { dlogo.addEventListener(e, setLogo); });
 
   /* Sidebar */
   var side = $("#dside");
