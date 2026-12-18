@@ -13,6 +13,9 @@
   <a href="https://foyu.ai/docs"><b>Docs</b></a> ·
   <a href="https://foyu.ai/docs/mcp"><b>MCP setup</b></a> ·
   <a href="https://foyu.ai/docs/api"><b>API</b></a> ·
+  <a href="AGENTS.md"><b>For agents</b></a> ·
+  <a href="TESTING.md"><b>Testing</b></a> ·
+  <a href="RELEASING.md"><b>Releasing</b></a> ·
   <a href="SECURITY.md"><b>Security</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
 </p>
@@ -20,6 +23,29 @@
 # foyu.ai
 
 **foyu.ai is the website of FOYU, the shopping agent on your side: pages for shoppers, merchants, partners and developers, plus developer docs, published from this repository by Netlify, with the app and MCP addresses proxied to the FOYU app server.**
+
+<!-- SCREENSHOT SLOT (hero). Filled after the freeze from the live app, one real screen with a one-line caption:
+<p align="center"><img src="docs/assets/screenshots/hero.png" alt="foyu.ai" width="100%"></p>
+<p align="center"><sub>caption</sub></p>
+-->
+
+## Where to find things
+
+FOYU is one stack spread over several repositories. This one is in **bold**.
+
+| Product | Repository | Where to use it |
+|---|---|---|
+| Shopper app | FOYU-POC (`surfaces/web`, `surfaces/mobile`) | [foyu.ai/app](https://foyu.ai/app), iPhone |
+| Mini-Store | FOYU-POC (`surfaces/store-console`, `surfaces/store-agent`) | [foyu.ai/merchants/app](https://foyu.ai/merchants/app) |
+| Mini-Program | FOYU-POC (`surfaces/mini-program-sdk`) | [foyu.ai/partners/app](https://foyu.ai/partners/app) |
+| Developer Platform | FOYU-POC (`surfaces/dev-platform`) | [foyu.ai/developers/app](https://foyu.ai/developers/app) |
+| FOYU Magister | FOYU-MAGISTER | [foyu.ai/docs/magister](https://foyu.ai/docs/magister/) |
+| FOYU Pay | FOYU-PAY |   |
+| FOYU Bridge | FOYU-BRIDGE |   |
+| FOYU Trust | FOYU-TRUST |   |
+| Website and developer docs | **foyu.ai** | [foyu.ai](https://foyu.ai), [foyu.ai/docs](https://foyu.ai/docs) |
+| FOYU for Claude Code | [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | `/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin` |
+| Open-source clients and contracts | [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas), [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi), [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript), [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python), [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec), [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | Apache-2.0 |
 
 ## What is here
 
@@ -34,7 +60,51 @@
 | [`llms.txt`](llms.txt), [`.well-known/`](.well-known) | Notes for AI agents and well-known files |
 | [`netlify.toml`](netlify.toml) | Redirects, proxies and security headers |
 
-## How search engines and AI agents read the site
+<!-- SCREENSHOT SLOT (a look inside). 2-column grid of 4 real screens, each with a bold one-line caption:
+## A look inside
+
+| | |
+|---|---|
+| <img src="docs/assets/screenshots/inside-1.png" width="100%"><br>**caption** | <img src="docs/assets/screenshots/inside-2.png" width="100%"><br>**caption** |
+| <img src="docs/assets/screenshots/inside-3.png" width="100%"><br>**caption** | <img src="docs/assets/screenshots/inside-4.png" width="100%"><br>**caption** |
+-->
+
+## Three short stories
+
+**The re-order.** A household agent notices the coffee is running low and finds the usual bag at a better price. The order fits the limits the shopper signed, so it goes through without a tap, and the receipt lands in the app. Here, the site is where the shopper first learns what FOYU will and will not do.
+
+**The new store.** A bakery owner opens a Mini-Store by talking to its store agent: products, prices, stock, delivery and terms. Once the merchant publishes, shoppers' agents can read the store. Here, the site is where the merchant starts.
+
+**The partner shelf.** A bank shows a FOYU shelf inside its own app. Its customers' agents buy within the limits they signed, and every order is paid through the licensed partner. Here, the site is where the partner reads the docs.
+
+## Works today and next
+
+| Works today | Next |
+|---|---|
+| Pages for shoppers, businesses and developers; developer docs |  |
+| llms.txt, sitemap and MCP server cards for AI agents |  |
+
+What changed and when: [CHANGELOG.md](CHANGELOG.md).
+
+## Getting started
+
+**I want to use it.** Start at [foyu.ai](https://foyu.ai) and pick shopper, merchant, partner or developer. Assistants connect through FOYU's MCP servers: [foyu.ai/docs/mcp](https://foyu.ai/docs/mcp).
+
+**I want to build on it.** Read [foyu.ai/docs](https://foyu.ai/docs) and the API reference at [foyu.ai/docs/api](https://foyu.ai/docs/api). Building with Claude Code? Install [FOYU for Claude Code](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin).
+
+**I want to run it from source.**
+
+There is no build step. Serve the folder and open it in a browser:
+
+```bash
+npx serve .            # or: python3 -m http.server 8080
+node scripts/check-site.mjs
+```
+
+## Under the hood
+
+<details>
+<summary><b>How search engines and AI agents read the site</b></summary>
 
 The site is one page script, so crawlers that do not run JavaScript would see nothing. Netlify therefore runs a small build:
 
@@ -47,7 +117,10 @@ The site is one page script, so crawlers that do not run JavaScript would see no
 | [`llms.txt`](llms.txt) | Notes for AI agents: the four MCP servers, the API, policies |
 | [`.well-known/mcp/`](.well-known/mcp) | MCP server cards, served at each MCP address + `/server-card` |
 
-## How the addresses fit together
+</details>
+
+<details>
+<summary><b>How the addresses fit together</b></summary>
 
 ```mermaid
 flowchart LR
@@ -59,16 +132,10 @@ flowchart LR
 
 `netlify.toml` proxies only to FOYU hosts.
 
-## Run it locally
+</details>
 
-There is no build step. Serve the folder and open it in a browser:
-
-```bash
-npx serve .            # or: python3 -m http.server 8080
-node scripts/check-site.mjs
-```
-
-## Deploy
+<details>
+<summary><b>Deploy</b></summary>
 
 Netlify publishes the repository root:
 
@@ -78,21 +145,31 @@ Netlify publishes the repository root:
 
 Every push to `main` redeploys foyu.ai. Pull requests get their own preview link.
 
-## Checks
+</details>
+
+<details>
+<summary><b>Checks</b></summary>
 
 `node scripts/check-site.mjs` runs on every pull request (workflow `site-check`). It checks that every page parses, every local link has a file or a redirect, `netlify.toml` proxies only to FOYU hosts and keeps its security headers, nothing looks like a secret key, and no page claims live money. Every Monday the same workflow asks foyu.ai for each page and opens a `site-check` issue if one does not answer.
+
+</details>
+
+## What it is not
+
+- The site does not run the apps. `/app` and the MCP addresses are proxied to the FOYU app server.
+- Not a wallet and not a bank. FOYU never holds funds; a licensed partner moves the money (G1).
+- Not an ad network. Rankings cannot be bought (G5).
+- Not a warehouse or a courier. Stores keep their stock and their delivery (G7).
 
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Help: [SUPPORT.md](SUPPORT.md).
 
+Coding agents: read [AGENTS.md](AGENTS.md) first.
+
 ## Security
 
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Never in an issue.
-
----
-
-<p align="center"><sub>Part of the <a href="https://github.com/FOYUAgenticCommerceStack">FOYU Agentic Commerce Stack</a></sub></p>
 
 ## Related repositories
 
@@ -104,3 +181,7 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Nev
 | [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec) | Rules for FOYU agents and a run-record verifier |
 | [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | MCP setup and code samples |
 | [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | FOYU skills for Claude Code |
+
+---
+
+<p align="center"><sub>Part of the <a href="https://github.com/FOYUAgenticCommerceStack">FOYU Agentic Commerce Stack</a></sub></p>
