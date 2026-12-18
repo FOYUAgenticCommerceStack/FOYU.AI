@@ -1,0 +1,2188 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How FOYU Magister turns a shopper's intent into ranked proposals and decides every order with a deterministic policy engine.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/magister/policy-language/">
+      
+      
+        <link rel="prev" href="../four-sides/">
+      
+      
+        <link rel="next" href="../state-machines/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Policy language - FOYU Magister</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/site/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#foyu-policy-language-fpl-v01" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Magister
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Policy language
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../four-sides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../demo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../operability/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../threat-model/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Trust and security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Magister
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four-sides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The four sides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy language
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy language
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-two-kinds-of-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Two kinds of document
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Two kinds of document">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-mandate-policy-shopper-or-business-and-their-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A mandate policy (shopper or business, and their agents)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-store-policy-a-merchant-and-the-store-agent-acting-for-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A store policy (a merchant, and the store agent acting for it)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-delegated-agent-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A delegated (agent) policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-schema-rules-beyond-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Schema rules (beyond types)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-semantics-what-each-field-compiles-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Semantics: what each field compiles to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-narrowing-a-delegated-policy-may-only-narrow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Narrowing: a delegated policy may only narrow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-explanations-come-from-the-rule-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Explanations come from the rule trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-proven-testfpltestts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What is proven (test/fpl.test.ts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-not-in-v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Not in v0.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Render
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procurement and pools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Bridge and Pay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using the API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/typescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/injection-spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Injection spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/ledger-break/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ledger break
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/model-outage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model outage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/partner-outage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partner outage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/restore-drill-render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restore drill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0003-durable-workflow-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003 Durable workflow engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-two-kinds-of-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Two kinds of document
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Two kinds of document">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-mandate-policy-shopper-or-business-and-their-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A mandate policy (shopper or business, and their agents)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-store-policy-a-merchant-and-the-store-agent-acting-for-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A store policy (a merchant, and the store agent acting for it)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-delegated-agent-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A delegated (agent) policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-schema-rules-beyond-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Schema rules (beyond types)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-semantics-what-each-field-compiles-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Semantics: what each field compiles to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-narrowing-a-delegated-policy-may-only-narrow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Narrowing: a delegated policy may only narrow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-explanations-come-from-the-rule-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Explanations come from the rule trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-is-proven-testfpltestts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What is proven (test/fpl.test.ts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-not-in-v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Not in v0.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="foyu-policy-language-fpl-v01">FOYU Policy Language (FPL) v0.1<a class="headerlink" href="#foyu-policy-language-fpl-v01" title="Permanent link">&para;</a></h1>
+<p>FPL is a small declarative format for what a shopper, a business or a store lets an agent do. A policy is a JSON
+or YAML document, validated against a JSON Schema, and compiled to the deterministic guard Magister already runs.
+No model reads it, writes it or decides with it (CLAUDE.md rule 2).</p>
+<p>Code: <code>src/fpl.ts</code>. Proofs: <code>test/fpl.test.ts</code> (which also compiles the three examples in section 1). Schema: <code>FPL_SCHEMA</code> in <code>src/fpl.ts</code> (JSON Schema 2020-12,
+<code>$id</code> <code>https://foyu.ai/schemas/fpl/0.1</code>).</p>
+<p><strong>Status.</strong> FPL v0.1 is a library with proofs. The service still calls the hand-written <code>evaluatePolicy</code>
+(<code>src/policy.ts</code>) directly; FPL compiles <em>to</em> the same <code>Limit[]</code> and <code>MandateScope</code>, and its own rule evaluator
+is proven equivalent (below). Switching the service to read FPL documents is a later, separate step.</p>
+<h2 id="1-two-kinds-of-document">1. Two kinds of document<a class="headerlink" href="#1-two-kinds-of-document" title="Permanent link">&para;</a></h2>
+<h3 id="a-mandate-policy-shopper-or-business-and-their-agents">A mandate policy (shopper or business, and their agents)<a class="headerlink" href="#a-mandate-policy-shopper-or-business-and-their-agents" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mandate</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice-groceries</span>
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">did:foyu:shopper:alice</span>
+<span class="nt">currency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SGD</span><span class="w">                 </span><span class="c1"># every amount below is minor units of this currency</span>
+<span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">perOrder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15000</span><span class="w">             </span><span class="c1"># ask above SGD 150.00</span>
+<span class="w">  </span><span class="nt">autoApproveBelow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5000</span><span class="w">      </span><span class="c1"># allow only strictly below SGD 50.00; without it, every order asks</span>
+<span class="w">  </span><span class="nt">budgets</span><span class="p">:</span><span class="w">                    </span><span class="c1"># one per period; Singapore-time periods (src/periods.ts)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="nv">week</span><span class="p p-Indicator">,</span><span class="nt"> max</span><span class="p">:</span><span class="w"> </span><span class="nv">40000</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">incomeShare</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ratio</span><span class="p">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="nt"> incomePerPeriod</span><span class="p">:</span><span class="w"> </span><span class="nv">500000</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="nv">month</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">stores</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">any_certified</span><span class="w">        </span><span class="c1"># or a list of store ids</span>
+<span class="w">  </span><span class="nt">exclude</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">did</span><span class="p p-Indicator">:</span><span class="nv">foyu</span><span class="p p-Indicator">:</span><span class="nv">store</span><span class="p p-Indicator">:</span><span class="nv">noisy</span><span class="p p-Indicator">]</span>
+<span class="nt">categories</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">coffee</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pantry</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># deny anything else</span>
+<span class="w">  </span><span class="nt">ask</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pantry</span><span class="p p-Indicator">]</span><span class="w">               </span><span class="c1"># always ask for these, whatever the amount (must be inside allow)</span>
+<span class="nt">checks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">authenticity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">          </span><span class="c1"># deny on a failed check, ask when unverified</span>
+<span class="w">  </span><span class="nt">promiseAtLeast</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span><span class="w">         </span><span class="c1"># ask when the delivery promise lower bound is under 90%</span>
+<span class="w">  </span><span class="nt">returnsDaysAtLeast</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">14</span><span class="w">      </span><span class="c1"># ask when the returns window is shorter</span>
+<span class="w">  </span><span class="nt">notAlreadyOwned</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1"># ask when the shopper already owns the item</span>
+<span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># the loop brake: 1 to 5, never more</span>
+</code></pre></div>
+<h3 id="a-store-policy-a-merchant-and-the-store-agent-acting-for-it">A store policy (a merchant, and the store agent acting for it)<a class="headerlink" href="#a-store-policy-a-merchant-and-the-store-agent-acting-for-it" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">store</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kopi-corner</span>
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">did:foyu:store:kopi-corner</span>
+<span class="nt">currency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SGD</span>
+<span class="nt">floors</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> COF-PODS-50</span><span class="p">:</span><span class="w"> </span><span class="nv">2200</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># never agree a unit price below this</span>
+<span class="nt">maxDiscountBps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span><span class="w">            </span><span class="c1"># never agree more than 10% off the list price</span>
+<span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<h3 id="a-delegated-agent-policy">A delegated (agent) policy<a class="headerlink" href="#a-delegated-agent-policy" title="Permanent link">&para;</a></h3>
+<p>Any document may name the policy it narrows with <code>delegates</code>. It is compiled together with that policy, and
+compilation fails unless it only narrows (section 4):</p>
+<div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mandate</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice-groceries-agent</span>
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">did:foyu:shopper:alice</span>
+<span class="nt">delegates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice-groceries</span>
+<span class="nt">currency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SGD</span>
+<span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">perOrder</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+<span class="w">  </span><span class="nt">autoApproveBelow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3000</span>
+<span class="w">  </span><span class="nt">budgets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="nv">week</span><span class="p p-Indicator">,</span><span class="nt"> max</span><span class="p">:</span><span class="w"> </span><span class="nv">20000</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">  </span><span class="nt">incomeShare</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ratio</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="nt"> incomePerPeriod</span><span class="p">:</span><span class="w"> </span><span class="nv">500000</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="nv">month</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">stores</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> allow</span><span class="p">:</span><span class="w"> </span><span class="nv">any_certified</span><span class="p p-Indicator">,</span><span class="nt"> exclude</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">did</span><span class="p p-Indicator">:</span><span class="nv">foyu</span><span class="p p-Indicator">:</span><span class="nv">store</span><span class="p p-Indicator">:</span><span class="nv">noisy</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">categories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> allow</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">coffee</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># pantry dropped entirely, so its ask-first rule may go too</span>
+<span class="nt">checks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> authenticity</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> promiseAtLeast</span><span class="p">:</span><span class="w"> </span><span class="nv">0.95</span><span class="p p-Indicator">,</span><span class="nt"> returnsDaysAtLeast</span><span class="p">:</span><span class="w"> </span><span class="nv">14</span><span class="p p-Indicator">,</span><span class="nt"> notAlreadyOwned</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<h2 id="2-schema-rules-beyond-types">2. Schema rules (beyond types)<a class="headerlink" href="#2-schema-rules-beyond-types" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Unknown fields are refused everywhere (<code>additionalProperties: false</code>).</li>
+<li>Amounts are whole minor units, 0 to 10^12. One currency per document.</li>
+<li>Lists (<code>stores.allow</code>, <code>stores.exclude</code>, <code>categories.*</code>) have at least one entry and no repeats. An empty list is
+  refused because the engine reads a missing category scope as "everything".</li>
+<li><code>negotiation.maxRounds</code> is 1 to 5 (<code>FPL_MAX_ROUNDS</code>): the loop brake cannot be configured away.</li>
+<li>At most one budget per period; every <code>categories.ask</code> entry must also be in <code>categories.allow</code> when that is set.</li>
+<li>YAML aliases are refused (no alias expansion).</li>
+</ul>
+<p><code>parseFpl(text)</code> and <code>validateFpl(doc)</code> throw <code>FplCompileError</code> whose <code>problems</code> name the field, e.g.
+<code>/negotiation/maxRounds must be &lt;= 5</code>.</p>
+<h2 id="3-semantics-what-each-field-compiles-to">3. Semantics: what each field compiles to<a class="headerlink" href="#3-semantics-what-each-field-compiles-to" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>FPL</th>
+<th><code>Limit</code> / <code>MandateScope</code> (src/policy.ts)</th>
+<th>Rule id in the trace</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>limits.perOrder</code></td>
+<td><code>per_order</code></td>
+<td><code>limits.perOrder</code></td>
+<td>ask when total &gt; perOrder</td>
+</tr>
+<tr>
+<td><code>limits.budgets[]</code></td>
+<td><code>per_period</code></td>
+<td><code>limits.budgets.&lt;period&gt;</code></td>
+<td>ask when spent in period + total &gt; max</td>
+</tr>
+<tr>
+<td><code>limits.incomeShare</code></td>
+<td><code>share_of_income</code></td>
+<td><code>limits.incomeShare</code></td>
+<td>ask when spent + total &gt; floor(income x ratio)</td>
+</tr>
+<tr>
+<td><code>limits.autoApproveBelow</code></td>
+<td><code>auto_approve_below</code></td>
+<td><code>limits.autoApproveBelow</code></td>
+<td>ask at or above it; ask always when absent</td>
+</tr>
+<tr>
+<td><code>stores.allow</code></td>
+<td><code>scope.merchants</code></td>
+<td><code>stores.allow</code></td>
+<td>deny a store outside the list, or uncertified</td>
+</tr>
+<tr>
+<td><code>stores.exclude</code></td>
+<td><code>exclude</code></td>
+<td><code>stores.exclude</code></td>
+<td>deny</td>
+</tr>
+<tr>
+<td><code>categories.allow</code></td>
+<td><code>scope.categories</code></td>
+<td><code>categories.allow</code></td>
+<td>deny a line outside</td>
+</tr>
+<tr>
+<td><code>categories.ask</code></td>
+<td><code>ask_categories</code></td>
+<td><code>categories.ask</code></td>
+<td>ask</td>
+</tr>
+<tr>
+<td><code>checks.*</code></td>
+<td><code>require</code></td>
+<td><code>checks.&lt;name&gt;</code></td>
+<td>ask (authenticity: deny when it failed)</td>
+</tr>
+<tr>
+<td><code>negotiation.maxRounds</code></td>
+<td><code>NegotiationRules.maxRounds</code></td>
+<td>–</td>
+<td>at most that many counter-offers</td>
+</tr>
+<tr>
+<td><code>floors.&lt;sku&gt;</code> (store)</td>
+<td><code>floorMinor</code> checked by <code>checkRules</code></td>
+<td><code>floors.&lt;sku&gt;</code></td>
+<td>deny a price below</td>
+</tr>
+<tr>
+<td><code>maxDiscountBps</code> (store)</td>
+<td>– (new)</td>
+<td><code>maxDiscountBps</code></td>
+<td>deny a deeper discount</td>
+</tr>
+</tbody>
+</table>
+<p>Fixed rules that hold whatever a policy says, also named in the trace: <code>system.kill_switch</code>,
+<code>system.mandate_revoked</code>, <code>system.mandate_validity</code>, <code>system.no_lines</code>, <code>system.line_sum</code>,
+<code>system.line_currency</code>, <code>system.line_amount</code>, <code>system.prescription</code> (deny); <code>system.price_rose</code>,
+<code>system.substitution</code>, <code>system.new_merchant</code> (ask). A money limit in the policy's currency met by a proposal in
+another currency denies.</p>
+<p>Outcome: deny if any deny rule fired, else ask if any ask rule fired, else allow. <code>reasons</code> are the fired rules'
+reasons for the winning effect, in rule order, without repeats.</p>
+<h2 id="4-narrowing-a-delegated-policy-may-only-narrow">4. Narrowing: a delegated policy may only narrow<a class="headerlink" href="#4-narrowing-a-delegated-policy-may-only-narrow" title="Permanent link">&para;</a></h2>
+<p><code>checkNarrowing(owner, delegated)</code> is a static check over the two documents. Every widening is an error naming the
+field; <code>compileFpl(delegated, owner)</code> throws <code>FplCompileError</code> with all of them. A delegated policy narrows when:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delegates</code>, <code>kind</code>, <code>currency</code></td>
+<td>name the owner's id; same kind; same currency</td>
+</tr>
+<tr>
+<td><code>limits.perOrder</code></td>
+<td>present and not higher, when the owner has one</td>
+</tr>
+<tr>
+<td><code>limits.autoApproveBelow</code></td>
+<td>absent (ask every time), or not higher than the owner's; never present when the owner has none</td>
+</tr>
+<tr>
+<td><code>limits.budgets</code></td>
+<td>a budget for each of the owner's periods, not higher</td>
+</tr>
+<tr>
+<td><code>limits.incomeShare</code></td>
+<td>same period, cap floor(income x ratio) not higher</td>
+</tr>
+<tr>
+<td>money limits</td>
+<td>at least one, when the owner has one (a money limit is what denies a proposal in another currency)</td>
+</tr>
+<tr>
+<td><code>stores.allow</code></td>
+<td>owner <code>any_certified</code>: also <code>any_certified</code>. Owner list: a sub-list</td>
+</tr>
+<tr>
+<td><code>stores.exclude</code></td>
+<td>every store the owner excludes</td>
+</tr>
+<tr>
+<td><code>categories.allow</code></td>
+<td>a subset, when the owner sets one</td>
+</tr>
+<tr>
+<td><code>categories.ask</code></td>
+<td>every owner ask category, unless the delegated policy no longer allows that category at all</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td>every owner check, each at least as strict</td>
+</tr>
+<tr>
+<td><code>negotiation.maxRounds</code></td>
+<td>not more</td>
+</tr>
+<tr>
+<td><code>floors</code> (store)</td>
+<td>every owner floor, none lower</td>
+</tr>
+<tr>
+<td><code>maxDiscountBps</code> (store)</td>
+<td>present and not higher, when the owner has one</td>
+</tr>
+</tbody>
+</table>
+<p>Example messages:</p>
+<div class="highlight"><pre><span></span><code>limits.perOrder: SGD 200.00 is wider than the owner's SGD 150.00
+limits.budgets.week: no budget is wider than the owner's SGD 400.00 a week
+stores.allow: the owner allows only certified stores; a list of stores would admit uncertified ones
+floors.A: SGD 20.00 is below the owner's floor of SGD 22.00
+</code></pre></div>
+<h2 id="5-explanations-come-from-the-rule-trace">5. Explanations come from the rule trace<a class="headerlink" href="#5-explanations-come-from-the-rule-trace" title="Permanent link">&para;</a></h2>
+<p><code>evaluateFpl(compiled, facts)</code> returns <code>{ outcome, reasons, trace }</code>, where <code>trace</code> lists every rule that fired with
+its effect and reason. <code>explainFromTrace(decision)</code> builds the explanation from the trace alone, e.g.
+<code>ask by rule limits.perOrder: over the per-order limit of SGD 10.00</code>. A model may rephrase it for a person; it can
+neither add a rule nor change the outcome.</p>
+<h2 id="6-what-is-proven-testfpltestts">6. What is proven (test/fpl.test.ts)<a class="headerlink" href="#6-what-is-proven-testfpltestts" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Test</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The compiled rule evaluator and the hand-written <code>evaluatePolicy</code>, run on the compiled <code>Limit[]</code>/scope, return the same outcome and the same reasons in the same order</td>
+<td>"compiled rules and evaluatePolicy give the same outcome ..."</td>
+<td>25,000 random policies x proposals per run (fast-check 4.10.3, pinned)</td>
+</tr>
+<tr>
+<td>Every reason in a decision comes from a named rule in the trace</td>
+<td>"every reason comes from a named rule ..."</td>
+<td>2,000 runs</td>
+</tr>
+<tr>
+<td>Each of 31 single edits is classified correctly: 13 narrowings compile, 18 widenings are compile errors</td>
+<td>"each widening alone is a compile error ..."</td>
+<td>5,000 runs</td>
+</tr>
+<tr>
+<td>Soundness: whenever the narrowing check passes, the delegated policy's decision is at least as strict as the owner's (on the hand-written engine)</td>
+<td>"soundness: when the check passes ..."</td>
+<td>5,000 policy pairs x 10 proposals</td>
+</tr>
+<tr>
+<td>Compiled store floors refuse exactly the deals the hand-written <code>checkRules</code> refuses</td>
+<td>"the compiled floors refuse exactly ..."</td>
+<td>5,000 random catalogues x deals</td>
+</tr>
+<tr>
+<td>No compiled policy lets a negotiation run past 5 counter-offers</td>
+<td>"no compiled policy lets a negotiation run past 5 ..."</td>
+<td>2,000 runs</td>
+</tr>
+</tbody>
+</table>
+<p>The soundness property found one real gap while this was written: dropping the delegated policy's last money limit
+also dropped the currency check, so an owner's deny could become an ask. The check now refuses that, and a fixed
+regression case keeps it refused.</p>
+<h2 id="7-not-in-v01">7. Not in v0.1<a class="headerlink" href="#7-not-in-v01" title="Permanent link">&para;</a></h2>
+<p>Family mandates (<code>Mandate.family</code>, src/policy.ts) are not expressible in FPL v0.1; they keep their hand-written
+checks. Merchant bundles, stock and delivery rules stay in the store's <code>StoreRules</code>. Signing a policy document is
+done the same way as a mandate (<code>signBody</code>, src/authority.ts); FPL adds no new signature format.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../four-sides/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The four sides">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                The four sides
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../state-machines/" class="md-footer__link md-footer__link--next" aria-label="Next: State machines">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                State machines
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
