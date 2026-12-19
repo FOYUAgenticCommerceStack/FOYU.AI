@@ -5,8 +5,31 @@ Every notable change to foyu.ai, the FOYU website and developer docs, newest fir
 The site deploys continuously from `main`, so this log is grouped by week rather than by version.
 
 
+## Week of 14 Dec 2026
+
+- Freeze sweep: GitHub Actions updated (checkout 7, setup-node 7, upload-artifact 7); README screens from the live site.
+- Repo shell: agent, testing and release guides, bots, pinned actions, Buzz-layout README ([#68](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/68))
+- Docs: Magister docs site at /docs/magister ([#67](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/67))
+- Docs: logo goes to the business home instead of reloading /docs ([#66](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/66))
+- Gradient logo from first paint; logo links to the business home you spent most time on ([#65](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/65))
+- Add product pages, Solutions pages and a cleaner Solutions menu ([#64](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/64))
+
 ## Week of 7 Dec 2026
 
+- Put the gradient logo back on business pages ([#63](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/63))
+- Move business pages under /business ([#62](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/62))
+- Guides hub at /guides ([#61](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/61))
+- New business menus, three guides, Contact sales and the Docs home ([#60](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/60))
+- Remove the /learn pages and /about ([#59](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/59))
+- Answer pages, comparison and About for AI search; faster mobile film; API catalog ([#58](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/58))
+- Partners title without named sectors; fix per-page meta descriptions ([#57](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/57))
+- Page titles: FOYU | ... instead of FOYU: ... ([#56](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/56))
+- Search Console verification, sitelinks footer, /docs without redirect ([#55](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/55))
+- Point developers and agents to the new public repos ([#54](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/54))
+- Serve persona pages without a redirect ([#53](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/53))
+- Make foyu.ai readable by search engines and AI agents ([#52](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/52))
+- Remove the demo/devices page ([#51](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/51))
+- Bring the repository to A2A-level presentation ([#50](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/50))
 - Demo store: FOYU Demo Devices page and site proof for the public demo ([#49](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/49))
 - Proxy foyu.ai/merchants/store-agent to the web app (Store Agent insta ([#47](https://github.com/FOYUAgenticCommerceStack/foyu.ai/pull/47))
 

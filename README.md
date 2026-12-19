@@ -24,10 +24,8 @@
 
 **foyu.ai is the website of FOYU, the shopping agent on your side: pages for shoppers, merchants, partners and developers, plus developer docs, published from this repository by Netlify, with the app and MCP addresses proxied to the FOYU app server.**
 
-<!-- SCREENSHOT SLOT (hero). Filled after the freeze from the live app, one real screen with a one-line caption:
-<p align="center"><img src="docs/assets/screenshots/hero.png" alt="foyu.ai" width="100%"></p>
-<p align="center"><sub>caption</sub></p>
--->
+<p align="center"><img src="docs/assets/screenshots/hero.jpg" alt="foyu.ai" width="100%"></p>
+<p align="center"><sub>The home page at foyu.ai.</sub></p>
 
 ## Where to find things
 
@@ -60,14 +58,12 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | [`llms.txt`](llms.txt), [`.well-known/`](.well-known) | Notes for AI agents and well-known files |
 | [`netlify.toml`](netlify.toml) | Redirects, proxies and security headers |
 
-<!-- SCREENSHOT SLOT (a look inside). 2-column grid of 4 real screens, each with a bold one-line caption:
 ## A look inside
 
 | | |
 |---|---|
-| <img src="docs/assets/screenshots/inside-1.png" width="100%"><br>**caption** | <img src="docs/assets/screenshots/inside-2.png" width="100%"><br>**caption** |
-| <img src="docs/assets/screenshots/inside-3.png" width="100%"><br>**caption** | <img src="docs/assets/screenshots/inside-4.png" width="100%"><br>**caption** |
--->
+| <img src="docs/assets/screenshots/inside-1.jpg" width="100%"><br>**For merchants: sell to shopping agents on your terms** | <img src="docs/assets/screenshots/inside-2.jpg" width="100%"><br>**The Agentic Mini-Store product page** |
+| <img src="docs/assets/screenshots/inside-3.jpg" width="100%"><br>**Guides to agentic commerce** | <img src="docs/assets/screenshots/inside-4.jpg" width="100%"><br>**The FOYU Magister docs at foyu.ai/docs/magister** |
 
 ## Three short stories
 
