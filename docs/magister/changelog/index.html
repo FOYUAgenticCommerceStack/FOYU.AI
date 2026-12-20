@@ -1509,6 +1509,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#100-rc3-19-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0-rc.3 (19 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-rc2-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1824,6 +1835,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#100-rc3-19-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0-rc.3 (19 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-rc2-17-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2113,10 +2135,14 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to FOYU Magister. Versions follow <a href="https://semver.org">Semantic Versioning</a>.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="100-rc3-19-dec-2026">1.0.0-rc.3 (19 Dec 2026)<a class="headerlink" href="#100-rc3-19-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Docs site at <a href="https://foyu.ai/docs/magister/">foyu.ai/docs/magister</a>, built with MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>). CI builds it with <code>--strict</code> on every pull request.</li>
-<li>The running service, the agent card, the MCP server and telemetry now report version 1.0.0-rc.2. They read one constant (<code>src/version.ts</code>); a test fails if it, <code>package.json</code>, the OpenAPI file and both SDKs disagree.</li>
-<li>State diagrams draw guards with commas instead of semicolons, which Mermaid read as the end of a line.</li>
+<li>Freeze sweep: dependencies updated (Anthropic SDK 1.17.0, Redocly CLI 2.87.0, fast-check 4.11.0, GitHub Actions checkout 7, setup-node 7, upload-artifact 7, download-artifact 8, one set of pins in every workflow); <code>openapi/README.md</code>, the API reference, is generated from <code>openapi/magister.v1.yaml</code> and CI fails if it is out of date (<code>pnpm docs:api</code>); README screens from the live apps.</li>
+<li>Formal policy model in Quint (<code>spec/quint</code>, <code>make specs</code>) and a mandate-bound order example in <code>examples/</code> (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/70">#70</a>)</li>
+<li>Repo shell: AGENTS, CONTEXT, TESTING and RELEASING guides, Dependabot, pinned actions, OpenSSF Scorecard, README in the new layout; clears the minimatch alert (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/66">#66</a>)</li>
+<li>Docs site at <a href="https://foyu.ai/docs/magister/">foyu.ai/docs/magister</a>, built with MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>). CI builds it with <code>--strict</code> on every pull request (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
+<li>The running service, the agent card, the MCP server and telemetry report one version. They read one constant (<code>src/version.ts</code>); a test fails if it, <code>package.json</code>, the OpenAPI file and both SDKs disagree (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
+<li>State diagrams draw guards with commas instead of semicolons, which Mermaid read as the end of a line (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
 </ul>
 <h2 id="100-rc2-17-dec-2026">1.0.0-rc.2 (17 Dec 2026)<a class="headerlink" href="#100-rc2-17-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FOYU Magister API
-  version: 1.0.0-rc.2
+  version: 1.0.0-rc.3
   summary: Multi-agent commerce orchestrator. Rankings cannot be bought; every decision
     is signed and replayable.
   description: "The public API of FOYU Magister, versioned under `/magister/v1`.\n\
