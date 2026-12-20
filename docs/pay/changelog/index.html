@@ -1708,6 +1708,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#103-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1797,6 +1808,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#103-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1870,6 +1892,10 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Every notable change to FOYU Pay, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
+<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docs site for foyu.ai/docs/pay: MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>), REST reference generated from the OpenAPI file, SDK pages, CI job that builds it with <code>--strict</code>. Docs drop test-mode labels. Lifecycle diagrams draw guard semicolons as commas so Mermaid renders them.</li>
+</ul>
 <h2 id="103-19-dec-2026">1.0.3 (19 Dec 2026)<a class="headerlink" href="#103-19-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Freeze sweep: dependencies updated (Dependabot's minor and patch groups; GitHub Actions checkout 7, setup-node 7, upload-artifact 7; one set of pins in every workflow); <code>openapi/README.md</code>, the API reference, is generated from <code>openapi/pay-v1.json</code> next to the SDKs, and CI fails if it is out of date (<code>pnpm docs:api</code>); README screens from the live apps.</li>
