@@ -25,6 +25,8 @@
     ["How every order is decided", "Get started", "/docs#decided", "policy engine limits passkey store seller payment"],
     ["SDKs", "Get started", "/docs#sdks", "typescript python client library github schemas examples"],
     ["Build with LLMs", "Get started", "/docs#llms", "llms.txt llms-full.txt openapi ai coding tools"],
+    ["FOYU Magister docs", "Developer tools", "/docs/magister/", "magister orchestrator policy engine planner ranking rest api sdk"],
+    ["FOYU Pay docs", "Developer tools", "/docs/pay/", "pay payments ledger charges refunds receipts fintech kernel rest api sdk"],
     ["Guide to agentic commerce", "Guides", "/business/guides/agentic-commerce", "what is agentic commerce shopping agents"],
     ["MCP introduction", "MCP servers", "/docs/mcp", "model context protocol remote server streamable http"],
     ["MCP for shoppers", "MCP servers", "/docs/mcp#shoppers", "shopping agent limits orders pause"],
@@ -114,6 +116,14 @@
   function spy(){
     var cur = "";
     heads.forEach(function(h){ if (h.getBoundingClientRect().top < 150) cur = h.id; });
+    /* Two headings side by side share a top, and the last sections can't scroll up to the top: there the heading
+       the reader just picked (the address's #) wins while it is on screen. */
+    var picked = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (picked && heads.indexOf(picked) >= 0) {
+      var pt = picked.getBoundingClientRect().top, ch = cur && document.getElementById(cur);
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if ((ch && Math.abs(ch.getBoundingClientRect().top - pt) < 4) || (atEnd && pt >= 0 && pt < window.innerHeight)) cur = picked.id;
+    }
     $$("#dtoc a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + cur); });
     var best = null;
     $$("a[data-pg]", side).forEach(function(a){
@@ -130,6 +140,7 @@
   }
   var ticking = false;
   window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(function(){ ticking = false; spy(); }); } }, { passive: true });
+  window.addEventListener("hashchange", spy); /* side-by-side headings: a click may not scroll at all */
   window.docsSpy = spy;
   spy();
 
