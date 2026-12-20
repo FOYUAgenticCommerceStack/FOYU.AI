@@ -1899,9 +1899,9 @@
 <h2 id="103-19-dec-2026">1.0.3 (19 Dec 2026)<a class="headerlink" href="#103-19-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Freeze sweep: dependencies updated (Dependabot's minor and patch groups; GitHub Actions checkout 7, setup-node 7, upload-artifact 7; one set of pins in every workflow); <code>openapi/README.md</code>, the API reference, is generated from <code>openapi/pay-v1.json</code> next to the SDKs, and CI fails if it is out of date (<code>pnpm docs:api</code>); README screens from the live apps.</li>
-<li>Formal ledger model in Quint and a posting-and-refund example (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/61">#61</a>)</li>
-<li>Repo shell: agent, testing and release guides, bots, pinned actions, Buzz-layout README (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/52">#52</a>)</li>
-<li>Docs: CHANGELOG for 0.3.0 and 1.0.0 (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/49">#49</a>)</li>
+<li>Formal ledger model in Quint and a posting-and-refund example (#61)</li>
+<li>Repo shell: agent, testing and release guides, bots, pinned actions, Buzz-layout README (#52)</li>
+<li>Docs: CHANGELOG for 0.3.0 and 1.0.0 (#49)</li>
 </ul>
 <h2 id="102-17-dec-2026">1.0.2 (17 Dec 2026)<a class="headerlink" href="#102-17-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1913,57 +1913,57 @@
 </ul>
 <h2 id="100-11-dec-2026">1.0.0 (11 Dec 2026)<a class="headerlink" href="#100-11-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Brand: product logo from the official FOYU logo files (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/48">#48</a>)</li>
-<li>Bring the repository to A2A-level presentation (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/47">#47</a>)</li>
-<li>Record per-event Agent Store fees (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/46">#46</a>)</li>
-<li>Ship W4 Pay: pool member cart as a passkey ceiling; Pay pools marked unused (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/45">#45</a>)</li>
-<li>Ship W1 Pay: evidence after auth, tenant ledger, period budgets, revocation feed (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/44">#44</a>)</li>
-<li>Wave C deep-tech builds (stacked on Wave B) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/43">#43</a>)</li>
-<li>Wave B deep-tech builds (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/42">#42</a>)</li>
-<li>B2 reconciliation cases: nightly ledger vs Stripe test, one case per break (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/41">#41</a>)</li>
-<li>Wave A: one check command, coverage floors, supply-chain scans, reviewer docs, status routes (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/40">#40</a>)</li>
-<li>Live readiness: E5 done with its evidence (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/39">#39</a>)</li>
-<li>Sync contracts: Proposal.autoBuyEligible (Mini-Store M7) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/38">#38</a>)</li>
-<li>Contracts: resync the @foyu/schemas copy and pin its hash; test time limit (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/37">#37</a>)</li>
-<li>Gateway-ready: Checkout.com, PayPal and HitPay adapters, routing by capability, gates per gateway (sandbox only) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/36">#36</a>)</li>
-<li>Mini-Store stores on Stripe TEST staging, and a dispute-drill store (refunds and disputes proof) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/35">#35</a>)</li>
-<li>Subscriptions: recurring mandates (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/34">#34</a>)</li>
-<li>Agent payment tokens: Stripe shared payment token pays its one charge; network tokens wait for enrolment (gap 3) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/33">#33</a>)</li>
-<li>Pretend bank: agent tokens that pay only with FOYU's signed checkout permission (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/32">#32</a>)</li>
-<li>Sandbox partner keeps its charges in Postgres when hosted (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/31">#31</a>)</li>
-<li>Live-money readiness: go-live checklist and read-only readiness check ( stays on) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/30">#30</a>)</li>
-<li>Connected Assistants: trust FOYU Bridge's JWKS for Bridge's own agent key only (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/29">#29</a>)</li>
-<li>Render: generated key for FOYU Bridge (charges and receipts only) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/28">#28</a>)</li>
-<li>Backup runbook: first real restore passed; restore without pasting a password (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/27">#27</a>)</li>
-<li>Stripe cards: confirm without a return URL (found by the sandbox check) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/26">#26</a>)</li>
-<li>W1 step 4: family payments (child allowance, senior care) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/25">#25</a>)</li>
-<li>W1 step 3: staging uptime alert and the restore check (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/24">#24</a>)</li>
-<li>W1 step 2: Stripe sandbox check (one real test order, nightly) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/23">#23</a>)</li>
-<li>W1-6 fix: new Idempotency-Key for the staging shopper (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/22">#22</a>)</li>
-<li>W1-6 fix: name alias for the Singapore test accounts (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/21">#21</a>)</li>
-<li>W1-6: staging on Stripe (Pay sets up its test stores, shoppers and webhook) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/20">#20</a>)</li>
-<li>W1-5: staging merchants (Magister's demo stores) and a default sandbox customer (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/19">#19</a>)</li>
-<li>W1-3: share Pay's app key with Magister (env group foyu-pay-link) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/18">#18</a>)</li>
-<li>W1-2: Render blueprint for Pay staging (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/17">#17</a>)</li>
-<li>Contracts: mirror PoC #26 (proof source and reference) and #22 (decideCart) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/16">#16</a>)</li>
-<li>M10: proof of finish (load, failover, reconciliation, Magister end to end, docs) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/15">#15</a>)</li>
-<li>M9: keys and hardening (signer with KMS slot and rotation, webhook secret rotation, fuzz and chaos, CI scans, STRIDE) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/14">#14</a>)</li>
-<li>M8: ledger at scale (partitions, retention, daily signed anchors, indexed reads, recon ageing) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/13">#13</a>)</li>
-<li>M7 reach: PayNow, ACH and SEPA, FX quote at 0.8%, x402 off, real-refusal failover (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/12">#12</a>)</li>
-<li>M6: Trust Score, dispute desk (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/11">#11</a>)</li>
-<li>M5: Result Dividend, Mandate Wallet, Price-Guard, Auto-Claims, Commerce Vault) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/10">#10</a>)</li>
-<li>M4: revenue engine (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/9">#9</a>)</li>
-<li>M3: Pay-on-Proof, merchant-initiated re-authorisation, pools (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/8">#8</a>)</li>
-<li>M2: OpenAPI 3.1 API, SDKs, four consoles and docker compose (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/7">#7</a>)</li>
-<li>M1: zero custody (Stripe direct charges, Adyen split at authorisation, 1M-sequence property test) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/6">#6</a>)</li>
+<li>Brand: product logo from the official FOYU logo files (#48)</li>
+<li>Bring the repository to A2A-level presentation (#47)</li>
+<li>Record per-event Agent Store fees (#46)</li>
+<li>Ship W4 Pay: pool member cart as a passkey ceiling; Pay pools marked unused (#45)</li>
+<li>Ship W1 Pay: evidence after auth, tenant ledger, period budgets, revocation feed (#44)</li>
+<li>Wave C deep-tech builds (stacked on Wave B) (#43)</li>
+<li>Wave B deep-tech builds (#42)</li>
+<li>B2 reconciliation cases: nightly ledger vs Stripe test, one case per break (#41)</li>
+<li>Wave A: one check command, coverage floors, supply-chain scans, reviewer docs, status routes (#40)</li>
+<li>Live readiness: E5 done with its evidence (#39)</li>
+<li>Sync contracts: Proposal.autoBuyEligible (Mini-Store M7) (#38)</li>
+<li>Contracts: resync the @foyu/schemas copy and pin its hash; test time limit (#37)</li>
+<li>Gateway-ready: Checkout.com, PayPal and HitPay adapters, routing by capability, gates per gateway (sandbox only) (#36)</li>
+<li>Mini-Store stores on Stripe TEST staging, and a dispute-drill store (refunds and disputes proof) (#35)</li>
+<li>Subscriptions: recurring mandates (#34)</li>
+<li>Agent payment tokens: Stripe shared payment token pays its one charge; network tokens wait for enrolment (gap 3) (#33)</li>
+<li>Pretend bank: agent tokens that pay only with FOYU's signed checkout permission (#32)</li>
+<li>Sandbox partner keeps its charges in Postgres when hosted (#31)</li>
+<li>Live-money readiness: go-live checklist and read-only readiness check ( stays on) (#30)</li>
+<li>Connected Assistants: trust FOYU Bridge's JWKS for Bridge's own agent key only (#29)</li>
+<li>Render: generated key for FOYU Bridge (charges and receipts only) (#28)</li>
+<li>Backup runbook: first real restore passed; restore without pasting a password (#27)</li>
+<li>Stripe cards: confirm without a return URL (found by the sandbox check) (#26)</li>
+<li>W1 step 4: family payments (child allowance, senior care) (#25)</li>
+<li>W1 step 3: staging uptime alert and the restore check (#24)</li>
+<li>W1 step 2: Stripe sandbox check (one real test order, nightly) (#23)</li>
+<li>W1-6 fix: new Idempotency-Key for the staging shopper (#22)</li>
+<li>W1-6 fix: name alias for the Singapore test accounts (#21)</li>
+<li>W1-6: staging on Stripe (Pay sets up its test stores, shoppers and webhook) (#20)</li>
+<li>W1-5: staging merchants (Magister's demo stores) and a default sandbox customer (#19)</li>
+<li>W1-3: share Pay's app key with Magister (env group foyu-pay-link) (#18)</li>
+<li>W1-2: Render blueprint for Pay staging (#17)</li>
+<li>Contracts: mirror PoC #26 (proof source and reference) and #22 (decideCart) (#16)</li>
+<li>M10: proof of finish (load, failover, reconciliation, Magister end to end, docs) (#15)</li>
+<li>M9: keys and hardening (signer with KMS slot and rotation, webhook secret rotation, fuzz and chaos, CI scans, STRIDE) (#14)</li>
+<li>M8: ledger at scale (partitions, retention, daily signed anchors, indexed reads, recon ageing) (#13)</li>
+<li>M7 reach: PayNow, ACH and SEPA, FX quote at 0.8%, x402 off, real-refusal failover (#12)</li>
+<li>M6: Trust Score, dispute desk (#11)</li>
+<li>M5: Result Dividend, Mandate Wallet, Price-Guard, Auto-Claims, Commerce Vault) (#10)</li>
+<li>M4: revenue engine (#9)</li>
+<li>M3: Pay-on-Proof, merchant-initiated re-authorisation, pools (#8)</li>
+<li>M2: OpenAPI 3.1 API, SDKs, four consoles and docker compose (#7)</li>
+<li>M1: zero custody (Stripe direct charges, Adyen split at authorisation, 1M-sequence property test) (#6)</li>
 </ul>
 <h2 id="030-24-nov-2026">0.3.0 (24 Nov 2026)<a class="headerlink" href="#030-24-nov-2026" title="Permanent link">&para;</a></h2>
 <ul>
-<li>FOYU Pay v0.3: first real version (durable, strict, web interface, two partners) (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/5">#5</a>)</li>
-<li>FOYU Pay v0.2: mandate check, decision tokens, partial refunds, disputes, payouts, receipts, webhooks, failover (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/4">#4</a>)</li>
-<li>Build Pay core: splits, ledger partner adapters, reconciliation, kernel (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/3">#3</a>)</li>
-<li>Add proprietary licence notice (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/2">#2</a>)</li>
-<li>Starter: FOYU Pay skeleton (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-PAY/pull/1">#1</a>)</li>
+<li>FOYU Pay v0.3: first real version (durable, strict, web interface, two partners) (#5)</li>
+<li>FOYU Pay v0.2: mandate check, decision tokens, partial refunds, disputes, payouts, receipts, webhooks, failover (#4)</li>
+<li>Build Pay core: splits, ledger partner adapters, reconciliation, kernel (#3)</li>
+<li>Add proprietary licence notice (#2)</li>
+<li>Starter: FOYU Pay skeleton (#1)</li>
 </ul>
 
 
