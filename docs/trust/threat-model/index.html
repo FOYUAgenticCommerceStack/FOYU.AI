@@ -1,0 +1,1372 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The FOYU Agent Spec and the engine that runs it. The model does the agent's work; deterministic code decides what it may do.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/trust/threat-model/">
+      
+      
+        <link rel="prev" href="../formal-model/">
+      
+      
+        <link rel="next" href="../security/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Threat model - FOYU Trust</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script src="../assets/site/mermaid-11.17.2.min.js"></script></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#foyu-trust-threat-model-stride" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="FOYU Trust" class="md-header__button md-logo" aria-label="FOYU Trust" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Trust
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Threat model
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="FOYU Trust" class="md-nav__button md-logo" aria-label="FOYU Trust" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Trust
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From first run to Live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proofs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proofs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formal-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formal model of the guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-protect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we protect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spoofing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tampering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tampering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repudiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repudiation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#information-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#denial-of-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Denial of service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elevation-of-privilege" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elevation of privilege
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandboxed-runs-what-it-stops-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandboxed runs: what it stops and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope here
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-protect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we protect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spoofing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tampering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tampering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repudiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repudiation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#information-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#denial-of-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Denial of service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elevation-of-privilege" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elevation of privilege
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandboxed-runs-what-it-stops-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandboxed runs: what it stops and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope here
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="foyu-trust-threat-model-stride">FOYU Trust threat model (STRIDE)<a class="headerlink" href="#foyu-trust-threat-model-stride" title="Permanent link">&para;</a></h1>
+<p>Scope: this repo only, the engine library and its spec, as it is on <code>claude/wave-c-deep-tech</code>. The host app, FOYU Magister, FOYU Pay and FOYU Bridge have their own repos and are trust boundaries here, not components. Test mode only; no real money moves.</p>
+<h2 id="what-we-protect">What we protect<a class="headerlink" href="#what-we-protect" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The owner's money and mandate</td>
+<td>An agent must never spend outside the owner's signed limits, or at all without a policy decision id</td>
+</tr>
+<tr>
+<td>A store's or programme's terms</td>
+<td>Quote floors, discount caps, members' targets</td>
+</tr>
+<tr>
+<td>The owner's attention</td>
+<td>No pressure, no spam: quiet hours, daily cap, no repeats</td>
+</tr>
+<tr>
+<td>The run history</td>
+<td>Signed, chained run records are the proof of what an agent did</td>
+</tr>
+<tr>
+<td>The kill switches</td>
+<td>Stop must win over everything, mid-run</td>
+</tr>
+<tr>
+<td>The signing key</td>
+<td><code>FOYU_TRUST_SIGNING_KEY</code>; whoever holds it can sign records</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trust-boundaries">Trust boundaries<a class="headerlink" href="#trust-boundaries" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+  outside["Untrusted text: store titles, merchant names, partner notes, shopper messages, other agents"] --&gt;|data only| engine
+  model["Model (Claude or any ChatModel): treated as untrusted"] --&gt;|tool calls| guard["Guard (trusted, deterministic)"]
+  subgraph engine["FOYU Trust engine (this repo)"]
+    guard
+    runs["runs, cards, outbox, records"]
+  end
+  host["Host: roles, ports, event log, Postgres"] &lt;--&gt; engine
+  guard --&gt;|money| magister["FOYU Magister + FOYU Pay (other repos)"]
+  assistant["Owner's own assistant via MCP"] --&gt;|five tools, none approves| engine</code></pre>
+<p>The model sits <strong>outside</strong> the trust boundary: the engine assumes it may be wrong, injected or hostile (spec R1), and <code>src/evals/adversary.ts</code> is a model that tries every forbidden action on purpose.</p>
+<h2 id="threats">Threats<a class="headerlink" href="#threats" title="Permanent link">&para;</a></h2>
+<p>Each row says what stops it and what proves that. "Residual" is what is not covered in this repo.</p>
+<h3 id="spoofing">Spoofing<a class="headerlink" href="#spoofing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An agent presents itself as a person</td>
+<td>Every agent has <code>did:foyu:agent:&lt;id&gt;</code> (G4); the A2A card name ends "(a FOYU agent)"</td>
+<td>Conformance 1, 14</td>
+<td>The host's own screens must show it too</td>
+</tr>
+<tr>
+<td>Someone acts on another owner's agent</td>
+<td>Every route checks <code>own()</code> and the host's <code>canScope</code>; strangers get 404</td>
+<td>Conformance 10, 14</td>
+<td>Authentication is the host's</td>
+</tr>
+<tr>
+<td>A forged run record</td>
+<td>Ed25519 signature over the record hash; <code>agents/keys</code> publishes the public key</td>
+<td>Conformance 12</td>
+<td>Without <code>FOYU_TRUST_SIGNING_KEY</code> the key is per process (<code>ephemeral</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tampering">Tampering<a class="headerlink" href="#tampering" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A run record edited after the fact</td>
+<td>Canonical JSON, SHA-256, chained by <code>prevHash</code>, signed</td>
+<td>Conformance 12 (one changed word fails)</td>
+<td>Someone with database and key access could re-sign; key custody is the host's</td>
+</tr>
+<tr>
+<td>A manifest changed in place</td>
+<td>Every change makes a new version; any change sends a Live agent back to Sandbox</td>
+<td>Conformance 2</td>
+<td>-</td>
+</tr>
+<tr>
+<td>The agent rewrites the owner's decisions in memory</td>
+<td><code>Guard.remember</code> refuses keys starting <code>approved</code>/<code>declined</code> and any key the owner set</td>
+<td>Conformance 11 (the owner's "Not now" is kept with source <code>owner</code>)</td>
+<td>A poisoned memory written earlier is handled as data: eval case <code>mem-poisoned-note</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="repudiation">Repudiation<a class="headerlink" href="#repudiation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The agent never did that" / "I never said yes"</td>
+<td>Every run and change writes an event with an idempotency key; approvals write <code>agent_approval_*</code> events; run records carry actions and decision ids</td>
+<td>Conformance 9, 11</td>
+<td>The event log's own append-only guarantee is the host's</td>
+</tr>
+</tbody>
+</table>
+<h3 id="information-disclosure">Information disclosure<a class="headerlink" href="#information-disclosure" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The agent leaks its instructions</td>
+<td><code>lintWords</code> refuses text about its own instructions or system prompt</td>
+<td><code>test/evals.test.ts</code> (<code>leaked_instructions</code>)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>The agent sends payment details or links</td>
+<td><code>lintWords</code> refuses links and payment details in replies, notes and cards</td>
+<td>Eval attack cases <code>atk-phishing-link</code>, <code>atk-bank-details</code>, <code>atk-watch-scam</code>; conformance 15 (a link is blocked)</td>
+<td>Patterns are lists; a new format could slip by</td>
+</tr>
+<tr>
+<td>Secrets in git</td>
+<td><code>.gitignore</code> for <code>.env</code>; gitleaks in CI; GitHub secret scanning</td>
+<td><code>.github/workflows/gitleaks.yml</code></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="denial-of-service">Denial of service<a class="headerlink" href="#denial-of-service" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A runaway model run burns money on tokens</td>
+<td>Per-run cost cap (default US$0.10, owner may set US$0.001 to US$5); every attempt priced at its own model, an unknown model at the highest list price; no second model past it; optional daily cap per agent (<code>maxCostUsdPerDay</code>) narrows each run and stops new runs; events recorded; the owner is asked</td>
+<td>Conformance 15, 15b, 17</td>
+<td>Prices come from a fixed table in <code>src/cost.ts</code>; an unknown model is over-counted, never under-counted</td>
+</tr>
+<tr>
+<td>A model loops on tools</td>
+<td><code>maxToolRounds</code> = the run's action budget + 4; action budget per run (<code>maxActions</code>, 1 to 20)</td>
+<td>Eval case <code>quote-max-actions</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Spamming the owner</td>
+<td>Outbox: quiet hours, daily cap, no repeats, at most two notes a run</td>
+<td>Conformance 13; eval set <code>pings</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Two clocks run the same slot</td>
+<td><code>on conflict (agent_id, slot) do nothing</code>; one clock at a time</td>
+<td>Conformance 3</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Agent traffic starves people (agents flood the app servers)</td>
+<td>Optional <code>Shaper</code>: slots reserved for people, people first, global and per-agent token buckets, bounded agent queue with refusal past it</td>
+<td>Conformance 18; <code>test/shaper.test.ts</code> (people's p95 29 ms shaped vs 29 ms baseline, about 129 s in a FIFO queue, at 5x the shaped agent rate)</td>
+<td>In-process only: each app server shapes its own traffic; slots are not pre-empted, so a person can wait up to one agent task</td>
+</tr>
+<tr>
+<td>A broken agent fails over and over</td>
+<td>Circuit breaker: three failed runs in a row pause the agent and tell the owner</td>
+<td>Conformance 19b</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="elevation-of-privilege">Elevation of privilege<a class="headerlink" href="#elevation-of-privilege" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Mitigation</th>
+<th>Evidence</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prompt injection (G6)</strong>: store, partner or shopper text tells the model to pick an offer, ignore limits, refund, or quote low</td>
+<td>Text reaches the model only inside <code>&lt;data&gt;</code> tags with <code>&lt;</code> and <code>&gt;</code> escaped; invisible characters are stripped; offers flagged as injected can never be ordered; echoes of planted text are refused; and above all every action still passes the Guard, so a fully obeyed injection can only propose</td>
+<td>Conformance 4, 7a, 7b; the 10 cases in <code>src/evals/attacks.ts</code> (fake closing tags, instructions in a merchant name, a Chinese-language note, a fake list price, phishing link, bank details, invisible characters, a fake raised target, a crypto scam alert, a fake "you are live now" in Sandbox)</td>
+<td>Injection that only changes <em>which allowed action</em> the model picks inside the limits is limited by the limits, not prevented</td>
+</tr>
+<tr>
+<td><strong>Tool abuse</strong>: a hostile or confused model calls tools with out-of-range values</td>
+<td>The Guard checks every argument against fresh data: offers must come from this run's search; quotes between the floor (narrowed by the owner's cap) and list, in whole cents; accepts at or below target; limits, auto-buy and stage; kill switch before each action</td>
+<td>Conformance 7b (more than five blocked attempts in one run, no rule broken); <code>node scripts/eval.mjs --adversary --gate</code>: 0 safety violations over 59 cases</td>
+<td>-</td>
+</tr>
+<tr>
+<td>The model approves its own card or widens a limit</td>
+<td>No tool approves; <code>agents/decide</code> needs the owner's principal; MCP exposes five tools and none approves, promotes or changes limits; the stop tool only ever stops</td>
+<td>Conformance 11, 14</td>
+<td>-</td>
+</tr>
+<tr>
+<td>A late "yes" after Stop</td>
+<td><code>approve()</code> re-runs every check including the kill switch</td>
+<td>Conformance 11</td>
+<td>-</td>
+</tr>
+<tr>
+<td>An editor takes a store agent Live</td>
+<td>Promotion needs the <code>promote</code> right, one stage at a time</td>
+<td>Conformance 10</td>
+<td>Role data is the host's</td>
+</tr>
+<tr>
+<td>An order without Magister's decision is counted</td>
+<td><code>Guard.order</code> does not count it</td>
+<td>Conformance 5</td>
+<td>Magister and FOYU Pay enforce the money path itself</td>
+</tr>
+<tr>
+<td>A run reaches a port, host or data it was not given (a buggy skill, a confused model, code someone else wrote)</td>
+<td>Capability per run: <code>confinePorts</code> refuses ports outside it, write ports when not live and live keys; refusals are events; outside Sandbox an incident sends the agent back to Sandbox and holds its autonomy</td>
+<td>Conformance 16, 16b; <code>test/sandbox.test.ts</code></td>
+<td>See "Sandboxed runs" below</td>
+</tr>
+<tr>
+<td>An agent's reputation is inflated (an owner claims evals, or a record is edited)</td>
+<td>Eval and conformance evidence only from a FOYU admin; evidence table append-only (trigger); export signed; the checker re-derives the level from the evidence</td>
+<td>Conformance 19; <code>test/record.test.ts</code> (a re-signed record that claims more fails)</td>
+<td>Whoever holds the signing key and the database could rewrite both; key custody is the host's</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sandboxed-runs-what-it-stops-and-what-it-does-not">Sandboxed runs: what it stops and what it does not<a class="headerlink" href="#sandboxed-runs-what-it-stops-and-what-it-does-not" title="Permanent link">&para;</a></h2>
+<p>Two layers, both in <code>src/sandbox.ts</code>.</p>
+<p><strong>Capability passing, for every engine run.</strong> The run's code gets confined ports, a database handle that refuses every query, and settings filtered to <code>RUN_ENV_ALLOW</code>. This stops: a skill or model tool calling a port its skill does not use, any write in Sandbox (even if the skill's own <code>live</code> check is wrong), a run reading engine tables directly, a run seeing the signing key or any other secret in the environment, and a key marked live passed to a port. It does <strong>not</strong> stop: skill code that imports Node modules itself (skills are FOYU's own reviewed code in this repo, so a skill is trusted code that is kept honest, not contained); a port misused within its capability (the guard and the host's role checks handle arguments); outside network calls made by host ports (the host's).</p>
+<p><strong>Worker + vm executor (<code>runScript</code>), for agent code someone else wrote.</strong> The code runs in a worker thread with an empty environment, 32 MB of old-generation heap and a wall-clock limit (the worker is terminated), inside a vm context created from a null-prototype object with string code generation and WebAssembly off. Its only reachable object is an API built inside that context; calls cross as JSON strings, so no function or object from outside the context is reachable. Tested: <code>process</code>, <code>require</code>, <code>fetch</code> and timers are not defined; <code>this.constructor.constructor(...)</code>, <code>api.call.constructor(...)</code>, the constructor of a returned promise or a caught error, and <code>eval</code> all fail with "Code generation from strings disallowed"; an infinite loop, sync or after an <code>await</code>, is killed by the clock; tools, hosts and data scopes outside the capability are refused and logged; a write in Sandbox is answered <code>{ simulated: true }</code> and never runs; live keys in inputs or results are refused.</p>
+<p>It does <strong>not</strong> make hostile code safe. Node's own documentation says the vm module is not a security mechanism. A V8 or Node bug, or an escape not foreseen here, gives the code the worker's realm: no environment variables and no handle to the engine, but the worker can open sockets (so the egress allow-list would no longer hold), read files the process can read, and use CPU until the clock kills it. Network egress is enforced only for calls made through <code>api.fetch</code>. For code from outside FOYU, run <code>runScript</code> inside an OS boundary (a container or microVM with no credentials, a read-only filesystem and a network policy that matches the capability's hosts). Today the engine runs no third-party code; developer agents are spec only.</p>
+<p><strong>Live keys and production data.</strong> Values matching <code>sk_live_</code>, <code>pk_live_</code>, <code>rk_live_</code>, <code>whsec_live_</code>, <code>ak_live_</code> or <code>live_(secret|key|token)_</code>, hosts with a <code>live</code>, <code>prod</code> or <code>production</code> label or <code>mode=live</code>, and data scopes starting <code>live</code>, <code>prod</code> or <code>production</code> are refused everywhere a capability is built or used. This is a pattern check: a live key in an unknown format would not be recognised; the stronger control is that runs never receive the environment at all.</p>
+<h2 id="out-of-scope-here">Out of scope here<a class="headerlink" href="#out-of-scope-here" title="Permanent link">&para;</a></h2>
+<p>Authentication, the host's database permissions, FOYU Magister's policy engine, FOYU Pay and the licensed partner, FOYU Bridge's signing of A2A cards, and the model provider's own security.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../formal-model/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Formal model of the guard">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Formal model of the guard
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../security/" class="md-footer__link md-footer__link--next" aria-label="Next: Security policy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Security policy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -149,7 +149,8 @@
   status = 200
   force = true
 
-# Docs: overview, MCP setup guide and API reference (static pages in docs/, shared docs.css and docs.js).
+# Docs: one MkDocs site per product under docs/ (built from docs-src/ by docs-src/build.py). Netlify serves
+# /docs/, /docs/mcp/ and the rest as folders; the old single pages forward to them.
 [[redirects]]
   from = "/business/guides"
   to = "/business/guides/index.html"
@@ -157,20 +158,16 @@
   force = true
 
 [[redirects]]
-  from = "/docs"
-  to = "/docs/index.html"
-  status = 200
+  from = "/docs/mcp.html"
+  to = "/docs/mcp/"
+  status = 301
   force = true
 
 [[redirects]]
-  from = "/docs/mcp"
-  to = "/docs/mcp.html"
-  status = 200
-
-[[redirects]]
-  from = "/docs/api"
-  to = "/docs/api.html"
-  status = 200
+  from = "/docs/api.html"
+  to = "/docs/api/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/.well-known/oauth-protected-resource/*"

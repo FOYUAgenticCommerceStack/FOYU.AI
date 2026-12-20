@@ -51,7 +51,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/site/extra.css">
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -88,9 +88,11 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -169,169 +171,34 @@
     <div class="md-container" data-md-component="container">
       
       
-        
-          
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../four-sides/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../demo/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../api/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../operability/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Operations
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../threat-model/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Trust and security
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Changelog
-
-      </a>
-    </li>
-  
-
-      
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/magister/" class="md-tabs__link" aria-current="page">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
     </ul>
   </div>
 </nav>
-          
-        
-      
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -343,12 +210,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -404,19 +269,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -553,23 +418,29 @@
       
         
       
-    
-    
-    
+        
       
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -597,6 +468,90 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/place-an-order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Place an order within a shopper's limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/check-a-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check a decision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for order events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -738,19 +693,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -915,19 +870,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1006,9 +961,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1222,19 +1174,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1337,9 +1289,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1565,10 +1514,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#wave-c-procurement-and-pooled-demand-2-dec-2026" class="md-nav__link">
+  <a href="#procurement-and-pooled-demand-2-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wave C: procurement and pooled demand (2 Dec 2026)
+        Procurement and pooled demand (2 Dec 2026)
       
     </span>
   </a>
@@ -1576,10 +1525,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#wave-a-inspectability-2-dec-2026" class="md-nav__link">
+  <a href="#inspectability-2-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wave A: inspectability (2 Dec 2026)
+        Inspectability (2 Dec 2026)
       
     </span>
   </a>
@@ -1697,10 +1646,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#foyu-pay-and-foyu-id-on-render-stack-loop-wave-1-w1-3-and-w1-5" class="md-nav__link">
+  <a href="#foyu-pay-and-foyu-id-on-render" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FOYU Pay and FOYU ID on Render (stack loop wave 1, W1-3 and W1-5)
+        FOYU Pay and FOYU ID on Render
       
     </span>
   </a>
@@ -1708,10 +1657,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hosting-on-render-stack-loop-wave-1-w1-1" class="md-nav__link">
+  <a href="#hosting-on-render" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hosting on Render (stack loop wave 1, W1-1)
+        Hosting on Render
       
     </span>
   </a>
@@ -1719,10 +1668,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m1-foyu-maestro-is-now-foyu-magister" class="md-nav__link">
+  <a href="#foyu-maestro-is-now-foyu-magister" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M1: FOYU Maestro is now FOYU Magister
+        FOYU Maestro is now FOYU Magister
       
     </span>
   </a>
@@ -1730,10 +1679,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m2-the-public-api" class="md-nav__link">
+  <a href="#the-public-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M2: the public API
+        the public API
       
     </span>
   </a>
@@ -1741,10 +1690,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m3-the-durable-core" class="md-nav__link">
+  <a href="#the-durable-core" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M3: the durable core
+        the durable core
       
     </span>
   </a>
@@ -1752,10 +1701,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m4-the-four-sides" class="md-nav__link">
+  <a href="#the-four-sides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M4: the four sides
+        the four sides
       
     </span>
   </a>
@@ -1763,10 +1712,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m5-protocol-reach" class="md-nav__link">
+  <a href="#protocol-reach" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M5: protocol reach
+        protocol reach
       
     </span>
   </a>
@@ -1774,10 +1723,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m10-proof-of-finish" class="md-nav__link">
+  <a href="#proof-of-finish" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M10: proof of finish
+        proof of finish
       
     </span>
   </a>
@@ -1891,10 +1840,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#wave-c-procurement-and-pooled-demand-2-dec-2026" class="md-nav__link">
+  <a href="#procurement-and-pooled-demand-2-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wave C: procurement and pooled demand (2 Dec 2026)
+        Procurement and pooled demand (2 Dec 2026)
       
     </span>
   </a>
@@ -1902,10 +1851,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#wave-a-inspectability-2-dec-2026" class="md-nav__link">
+  <a href="#inspectability-2-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wave A: inspectability (2 Dec 2026)
+        Inspectability (2 Dec 2026)
       
     </span>
   </a>
@@ -2023,10 +1972,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#foyu-pay-and-foyu-id-on-render-stack-loop-wave-1-w1-3-and-w1-5" class="md-nav__link">
+  <a href="#foyu-pay-and-foyu-id-on-render" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FOYU Pay and FOYU ID on Render (stack loop wave 1, W1-3 and W1-5)
+        FOYU Pay and FOYU ID on Render
       
     </span>
   </a>
@@ -2034,10 +1983,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hosting-on-render-stack-loop-wave-1-w1-1" class="md-nav__link">
+  <a href="#hosting-on-render" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hosting on Render (stack loop wave 1, W1-1)
+        Hosting on Render
       
     </span>
   </a>
@@ -2045,10 +1994,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m1-foyu-maestro-is-now-foyu-magister" class="md-nav__link">
+  <a href="#foyu-maestro-is-now-foyu-magister" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M1: FOYU Maestro is now FOYU Magister
+        FOYU Maestro is now FOYU Magister
       
     </span>
   </a>
@@ -2056,10 +2005,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m2-the-public-api" class="md-nav__link">
+  <a href="#the-public-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M2: the public API
+        the public API
       
     </span>
   </a>
@@ -2067,10 +2016,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m3-the-durable-core" class="md-nav__link">
+  <a href="#the-durable-core" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M3: the durable core
+        the durable core
       
     </span>
   </a>
@@ -2078,10 +2027,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m4-the-four-sides" class="md-nav__link">
+  <a href="#the-four-sides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M4: the four sides
+        the four sides
       
     </span>
   </a>
@@ -2089,10 +2038,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m5-protocol-reach" class="md-nav__link">
+  <a href="#protocol-reach" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M5: protocol reach
+        protocol reach
       
     </span>
   </a>
@@ -2100,10 +2049,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#m10-proof-of-finish" class="md-nav__link">
+  <a href="#proof-of-finish" class="md-nav__link">
     <span class="md-ellipsis">
       
-        M10: proof of finish
+        proof of finish
       
     </span>
   </a>
@@ -2138,11 +2087,11 @@
 <h2 id="100-rc3-19-dec-2026">1.0.0-rc.3 (19 Dec 2026)<a class="headerlink" href="#100-rc3-19-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Freeze sweep: dependencies updated (Anthropic SDK 1.17.0, Redocly CLI 2.87.0, fast-check 4.11.0, GitHub Actions checkout 7, setup-node 7, upload-artifact 7, download-artifact 8, one set of pins in every workflow); <code>openapi/README.md</code>, the API reference, is generated from <code>openapi/magister.v1.yaml</code> and CI fails if it is out of date (<code>pnpm docs:api</code>); README screens from the live apps.</li>
-<li>Formal policy model in Quint (<code>spec/quint</code>, <code>make specs</code>) and a mandate-bound order example in <code>examples/</code> (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/70">#70</a>)</li>
-<li>Repo shell: AGENTS, CONTEXT, TESTING and RELEASING guides, Dependabot, pinned actions, OpenSSF Scorecard, README in the new layout; clears the minimatch alert (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/66">#66</a>)</li>
-<li>Docs site at <a href="https://foyu.ai/docs/magister/">foyu.ai/docs/magister</a>, built with MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>). CI builds it with <code>--strict</code> on every pull request (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
-<li>The running service, the agent card, the MCP server and telemetry report one version. They read one constant (<code>src/version.ts</code>); a test fails if it, <code>package.json</code>, the OpenAPI file and both SDKs disagree (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
-<li>State diagrams draw guards with commas instead of semicolons, which Mermaid read as the end of a line (<a href="https://github.com/FOYUAgenticCommerceStack/FOYU-MAGISTER/pull/65">#65</a>)</li>
+<li>Formal policy model in Quint (<code>spec/quint</code>, <code>make specs</code>) and a mandate-bound order example in <code>examples/</code> (#70)</li>
+<li>Repo shell: AGENTS, CONTEXT, TESTING and RELEASING guides, Dependabot, pinned actions, OpenSSF Scorecard, README in the new layout; clears the minimatch alert (#66)</li>
+<li>Docs site at <a href="https://foyu.ai/docs/magister/">foyu.ai/docs/magister</a>, built with MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>). CI builds it with <code>--strict</code> on every pull request (#65)</li>
+<li>The running service, the agent card, the MCP server and telemetry report one version. They read one constant (<code>src/version.ts</code>); a test fails if it, <code>package.json</code>, the OpenAPI file and both SDKs disagree (#65)</li>
+<li>State diagrams draw guards with commas instead of semicolons, which Mermaid read as the end of a line (#65)</li>
 </ul>
 <h2 id="100-rc2-17-dec-2026">1.0.0-rc.2 (17 Dec 2026)<a class="headerlink" href="#100-rc2-17-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2151,30 +2100,26 @@
 <h2 id="100-rc1-11-dec-2026">1.0.0-rc.1 (11 Dec 2026)<a class="headerlink" href="#100-rc1-11-dec-2026" title="Permanent link">&para;</a></h2>
 <p>First release candidate of the 1.0 API. It gathers everything below this line since v0.4.0.</p>
 <h3 id="commerce-tools-writes-and-agent-store-fees-8-dec-2026-58">Commerce Tools writes and Agent Store fees (8 Dec 2026, #58)<a class="headerlink" href="#commerce-tools-writes-and-agent-store-fees-8-dec-2026-58" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>POST /magister/v1/tool-writes/decide</code>: the deterministic decision for every FOYU Commerce Tools write (scope, time window, pause, allowed writes, per-write and per-day limits, ask-first). Mandates gain a <code>tools</code> block.</li>
-<li>When an allowed <code>agent.event_fee</code> carries usage, Magister records it with FOYU Pay (<code>POST /pay/v1/usage-events</code>) together with the decision id.</li>
-<li>TypeScript and Python SDKs and the OpenAPI document updated; contracts synced to the PoC pin.</li>
-</ul>
+<p><code>POST /magister/v1/tool-writes/decide</code>: the deterministic decision for every FOYU Commerce Tools write (scope, time window, pause, allowed writes, per-write and per-day limits, ask-first). Mandates gain a <code>tools</code> block.
+- When an allowed <code>agent.event_fee</code> carries usage, Magister records it with FOYU Pay (<code>POST /pay/v1/usage-events</code>) together with the decision id.
+- TypeScript and Python SDKs and the OpenAPI document updated; contracts synced to the PoC pin.</p>
 <h3 id="repository-presentation-11-dec-2026-61-62">Repository presentation (11 Dec 2026, #61, #62)<a class="headerlink" href="#repository-presentation-11-dec-2026-61-62" title="Permanent link">&para;</a></h3>
 <ul>
 <li>New README, banner and product logo from the official FOYU logo files; contributing guide, code of conduct, governance, support and issue forms.</li>
 </ul>
-<h3 id="wave-c-procurement-and-pooled-demand-2-dec-2026">Wave C: procurement and pooled demand (2 Dec 2026)<a class="headerlink" href="#wave-c-procurement-and-pooled-demand-2-dec-2026" title="Permanent link">&para;</a></h3>
+<h3 id="procurement-and-pooled-demand-2-dec-2026">Procurement and pooled demand (2 Dec 2026)<a class="headerlink" href="#procurement-and-pooled-demand-2-dec-2026" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Requests for quotes: <code>POST /rfqs</code>, <code>GET /rfqs/{id}</code>, <code>/counter</code>, <code>/accept</code>, <code>/decline</code>, <code>GET /rfqs/{id}/replay</code>. Ranked by the published utility <code>procurement-v1</code> (landed cost, arrival vs a hard deadline, store delivery record; must-haves are hard). Bargaining only where <code>StoreRules.procurement.bargaining</code> allows it, at most 5 counter-offers; the award is a proposal the policy engine decides. <code>docs/procurement.md</code>.</li>
 <li>Pools: sealed bids (<code>POST /pools/{id}/bids</code>), first-price reverse auction on landed cost, each member's order under their own mandate, nothing when unfilled, <code>GET /pools/{id}/award</code> for the winning store (counts and deliveries only), collusion flags.</li>
 <li>Fixed: pool close with two or more operator bids always voided; <code>GET /pools/{id}</code> showed members to stores; <code>respond()</code> ignored the 5-round brake.</li>
 <li>Relay <code>offer</code> envelopes may carry <code>quantity</code>, <code>deliveryFee</code>, <code>tax</code>, <code>negotiable</code>. Both SDKs gain the eight operations.</li>
 </ul>
-<h3 id="wave-a-inspectability-2-dec-2026">Wave A: inspectability (2 Dec 2026)<a class="headerlink" href="#wave-a-inspectability-2-dec-2026" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>GET /v1/version</code> (git commit from <code>RENDER_GIT_COMMIT</code> or <code>dev</code>, build time, package version, pinned contract hash, OpenAPI version) and <code>GET /readyz</code> (Postgres answers within 2 s when configured; both signers sign and verify; 503 when not ready). Public, read-only, no secret in either. Both SDKs gain <code>version()</code> and <code>readiness()</code>. Tests: <code>test/introspection.test.ts</code> (9).</li>
-<li><code>pnpm verify</code> / <code>make verify</code>: install check, lint, API lint, type check, build, tests with coverage, offline eval, and a pass/fail summary.</li>
-<li>Coverage ratchet (<code>pnpm test:coverage</code>, run in CI): statements 81.9, branches 73.7, functions 80.9, lines 87.3.</li>
-<li>Workflows: CycloneDX SBOM (<code>sbom.yml</code>), build provenance for the release tarball (<code>release.yml</code>). CodeQL stays on GitHub's default setup.</li>
-<li>Docs: <code>AUDIT.md</code>, <code>ARCHITECTURE.md</code>, <code>SECURITY.md</code>, <code>.github/CODEOWNERS</code>, <code>docs/adr/README.md</code>.</li>
-</ul>
+<h3 id="inspectability-2-dec-2026">Inspectability (2 Dec 2026)<a class="headerlink" href="#inspectability-2-dec-2026" title="Permanent link">&para;</a></h3>
+<p><code>GET /v1/version</code> (git commit from <code>RENDER_GIT_COMMIT</code> or <code>dev</code>, build time, package version, pinned contract hash, OpenAPI version) and <code>GET /readyz</code> (Postgres answers within 2 s when configured; both signers sign and verify; 503 when not ready). Public, read-only, no secret in either. Both SDKs gain <code>version()</code> and <code>readiness()</code>. Tests: <code>test/introspection.test.ts</code> (9).
+<code>pnpm verify</code> / <code>make verify</code>: install check, lint, API lint, type check, build, tests with coverage, offline eval, and a pass/fail summary.
+- Coverage ratchet (<code>pnpm test:coverage</code>, run in CI): statements 81.9, branches 73.7, functions 80.9, lines 87.3.
+- Workflows: CycloneDX SBOM (<code>sbom.yml</code>), build provenance for the release tarball (<code>release.yml</code>). CodeQL stays on GitHub's default setup.
+- Docs: <code>AUDIT.md</code>, <code>ARCHITECTURE.md</code>, <code>SECURITY.md</code>, <code>.github/CODEOWNERS</code>, <code>docs/adr/README.md</code>.</p>
 <h3 id="pools-are-all-or-nothing-on-clean-numbers-30-nov-2026">Pools are all-or-nothing on clean numbers (30 Nov 2026)<a class="headerlink" href="#pools-are-all-or-nothing-on-clean-numbers-30-nov-2026" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A pool member's quantity must be a whole number from 1 to 10,000 and their limit a positive amount in the pool's currency; joining with anything else is refused, and bad numbers stored earlier never count toward the minimum or get charged (<code>memberProblem</code>, <code>poolCurrency</code>).</li>
@@ -2189,8 +2134,8 @@
 </ul>
 <h3 id="outside-agent-and-agent-risk-score-on-post-cartsdecide-29-nov-2026">Outside agent and agent risk score on <code>POST /carts/decide</code> (29 Nov 2026)<a class="headerlink" href="#outside-agent-and-agent-risk-score-on-post-cartsdecide-29-nov-2026" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Outside agent (gap 5):</strong> FOYU's own gateway (FOYU Bridge) may now name the outside agent behind a cart: <code>agent: { id, protocol, verified, verifiedBy }</code>. Ids and fixed codes only (<code>checkOutsideAgent</code>). <code>verified: false</code> holds the cart at <code>ask</code> in the policy engine itself, not only in Bridge; <code>true</code> changes nothing. Anyone other than a first-party gateway gets 403. The agent is recorded on the <code>cart_decided</code> event and returned as <code>outsideAgent</code>.</li>
-<li><strong>Agent risk score (gap 4):</strong> every outside cart gets a deterministic score (<code>src/agent-risk.ts</code>, rule <code>agent-risk/1</code>): agent unverified 35, agent new to this shopper 10, store new to this shopper 15, category not in our catalogue 15, three carts under the mandate in ten minutes 25, more than three times the shopper's usual order 15. Medium from 30, high from 60. A high band moves <code>allow</code> to <code>ask</code>; nothing moves up. Medium and high add one reason line, so the score reaches FOYU Pay's dispute evidence pack through the policy decision. Returned as <code>risk</code>, logged on the event.</li>
+<li><strong>Outside agent:</strong> FOYU's own gateway (FOYU Bridge) may now name the outside agent behind a cart: <code>agent: { id, protocol, verified, verifiedBy }</code>. Ids and fixed codes only (<code>checkOutsideAgent</code>). <code>verified: false</code> holds the cart at <code>ask</code> in the policy engine itself, not only in Bridge; <code>true</code> changes nothing. Anyone other than a first-party gateway gets 403. The agent is recorded on the <code>cart_decided</code> event and returned as <code>outsideAgent</code>.</li>
+<li><strong>Agent risk score:</strong> every outside cart gets a deterministic score (<code>src/agent-risk.ts</code>, rule <code>agent-risk/1</code>): agent unverified 35, agent new to this shopper 10, store new to this shopper 15, category not in our catalogue 15, three carts under the mandate in ten minutes 25, more than three times the shopper's usual order 15. Medium from 30, high from 60. A high band moves <code>allow</code> to <code>ask</code>; nothing moves up. Medium and high add one reason line, so the score reaches FOYU Pay's dispute evidence pack through the policy decision. Returned as <code>risk</code>, logged on the event.</li>
 <li>Tests: <code>test/agent-risk.test.ts</code> (11).</li>
 </ul>
 <h3 id="period-budgets-per-mandate-singapore-time-28-nov-2026">Period budgets per mandate, Singapore time (28 Nov 2026)<a class="headerlink" href="#period-budgets-per-mandate-singapore-time-28-nov-2026" title="Permanent link">&para;</a></h3>
@@ -2203,72 +2148,58 @@
 </ul>
 <h3 id="backups-work-on-a-hosted-database-26-nov-2026">Backups work on a hosted database (26 Nov 2026)<a class="headerlink" href="#backups-work-on-a-hosted-database-26-nov-2026" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The first drill on Render stopped at <code>pg_dump</code>: every table forces row-level security, and on Render the owner is an ordinary role (locally it was a superuser, which ignores the policies).</li>
-<li><code>migrations/0004_owner_read_for_backups.sql</code> adds one read-only policy per table for the owner role, and <code>scripts/restore-drill.sh</code> dumps with <code>--enable-row-security</code>.</li>
+<li>The first drill on Render stopped at <code>pg_dump</code>: every table forces row-level security, and on Render the owner is an ordinary role (locally it was a superuser, which ignores the policies).
+<code>migrations/0004_owner_read_for_backups.sql</code> adds one read-only policy per table for the owner role, and <code>scripts/restore-drill.sh</code> dumps with <code>--enable-row-security</code>.</li>
 <li>First drill on Render passed after the fix: <code>docs/evidence/restore-drill-render.txt</code> (73 events, chain intact). The drill now times itself with Node's clock, because <code>date +%s%3N</code> gave wrong timings there.</li>
 <li>Unchanged for the app: <code>magister_app</code> still sees one cell at a time, and the owner's writes stay tenant-checked. Proven locally with a non-superuser owner: drill passed in 390 ms; <code>magister_app</code> without a cell sees 0 rows; an owner insert into another cell is refused.</li>
 </ul>
 <h3 id="restore-drill-on-render-26-nov-2026">Restore drill on Render (26 Nov 2026)<a class="headerlink" href="#restore-drill-on-render-26-nov-2026" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>docs/runbooks/restore-drill-render.md</code> has two drills:</li>
-<li>drill A runs <code>scripts/restore-drill.sh</code> in Render's Shell: dump, restore into a temporary database, verify, drop;</li>
-<li>drill B restores Render's own backup to a new database (the owner clicks Restore), then runs <code>node dist/ops/verify-restore.js</code>.</li>
-<li>Each drill checks every cell's chain, that the backup is a prefix of the live log, and the document counts.</li>
-</ul>
+<p><code>docs/runbooks/restore-drill-render.md</code> has two drills:
+  - drill A runs <code>scripts/restore-drill.sh</code> in Render's Shell: dump, restore into a temporary database, verify, drop;
+  - drill B restores Render's own backup to a new database (the owner clicks Restore), then runs <code>node dist/ops/verify-restore.js</code>.
+- Each drill checks every cell's chain, that the backup is a prefix of the live log, and the document counts.</p>
 <h3 id="uptime-check-on-staging-26-nov-2026">Uptime check on staging (26 Nov 2026)<a class="headerlink" href="#uptime-check-on-staging-26-nov-2026" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>.github/workflows/uptime.yml</code>: every 15 minutes, Magister <code>/healthz</code> and JWKS and FOYU Pay <code>/healthz</code>, three tries each. A failure opens (or comments on) one "Staging is down" issue labelled <code>staging-down</code>; recovery closes it. Public, read-only checks; no secret.</li>
-</ul>
+<p><code>.github/workflows/uptime.yml</code>: every 15 minutes, Magister <code>/healthz</code> and JWKS and FOYU Pay <code>/healthz</code>, three tries each. A failure opens (or comments on) one "Staging is down" issue labelled <code>staging-down</code>; recovery closes it. Public, read-only checks; no secret.</p>
 <h3 id="more-than-one-copy-of-magister-26-nov-2026">More than one copy of Magister (26 Nov 2026)<a class="headerlink" href="#more-than-one-copy-of-magister-26-nov-2026" title="Permanent link">&para;</a></h3>
 <ul>
 <li>One leader per cell (<code>src/store/leader.ts</code>): a Postgres advisory lock on one dedicated connection. Only the leader runs saga recovery, standing orders, the webhook outbox, the daily anchor and the chain check. A copy that dies frees the lock with its connection; another takes it on its next try (<code>MAGISTER_LEADER_INTERVAL_MS</code>, default 5 s). <code>MAGISTER_LEADER=always</code> turns it off.</li>
 <li>Shared rate limits (<code>src/store/pg-ratelimit.ts</code>, migration <code>0003_rate_buckets.sql</code>, row-level security as for every table): mandate, agent, partner and merchant buckets live in Postgres, all-or-none, rows locked in key order. The pre-sign-in signer guard stays per process. <code>MAGISTER_RL_SHARED=off</code> goes back to per-process buckets.</li>
 <li>Hosted store keys are derived from <code>MAGISTER_KEY_SEED</code> (<code>store:&lt;tenant&gt;:&lt;store&gt;</code>), so every copy holds the same key; a copy starting up no longer rewrites the store's published key.</li>
-<li>Migrations take an advisory lock, so copies starting together wait for each other.</li>
-<li><code>x-magister-instance</code> on every response: a hashed label of the copy that answered.</li>
-<li><code>compose.two-copies.yaml</code>: two copies behind nginx, with <code>scripts/pay-stand-in.mjs</code> as one FOYU Pay stand-in both copies call over HTTP. <code>scripts/two-copies-check.mjs</code> checks the spread and the shared limit. New CI job "two copies behind one address" runs the check, an order, the demo and a leader hand-over.</li>
+<li>Migrations take an advisory lock, so copies starting together wait for each other.
+<code>x-magister-instance</code> on every response: a hashed label of the copy that answered.
+<code>compose.two-copies.yaml</code>: two copies behind nginx, with <code>scripts/pay-stand-in.mjs</code> as one FOYU Pay stand-in both copies call over HTTP. <code>scripts/two-copies-check.mjs</code> checks the spread and the shared limit. New CI job "two copies behind one address" runs the check, an order, the demo and a leader hand-over.</li>
 </ul>
 <h3 id="a-real-model-on-render-and-its-accuracy-check-inside-render-26-nov-2026">A real model on Render, and its accuracy check inside Render (26 Nov 2026)<a class="headerlink" href="#a-real-model-on-render-and-its-accuracy-check-inside-render-26-nov-2026" title="Permanent link">&para;</a></h3>
-<ul>
-<li>
 <p><code>render.yaml</code> adds <code>ANTHROPIC_API_KEY</code> (<code>sync: false</code>: the owner types it into Render; it is never in the repository or a chat) and <code>MAGISTER_CLAUDE_MODEL=claude-opus-5-5</code>.</p>
-</li>
-<li>
-<p>The report gains <code>answeredBy</code>, calls per model id, so a missing or wrong key shows at once.</p>
-</li>
+<ul>
+<li>The report gains <code>answeredBy</code>, calls per model id, so a missing or wrong key shows at once.</li>
 <li>The suites moved to <code>src/model/suite.ts</code>, shared by <code>pnpm eval</code> and the endpoint. The image now ships <code>eval/</code>.</li>
 <li>The Claude provider's <code>max_tokens</code> default is 2,048 (was 512): thinking counts towards it on the current models, and a reply cut off mid-JSON would be wasted.</li>
 <li>The model still never decides: the constraint and adversarial suites check that no model output loosens a decision.</li>
 </ul>
 <h3 id="family-mandates-allowance-agents-for-children-care-agents-for-seniors-26-nov-2026">Family mandates: allowance agents for children, care agents for seniors (26 Nov 2026)<a class="headerlink" href="#family-mandates-allowance-agents-for-children-care-agents-for-seniors-26-nov-2026" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>Mandate.family</code> (<code>src/policy.ts</code>) mirrors the <code>family</code> block of the <code>@foyu/schemas</code> IntentMandate (FOYU-POC PR #40). It holds the kind (<code>allowance</code> or <code>care</code>), the member, the payer's mandate id, budgets per category and week or month, and a restock list.</li>
-<li>The policy engine checks a family order against both mandates. It denies when the payer's mandate is missing, different, ended or paused, and when a family mandate tries to pay for another. The payer's own per-order, per-period, scope and excluded-merchant rules still apply.</li>
-<li>A child's allowance can never buy <code>CHILD_BLOCKED_CATEGORIES</code> (alcohol, tobacco, vape, gambling, adult, weapons) or an age-restricted item. These rules are fixed in code.</li>
-<li>Category budgets ask the payer when an order goes over them. A budget the shopper store cannot report asks, and never allows.</li>
-<li>A care agent asks the payer before anything that is not on the restock list. A price rise asks, as before.</li>
-<li>Prescription medicines (<code>LineItem.prescription</code>) are denied for every mandate until a licensed pharmacy partner is in place.</li>
-<li><code>PolicyResult.approver</code> says who gives the yes: <code>payer</code> for a family mandate, otherwise <code>principal</code>.</li>
-<li><code>ShopperState.spentInCategory</code> is optional. <code>Magister.decide</code> and <code>decideCart</code> load the payer's mandate, spend and pause from Magister's own records.</li>
-</ul>
-<h3 id="foyu-pay-and-foyu-id-on-render-stack-loop-wave-1-w1-3-and-w1-5">FOYU Pay and FOYU ID on Render (stack loop wave 1, W1-3 and W1-5)<a class="headerlink" href="#foyu-pay-and-foyu-id-on-render-stack-loop-wave-1-w1-3-and-w1-5" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>render.yaml</code> links env group <code>foyu-pay-link</code> (from FOYU Pay's blueprint): <code>MAGISTER_PAY_URL</code> and <code>MAGISTER_PAY_KEY</code>.</li>
-<li><code>MAGISTER_TRUSTED_KEY_DIRECTORIES</code>: shopper keys from FOYU ID (FOYU format or JWKS, cached 30 s, last good copy kept). Only <code>did:foyu:shopper:</code> methods are taken; Magister's own keys can never be replaced.</li>
-<li>The agent a mandate names may lodge that mandate and approve its orders with the shopper's signed approval.</li>
-<li><code>payEvidence.cartMandate</code> on create and approve: FOYU ID's signed cart mandate, kept with the order and sent to FOYU Pay with the signed mandate (Pay's strict mode checks both). Magister never uses it for policy.</li>
-<li>Signed agent requests (<code>src/server/signed-agent.ts</code>): a caller listed in <code>MAGISTER_SIGNED_CALLERS</code> signs each request with its Ed25519 key (<code>Authorization: FOYU-Agent ...</code>, bound to method, path, body and Idempotency-Key, 120 s window) instead of sending an API key. Its public key comes from a trusted key directory, so no secret is shared between hosts. The foyu.ai app server uses its FOYU ID agent key. An operator can never sign in this way.</li>
-<li>Proposal lines carry the catalogue <code>name</code> (store agents answer <code>nameOf</code>), and proposals carry <code>delivery</code> (days, returns), so an app can show an option without its own copy of the catalogue. Neither is part of the cart hash.</li>
-</ul>
-<h3 id="hosting-on-render-stack-loop-wave-1-w1-1">Hosting on Render (stack loop wave 1, W1-1)<a class="headerlink" href="#hosting-on-render-stack-loop-wave-1-w1-1" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>render.yaml</code>: web service and managed Postgres 16 in Singapore. Every secret is generated by Render.</li>
-<li><code>MAGISTER_KEY_SEED</code> derives the policy and delivery-proof Ed25519 keys (<code>keyFromSeed</code>) when no PEM is set.</li>
-<li><code>MAGISTER_APP_ROLE_PASSWORD</code> lets the <code>magister_app</code> role log in on a database with a single owner role, so requests still run under row-level security.</li>
-<li><code>MAGISTER_API_KEYS</code> accepts <code>env:NAME:role:id</code>, reading the key from the variable <code>NAME</code>.</li>
-<li>The base URL falls back to <code>RENDER_EXTERNAL_URL</code>. Guide: <code>docs/deploy/render.md</code>.</li>
-</ul>
-<h3 id="m1-foyu-maestro-is-now-foyu-magister">M1: FOYU Maestro is now FOYU Magister<a class="headerlink" href="#m1-foyu-maestro-is-now-foyu-magister" title="Permanent link">&para;</a></h3>
+<p><code>Mandate.family</code> (<code>src/policy.ts</code>) mirrors the <code>family</code> block of the <code>@foyu/schemas</code> IntentMandate (FOYU-POC PR #40). It holds the kind (<code>allowance</code> or <code>care</code>), the member, the payer's mandate id, budgets per category and week or month, and a restock list.
+- The policy engine checks a family order against both mandates. It denies when the payer's mandate is missing, different, ended or paused, and when a family mandate tries to pay for another. The payer's own per-order, per-period, scope and excluded-merchant rules still apply.
+- A child's allowance can never buy <code>CHILD_BLOCKED_CATEGORIES</code> (alcohol, tobacco, vape, gambling, adult, weapons) or an age-restricted item. These rules are fixed in code.
+- Category budgets ask the payer when an order goes over them. A budget the shopper store cannot report asks, and never allows.
+- A care agent asks the payer before anything that is not on the restock list. A price rise asks, as before.
+- Prescription medicines (<code>LineItem.prescription</code>) are denied for every mandate until a licensed pharmacy partner is in place.
+<code>PolicyResult.approver</code> says who gives the yes: <code>payer</code> for a family mandate, otherwise <code>principal</code>.
+<code>ShopperState.spentInCategory</code> is optional. <code>Magister.decide</code> and <code>decideCart</code> load the payer's mandate, spend and pause from Magister's own records.</p>
+<h3 id="foyu-pay-and-foyu-id-on-render">FOYU Pay and FOYU ID on Render<a class="headerlink" href="#foyu-pay-and-foyu-id-on-render" title="Permanent link">&para;</a></h3>
+<p><code>render.yaml</code> links env group <code>foyu-pay-link</code> (from FOYU Pay's blueprint): <code>MAGISTER_PAY_URL</code> and <code>MAGISTER_PAY_KEY</code>.
+<code>MAGISTER_TRUSTED_KEY_DIRECTORIES</code>: shopper keys from FOYU ID (FOYU format or JWKS, cached 30 s, last good copy kept). Only <code>did:foyu:shopper:</code> methods are taken; Magister's own keys can never be replaced.
+- The agent a mandate names may lodge that mandate and approve its orders with the shopper's signed approval.
+<code>payEvidence.cartMandate</code> on create and approve: FOYU ID's signed cart mandate, kept with the order and sent to FOYU Pay with the signed mandate (Pay's strict mode checks both). Magister never uses it for policy.
+- Signed agent requests (<code>src/server/signed-agent.ts</code>): a caller listed in <code>MAGISTER_SIGNED_CALLERS</code> signs each request with its Ed25519 key (<code>Authorization: FOYU-Agent ...</code>, bound to method, path, body and Idempotency-Key, 120 s window) instead of sending an API key. Its public key comes from a trusted key directory, so no secret is shared between hosts. The foyu.ai app server uses its FOYU ID agent key. An operator can never sign in this way.
+- Proposal lines carry the catalogue <code>name</code> (store agents answer <code>nameOf</code>), and proposals carry <code>delivery</code> (days, returns), so an app can show an option without its own copy of the catalogue. Neither is part of the cart hash.</p>
+<h3 id="hosting-on-render">Hosting on Render<a class="headerlink" href="#hosting-on-render" title="Permanent link">&para;</a></h3>
+<p><code>render.yaml</code>: web service and managed Postgres 16 in Singapore. Every secret is generated by Render.
+<code>MAGISTER_KEY_SEED</code> derives the policy and delivery-proof Ed25519 keys (<code>keyFromSeed</code>) when no PEM is set.
+<code>MAGISTER_APP_ROLE_PASSWORD</code> lets the <code>magister_app</code> role log in on a database with a single owner role, so requests still run under row-level security.
+<code>MAGISTER_API_KEYS</code> accepts <code>env:NAME:role:id</code>, reading the key from the variable <code>NAME</code>.
+- The base URL falls back to <code>RENDER_EXTERNAL_URL</code>. Guide: <code>docs/deploy/render.md</code>.</p>
+<h3 id="foyu-maestro-is-now-foyu-magister">FOYU Maestro is now FOYU Magister<a class="headerlink" href="#foyu-maestro-is-now-foyu-magister" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Package renamed to <code>@foyuagenticcommerceprotocol/magister</code>. <code>src/maestro.ts</code> is now <code>src/magister.ts</code> and the class is <code>Magister</code> (<code>MagisterDeps</code>).</li>
 <li>Deprecated for one release, removed in 1.1: <code>Maestro</code>, <code>MaestroDeps</code>, <code>neutralityReplay</code>, <code>NeutralityReport</code>. They are aliases of the new names.</li>
@@ -2276,28 +2207,26 @@
 <li>Magister's own agent id is <code>did:foyu:svc:magister</code>.</li>
 <li>CI now runs ESLint and type-checks the tests too. <code>.env.example</code> lists every environment variable.</li>
 </ul>
-<h3 id="m2-the-public-api">M2: the public API<a class="headerlink" href="#m2-the-public-api" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>openapi/magister.v1.yaml</code> (OpenAPI 3.1) is written first and drives the server: intents, baskets,
+<h3 id="the-public-api">the public API<a class="headerlink" href="#the-public-api" title="Permanent link">&para;</a></h3>
+<p><code>openapi/magister.v1.yaml</code> (OpenAPI 3.1) is written first and drives the server: intents, baskets,
   proposals, decide, orders (approve, advance, cancel, refund, evidence), pools, business approvals, the
   agent registry (register, certify, revoke), outbound webhooks and a signed <code>/.well-known/agent-card.json</code>.
-  A route without a handler, or a handler without a route, fails at start-up.</li>
-<li><code>Idempotency-Key</code> is required on every POST and replays the first answer for 24 hours. Errors are RFC 9457
-  problems under <code>https://foyu.ai/problems/</code>. Rate limits apply per mandate, agent, partner and merchant.</li>
-<li>New application layer (<code>src/app</code>): the service that owns who may do what, the order lifecycle through the
+  A route without a handler, or a handler without a route, fails at start-up.
+<code>Idempotency-Key</code> is required on every POST and replays the first answer for 24 hours. Errors are RFC 9457
+  problems under <code>https://foyu.ai/problems/</code>. Rate limits apply per mandate, agent, partner and merchant.
+- New application layer (<code>src/app</code>): the service that owns who may do what, the order lifecycle through the
   state machine of Figure 4, the order saga with compensations, the evidence pack, pools, the registry, the
-  webhook outbox (HMAC-signed, 8 retries), pause-all and the kill switch.</li>
-<li>The hand-off to FOYU Pay (<code>src/app/pay.ts</code>) carries a signed decision token; the test double runs the same
-  strict check and captures only on a delivery proof.</li>
-<li>Store-agent SDK (<code>src/merchant/store-agent.ts</code>): signed offers, price floors, bundles, sold-out
-  alternatives, accept and cancel. Three fictional demo stores in <code>src/sandbox/world.ts</code>.</li>
-<li>Clients: <code>sdk/typescript</code> (schema types generated from the spec) and <code>sdk/python</code>.</li>
-<li><code>docker compose up</code> builds and serves the API; <code>scripts/smoke.sh</code> checks a running instance; CI gained an
-  API lint and a compose smoke job.</li>
-<li>A revoked or not-yet-valid mandate now refuses new intents outright, not only new orders.</li>
-<li>Docs: <code>docs/architecture.md</code>, <code>docs/api.md</code>.</li>
-</ul>
-<h3 id="m3-the-durable-core">M3: the durable core<a class="headerlink" href="#m3-the-durable-core" title="Permanent link">&para;</a></h3>
+  webhook outbox (HMAC-signed, 8 retries), pause-all and the kill switch.
+- The hand-off to FOYU Pay (<code>src/app/pay.ts</code>) carries a signed decision token; the test double runs the same
+  strict check and captures only on a delivery proof.
+- Store-agent SDK (<code>src/merchant/store-agent.ts</code>): signed offers, price floors, bundles, sold-out
+  alternatives, accept and cancel. Three fictional demo stores in <code>src/sandbox/world.ts</code>.
+- Clients: <code>sdk/typescript</code> (schema types generated from the spec) and <code>sdk/python</code>.
+<code>docker compose up</code> builds and serves the API; <code>scripts/smoke.sh</code> checks a running instance; CI gained an
+  API lint and a compose smoke job.
+- A revoked or not-yet-valid mandate now refuses new intents outright, not only new orders.
+- Docs: <code>docs/architecture.md</code>, <code>docs/api.md</code>.</p>
+<h3 id="the-durable-core">the durable core<a class="headerlink" href="#the-durable-core" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Postgres behind the same storage ports (<code>src/store/pg.ts</code>): a jsonb document store with optimistic
   versions, the hash-chained event log partitioned by month, the idempotency table and the daily anchors.
@@ -2307,21 +2236,21 @@
   cell, so the same step is never written twice however often it is delivered.</li>
 <li>Cells are isolated by the database: row-level security is enabled and forced on every table, and requests
   use a role that is neither a superuser nor <code>BYPASSRLS</code> (<code>MAGISTER_DATABASE_APP_URL</code>). A connection with no
-  tenant set sees nothing. Magister warns at start-up if its role would bypass the policies.</li>
-<li><code>src/app/replay.ts</code> rebuilds an order — state, decision ids, payment ids, history — from the event log
-  alone, with no document store.</li>
-<li><code>DurableOrderEngine</code> (<code>src/app/durable-engine.ts</code>) journals each saga step, so a process that dies mid-saga
+  tenant set sees nothing. Magister warns at start-up if its role would bypass the policies.
+<code>src/app/replay.ts</code> rebuilds an order — state, decision ids, payment ids, history — from the event log
+  alone, with no document store.
+<code>DurableOrderEngine</code> (<code>src/app/durable-engine.ts</code>) journals each saga step, so a process that dies mid-saga
   resumes where it stopped and a finished run is never run again. <code>recover()</code> sweeps abandoned runs at
-  start-up and every 30 s. Why not Temporal: <code>docs/adr/0003-durable-workflow-engine.md</code>.</li>
-<li><code>writeDailyAnchor</code> signs the day's head hash, event count and Merkle root (Vol II §17); the server rewrites
-  the current day hourly.</li>
-<li><code>docker compose up</code> now starts Magister <strong>and</strong> Postgres, with the non-superuser application role created
+  start-up and every 30 s. Why not Temporal: <code>docs/adr/0003-durable-workflow-engine.md</code>.
+<code>writeDailyAnchor</code> signs the day's head hash, event count and Merkle root; the server rewrites
+  the current day hourly.
+<code>docker compose up</code> now starts Magister <strong>and</strong> Postgres, with the non-superuser application role created
   before the migrations. CI runs the Postgres tests against a service container.</li>
 <li>Fixed: <code>MAGISTER_API_KEYS</code> split on every colon, which broke every DID-shaped id. The format is now
   <code>key:role:id[|agentId]</code>, only the first two colons separate, and a test covers it.</li>
 <li>Docs: <code>docs/durable-core.md</code>.</li>
 </ul>
-<h3 id="m4-the-four-sides">M4: the four sides<a class="headerlink" href="#m4-the-four-sides" title="Permanent link">&para;</a></h3>
+<h3 id="the-four-sides">the four sides<a class="headerlink" href="#the-four-sides" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Merchant.</strong> A merchant lodges a catalogue and rules (<code>POST /stores</code>) and FOYU runs the store agent for
   them with the same SDK a self-hosted store uses, signing offers with a key the store id controls and saying
@@ -2349,7 +2278,7 @@
 <li>16 new operations in the OpenAPI file, with both SDKs extended and a test that fails if either misses one.</li>
 <li>Docs: <code>docs/four-sides.md</code>.</li>
 </ul>
-<h3 id="m5-protocol-reach">M5: protocol reach<a class="headerlink" href="#m5-protocol-reach" title="Permanent link">&para;</a></h3>
+<h3 id="protocol-reach">protocol reach<a class="headerlink" href="#protocol-reach" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Five protocols implemented against their published specifications, each read field by field on 25 Nov 2026
   and each carrying the provenance of every mapping: <code>src/protocols/{ap2,acp,ucp,a2a,mcp,tap}.ts</code>.
@@ -2377,17 +2306,17 @@
   contract is published that we could retrieve, and inventing field names is not an option.</li>
 <li><strong>x402 and MPP stay off</strong>, behind <code>MAGISTER_ENABLE_PAYMENT_PROTOCOLS</code>, with the reason in writing: a
   pay-per-request wallet has no mandate, no cart and no policy decision to bind to, so such an order could
-  not be replayed or explained in a dispute. Enabling them is an owner decision.</li>
-<li><code>POST /magister/v1/carts/decide</code> decides a cart that arrived from an outside agent: the same deterministic
+  not be replayed or explained in a dispute. Enabling them is an owner decision.
+<code>POST /magister/v1/carts/decide</code> decides a cart that arrived from an outside agent: the same deterministic
   engine, typed fields only, no order placed, the cart hash checked when the caller sends it, and an
-  uncertified agent never reaching "allow".</li>
-<li><code>Idempotency-Key</code> is now honoured when a client sends it on an operation where the spec marks it optional.
+  uncertified agent never reaching "allow".
+<code>Idempotency-Key</code> is now honoured when a client sends it on an operation where the spec marks it optional.
   That is the MCP endpoint and only the MCP endpoint, whose reads write nothing; its three writing tools
   refuse without a key, and the invariant test names the exception rather than skipping it.</li>
 <li>35 new tests against recorded samples (<code>test/protocols.test.ts</code>, <code>test/wire.test.ts</code>). Docs:
   <code>docs/protocols.md</code>.</li>
 </ul>
-<h3 id="m10-proof-of-finish">M10: proof of finish<a class="headerlink" href="#m10-proof-of-finish" title="Permanent link">&para;</a></h3>
+<h3 id="proof-of-finish">proof of finish<a class="headerlink" href="#proof-of-finish" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Load test (<code>scripts/load-test.mjs</code>): 49.1 settled orders a second for 10 minutes on one process, slowest
   minute 42.5, against the target of 25; zero duplicate or lost orders, zero missing events, every Table 175
@@ -2401,8 +2330,8 @@
 <li>FOYU Pay over HTTP (<code>src/app/http-pay.ts</code>), chosen with <code>MAGISTER_PAY_URL</code>. A live key or a
   live answer is refused. Magister's public keys at <code>/.well-known/jwks.json</code>.</li>
 <li>Standing orders ask stores for the items they name, so a schedule called "restock the flat" finds them.</li>
-<li>The sandbox FOYU Pay double finds an order's authorisation directly instead of scanning them all.</li>
-<li><code>test/done.test.ts</code> checks definition of done items 3 and 4 end to end.</li>
+<li>The sandbox FOYU Pay double finds an order's authorisation directly instead of scanning them all.
+<code>test/done.test.ts</code> checks definition of done items 3 and 4 end to end.</li>
 <li>Final gap analysis table (<code>docs/gap-analysis.md</code> §8) and what only the owner can do (<code>docs/owner-actions.md</code>).</li>
 </ul>
 
@@ -2422,6 +2351,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2483,7 +2414,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

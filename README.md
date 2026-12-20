@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="https://foyu.ai"><b>foyu.ai</b></a> ·
-  <a href="https://foyu.ai/docs"><b>Docs</b></a> ·
-  <a href="https://foyu.ai/docs/mcp"><b>MCP setup</b></a> ·
-  <a href="https://foyu.ai/docs/api"><b>API</b></a> ·
+  <a href="https://foyu.ai/docs/"><b>Docs</b></a> ·
+  <a href="https://foyu.ai/docs/mcp/"><b>MCP setup</b></a> ·
+  <a href="https://foyu.ai/docs/api/"><b>API</b></a> ·
   <a href="AGENTS.md"><b>For agents</b></a> ·
   <a href="TESTING.md"><b>Testing</b></a> ·
   <a href="RELEASING.md"><b>Releasing</b></a> ·
@@ -41,7 +41,7 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | FOYU Pay | FOYU-PAY |   |
 | FOYU Bridge | FOYU-BRIDGE |   |
 | FOYU Trust | FOYU-TRUST |   |
-| Website and developer docs | **foyu.ai** | [foyu.ai](https://foyu.ai), [foyu.ai/docs](https://foyu.ai/docs) |
+| Website and developer docs | **foyu.ai** | [foyu.ai](https://foyu.ai), [foyu.ai/docs](https://foyu.ai/docs/) |
 | FOYU for Claude Code | [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | `/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin` |
 | Open-source clients and contracts | [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas), [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi), [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript), [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python), [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec), [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | Apache-2.0 |
 
@@ -50,7 +50,7 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | Path | What it serves |
 |---|---|
 | [`index.html`](index.html) | The site: Consumer, Merchant, Partner and Developer pages |
-| [`docs/`](docs) | Developer docs at [foyu.ai/docs](https://foyu.ai/docs), [/docs/mcp](https://foyu.ai/docs/mcp) and [/docs/api](https://foyu.ai/docs/api) |
+| [`docs/`](docs) | Developer docs at [foyu.ai/docs](https://foyu.ai/docs/), [/docs/mcp](https://foyu.ai/docs/mcp/) and [/docs/api](https://foyu.ai/docs/api/) |
 | [`business/`](business), `privacy.html`, `terms.html`, `cookies.html` | Policies for shoppers and for businesses |
 | [`demo/`](demo) | Public demo pages, such as the demo store |
 | [`gallery.html`](gallery.html) | Review gallery of the mockups |
@@ -84,9 +84,9 @@ What changed and when: [CHANGELOG.md](CHANGELOG.md).
 
 ## Getting started
 
-**I want to use it.** Start at [foyu.ai](https://foyu.ai) and pick shopper, merchant, partner or developer. Assistants connect through FOYU's MCP servers: [foyu.ai/docs/mcp](https://foyu.ai/docs/mcp).
+**I want to use it.** Start at [foyu.ai](https://foyu.ai) and pick shopper, merchant, partner or developer. Assistants connect through FOYU's MCP servers: [foyu.ai/docs/mcp](https://foyu.ai/docs/mcp/).
 
-**I want to build on it.** Read [foyu.ai/docs](https://foyu.ai/docs) and the API reference at [foyu.ai/docs/api](https://foyu.ai/docs/api). Building with Claude Code? Install [FOYU for Claude Code](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin).
+**I want to build on it.** Read [foyu.ai/docs](https://foyu.ai/docs/) and the API reference at [foyu.ai/docs/api](https://foyu.ai/docs/api/). Building with Claude Code? Install [FOYU for Claude Code](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin).
 
 **I want to run it from source.**
 
@@ -121,7 +121,7 @@ The site is one page script, so crawlers that do not run JavaScript would see no
 ```mermaid
 flowchart LR
   U["Visitor or agent"] --> N["foyu.ai<br/>(Netlify, this repo)"]
-  N -- "static pages" --> S["/, /docs, /docs/mcp, /docs/api"]
+  N -- "static pages" --> S["/, /docs, /docs/mcp, /docs/api/"]
   N -- "proxy" --> A["FOYU app server<br/>/app · /merchants/app · /partners/app · /developers/app"]
   N -- "proxy" --> M["MCP servers<br/>/mcp · /merchants/mcp · /partners/mcp · /developers/mcp"]
 ```

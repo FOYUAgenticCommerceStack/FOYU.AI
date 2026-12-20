@@ -70,3 +70,8 @@ Disallow: /assets/
 Disallow: /gallery
 
 Sitemap: https://foyu.ai/sitemap.xml
+Sitemap: https://foyu.ai/docs/sitemap.xml
+Sitemap: https://foyu.ai/docs/magister/sitemap.xml
+Sitemap: https://foyu.ai/docs/pay/sitemap.xml
+Sitemap: https://foyu.ai/docs/bridge/sitemap.xml
+Sitemap: https://foyu.ai/docs/trust/sitemap.xml

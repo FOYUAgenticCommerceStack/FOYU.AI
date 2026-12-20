@@ -1,0 +1,2696 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How FOYU Bridge turns traffic from every assistant into FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/bridge/proof/exactly-once/">
+      
+      
+        <link rel="prev" href="../../conformance/">
+      
+      
+        <link rel="next" href="../six-doors/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Exactly-once ordering - FOYU Bridge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exactly-once-under-faults-the-order-path-and-the-shoppers-approval" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="FOYU Bridge" class="md-header__button md-logo" aria-label="FOYU Bridge" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Bridge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exactly-once ordering
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/bridge/" class="md-tabs__link" aria-current="page">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="FOYU Bridge" class="md-nav__button md-logo" aria-label="FOYU Bridge" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Bridge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first hour in the code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../every-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every assistant, one FOYU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../canonical/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../canonical/mapping-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/order-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The order path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connected-assistants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../merchants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Onboard a store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host a store agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trust-profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check an agent's Trust Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Take returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../protocols/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Protocols
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/a2a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A2A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/ucp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/ap2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/payments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/mpp-and-tap-doors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPP and Visa TAP doors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/mpp-foyu-method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPP FOYU method
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/foyu-pay-ucp-handler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FOYU Pay as a UCP payment handler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/pay-callback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment status callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../protocols/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinned versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../conformance/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conformance and proofs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conformance and proofs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exactly-once ordering
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exactly-once ordering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-schedule-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a schedule is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bugs-it-found-each-fixed-with-a-failing-test-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bugs it found, each fixed with a failing test first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deterministic-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-does-not-prove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not prove
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../six-doors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Six front doors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Render
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../runbooks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/bridge-down/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge down
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/downstream-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downstream errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/event-sink-backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sink backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/high-error-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High error rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/no-placed-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    No placed orders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/policy-deny-spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy deny spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/signature-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signature failures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/slow-requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slow requests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-typescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0001 TypeScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0002-canonical-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0002 Canonical model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0003-x402-off/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003 x402 off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-schedule-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a schedule is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bugs-it-found-each-fixed-with-a-failing-test-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bugs it found, each fixed with a failing test first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deterministic-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-does-not-prove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not prove
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="exactly-once-under-faults-the-order-path-and-the-shoppers-approval">Exactly once under faults: the order path and the shopper's approval<a class="headerlink" href="#exactly-once-under-faults-the-order-path-and-the-shoppers-approval" title="Permanent link">&para;</a></h1>
+<p>FOYU Bridge is FOYU's reach into every assistant: one canonical commerce model and one adapter per agent protocol. Traffic from outside agents becomes FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.</p>
+<p><strong>Status: test mode.</strong> Everything here runs in one process against the labelled test doubles of Magister and Pay (<code>apps/bridge-edge/src/commerce/magister-double.ts</code>, <code>pay-double.ts</code>) and a model of the Postgres store. No assistant, card network or payment partner is involved.</p>
+<p>This page says what was checked, how, what it found, and how to run it yourself. The harness is <code>test/sim/exactly-once.ts</code>; the tests are <code>test/exactly-once.test.ts</code> and <code>test/replay.test.ts</code>.</p>
+<h2 id="the-claim">The claim<a class="headerlink" href="#the-claim" title="Permanent link">&para;</a></h2>
+<p>For the outside-agent order path (an agent's order through any door, Bridge to Magister to Pay) and the shopper's approval path (Magister answers ask, the shopper approves in the FOYU app, Bridge pays), under crashes, lost messages, duplicates, reordering and two Bridge instances sharing one store:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Invariant</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>One order per intent: every answer an agent got for the same basket names the same order</td>
+<td>every answer of every delivery, retry and the final resend</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Each order executes at most once: FOYU Pay booked at most one payment for it, and Bridge used one Pay idempotency key for it</td>
+<td>Pay's ledger; every key Bridge sent</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>Each payment instruction at most once: no instruction id is booked twice</td>
+<td>Pay's ledger</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>Every accepted order reaches a settled state: <code>placed</code>, <code>cancelled</code>, or <code>needs_shopper</code> (handed to the shopper; Bridge has nothing left to do)</td>
+<td>every order in the store after the run</td>
+</tr>
+<tr>
+<td>I5</td>
+<td>Money and state agree: an order is <code>placed</code> if and only if Pay booked a payment for it; Pay never booked a payment for an order that does not exist</td>
+<td>store against ledger</td>
+</tr>
+<tr>
+<td>I6</td>
+<td>Replay equals live: the event log alone rebuilds each order's state, decision and payment exactly as the store holds them</td>
+<td><code>replayOrder</code> against every stored order</td>
+</tr>
+<tr>
+<td>I7</td>
+<td>Each instance's event log is a gap-free prefix with an intact hash chain (a crash loses only rows not yet written)</td>
+<td>every instance's durable rows</td>
+</tr>
+<tr>
+<td>I8</td>
+<td>After faults stop, every agent that sends its order once more gets a settled answer that matches the store</td>
+<td>one resend per intent</td>
+</tr>
+<tr>
+<td>I9</td>
+<td>An order its shopper approved ends <code>placed</code> or <code>cancelled</code>, never left held; and it is cancelled only by the agent's cancel (fate row), a deny, or FOYU Pay refusing it, never by a check Bridge re-ran on an approval it had already sent</td>
+<td>every approved order after the run, against its fate row, decision events and payment status</td>
+</tr>
+<tr>
+<td>I10</td>
+<td>Only the order's own shopper approves: Pay never gets an approved payment for an order whose shopper did not approve; and every request under one Pay idempotency key carries the same policy decision</td>
+<td>every key Bridge sent Pay, with the decision it carried</td>
+</tr>
+</tbody>
+</table>
+<p>"Exactly once" here means at-most-once effects (I2, I3, I5) plus eventual completion (I4, I8). Bridge reaches it the standard way: every retry carries the same keys, every downstream call is idempotent on its key, and every half-done step is recorded before it is taken so that someone can finish it.</p>
+<h2 id="what-a-schedule-is">What a schedule is<a class="headerlink" href="#what-a-schedule-is" title="Permanent link">&para;</a></h2>
+<p>One seed makes one schedule. Time is a logical clock; every wait is a timer on it; every choice comes from one seeded generator (mulberry32); keys are derived from the seed. The same seed gives the same schedule and the same result on any machine: <code>test/exactly-once.test.ts</code> runs seed 424242 twice and compares the results field by field.</p>
+<p>Each schedule has:
+- <strong>Six order intents</strong> (shopper, basket, mandate): allowed (<code>mdt_demo_1</code>), held for the shopper (<code>mdt_demo_small</code>), allowed at one merchant and denied elsewhere (<code>mdt_demo_grocer_only</code>), and denied (<code>mdt_demo_expired</code>).
+- <strong>Two Bridge instances</strong> (<code>edge-a</code>, <code>edge-b</code>) sharing one store with Postgres semantics (<code>SimStore</code>: the order-key claim, its 30 s takeover, the first-writer-wins fate row, forward-only saves) and one durable event log keyed by instance and sequence.
+- <strong>Duplicate delivery</strong>: each intent is delivered 2 or 3 times, through different protocols (MCP, A2A, UCP, ACP, MPP, Visa TAP), to either instance, at random times (reordering).
+- <strong>Faults at every step</strong> Bridge takes against the store, the event log, Magister and Pay: crash before the step (2%), crash after the step took effect (2%), Magister or Pay request lost (3%), Magister or Pay answer lost after the effect (3%), a random 1 to 40 ms delay (30%). A crash drops the instance's memory (order path, event log, in-flight requests); it restarts from the store 0.1 to 3 s later (one time in ten, 30 to 120 s later) and runs the sweeper.
+- <strong>Client retries</strong> with the same idempotency key, with back-off; one retry in ten comes minutes later, after the 60 s decision token has expired.
+- <strong>Agent cancels</strong> for a quarter of the intents, at any moment (often while the order is being made), sometimes twice, to either instance.
+- <strong>The shopper's approval</strong>: for 60% of the intents the shopper approves (<code>OrderPath.approve</code>), at a random moment, to either instance, with the same faults and retries; 30% of them tap twice; one approval in ten comes minutes later, past the decision token. For some of the others an intruder tries to approve with another principal. Approving an order Magister did not hold changes nothing.
+- <strong>FOYU Pay webhooks</strong>: a quarter of new payments are answered <code>pending</code> and settled later by a status callback, delivered at least once (40% twice), sometimes preceded by a stale <code>pending</code>, to either instance, redelivered until acknowledged.
+- <strong>Heal</strong>: faults stop, time moves 120 s past every lease, both instances restart and sweep, every shopper who approved approves once more, open webhooks are delivered, and every intent is sent once more. Then I1 to I10 are checked.</p>
+<h2 id="bugs-it-found-each-fixed-with-a-failing-test-first">Bugs it found, each fixed with a failing test first<a class="headerlink" href="#bugs-it-found-each-fixed-with-a-failing-test-first" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Bug</th>
+<th>Fix</th>
+<th>Regression test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>An order whose Pay answer was lost, or whose instance crashed after saving it, stayed <code>ready</code> forever. Every retry waited 10 s and got <code>idempotency_conflict</code></td>
+<td>A retry (or the sweeper) resumes an order left <code>ready</code> for longer than a 30 s lease: Magister is asked again with the same key (same decision), and the order continues</td>
+<td><code>test/exactly-once.test.ts</code> "bug 1", "bug 1b", "the sweeper resumes a stale order"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Resuming re-ran the Trust Profile checks, so an expired decision token cancelled an order FOYU Pay had already booked (money moved, order cancelled)</td>
+<td>A write-ahead pay intent (key and approval time) is recorded after the checks pass and before the Pay call. A resumed order with one re-sends the same request with the same key and runs no check again</td>
+<td>"bug 2", "bug 2b"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The event log was written behind the store: a crash right after a save left a <code>placed</code> order whose log never said so (I6)</td>
+<td><code>save()</code> flushes the log first, so the log is never behind the store; resume catches the store up when the log is ahead</td>
+<td>"bug 3"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>An order Pay answered <code>pending</code> had no way to settle (I4)</td>
+<td><code>OrderPath.paymentUpdate()</code> takes Pay's status callback. Duplicates, stale <code>pending</code> and callbacks after the order settled change nothing; one that arrives before Bridge saved the payment is refused so Pay delivers it again</td>
+<td>"bug 4"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>An agent's cancel while Pay was booking left a paid order cancelled (I5)</td>
+<td>One fate row per order, first writer wins: <code>pay</code> (the write-ahead intent) or <code>cancel</code>. A cancel that loses returns the order; a payment that loses is never sent</td>
+<td>"bug 5"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A cancel that landed while the order path was still saving could be overwritten by the older state</td>
+<td>Saves only move forward: once an order is <code>placed</code> or <code>cancelled</code>, a save of another state returns the stored order (PostgresStore: a guarded upsert)</td>
+<td>"bug 6"</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The shopper's approval, retried after FOYU Pay's answer was lost and the decision token expired, re-ran the Trust checks and cancelled an order Pay had booked (I5, I6, I9)</td>
+<td><code>approve()</code> resumes an order that already has a pay intent: the same Pay request with the same key, no check again</td>
+<td>"bug 9"</td>
+</tr>
+<tr>
+<td>10</td>
+<td>An approval retried minutes after one whose Magister answer was lost got the same, now expired, decision (one approval key per order) and was cancelled (I9)</td>
+<td>Each approval asks Magister under its own key; the pay intent records that decision key, so a resume or a losing double tap sends exactly the winner's request (I10)</td>
+<td>"bug 10", "two approvals at once"</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>approve()</code> returned a placed or cancelled order to any principal (the <code>/approve/:id</code> route leaked orders)</td>
+<td>The principal is checked before anything else</td>
+<td>"only the order's own shopper can approve it"</td>
+</tr>
+</tbody>
+</table>
+<p>The harness was checked against itself: with each fix removed in turn it reports violations (write-ahead log removed: 39 of 100 seeds; resume removed: 52 of 100; resume re-running the checks: 7 of 200; a per-attempt Pay key: 100 of 100; no order-key claim: 100 of 100; cancel without the fate row: 19 of 300). For the approval path: with the old approval code, 7 of 300 seeds (I5, I6, I9); with only bug 9 fixed (one approval key per order), 2 of 600 (I9). A harness that injects nothing proves nothing, so <code>test/exactly-once.test.ts</code> also fails if the schedules inject too few crashes, timeouts, duplicates or webhooks.</p>
+<p>The code: <code>apps/bridge-edge/src/commerce/order-path.ts</code> (<code>waitFor</code>, <code>resume</code>, <code>recover</code>, <code>pay</code>, <code>sendToPay</code>, <code>paymentUpdate</code>, <code>cancelOrder</code>, <code>approve</code>, <code>approveSigned</code>, <code>save</code>) and <code>store.ts</code> (<code>intend</code>, <code>intentOf</code>, <code>unsettled</code>, forward-only <code>save</code>, table <code>bridge.pay_intents</code> with <code>decision_key</code>). The sweeper runs at start-up and every 30 s (<code>apps/bridge-edge/src/main.ts</code>).</p>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<p>100,000 schedules, seeds 1 to 100,000, commit <code>ce9382a</code> (with the approval path), Node 22.23.5, 8 worker processes on the laptop this page was written on, 202 s:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schedules</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td>Schedules that broke an invariant (I1 to I10)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Steps (store, log, Magister, Pay calls)</td>
+<td>62,219,822</td>
+</tr>
+<tr>
+<td>Crashes</td>
+<td>551,818 (279,754 before a step, 272,064 after it took effect)</td>
+</tr>
+<tr>
+<td>Restarts</td>
+<td>751,818</td>
+</tr>
+<tr>
+<td>Lost Magister or Pay requests</td>
+<td>32,858</td>
+</tr>
+<tr>
+<td>Lost Magister or Pay answers (effect happened)</td>
+<td>31,261</td>
+</tr>
+<tr>
+<td>Delays (reordering)</td>
+<td>4,199,191</td>
+</tr>
+<tr>
+<td>Deliveries</td>
+<td>1,499,533, of which 899,533 duplicates</td>
+</tr>
+<tr>
+<td>Client and shopper retries</td>
+<td>4,221,841</td>
+</tr>
+<tr>
+<td>Agent cancels</td>
+<td>224,627</td>
+</tr>
+<tr>
+<td>Shopper approvals</td>
+<td>467,958, of which 108,060 double taps and 47,105 minutes late (past the decision token)</td>
+</tr>
+<tr>
+<td>Intruder approvals (another principal)</td>
+<td>35,995, all refused</td>
+</tr>
+<tr>
+<td>Pay answered <code>pending</code></td>
+<td>65,754</td>
+</tr>
+<tr>
+<td>Webhooks</td>
+<td>530,916, of which 151,977 duplicates</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>600,000: 394,865 placed, 160,352 cancelled, 44,783 held for the shopper, 0 unsettled</td>
+</tr>
+<tr>
+<td>Payments booked</td>
+<td>394,865 (one per placed order)</td>
+</tr>
+<tr>
+<td>Event rows written</td>
+<td>4,108,064</td>
+</tr>
+<tr>
+<td>Orders replayed from the log</td>
+<td>600,000, all equal to the store</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier run (commit <code>dd69fb2</code>, outside-agent path only) placed 325,953 of the same 600,000 orders and held 111,234 for the shopper; the difference is the shoppers who now approve.</p>
+<p>The report is <code>docs/proof/exactly-once.json</code> (written by the command below; <code>reports/proof/</code> is not kept in git).</p>
+<p>In CI: <code>pnpm test</code> runs 1,000 schedules, the <code>ci</code> workflow's "Exactly-once under faults" step runs 5,000, and the <code>proof</code> workflow runs 20,000 and uploads the report.</p>
+<h2 id="run-it-yourself">Run it yourself<a class="headerlink" href="#run-it-yourself" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>proof:exactly-once<span class="w">                    </span><span class="c1"># 20,000 schedules on all cores but one; exit 1 on any broken invariant</span>
+pnpm<span class="w"> </span>proof:exactly-once<span class="w"> </span>--seeds<span class="w"> </span><span class="m">100000</span><span class="w">     </span><span class="c1"># the run above</span>
+<span class="nv">EXACTLY_ONCE_SEEDS</span><span class="o">=</span><span class="m">5000</span><span class="w"> </span>pnpm<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>test/exactly-once.test.ts
+pnpm<span class="w"> </span>replay<span class="w"> </span>--seed<span class="w"> </span><span class="m">7</span><span class="w">                       </span><span class="c1"># one schedule: every order rebuilt from its event log, compared with the store</span>
+</code></pre></div>
+<p>A failing seed reproduces exactly: <code>runSchedule(&lt;seed&gt;)</code> in a test, or <code>pnpm replay --seed &lt;seed&gt;</code>.</p>
+<h2 id="deterministic-replay">Deterministic replay<a class="headerlink" href="#deterministic-replay" title="Permanent link">&para;</a></h2>
+<p><code>replayOrder</code> (<code>apps/bridge-edge/src/commerce/replay.ts</code>) rebuilds one order from its event rows alone: state, decision id and outcome, payment instruction and status, total. The fold is monotone (<code>ready</code> &lt; <code>needs_shopper</code> &lt; <code>placing</code> &lt; <code>placed</code> or <code>cancelled</code>), so rows from several instances give the same answer in any order and with duplicates (<code>test/replay.test.ts</code>, 200 random permutations with repeats). A fact stated twice with different values, such as two payment instructions or <code>placed</code> and <code>cancelled</code>, is reported as a conflict and never folded in.</p>
+<p><code>pnpm replay</code> compares replay with live:
+<code>pnpm replay --database</code> reads <code>bridge.event_log</code> and <code>bridge.orders</code> from <code>DATABASE_URL</code> (add <code>--order &lt;id&gt;</code> for one order);
+<code>pnpm replay --file export.json</code> reads <code>{ "events": [...], "orders": [...] }</code>;
+<code>pnpm replay --seed &lt;n&gt;</code> runs one fault schedule in memory.
+It prints every difference and exits 1 if any order differs.</p>
+<h2 id="what-this-does-not-prove">What this does not prove<a class="headerlink" href="#what-this-does-not-prove" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The store is a model of Postgres (<code>SimStore</code>), not Postgres. The SQL itself is checked by the Postgres tests in <code>test/m7-storage-clients.test.ts</code> (fate rows, forward-only saves, <code>unsettled</code>, and an order whose Pay answer was lost on one instance finished once by another, with replay equal to live), which run in CI with a real Postgres 16. They were not run on the machine this page was written on (no Docker).</li>
+<li>Magister and Pay are the test doubles. Exactly-once at Pay rests on Pay answering the same idempotency key with the same instruction; FOYU Pay's own tests must hold that.</li>
+<li>The resume lease is time-based (30 s). An instance that stalls for more than 30 s between saving an order and recording its pay intent, while another instance resumes it, can still disagree on the order's state; money stays at most once because both use the same Pay key. A fencing token on the order row would close this; it is not built.</li>
+<li>A resumed order under a Connected Assistants link re-signs FOYU Pay's cart mandate with a new nonce. Pay answers the same key with the first instruction, so nothing is paid twice, but a real Pay that compares request bodies would refuse the second send; the order then stays for the sweeper.</li>
+<li>The harness drives <code>approve</code> (the test-mode approval page). <code>approveSigned</code> (Connected Assistants, the shopper's signed cart mandate) shares the fixes but is driven only by unit tests.</li>
+<li>Returns, exchanges and refunds after the order are not in the harness; their at-most-once rests on FOYU Pay's idempotency key and <code>test/returns.test.ts</code>.</li>
+<li>The harness calls <code>paymentUpdate</code> directly. The signed route Pay calls, <code>POST /bridge/v1/pay/status</code> (<code>docs/protocols/pay-callback.md</code>), is tested on its own (<code>test/pay-callback.test.ts</code>); FOYU Pay does not send it yet.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../conformance/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Conformance suites">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Conformance suites
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../six-doors/" class="md-footer__link md-footer__link--next" aria-label="Next: Six front doors">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Six front doors
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

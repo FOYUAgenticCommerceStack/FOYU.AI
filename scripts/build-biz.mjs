@@ -58,7 +58,7 @@ const GH = "https://github.com/FOYUAgenticCommerceStack";
 const FOOT = [
   ["Products", [["Agentic Mini-Store", "/business/products/agentic-mini-store"], ["Agentic Mini-Program", "/business/products/agentic-mini-program"], ["Agentic Dev Platform", "/business/products/agentic-dev-platform"]]],
   ["Solutions", [["Startups", "/business/solutions/startups"], ["Enterprises", "/business/solutions/enterprises"], ["Independent developers", "/business/solutions/independent-developers"], ["Agent labs", "/business/solutions/agent-labs"], ["Agentic commerce", "/business/guides/agentic-commerce"]]],
-  ["Developers", [["Documentation", "/docs"], ["API reference", "/docs/api"], ["MCP servers", "/docs/mcp"], ["SDKs", "/docs#sdks"], ["Changelog", GH + "/foyu.ai/blob/main/CHANGELOG.md"]]],
+  ["Developers", [["Documentation", "/docs/"], ["API reference", "/docs/api/"], ["MCP servers", "/docs/mcp/"], ["SDKs", "/docs/#sdks"], ["Changelog", GH + "/foyu.ai/blob/main/CHANGELOG.md"]]],
   ["Resources", [["Guides", "/business/guides"], ["FAQs", "/business/merchants/faq"], ["Open source", GH], ["Privacy and terms", "/business/privacy"]]],
   ["Contact", [["Contact sales", "/business/contact-sales"], ["Partner with FOYU", "/business/partners/contact"], ["Join Now", "/business/merchants/join"]]],
 ];

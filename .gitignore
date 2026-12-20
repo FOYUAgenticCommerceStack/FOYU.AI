@@ -4,3 +4,7 @@
 /business/developers.html
 /site/
 /llms-full.txt
+
+# Docs build output (docs-src/build.py assembles it into docs/)
+/.docs-build/
+**/__pycache__/

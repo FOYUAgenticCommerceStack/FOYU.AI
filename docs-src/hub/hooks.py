@@ -1,0 +1,118 @@
+"""MkDocs hooks for the docs hub at foyu.ai/docs.
+
+1. Generate the Platform API reference (api/reference.md) from platform-openapi.json, a snapshot of
+   https://foyu.ai/api/v1/openapi.json that `python docs-src/build.py --refresh-platform` updates. Admin and review
+   routes are left out. Answers recorded live from the open routes (platform-examples.json, written by the same
+   command) are shown as they came back; for signed-in routes the request is built from the schema and says so.
+2. Use the shared helpers in docs-src/shared/foyu_docs.py, the same ones every product site uses.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+from mkdocs.structure.files import File
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "shared"))
+import foyu_docs  # noqa: E402
+
+SPEC = HERE / "platform-openapi.json"
+EXAMPLES = HERE / "platform-examples.json"
+METHODS = foyu_docs.METHODS
+PRIVATE_TAGS = {"Admin"}
+# /demo is the developer console's own sandbox call: it takes the console's session cookie, not a token.
+PRIVATE_PREFIXES = ("/v1/admin/", "/v1/review/", "/demo")
+
+
+def _example_from_schema(schema: dict | None, comps: dict, depth: int = 0):
+    """A small, valid-looking body from a schema: its own example, else the first enum value, else a placeholder."""
+    if not schema or depth > 4:
+        return None
+    if "$ref" in schema:
+        return _example_from_schema(comps.get("schemas", {}).get(schema["$ref"].rsplit("/", 1)[-1]), comps, depth + 1)
+    if "example" in schema:
+        return schema["example"]
+    if "enum" in schema:
+        return schema["enum"][0]
+    t = schema.get("type")
+    if t == "object" or "properties" in schema:
+        props = schema.get("properties") or {}
+        req = schema.get("required") or list(props)[:2]
+        return {k: _example_from_schema(props[k], comps, depth + 1) for k in req if k in props}
+    if t == "array":
+        item = _example_from_schema(schema.get("items"), comps, depth + 1)
+        return [] if item is None else [item]
+    if t == "integer":
+        return 1
+    if t == "number":
+        return 1
+    if t == "boolean":
+        return True
+    fmt = schema.get("format")
+    return {"email": "you@example.com", "date-time": "2026-12-20T00:00:00Z", "uri": "https://example.com"}.get(fmt, "string")
+
+
+def public_platform_spec() -> dict:
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    recorded = json.loads(EXAMPLES.read_text(encoding="utf-8")).get("examples", {}) if EXAMPLES.exists() else {}
+    comps = spec.get("components", {})
+    paths = {}
+    for path, item in spec["paths"].items():
+        if path.startswith(PRIVATE_PREFIXES):
+            continue
+        kept = {}
+        for method in METHODS:
+            op = item.get(method)
+            if not op or set(op.get("tags", [])) & PRIVATE_TAGS:
+                continue
+            op = copy.deepcopy(op)
+            key = f"{method.upper()} {path}"
+            rec = recorded.get(key)
+            if rec:
+                op["x-example"] = {"path": path, "status": rec["status"]}
+                ok = op.setdefault("responses", {}).setdefault(str(rec["status"]), {"description": "OK"})
+                ok.setdefault("content", {}).setdefault("application/json", {})["example"] = rec["response"]
+            else:
+                op["x-example"] = {"path": path, "built_from_schema": True}
+                media = op.get("requestBody", {}).get("content", {}).get("application/json")
+                if media and "example" not in media:
+                    media["example"] = _example_from_schema(media.get("schema"), comps)
+            kept[method] = op
+        if kept:
+            paths[path] = kept
+    spec["paths"] = paths
+    spec["tags"] = [t for t in spec.get("tags", []) if t["name"] not in PRIVATE_TAGS]
+    return spec
+
+
+def reference_markdown() -> str:
+    spec = public_platform_spec()
+    info = spec.get("info", {})
+    intro = [
+        f"API version {info.get('version', '')} · OpenAPI {spec.get('openapi', '')} · "
+        "[download the OpenAPI file](/api/v1/openapi.json)",
+        "",
+        "Every route is under `https://foyu.ai/api`. Routes that need sign-in take the token from "
+        "[`auth/start`](index.md#basics) as `Authorization: Bearer <token>`; developer routes also take a developer "
+        "API key. Amounts are integers in minor units. Admin and review routes are not listed.",
+        "",
+        "Each route shows the same request in curl, Node and Python. Answers from the open routes were recorded "
+        "from the live API; for signed-in routes the request is built from the schema.",
+    ]
+    md = foyu_docs.rest_reference(spec, title="Platform API reference", intro=intro, env_url="", env_key="FOYU_TOKEN",
+                                  base_url="https://foyu.ai/api")
+    return foyu_docs.public_text(md)
+
+
+def on_files(files, config):
+    uri = "api/reference.md"
+    old = files.get_file_from_path(uri)
+    if old:
+        files.remove(old)
+    files.append(File.generated(config, uri, content=reference_markdown()))
+    return files
+

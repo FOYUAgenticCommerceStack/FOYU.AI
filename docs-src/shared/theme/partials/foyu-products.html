@@ -1,0 +1,26 @@
+{#- One product bar for every FOYU docs site. config.extra.foyu.product names the site; on the hub the page decides. -#}
+{%- set here = (config.extra.foyu or {}).get("product", "") -%}
+{%- if here == "hub" -%}
+  {%- set url = page.url if page else "" -%}
+  {%- set here = "mcp" if url.startswith("mcp/") else ("api" if url.startswith("api/") else "home") -%}
+{%- endif -%}
+{%- set products = [
+  ("home", "Get started", "/docs/"),
+  ("mcp", "MCP", "/docs/mcp/"),
+  ("api", "Platform API", "/docs/api/"),
+  ("magister", "Magister", "/docs/magister/"),
+  ("pay", "Pay", "/docs/pay/"),
+  ("bridge", "Bridge", "/docs/bridge/"),
+  ("trust", "Trust", "/docs/trust/"),
+] -%}
+<nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      {%- for key, label, href in products %}
+        <li class="md-tabs__item{% if key == here %} md-tabs__item--active{% endif %}">
+          <a href="{{ href }}" class="md-tabs__link"{% if key == here %} aria-current="page"{% endif %}>{{ label }}</a>
+        </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</nav>

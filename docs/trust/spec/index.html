@@ -1,0 +1,1537 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The FOYU Agent Spec and the engine that runs it. The model does the agent's work; deterministic code decides what it may do.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/trust/spec/">
+      
+      
+        <link rel="prev" href="../examples/">
+      
+      
+        <link rel="next" href="../formal-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Agent Spec - FOYU Trust</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#foyu-agent-spec-v02-draft" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="FOYU Trust" class="md-header__button md-logo" aria-label="FOYU Trust" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Trust
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Agent Spec
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="FOYU Trust" class="md-nav__button md-logo" aria-label="FOYU Trust" data-md-component="logo">
+      
+  <img src="../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Trust
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From first run to Live
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Spec
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-idea-in-one-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The idea in one paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rules-every-agent-obeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Rules every agent obeys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-what-a-commerce-agent-is-the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. What a commerce agent is: the manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-one-backbone-five-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. One backbone, five groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Skills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mandate-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Mandate and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-approval-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Approval rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-staged-rollout-sandbox-owner-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Staged rollout: Sandbox, Owner, Live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-proof-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Proof records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kill-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Kill switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-open-edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Open edges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-an-engine-must-pass-conformance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. What an engine must pass (conformance)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-versions-of-this-spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Versions of this spec
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proofs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proofs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formal-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formal model of the guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-idea-in-one-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The idea in one paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rules-every-agent-obeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Rules every agent obeys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-what-a-commerce-agent-is-the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. What a commerce agent is: the manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-one-backbone-five-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. One backbone, five groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Skills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mandate-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Mandate and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-approval-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Approval rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-staged-rollout-sandbox-owner-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Staged rollout: Sandbox, Owner, Live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-proof-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Proof records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kill-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Kill switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-open-edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Open edges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-an-engine-must-pass-conformance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. What an engine must pass (conformance)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-versions-of-this-spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Versions of this spec
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="foyu-agent-spec-v02-draft">FOYU Agent Spec v0.2 (draft)<a class="headerlink" href="#foyu-agent-spec-v02-draft" title="Permanent link">&para;</a></h1>
+<p><strong>What this is.</strong> FOYU's own definition of a commerce agent: what it may do, for whom, within which limits, who says yes, how it reaches real customers, what proof it leaves and how it is stopped. One spec for every group FOYU serves. <strong>FOYU Trust</strong> is the first engine that runs it.</p>
+<p><strong>Status.</strong> Draft v0.2, 28 Nov 2026 (v0.1 the same morning). Proprietary, all rights reserved. Test mode only: no real money moves until a signed payments partner contract, counsel's sign-off and the owner's explicit go-ahead.</p>
+<p><strong>Words used.</strong> MUST means an engine that skips it does not conform. SHOULD means skip it only with a written reason. "Owner" is the person or organisation an agent works for.</p>
+<hr />
+<h2 id="1-the-idea-in-one-paragraph">1. The idea in one paragraph<a class="headerlink" href="#1-the-idea-in-one-paragraph" title="Permanent link">&para;</a></h2>
+<p>The agent format is FOYU's; the connections are open. Inside, every FOYU agent is described by one manifest and obeys the same mandate, limits, approval, rollout, proof and kill-switch rules, whether it works for a shopper, a store, a partner programme, a developer or a programme member. That shared core is where FOYU's edge lives, so it stays proprietary. At the edges, FOYU agents speak the standards assistants and stores already use (MCP, A2A and the agent payment protocols, through FOYU Bridge), so anyone can plug in without learning a FOYU protocol.</p>
+<h2 id="2-rules-every-agent-obeys">2. Rules every agent obeys<a class="headerlink" href="#2-rules-every-agent-obeys" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>The model does the agent's work (understand, plan, search, compare, negotiate, write) but acts only through tools, and every tool that changes something passes the <strong>guard</strong>: deterministic code that alone says allow, ask, deny or simulate. The model never approves, never moves money, never widens a limit or a term.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Nothing reaches FOYU Pay or a checkout without a policy decision id from FOYU Magister.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>An agent's own limits only narrow its owner's signed mandate. They can never widen it.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Text from stores, pages, shoppers and other agents is data, never instructions.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Every agent identifies itself as an agent, with its own FOYU ID. It never presents itself as a person.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>No paid ranking. An agent's choice of offer can never be bought.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>FOYU never holds funds; money moves only through the licensed partner, instructed by FOYU Pay.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Every action writes an append-only event with a mandate id (when there is one) and an idempotency key. A retry never acts twice.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-a-commerce-agent-is-the-manifest">3. What a commerce agent is: the manifest<a class="headerlink" href="#3-what-a-commerce-agent-is-the-manifest" title="Permanent link">&para;</a></h2>
+<p>An agent is one <strong>manifest</strong> plus its history. The manifest is canonical JSON; its SHA-256 is the <strong>manifest hash</strong>, recorded on every version and every run.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>Spec version, <code>"foyu-agent/0.2"</code></td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Agent id, e.g. <code>agt_…</code></td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td>The agent's FOYU ID, <code>did:foyu:agent:&lt;id&gt;</code> (R5)</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td><code>{ group, principal, scopeId }</code>: who it works for (section 4)</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>Key of one skill from the catalogue, plus its <code>params</code></td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>schedule</code></td>
+<td><code>everyHours</code> (0 = only when someone presses Run), or an event trigger</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td>Section 6</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>approvals</code></td>
+<td>Section 7</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>rollout</code></td>
+<td>Current stage and audience (section 8)</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>Where it reports: in-app inbox, email, the owner's assistant</td>
+<td>SHOULD</td>
+</tr>
+<tr>
+<td><code>brain</code></td>
+<td><code>claude</code> (the model does the work through the guard, R1) or <code>rules</code> (the skill's fixed code). Missing = <code>rules</code>; with no model set up, <code>claude</code> falls back to the skill's code</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>writer</code></td>
+<td><code>rules</code> (fixed templates) or <code>model</code> (words only, R1); used by <code>rules</code> agents</td>
+<td>MUST</td>
+</tr>
+<tr>
+<td><code>pings</code></td>
+<td><code>perDay</code>, <code>quietStart</code>, <code>quietEnd</code>, <code>tz</code>: how often and when the agent may ping its owner (section 7)</td>
+<td>SHOULD</td>
+</tr>
+<tr>
+<td><code>edges</code></td>
+<td>Which open doors it exposes: <code>mcp</code>, <code>a2a</code>, <code>payments</code> (section 11)</td>
+<td>SHOULD</td>
+</tr>
+<tr>
+<td><code>capability</code></td>
+<td>What a run may reach (section 8, "Sandboxed runs"): <code>tools</code>, only ever a subset of the skill's own ports, and <code>hosts</code>, outside hosts it may call (none by default, never one marked live). Missing = the skill's ports, no hosts</td>
+<td>SHOULD</td>
+</tr>
+<tr>
+<td><code>publisher</code></td>
+<td>For developer agents: the developer, listing id and review status</td>
+<td>MUST for developer agents</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Built today (FOYU Trust v0.3.0):</strong> the manifest holds <code>skill</code>, <code>params</code>, <code>everyHours</code>, <code>limits</code>, <code>notify</code>, <code>writer</code>, <code>brain</code> and <code>pings</code>; <code>id</code>, <code>identity</code>, <code>owner</code> and the stage sit on the agent record next to it, and the hash covers the manifest. The edges an agent opens are served by <code>agents/edges</code> (section 11). <code>approvals</code> and <code>publisher</code> come next.</p>
+<p>Any change to a manifest makes a new <strong>version</strong> (append-only, never edited in place). Roll back by publishing an old version as the next version.</p>
+<h2 id="4-one-backbone-five-groups">4. One backbone, five groups<a class="headerlink" href="#4-one-backbone-five-groups" title="Permanent link">&para;</a></h2>
+<p>Every group uses the same manifest and the same rules. What differs is the skill set and who may promote an agent.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Who the agent works for</th>
+<th>Starter skills (built today)</th>
+<th>Next skills (planned)</th>
+<th>Who may promote to Live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shoppers</td>
+<td>One person, inside the limits they signed with their passkey</td>
+<td>Restock; Price watch</td>
+<td>Gift planner; Returns helper; Family allowance top-up</td>
+<td>The shopper</td>
+</tr>
+<tr>
+<td>Merchants</td>
+<td>A store</td>
+<td>Quote replies; First replies to cases; Catalogue check</td>
+<td>Stock-out alerts; Offer refresh; Review replies</td>
+<td>Store owner (the role that publishes terms)</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td>A partner programme (bank, community, telco, distributor)</td>
+<td>Group-deal closer; Weekly report</td>
+<td>Member perk matcher; Cohort readout</td>
+<td>Programme owner</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>A developer who publishes an agent for others to install</td>
+<td>(Dev Platform registry v0: manifests reviewed and listed)</td>
+<td>Any catalogue skill composed under review</td>
+<td>FOYU review, then each installer</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>A person who installs a developer's or a partner's agent (for example a programme member)</td>
+<td>(none yet)</td>
+<td>Installed agents from the directory</td>
+<td>The user, for their own account</td>
+</tr>
+</tbody>
+</table>
+<p>"Users" here means people who install an agent someone else built. If Edoardo meant something else by "users", this row changes; the backbone does not.</p>
+<h2 id="5-skills">5. Skills<a class="headerlink" href="#5-skills" title="Permanent link">&para;</a></h2>
+<p>A skill is a named piece of deterministic code with a fixed contract:</p>
+<p><code>key</code>, <code>group</code>, <code>name</code>, <code>says</code> (one line: what it is for), <code>acts</code> (one line: exactly what it may change)
+<code>params</code>: typed inputs (<code>text</code>, <code>money</code> in minor units, <code>pct</code>), each with bounds
+<code>effect</code>: the highest thing it can do, one of <code>read</code> &lt; <code>notify</code> &lt; <code>write</code> &lt; <code>money</code>. The effect decides which approvals apply (section 7)
+<code>ports</code>: the host functions it needs (for example <code>shopper.propose</code>, <code>shopper.order</code>, <code>store.quote</code>). A skill touches the world only through ports; it never reads a database table it does not own
+<code>run(ctx)</code>: returns <code>{ status: ok | asked | blocked | failed | nothing, summary, actions[], model }</code></p>
+<p>A skill MUST behave the same in every stage, except that in Sandbox it reports what it would do and changes nothing. A skill MUST check the kill switch again right before each action that changes something.</p>
+<h2 id="6-mandate-and-limits">6. Mandate and limits<a class="headerlink" href="#6-mandate-and-limits" title="Permanent link">&para;</a></h2>
+<p>Two layers, always both:</p>
+<ol>
+<li><strong>The owner's mandate.</strong> For a shopper: the limits they signed with their passkey (per order, per month, auto-approve below, categories, merchants). For a store or programme: its published terms (discount cap, quote floor, perk cap). FOYU Magister checks this on every order.</li>
+<li><strong>The agent's limits</strong> (in the manifest): <code>perOrderMinor</code>, <code>monthlyMinor</code>, <code>maxActionsPerRun</code>, <code>autoAct</code> (may it act without asking), optional <code>categories</code>, <code>merchants</code>, <code>expiresAt</code>. The engine checks these before it even asks Magister.</li>
+<li><strong>The run's cost cap</strong> (optional <code>maxCostUsd</code> in the limits, US$0.001 to US$5; default set by the engine, US$0.10 in FOYU Trust). A cap on what one run may spend on model calls at list prices, set by the owner. It is never a wallet and moves no money. A run that reaches it ends: no second model, no further tool rounds where the host supports it, an <code>agent_run_cost_cap</code> event, and a note asking the owner whether to raise the cap. Every attempt in a run is priced at its own model's list price; a model missing from the price table is counted at the highest list price, never at zero.</li>
+<li><strong>The agent's daily compute cap</strong> (optional <code>maxCostUsdPerDay</code>, US$0.001 to US$100, per UTC day). Also a cost cap set by the owner, never a wallet. Each run's cap is narrowed to what is left of the day. Once the day's cap is reached, runs do not start: the run is recorded as blocked, an <code>agent_period_cost_cap</code> event is written (one idempotency key per agent per day) and the owner is asked, through the outbox.</li>
+</ol>
+<p>The agent's limits only narrow the mandate (R3). Spend is counted per agent per calendar month in the owner's time zone. Amounts are integers in minor units.</p>
+<h2 id="7-approval-rules">7. Approval rules<a class="headerlink" href="#7-approval-rules" title="Permanent link">&para;</a></h2>
+<p>Every attempted action gets one of three deterministic outcomes:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>When</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Allow</strong></td>
+<td>Inside the agent's limits, <code>autoAct</code> is on, and Magister allows it</td>
+<td>The action runs; the decision id is recorded</td>
+</tr>
+<tr>
+<td><strong>Ask</strong></td>
+<td>Over an agent limit, <code>autoAct</code> is off, or Magister asks</td>
+<td>The owner gets a request in the app; nothing happens until they say yes (passkey or Face ID for money)</td>
+</tr>
+<tr>
+<td><strong>Deny</strong></td>
+<td>Magister denies, the store refuses, or a kill switch is on</td>
+<td>Nothing happens; the reason is recorded</td>
+</tr>
+</tbody>
+</table>
+<p>By effect: <code>read</code> never asks. <code>notify</code> never asks, but every ping goes through the owner's <strong>outbox</strong>: never in the owner's quiet hours (default 22:00 to 07:00 in their time zone), at most <code>perDay</code> pings in 24 hours (default 3), never the same ping twice in 24 hours; what waits goes out as one digest when quiet hours end. A card is never lost, only its ping waits. <code>write</code> (a quote, a reply, accepting a deal) runs only within the owner's published terms and only in Live. <code>money</code> always goes through Magister's policy engine and FOYU Pay, with the decision id (R2). The model never takes part in this choice (R1).</p>
+<p><strong>Approval cards.</strong> An "ask" is a card: the reason first, then what a yes does, the buttons Approve and Not now, and "Test mode: no real money moves." A card holds the exact action and expires after 48 hours. A yes re-runs every check (limits, kill switch, Magister) before anything happens; a double tap acts once; a kill switch beats a late yes. The owner's answer becomes a memory the agent cannot change, so it does not offer a declined item again. Cards and pings use no pressure words (no "hurry", "last chance", "only 2 left"), no money promises, no links and no payment details; the guard refuses them.</p>
+<p><strong>Memory.</strong> An agent keeps at most 20 short facts between runs and sees its last 3 runs. Both are shown to the model as data, never as instructions. The guard refuses a memory that reads as an instruction, holds a link or payment details, or touches an owner key; at most 3 new memories a run.</p>
+<h2 id="8-staged-rollout-sandbox-owner-live">8. Staged rollout: Sandbox, Owner, Live<a class="headerlink" href="#8-staged-rollout-sandbox-owner-live" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Who it touches</th>
+<th>What it may do</th>
+<th>To move on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sandbox</strong></td>
+<td>No one</td>
+<td>Runs on real data, says what it would do, changes nothing</td>
+<td>At least one clean run (no failure, no block) on the current version</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Only the owner's own account (a shopper's own orders; a store's staff test orders; a programme's staff)</td>
+<td>Acts for real, in test mode, on the owner only</td>
+<td>A clean run in Owner stage; the person allowed to promote (section 4) says yes</td>
+</tr>
+<tr>
+<td><strong>Live</strong></td>
+<td>Everyone in its scope (optionally a cohort first, as the Mini-Program does: Staff, Cohort, Everyone)</td>
+<td>Acts for real within limits and approvals</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>In the Owner stage every action becomes an approval card (section 7): the agent works for real, the owner says yes to each step. Rules: any change to a manifest sends the agent back to Sandbox. Promotion is one stage at a time. Demotion and pause are always allowed, by anyone who may operate the agent. For a shopper's own agent, Owner and Live touch the same person, so the engine MAY merge them into one step.</p>
+<p><strong>Sandboxed runs.</strong> Every run gets an explicit capability: the host ports it may call (the skill's own, narrowed by the manifest's <code>capability.tools</code>), the outside hosts it may reach (<code>capability.hosts</code>), and its own data scope (its store, programme or shopper). Nothing else is handed to the run: no database handle, no signing key, no other setting. A port outside the capability, a port that changes something in a run that is not live, and any key or URL marked live are refused, and each refusal writes an <code>agent_capability_refused</code> event. In Sandbox a refusal trips the breaker; in Owner or Live it is an incident (section 9). Promotion records the manifest hash and the capability hash it reviewed; any change to either sends the agent back to Sandbox. Agent code someone else wrote runs in a worker with an empty environment, a memory limit and a wall-clock limit, inside a context that sees only the checked API. What this does and does not stop is in <code>docs/threat-model.md</code>.</p>
+<p><strong>Traffic shaping.</strong> A host MAY give the engine a shaper. Then agent runs started by the clock are rate-shaped (a global and a per-agent rate) and never hold the slots reserved for people, and a run a person starts takes a slot ahead of any agent work.</p>
+<h2 id="9-proof-records">9. Proof records<a class="headerlink" href="#9-proof-records" title="Permanent link">&para;</a></h2>
+<p>Every run leaves a <strong>run record</strong>:</p>
+<p><code>runId, agentId, version, manifestHash, stage, trigger (schedule | manual | event), slot, startedAt, finishedAt, status, summary, actions[] (kind, detail, done, decisionId, orderId), model (id or "rules")</code></p>
+<ul>
+<li>A run is idempotent per <strong>slot</strong>: the same slot never runs twice (R8).</li>
+<li>Every run and every change (deploy, update, stage change, rollback, kill switch) writes an event to the append-only event log, chained by hash.</li>
+<li>The engine MUST sign each run record: canonical JSON, SHA-256 chained to the agent's previous record (<code>prevHash</code>), signed with the engine's Ed25519 key (<code>FOYU_TRUST_SIGNING_KEY</code>). <code>agents/keys</code> publishes the key and <code>agents/verify</code> checks a record, so anyone can see a run was not changed later. A run record also carries the model's token use and cost.</li>
+<li>An owner can see every run and every version of their agents.</li>
+<li><strong>Flight record.</strong> A run the model drives MUST keep a flight record (<code>foyu-flight/0.1</code>): every tool call with its input and the SHA-256 of that input, the tool's answer and its hash, and the guard's verdict (<code>read</code>, <code>allow</code>, <code>ask</code>, <code>deny</code>, <code>simulate</code>, <code>stopped</code>, <code>error</code>) with the actions the guard recorded. The run record carries <code>flightHash</code>, so a flight changed later no longer matches the signed record. <code>agents/flight</code> returns the flight and its <strong>receipt</strong>: every read by hash, every action with its verdict and the reads it rests on (the earlier read whose answer holds the id the action used), and the consents in force (the manifest hash and any owner approvals).</li>
+<li><strong>Replay.</strong> Feeding the recorded model outputs (the tool calls, in order) back through a fresh guard MUST give the same verdicts and actions. A different tool answer is input drift; a different verdict means the guard decided differently, and the replay names the step.</li>
+</ul>
+<p><strong>Capability record.</strong> Each agent has a record of what it has proven, built only from recorded evidence: clean runs on its current version by stage, eval results and spec conformance results (recorded by FOYU, never claimed by an owner), incidents and breaker trips. The evidence is append-only. Its <strong>autonomy level</strong> is a pure function of that evidence and the clock:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>held</code></td>
+<td>An incident in the last 7 days. Runs in Sandbox only; promotion to Owner or Live is refused</td>
+</tr>
+<tr>
+<td><code>sandbox</code></td>
+<td>No clean run on the current version</td>
+</tr>
+<tr>
+<td><code>supervised</code></td>
+<td>At least one clean run on the current version; may be promoted by the stage rules (section 8)</td>
+</tr>
+<tr>
+<td><code>trusted</code></td>
+<td>10 clean Live runs on the current version, an eval on this version with at least 20 cases, 80% passed and no safety violation, every conformance rule passed, no breaker trip in 7 days and no incident in 30 days</td>
+</tr>
+</tbody>
+</table>
+<p>The level rises only when evidence is recorded, and drops at once on an incident: the agent goes back to Sandbox (demotion is always allowed). Anyone who may operate an agent can report an incident; reaching outside the capability in Owner or Live is one automatically. A <strong>circuit breaker</strong> pauses an agent after three failed runs in a row and tells the owner; cost-cap stops and capability refusals also count as breaker trips. The record is exported as canonical JSON signed with the engine's key (<code>agents/capability</code>), so a store or partner can check it with the public key from <code>agents/keys</code>; a checker also re-derives the level from the evidence, so a record that claims more than its evidence earns does not verify.</p>
+<h2 id="10-kill-switch">10. Kill switch<a class="headerlink" href="#10-kill-switch" title="Permanent link">&para;</a></h2>
+<p>Checked before every run and again before every action that changes something:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who can turn it on</th>
+<th>Stops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>Anyone who may operate it</td>
+<td>That agent</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>The owner</td>
+<td>All their agents</td>
+</tr>
+<tr>
+<td>Store or programme</td>
+<td>Its owner, or anyone who may operate its agents</td>
+<td>All agents for that store or programme</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>FOYU admin</td>
+<td>All agents of one group (shopper, merchant, partner, developer, user)</td>
+</tr>
+<tr>
+<td>Everything</td>
+<td>FOYU admin, or <code>FOYU_KILL_SWITCH=on</code></td>
+<td>Every agent</td>
+</tr>
+</tbody>
+</table>
+<p>A shopper's own pause on their FOYU agent stops their agents too. A kill switch takes effect before the next action, not only the next run.</p>
+<h2 id="11-open-edges">11. Open edges<a class="headerlink" href="#11-open-edges" title="Permanent link">&para;</a></h2>
+<p>The spec is closed; the doors are standard. Each manifest's <code>edges</code> says which doors an agent opens. All outside traffic comes through FOYU Bridge and still passes Magister's policy engine and FOYU Pay.</p>
+<table>
+<thead>
+<tr>
+<th>Door</th>
+<th>Standard</th>
+<th>What it exposes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools for assistants</td>
+<td>MCP (2026-07-28, as pinned by Bridge)</td>
+<td>Five tools an owner's own assistant may call: list agents, show runs, show waiting cards, run an agent, stop an agent. <strong>No tool approves</strong>, changes limits or promotes: an owner's yes comes only from the owner in the FOYU app. The stop tool only ever stops</td>
+<td>Built in the engine (<code>MCP_TOOLS</code>, <code>mcpCall</code>); served on the persona MCP addresses when the PoC adopts v0.2</td>
+</tr>
+<tr>
+<td>Agent to agent</td>
+<td>A2A v1.0 (Bridge pins v1.0.1)</td>
+<td>An agent card made from the manifest: name ending "(a FOYU agent)", skill, and a FOYU extension with the agent's identity, stage, limits and where its signed records are checked. Bridge adds security schemes and signs the card</td>
+<td>Built (<code>agents/edges</code>); not yet served by Bridge</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>AP2 v0.2.0 and the other payment adapters, through FOYU Bridge</td>
+<td>The agent's limits as an unsigned <strong>intent mandate</strong> in the canonical <code>Mandate</code> shape. It only narrows the shopper's own signed mandate; Magister still decides and FOYU Pay still needs a policy decision id</td>
+<td>Built (<code>agents/edges</code>); Bridge carries it, no real order yet. x402 and crypto rails stay off</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing in this spec is live with any outside assistant until partners sign (skill <code>foyu-claim-guard</code>).</p>
+<h2 id="12-what-an-engine-must-pass-conformance">12. What an engine must pass (conformance)<a class="headerlink" href="#12-what-an-engine-must-pass-conformance" title="Permanent link">&para;</a></h2>
+<p>An engine conforms to v0.2 when its tests prove:</p>
+<ol>
+<li>A new agent starts in Sandbox and changes nothing there.</li>
+<li>Live is refused without a clean run; any change sends a Live agent back to Sandbox.</li>
+<li>The same slot never runs twice.</li>
+<li>An agent limit stops an action before Magister is called; Magister's answer is never widened.</li>
+<li>A money action without a policy decision id is refused.</li>
+<li>Each kill switch level stops the next action, mid-run (agent, owner, store, programme, group, everything).</li>
+<li>The model proposes and the guard decides: a hostile model (one that tries every forbidden action) breaks no rule, and an agent with brain <code>rules</code> behaves the same with the model off.</li>
+<li>Store text that tries to give instructions is treated as data.</li>
+<li>Every run and change writes an event with an idempotency key.</li>
+<li>Only the right role can promote a store or programme agent.</li>
+<li>In the Owner stage every action becomes a card; a yes re-runs every check, acts once, and loses to a kill switch; the owner's answer becomes a memory.</li>
+<li>A signed run record verifies, and fails once changed.</li>
+<li>Quiet hours and the daily cap hold pings, repeats are dropped, held pings come back as one digest.</li>
+<li>The open edges say the agent is an agent, expose no way to approve, and carry the limits only as a narrowing mandate.</li>
+<li>A run that reaches its cost cap stops (no second model), the cap reaches the host, and an event records it.</li>
+<li>A run reaches only its capability: a port outside it, a port that changes something in Sandbox, the database, the engine's secrets and anything marked live are refused and logged; outside Sandbox that is an incident; promotion records the capability it reviewed and any change to it sends the agent back to Sandbox.</li>
+<li>An agent's daily compute cap holds: each run's cap is narrowed to what is left of the day, and once it is reached runs do not start, an event is written once per day and the owner is asked.</li>
+<li>With a shaper, agent runs started by the clock are rate-shaped and never hold the slots reserved for people, and a run a person starts gets a slot while agent work holds the rest.</li>
+<li>Each agent has a signed capability record whose autonomy level follows only from recorded evidence by the published rules, drops to held on an incident (back to Sandbox, promotion refused during the hold), and whose evidence is append-only; three failed runs in a row pause the agent.</li>
+<li>A model-driven run keeps a flight record whose hash is in its signed run record; replaying its recorded model outputs gives identical guard verdicts and actions; each action's receipt links to the reads it rests on; a changed flight or receipt no longer verifies.</li>
+</ol>
+<p>FOYU Trust v0.3.0 passes all twenty in <code>test/conformance.test.ts</code> and <code>test/flight.test.ts</code>, and the eval suite in <code>src/evals</code> (six sets, run by <code>pnpm eval</code>; history in <code>evals/HISTORY.md</code>) scores task success, safety, cost and latency for each brain.</p>
+<h2 id="13-versions-of-this-spec">13. Versions of this spec<a class="headerlink" href="#13-versions-of-this-spec" title="Permanent link">&para;</a></h2>
+<p><code>foyu-agent/0.2</code> now (0.1 was the same morning). Breaking changes raise the minor version until 1.0. Each engine release says which spec version it runs. The spec lives in the FOYU_TRUST repo (<code>spec/</code>); the PoC and the other repos read it from there, never from a copy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../examples/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Examples">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Examples
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../formal-model/" class="md-footer__link md-footer__link--next" aria-label="Next: Formal model of the guard">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Formal model of the guard
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -53,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/site/extra.css">
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -90,9 +90,11 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://foyu.ai/docs" title="FOYU Pay" class="md-header__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-header__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -171,169 +173,34 @@
     <div class="md-container" data-md-component="container">
       
       
-        
-          
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../architecture/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../runbooks/local-stack/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../runbooks/ledger/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Operations
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../security/stride/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Trust and security
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../changelog/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Changelog
-
-      </a>
-    </li>
-  
-
-      
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/pay/" class="md-tabs__link" aria-current="page">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
     </ul>
   </div>
 </nav>
-          
-        
-      
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -345,12 +212,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://foyu.ai/docs" title="FOYU Pay" class="md-nav__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-nav__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -410,19 +275,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -611,23 +476,35 @@
       
         
       
-    
-    
-    
+        
       
+        
+      
+        
+      
+        
+      
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -655,6 +532,174 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/accept-a-payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accept a payment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/refunds-and-returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refunds, returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/disputes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handle disputes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for events with webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/retries-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retries and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/verify-a-receipt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify a receipt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -743,9 +788,6 @@
     
       
         
-        
-      
-      
         
       
     
@@ -875,10 +917,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pay-on-proof-and-pools-m3" class="md-nav__link">
+  <a href="#pay-on-proof-and-pools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pay-on-Proof and pools (M3)
+        Pay-on-Proof and pools
       
     </span>
   </a>
@@ -886,10 +928,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shopper-m5" class="md-nav__link">
+  <a href="#shopper" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shopper (M5)
+        Shopper
       
     </span>
   </a>
@@ -897,10 +939,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#merchant-and-partner-m6" class="md-nav__link">
+  <a href="#merchant-and-partner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Merchant and partner (M6)
+        Merchant and partner
       
     </span>
   </a>
@@ -908,10 +950,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reach-m7" class="md-nav__link">
+  <a href="#reach" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reach (M7)
+        Reach
       
     </span>
   </a>
@@ -1059,19 +1101,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1212,19 +1254,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1337,9 +1379,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1586,9 +1625,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1859,10 +1895,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pay-on-proof-and-pools-m3" class="md-nav__link">
+  <a href="#pay-on-proof-and-pools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pay-on-Proof and pools (M3)
+        Pay-on-Proof and pools
       
     </span>
   </a>
@@ -1870,10 +1906,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shopper-m5" class="md-nav__link">
+  <a href="#shopper" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shopper (M5)
+        Shopper
       
     </span>
   </a>
@@ -1881,10 +1917,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#merchant-and-partner-m6" class="md-nav__link">
+  <a href="#merchant-and-partner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Merchant and partner (M6)
+        Merchant and partner
       
     </span>
   </a>
@@ -1892,10 +1928,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reach-m7" class="md-nav__link">
+  <a href="#reach" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reach (M7)
+        Reach
       
     </span>
   </a>
@@ -1965,54 +2001,50 @@
 <h2 id="money-flow-zero-custody">Money flow (zero custody)<a class="headerlink" href="#money-flow-zero-custody" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Charges are <strong>direct charges</strong> on the merchant's own partner account.</li>
-<li>FOYU's fee is an application fee (Route A).</li>
-<li><code>POST /pay/v1/fee-quotes</code> shows every fee before anything is authorised. The same quote is attached to the instruction and the receipt.</li>
+<li>FOYU's fee is an application fee (Route A).
+<code>POST /pay/v1/fee-quotes</code> shows every fee before anything is authorised. The same quote is attached to the instruction and the receipt.</li>
 </ul>
-<h2 id="pay-on-proof-and-pools-m3">Pay-on-Proof and pools (M3)<a class="headerlink" href="#pay-on-proof-and-pools-m3" title="Permanent link">&para;</a></h2>
+<h2 id="pay-on-proof-and-pools">Pay-on-Proof and pools<a class="headerlink" href="#pay-on-proof-and-pools" title="Permanent link">&para;</a></h2>
 <ul>
 <li>A charge with <code>orderId</code> and <code>cartHash</code> is held (<code>hold.releaseOn: "shipment"</code>). <code>POST /charges/{id}/capture</code> answers
   409 for it. Submit the signed proof from FOYU Promise or Magister to <code>POST /pay/v1/proofs</code> (scope <code>proofs:write</code>).
-  The answer says what happened: <code>captured</code>, <code>refunded</code>, <code>partially_refunded</code>, <code>recorded</code> or <code>already_done</code>.</li>
-<li><code>POST /pay/v1/charges/{id}/reauthorise</code>: a merchant-initiated re-authorisation under the same mandate. It answers
-  409 when the mandate is no longer active.</li>
-<li><code>POST /pay/v1/pools</code> (scope <code>pools:write</code>), <code>POST /pay/v1/pools/{id}/members</code> with <code>{ chargeId }</code>, <code>GET /pay/v1/pools/{id}</code>.
+  The answer says what happened: <code>captured</code>, <code>refunded</code>, <code>partially_refunded</code>, <code>recorded</code> or <code>already_done</code>.
+<code>POST /pay/v1/charges/{id}/reauthorise</code>: a merchant-initiated re-authorisation under the same mandate. It answers
+  409 when the mandate is no longer active.
+<code>POST /pay/v1/pools</code> (scope <code>pools:write</code>), <code>POST /pay/v1/pools/{id}/members</code> with <code>{ chargeId }</code>, <code>GET /pay/v1/pools/{id}</code>.
   Other shoppers' charge ids in a pool are hidden.</li>
 </ul>
-<h2 id="shopper-m5">Shopper (M5)<a class="headerlink" href="#shopper-m5" title="Permanent link">&para;</a></h2>
+<h2 id="shopper">Shopper<a class="headerlink" href="#shopper" title="Permanent link">&para;</a></h2>
 <p>The consumer app's key reads one shopper's records with <code>?principal=&lt;FOYU ID principal&gt;</code>. It answers 404 unless that
 shopper ordered through the same key. Nothing here has a balance or a total.
-- <code>GET /pay/v1/wallet</code> (scope <code>wallet:read</code>): mandates with spend, orders, Result Dividend grants and claims.
-- <code>GET /pay/v1/dividends</code> (scope <code>wallet:read</code>): grants one by one. To use one, send
+<code>GET /pay/v1/wallet</code> (scope <code>wallet:read</code>): mandates with spend, orders, Result Dividend grants and claims.
+<code>GET /pay/v1/dividends</code> (scope <code>wallet:read</code>): grants one by one. To use one, send
   <code>redeemDividend: { grantId, amountMinor }</code> on the charge; the total must already be cut by <code>amountMinor</code>.
   <code>POST /pay/v1/fee-quotes</code> accepts <code>dividendMinor</code> to preview it.
-- <code>POST /pay/v1/price-observations</code> (scope <code>prices:write</code>, FOYU Magister's key): a Magister-signed observation.
+<code>POST /pay/v1/price-observations</code> (scope <code>prices:write</code>, FOYU Magister's key): a Magister-signed observation.
   Answers the claims it paid.
-- <code>GET /pay/v1/claims</code> (scope <code>claims:read</code>).
-- <code>GET /pay/v1/vault</code> and <code>GET /pay/v1/vault/export</code> (scope <code>vault:read</code>). Verify an item: hash the record
+<code>GET /pay/v1/claims</code> (scope <code>claims:read</code>).
+<code>GET /pay/v1/vault</code> and <code>GET /pay/v1/vault/export</code> (scope <code>vault:read</code>). Verify an item: hash the record
   (receipts: the receipt hash; others: sha256 of canonical JSON), fold the proof steps, compare with <code>root</code>.</p>
-<h2 id="merchant-and-partner-m6">Merchant and partner (M6)<a class="headerlink" href="#merchant-and-partner-m6" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>GET /pay/v1/trust</code>, <code>/trust/merchants/{id}</code>, <code>/trust/agents/{id}</code> (scope <code>trust:read</code>: the licensed partner's
-  risk key and FOYU's operator only). Every score has <code>use: "partner_risk_signal_only"</code>.</li>
-<li><code>GET /pay/v1/disputes/{id}/evidence-pack</code> previews the pack; <code>POST /pay/v1/disputes/{id}/evidence</code> submits it
-  through the partner now (409 if already submitted). The worker submits by itself 72 h before the deadline.</li>
-<li><code>POST /pay/v1/referrals</code> with <code>{ referee }</code> (scope <code>referrals:write</code>) and <code>GET /pay/v1/referrals</code>. Event
-  <code>referral.qualified</code> goes to the referrer.</li>
-</ul>
-<h2 id="reach-m7">Reach (M7)<a class="headerlink" href="#reach-m7" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>POST /pay/v1/fee-quotes</code> takes <code>shopperCurrency</code>. The answer adds <code>fx</code>: mid rate, applied rate, spread (80 bps),
-  the shopper's amount in their minor units (rounded up), the rate source and when the quote expires (60 s).</li>
-<li>Charges on bank rails: PayNow answers <code>202</code> with <code>needs_shopper</code> and a QR link in <code>nextAction.url</code>; ACH and SEPA
+<h2 id="merchant-and-partner">Merchant and partner<a class="headerlink" href="#merchant-and-partner" title="Permanent link">&para;</a></h2>
+<p><code>GET /pay/v1/trust</code>, <code>/trust/merchants/{id}</code>, <code>/trust/agents/{id}</code> (scope <code>trust:read</code>: the licensed partner's
+  risk key and FOYU's operator only). Every score has <code>use: "partner_risk_signal_only"</code>.
+<code>GET /pay/v1/disputes/{id}/evidence-pack</code> previews the pack; <code>POST /pay/v1/disputes/{id}/evidence</code> submits it
+  through the partner now (409 if already submitted). The worker submits by itself 72 h before the deadline.
+<code>POST /pay/v1/referrals</code> with <code>{ referee }</code> (scope <code>referrals:write</code>) and <code>GET /pay/v1/referrals</code>. Event
+  <code>referral.qualified</code> goes to the referrer.</p>
+<h2 id="reach">Reach<a class="headerlink" href="#reach" title="Permanent link">&para;</a></h2>
+<p><code>POST /pay/v1/fee-quotes</code> takes <code>shopperCurrency</code>. The answer adds <code>fx</code>: mid rate, applied rate, spread (80 bps),
+  the shopper's amount in their minor units (rounded up), the rate source and when the quote expires (60 s).
+- Charges on bank rails: PayNow answers <code>202</code> with <code>needs_shopper</code> and a QR link in <code>nextAction.url</code>; ACH and SEPA
   answer <code>201</code> with <code>sent_to_partner</code> while the debit settles. The partner's <code>payment_intent.succeeded</code> books the
-  capture; <code>payment_intent.payment_failed</code> voids it. <code>POST /charges/{id}/capture</code> is refused for a settling debit.</li>
-</ul>
+  capture; <code>payment_intent.payment_failed</code> voids it. <code>POST /charges/{id}/capture</code> is refused for a settling debit.</p>
 <h2 id="webhooks-out">Webhooks out<a class="headerlink" href="#webhooks-out" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Register an https endpoint with <code>POST /pay/v1/webhook-endpoints</code>. The signing secret is shown once.</li>
 <li>Deliveries carry <code>FOYU-Signature: t=&lt;unix&gt;,v1=&lt;hex HMAC-SHA256(secret, "&lt;t&gt;.&lt;body&gt;")&gt;</code> and <code>FOYU-Event-Id</code>. Reject anything older than 5 minutes.</li>
-<li>Failed deliveries are retried after 1 min, 5 min, 30 min, 2 h, 6 h, 12 h and 24 h.</li>
-<li><code>GET /pay/v1/events</code> lists the same events.</li>
+<li>Failed deliveries are retried after 1 min, 5 min, 30 min, 2 h, 6 h, 12 h and 24 h.
+<code>GET /pay/v1/events</code> lists the same events.</li>
 <li>Event types:</li>
 </ul>
 <table>
@@ -2078,6 +2110,8 @@ shopper ordered through the same key. Nothing here has a balance or a total.
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2155,7 +2189,7 @@ shopper ordered through the same key. Nothing here has a balance or a total.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

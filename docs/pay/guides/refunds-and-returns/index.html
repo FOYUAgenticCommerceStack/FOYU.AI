@@ -1,0 +1,2731 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How FOYU Pay sends payment instructions to a licensed partner and keeps a ledger anyone can check, without ever holding funds.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/pay/guides/refunds-and-returns/">
+      
+      
+        <link rel="prev" href="../accept-a-payment/">
+      
+      
+        <link rel="next" href="../disputes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Refunds, returns and exchanges - FOYU Pay</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#refunds-returns-and-exchanges" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-header__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Pay
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Refunds, returns and exchanges
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/pay/" class="md-tabs__link" aria-current="page">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-nav__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Pay
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment lifecycles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment gateways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../family-payments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Family payments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accept-a-payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accept a payment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refunds, returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refunds, returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#refund-all-or-part-of-a-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refund all or part of a charge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-order-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return order lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exchange-order-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange order lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-what-happened-to-a-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See what happened to a charge
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disputes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handle disputes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for events with webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retries-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retries and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify-a-receipt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify a receipt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/local-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Render
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using the API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/typescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/ledger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ledger anchors and breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backups and restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/load-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/stride/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture decisions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-double-entry-ledger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0001 Double-entry ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0002-idempotency-and-exactly-once/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0002 Idempotency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0003-instruct-only-and-gateway-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003 Instruct only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0004-live-mode-switch-and-readiness-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0004 No live-mode switch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0005-sub-minor-usage-and-rounding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0005 Sub-minor usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0006-verifiable-order-receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0006 Signed receipts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision records
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decision records
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0001-direct-charges-zero-custody/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DR 0001 Direct charges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0002-pay-on-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DR 0002 Pay-on-Proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0006-x402-disabled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DR 0006 x402 off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0007-bank-rails-settle-at-partner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DR 0007 Bank rails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0008-ledger-at-scale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DR 0008 Ledger at scale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#refund-all-or-part-of-a-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refund all or part of a charge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-order-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return order lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exchange-order-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange order lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-what-happened-to-a-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See what happened to a charge
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="refunds-returns-and-exchanges">Refunds, returns and exchanges<a class="headerlink" href="#refunds-returns-and-exchanges" title="Permanent link">&para;</a></h1>
+<p>Money goes back to the shopper through the same partner and the same mandate that paid. Pay books every refund in
+the ledger and adds it to the order's signed receipt. Scope: <code>refunds:write</code>.</p>
+<h2 id="refund-all-or-part-of-a-charge">Refund all or part of a charge<a class="headerlink" href="#refund-all-or-part-of-a-charge" title="Permanent link">&para;</a></h2>
+<p>Leave out <code>amountMinor</code> to refund the whole captured amount. A charge can be refunded in parts until its captured
+amount is used up.</p>
+<p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/refunds</code> · <a href="../../reference/rest/#createrefund">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">curl</label><label for="__tabbed_1_2">Node</label><label for="__tabbed_1_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/refunds"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"chargeId":"pi_66a832ce964b458fbd0c"}'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_URL</span><span class="si">}</span><span class="sb">/pay/v1/refunds`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span>
+<span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">    </span><span class="s2">"chargeId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"pi_66a832ce964b458fbd0c"</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">uuid</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/pay/v1/refunds"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
+    <span class="p">},</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"chargeId"</span><span class="p">:</span> <span class="s2">"pi_66a832ce964b458fbd0c"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>200</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_66a832ce964b458fbd0c"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refunded"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chargeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_sim_6e71b889a2af4a10b714"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stripe-connect"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_68fc1bd7-506"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_b43bbf12-4f1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_fc41848b-87e"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo-grocer"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">4850</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">4850</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"feeQuote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner_processing"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Card processing (merchant's own partner contract)"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merchant"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">205</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dividend_redeemed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Result Dividend: the price and FOYU's fee are both cut by this amount"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"quotedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:17:56.239Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application_fee"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"shopperTotalMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">4850</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"receiptId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rcpt_66a832ce964b458fbd0c"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"hold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-27T06:17:56.241Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"releaseOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipment"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:17:56.267Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"livemode"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="return-order-lines">Return order lines<a class="headerlink" href="#return-order-lines" title="Permanent link">&para;</a></h2>
+<p>A return names the lines and quantities coming back. Pay works out their value from the order lines, keeps the
+merchant's restocking fee when their terms have one, and refunds the rest.</p>
+<p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/returns</code> · <a href="../../reference/rest/#createreturn">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">curl</label><label for="__tabbed_2_2">Node</label><label for="__tabbed_2_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"changed_mind"}'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_URL</span><span class="si">}</span><span class="sb">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span>
+<span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">    </span><span class="s2">"lines"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"orderLines"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"shoe"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"unitMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">11900</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"sku"</span><span class="o">:</span><span class="w"> </span><span class="s2">"RUN-43"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"unitMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"reason"</span><span class="o">:</span><span class="w"> </span><span class="s2">"changed_mind"</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">uuid</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
+    <span class="p">},</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"lines"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"socks"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+        <span class="s2">"orderLines"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"shoe"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"unitMinor"</span><span class="p">:</span> <span class="mi">11900</span><span class="p">,</span>
+                <span class="s2">"sku"</span><span class="p">:</span> <span class="s2">"RUN-43"</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"socks"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="s2">"unitMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+        <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"changed_mind"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>201</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"return"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rt_888a49ae9c0844217f12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"changed_mind"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"lineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"valueMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"restockingFeeBps"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"restockingFeeMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"refundMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1800</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:27.236Z"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_2514a50931b506ea0c5f"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partially_refunded"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"chargeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_sim_d5679e51989b498e84ce"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stripe-connect"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_099d2d75-6d9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_0af89717-805"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_409a9e13-c80"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1800</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"feeQuote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner_processing"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Card processing (merchant's own partner contract)"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merchant"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">559</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quotedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:27.191Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application_fee"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"shopperTotalMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"receiptId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rcpt_2514a50931b506ea0c5f"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"hold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-27T06:18:27.197Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"releaseOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipment"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:27.236Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"livemode"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="exchange-order-lines">Exchange order lines<a class="headerlink" href="#exchange-order-lines" title="Permanent link">&para;</a></h2>
+<p>An exchange charges the replacement under the same mandate, with its own decision from Magister, then refunds the
+lines that came back. It needs <code>refunds:write</code> and <code>charges:write</code>.</p>
+<p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/exchanges</code> · <a href="../../reference/rest/#createexchange">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"wrong_size","replacement":{"mandateId":"im_96637896-d80","policyDecisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","merchant":"demo-shoes","total":{"amountMinor":2000,"currency":"SGD"},"orderId":"ord_4f42b21c-057","cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","shopperApprovedAt":"2026-12-20T06:18:30.442Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","mandateId":"im_96637896-d80","merchant":"demo-shoes","amount":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:18:30.442Z","expiresAt":"2026-12-20T06:19:30.442Z"},"verificationMethod":"did:foyu:policy#k1","signature":"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="},"cart":{"orderId":"ord_4f42b21c-057","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":2000}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:18:30.394Z","validTo":"2027-12-20T06:18:30.394Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_4754ee30-086","intentMandateId":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_0feda211-537","total":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","nonce":"cf6851c3-ff53-46e7-a14d-094c3de7bbd4","approvedAt":"2026-12-20T06:18:30.442Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:33:30.442Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="}},"idempotencyKey":"replacement-1"}}'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_URL</span><span class="si">}</span><span class="sb">/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span>
+<span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">    </span><span class="s2">"lines"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"orderLines"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"shoe"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"unitMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">11900</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"sku"</span><span class="o">:</span><span class="w"> </span><span class="s2">"RUN-43"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"lineId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"quantity"</span><span class="o">:</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"unitMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"reason"</span><span class="o">:</span><span class="w"> </span><span class="s2">"wrong_size"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"replacement"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"mandateId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"policyDecisionId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"pd_4ecae3b7ad7c3fa19219"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"proposalId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"merchant"</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"total"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_4f42b21c-057"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"shopperApprovedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"evidence"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"decisionToken"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"decisionId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"pd_4ecae3b7ad7c3fa19219"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"proposalId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"mandateId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"merchant"</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"amount"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">              </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span><span class="p">,</span>
+<span class="w">              </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"outcome"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"reasonsHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"issuedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"expiresAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:19:30.442Z"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:policy#k1"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="s2">"cart"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_4f42b21c-057"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"merchant"</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"lines"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">              </span><span class="s2">"sku"</span><span class="o">:</span><span class="w"> </span><span class="s2">"DEMO-1"</span><span class="p">,</span>
+<span class="w">              </span><span class="s2">"qty"</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">              </span><span class="s2">"totalMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="s2">"intentMandate"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"principal"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:demo"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"agent"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:demo"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"scope"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">              </span><span class="s2">"merchants"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"demo-grocer"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"demo-books"</span>
+<span class="w">              </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="s2">"limits"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"per_order"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"max"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">5000000</span><span class="p">,</span>
+<span class="w">                  </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">              </span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto_approve_below"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"max"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">20000</span><span class="p">,</span>
+<span class="w">                  </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">              </span><span class="p">}</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="s2">"validFrom"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-19T06:18:30.394Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"validTo"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2027-12-20T06:18:30.394Z"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:demo#passkey-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="s2">"cartMandate"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"CartMandate"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"cm_4754ee30-086"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"intentMandateId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"principal"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:demo"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"agent"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:demo"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"merchant"</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"proposalId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"total"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">              </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span><span class="p">,</span>
+<span class="w">              </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"nonce"</span><span class="o">:</span><span class="w"> </span><span class="s2">"cf6851c3-ff53-46e7-a14d-094c3de7bbd4"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"approvedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"approvalMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"passkey_tap"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"expiresAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:33:30.442Z"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:demo#passkey-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"idempotencyKey"</span><span class="o">:</span><span class="w"> </span><span class="s2">"replacement-1"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">uuid</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
+    <span class="p">},</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"lines"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"socks"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+        <span class="s2">"orderLines"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"shoe"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"unitMinor"</span><span class="p">:</span> <span class="mi">11900</span><span class="p">,</span>
+                <span class="s2">"sku"</span><span class="p">:</span> <span class="s2">"RUN-43"</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="p">{</span>
+                <span class="s2">"lineId"</span><span class="p">:</span> <span class="s2">"socks"</span><span class="p">,</span>
+                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="s2">"unitMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+        <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"wrong_size"</span><span class="p">,</span>
+        <span class="s2">"replacement"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mandateId"</span><span class="p">:</span> <span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+            <span class="s2">"policyDecisionId"</span><span class="p">:</span> <span class="s2">"pd_4ecae3b7ad7c3fa19219"</span><span class="p">,</span>
+            <span class="s2">"proposalId"</span><span class="p">:</span> <span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+            <span class="s2">"merchant"</span><span class="p">:</span> <span class="s2">"demo-shoes"</span><span class="p">,</span>
+            <span class="s2">"total"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+                <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_4f42b21c-057"</span><span class="p">,</span>
+            <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+            <span class="s2">"shopperApprovedAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+            <span class="s2">"evidence"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"decisionToken"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"decisionId"</span><span class="p">:</span> <span class="s2">"pd_4ecae3b7ad7c3fa19219"</span><span class="p">,</span>
+                        <span class="s2">"proposalId"</span><span class="p">:</span> <span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+                        <span class="s2">"mandateId"</span><span class="p">:</span> <span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+                        <span class="s2">"merchant"</span><span class="p">:</span> <span class="s2">"demo-shoes"</span><span class="p">,</span>
+                        <span class="s2">"amount"</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+                            <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+                        <span class="p">},</span>
+                        <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+                        <span class="s2">"outcome"</span><span class="p">:</span> <span class="s2">"ask"</span><span class="p">,</span>
+                        <span class="s2">"reasonsHash"</span><span class="p">:</span> <span class="s2">"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde"</span><span class="p">,</span>
+                        <span class="s2">"issuedAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+                        <span class="s2">"expiresAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:19:30.442Z"</span><span class="p">,</span>
+                    <span class="p">},</span>
+                    <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:policy#k1"</span><span class="p">,</span>
+                    <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="s2">"cart"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_4f42b21c-057"</span><span class="p">,</span>
+                    <span class="s2">"merchant"</span><span class="p">:</span> <span class="s2">"demo-shoes"</span><span class="p">,</span>
+                    <span class="s2">"lines"</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="s2">"sku"</span><span class="p">:</span> <span class="s2">"DEMO-1"</span><span class="p">,</span>
+                            <span class="s2">"qty"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                            <span class="s2">"totalMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+                        <span class="p">},</span>
+                    <span class="p">],</span>
+                    <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="s2">"intentMandate"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+                        <span class="s2">"principal"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:demo"</span><span class="p">,</span>
+                        <span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"did:foyu:agent:demo"</span><span class="p">,</span>
+                        <span class="s2">"scope"</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="s2">"merchants"</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="s2">"demo-shoes"</span><span class="p">,</span>
+                                <span class="s2">"demo-grocer"</span><span class="p">,</span>
+                                <span class="s2">"demo-books"</span><span class="p">,</span>
+                            <span class="p">],</span>
+                        <span class="p">},</span>
+                        <span class="s2">"limits"</span><span class="p">:</span> <span class="p">[</span>
+                            <span class="p">{</span>
+                                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"per_order"</span><span class="p">,</span>
+                                <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">5000000</span><span class="p">,</span>
+                                    <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+                                <span class="p">},</span>
+                            <span class="p">},</span>
+                            <span class="p">{</span>
+                                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"auto_approve_below"</span><span class="p">,</span>
+                                <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">20000</span><span class="p">,</span>
+                                    <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+                                <span class="p">},</span>
+                            <span class="p">},</span>
+                        <span class="p">],</span>
+                        <span class="s2">"validFrom"</span><span class="p">:</span> <span class="s2">"2026-12-19T06:18:30.394Z"</span><span class="p">,</span>
+                        <span class="s2">"validTo"</span><span class="p">:</span> <span class="s2">"2027-12-20T06:18:30.394Z"</span><span class="p">,</span>
+                    <span class="p">},</span>
+                    <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:demo#passkey-1"</span><span class="p">,</span>
+                    <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="s2">"cartMandate"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CartMandate"</span><span class="p">,</span>
+                        <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"cm_4754ee30-086"</span><span class="p">,</span>
+                        <span class="s2">"intentMandateId"</span><span class="p">:</span> <span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+                        <span class="s2">"principal"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:demo"</span><span class="p">,</span>
+                        <span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"did:foyu:agent:demo"</span><span class="p">,</span>
+                        <span class="s2">"merchant"</span><span class="p">:</span> <span class="s2">"demo-shoes"</span><span class="p">,</span>
+                        <span class="s2">"proposalId"</span><span class="p">:</span> <span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+                        <span class="s2">"total"</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
+                            <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
+                        <span class="p">},</span>
+                        <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7"</span><span class="p">,</span>
+                        <span class="s2">"nonce"</span><span class="p">:</span> <span class="s2">"cf6851c3-ff53-46e7-a14d-094c3de7bbd4"</span><span class="p">,</span>
+                        <span class="s2">"approvedAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:18:30.442Z"</span><span class="p">,</span>
+                        <span class="s2">"approvalMethod"</span><span class="p">:</span> <span class="s2">"passkey_tap"</span><span class="p">,</span>
+                        <span class="s2">"expiresAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:33:30.442Z"</span><span class="p">,</span>
+                    <span class="p">},</span>
+                    <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:demo#passkey-1"</span><span class="p">,</span>
+                    <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="</span><span class="p">,</span>
+                <span class="p">},</span>
+            <span class="p">},</span>
+            <span class="s2">"idempotencyKey"</span><span class="p">:</span> <span class="s2">"replacement-1"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>201</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"return"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rt_6482efae83541ab7191f"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exchange"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wrong_size"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"lineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"valueMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"restockingFeeBps"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"restockingFeeMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"refundMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.462Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"replacementChargeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_b16e2f223fa31db810d6"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_576a9125e2dea789b3d0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partially_refunded"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"chargeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_sim_e5f7d2aff1cd4ef19d60"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stripe-connect"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_af55f120-7ca"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_0cdd9fe5-dde"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"feeQuote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner_processing"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Card processing (merchant's own partner contract)"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merchant"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">559</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quotedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.409Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application_fee"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"shopperTotalMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"receiptId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rcpt_576a9125e2dea789b3d0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"hold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-27T06:18:30.415Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"releaseOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipment"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.462Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"livemode"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"replacement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"instruction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_b16e2f223fa31db810d6"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_4ecae3b7ad7c3fa19219"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sent_to_partner"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partnerMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"created"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"feeQuote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner_processing"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Card processing (merchant's own partner contract)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">114</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merchant"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application_fee"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"shopperTotalMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"quotedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.457Z"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_b16e2f223fa31db810d6"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authorised"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"chargeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_sim_6c1528179ae04669a4d8"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stripe-connect"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_96637896-d80"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_0feda211-537"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_4f42b21c-057"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"feeQuote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner_processing"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Card processing (merchant's own partner contract)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"payer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merchant"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">114</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"quotedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.457Z"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"collection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application_fee"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"shopperTotalMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"receiptId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rcpt_b16e2f223fa31db810d6"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-27T06:18:30.458Z"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"releaseOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipment"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:30.458Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"livemode"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="see-what-happened-to-a-charge">See what happened to a charge<a class="headerlink" href="#see-what-happened-to-a-charge" title="Permanent link">&para;</a></h2>
+<p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/charges/{id}/returns</code> · <a href="../../reference/rest/#listreturns">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_URL</span><span class="si">}</span><span class="sb">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>200</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"orderLines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUN-43"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shoe"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"unitMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">11900</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"lineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"unitMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:18:27.236Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rt_888a49ae9c0844217f12"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"lineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"socks"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"changed_mind"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"valueMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"refundMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1800</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"restockingFeeBps"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"restockingFeeMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Every refund, return and exchange also arrives as a <code>charge.refunded</code> event on your webhook, and appears in the
+order's <a href="../verify-a-receipt/">signed receipt</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../accept-a-payment/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Accept a payment">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Accept a payment
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../disputes/" class="md-footer__link md-footer__link--next" aria-label="Next: Handle disputes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Handle disputes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

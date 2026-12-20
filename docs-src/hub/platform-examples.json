@@ -1,0 +1,55 @@
+{
+  "$comment": "Answers recorded from https://foyu.ai/api by docs-src/build.py --refresh-platform.",
+  "examples": {
+    "GET /v1/health": {
+      "status": 200,
+      "response": {
+        "ok": true,
+        "db": true,
+        "missing": [],
+        "clock": {
+          "lastTick": "2026-12-20T06:40:00.740Z",
+          "minutesSince": 1
+        },
+        "paymentsMode": "test"
+      }
+    },
+    "GET /v1/version": {
+      "status": 200,
+      "response": {
+        "ok": true,
+        "service": "@foyu/web",
+        "version": "0.1.0",
+        "gitSha": "fec19e2c4866645a5d039547d52c0ed91e1908b5",
+        "builtAt": null,
+        "startedAt": "2026-12-20T05:01:06.162Z",
+        "environment": "production",
+        "contractHash": "531b3f91a5374761f4ccf04fdfa8abed679b0abc74017f360f2c552d09f7060b",
+        "paymentsMode": "test"
+      }
+    },
+    "GET /v1/auth/providers": {
+      "status": 200,
+      "response": {
+        "ok": true,
+        "providers": {
+          "passkey": true,
+          "email": true,
+          "apple": false,
+          "google": false,
+          "phone": false
+        }
+      }
+    },
+    "GET /v1/id/keys": {
+      "status": 200,
+      "response": {
+        "keys": {
+          "did:foyu:agent:foyu-app#agent-1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA1xiQe0xtJlemYzLxwWu2mK3fOxPKcTcIVLBc0uCNNEo=\n-----END PUBLIC KEY-----\n",
+          "did:foyu:agent:foyu-app#stores-1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6fLcGJs3PsDzj9H5wPEqPh2QNTDGgcfA4lCQLPVBwTE=\n-----END PUBLIC KEY-----\n",
+          "did:foyu:agent:foyu-app#cards-1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZCeVKgkD2P8whA8RMmR32qBasW8aLyosaVlLe9vaqLs=\n-----END PUBLIC KEY-----\n"
+        }
+      }
+    }
+  }
+}

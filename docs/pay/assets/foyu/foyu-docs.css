@@ -1,0 +1,85 @@
+/* Shared FOYU docs theme (canonical copy: foyu.ai docs-src/shared/theme). One look for /docs, Magister, Pay, Bridge
+   and Trust. Harbour palette: navy #004466, plum #5A358C, purple #8766C0, orange #F2925C, sand #F6F1EA. */
+:root > * {
+  --md-primary-fg-color: #004466;
+  --md-primary-fg-color--light: #2E6A87;
+  --md-primary-fg-color--dark: #002E45;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #8766C0;
+  --md-accent-fg-color--transparent: rgba(135, 102, 192, 0.1);
+  --md-typeset-a-color: #5A358C;
+  --md-default-fg-color: #1B2430;
+  --foyu-line: rgba(0, 68, 102, 0.12);
+  --foyu-sand: #F6F1EA;
+  --foyu-code-bg: #0F2233;
+}
+
+/* Header and product bar: white, with the official lockup (it already carries the product name). */
+.md-header, .md-tabs { background-color: #FFFFFF; color: #004466; }
+.md-header { box-shadow: 0 1px 0 var(--foyu-line); }
+.md-header__button.md-logo { padding: 0; margin: 0 0.4rem 0 0.2rem; }
+.md-header__button.md-logo img { height: 2.6rem; width: auto; }
+.md-header__title { visibility: hidden; }
+.foyu-products { border-bottom: 1px solid var(--foyu-line); }
+.foyu-products .md-tabs__list { contain: none; }
+.foyu-products .md-tabs__link { opacity: 0.75; font-weight: 500; margin-top: 0.6rem; }
+.foyu-products .md-tabs__item--active .md-tabs__link,
+.foyu-products .md-tabs__link:hover { opacity: 1; color: #5A358C; }
+.foyu-products .md-tabs__item--active .md-tabs__link { box-shadow: inset 0 -2px 0 #5A358C; padding-bottom: 0.45rem; }
+/* Material hides the tab bar below 76 em; the product bar stays, and scrolls sideways if it must. */
+@media screen and (max-width: 76.2344em) {
+  .foyu-products { display: block; overflow-x: auto; }
+  .foyu-products .md-tabs__list { white-space: nowrap; }
+  .md-header__button.md-logo { display: inline-block; }
+  .md-header__button.md-logo img { height: 2.1rem; }
+}
+.md-search__form { background-color: rgba(0, 68, 102, 0.06); }
+.md-search__input, .md-search__icon { color: #004466; }
+.md-search__input::placeholder { color: rgba(0, 68, 102, 0.6); }
+
+.md-typeset h1 { color: #004466; font-weight: 600; }
+.md-typeset h2, .md-typeset h3 { color: #004466; font-weight: 600; }
+.md-typeset table:not([class]) th { background-color: var(--foyu-sand); color: #004466; }
+.md-footer { background-color: #004466; }
+.md-footer-meta { background-color: #002E45; }
+
+/* Cards on the hub and product home pages. */
+.md-typeset .grid.cards > ul > li, .md-typeset .grid > .card { border-color: var(--foyu-line); border-radius: 0.4rem; }
+.md-typeset .grid.cards > ul > li:hover { border-color: #8766C0; box-shadow: 0 2px 10px rgba(0, 68, 102, 0.08); }
+
+/* API reference: what the call does on the left, the request and the recorded answer on the right. */
+.md-typeset .api-op { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; margin: 0 0 2.4rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--foyu-line); }
+.md-typeset .api-op__code { position: sticky; top: 4.2rem; }
+.md-typeset .api-op__code .tabbed-set { margin-top: 0; }
+.md-typeset .api-op__code pre > code { max-height: 26rem; }
+.md-typeset .api-route { font-size: 0.8rem; margin: 0 0 0.8rem; }
+.md-typeset .api-route code { background: none; padding: 0; font-weight: 600; color: #004466; }
+.md-typeset .api-method { display: inline-block; min-width: 3.6em; text-align: center; font: 600 0.62rem/1.6 var(--md-code-font-family); letter-spacing: 0.04em; padding: 0 0.4em; border-radius: 0.2rem; color: #FFFFFF; background: #2E6A87; margin-right: 0.4em; }
+.md-typeset .api-method--post { background: #5A358C; }
+.md-typeset .api-method--delete { background: #A2412B; }
+.md-typeset .api-answer { font-size: 0.7rem; font-weight: 600; color: #004466; margin: 0.8rem 0 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+@media screen and (max-width: 60em) {
+  .md-typeset .api-op { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .md-typeset .api-op__code { position: static; }
+}
+/* A reference page uses the full width for its two columns. */
+.md-main__inner:has(.api-op) { max-width: 90rem; }
+
+/* The hub uses the gradient wordmark, which has no padding of its own. */
+.md-header__button.md-logo img[src$="wordmark-gradient.png"] { height: 1.5rem; }
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo img[src$="wordmark-gradient.png"] { height: 1.25rem; }
+}
+
+/* Parameters and labels in the text column of the API reference. */
+.md-typeset .api-label { margin: 1.4em 0 0.4em; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--md-default-fg-color--light); }
+.md-typeset .api-params ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .api-params li { margin: 0; padding: 0.6em 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .api-params li code:first-child { font-weight: 600; }
+.md-typeset .api-param__meta { margin-left: 0.4em; font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+.md-typeset .api-op__text .md-typeset__table, .md-typeset .api-op__text table:not([class]) { width: 100%; }
+
+/* The site name above the sidebar repeats the logo: the logo already names the product. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { display: none; }
+}

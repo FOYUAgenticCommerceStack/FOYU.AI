@@ -13,11 +13,11 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - Partners: https://foyu.ai/partners/mcp (programmes, reports in totals, releases, card-linked offers, shelf preview, sign-in token check)
 - Developers: https://foyu.ai/developers/mcp (docs, API reference, sandbox, Commerce Tools, Agent Store, DP-17 safety check, earnings)
 - Docs without an account: https://foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest
-- [Connect your assistant](https://foyu.ai/docs/mcp): set-up steps, every tool and what it may do
+- [Connect your assistant](https://foyu.ai/docs/mcp/): set-up steps, every tool and what it may do
 
 ## API
 
-- [API quickstart](https://foyu.ai/docs/api)
+- [API quickstart](https://foyu.ai/docs/api/)
 - [OpenAPI 3.1 reference](https://foyu.ai/api/v1/openapi.json)
 
 ## Pages
@@ -26,7 +26,7 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - [FOYU for merchants](https://foyu.ai/business/merchants): the Agentic Mini-Store
 - [FOYU for partners](https://foyu.ai/business/partners): the Agentic Mini-Program for banks, telcos, marketplaces and other platforms
 - [FOYU for developers](https://foyu.ai/business/developers): the Agentic Dev Platform
-- [Documentation](https://foyu.ai/docs): start here, browse by product, SDKs, Build with LLMs
+- [Documentation](https://foyu.ai/docs/): start here, browse by product, SDKs, Build with LLMs
 - [Guides](https://foyu.ai/business/guides): every guide, by topic
 - [Guide to agentic commerce](https://foyu.ai/business/guides/agentic-commerce): what it is, how it works, use cases and how to start
 - [Agentic commerce for banks and wallets](https://foyu.ai/business/guides/banks-and-wallets)

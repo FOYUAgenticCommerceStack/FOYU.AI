@@ -53,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/site/extra.css">
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#procurement-and-pooled-demand-wave-c" class="md-skip">
+        <a href="#procurement-and-pooled-demand" class="md-skip">
           Skip to content
         </a>
       
@@ -90,9 +90,11 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -171,169 +173,34 @@
     <div class="md-container" data-md-component="container">
       
       
-        
-          
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../four-sides/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../demo/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../api/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../operability/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Operations
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../threat-model/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Trust and security
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../changelog/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Changelog
-
-      </a>
-    </li>
-  
-
-      
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/magister/" class="md-tabs__link" aria-current="page">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
     </ul>
   </div>
 </nav>
-          
-        
-      
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -345,12 +212,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -406,19 +271,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -557,14 +422,17 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
       
         
-        
-      
-      
         
       
     
@@ -604,6 +472,90 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/place-an-order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Place an order within a shopper's limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/check-a-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check a decision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for order events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -886,19 +838,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -1063,19 +1015,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1154,9 +1106,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1370,19 +1319,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1485,9 +1434,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1743,14 +1689,13 @@
 
 
 
-<h1 id="procurement-and-pooled-demand-wave-c">Procurement and pooled demand (Wave C)<a class="headerlink" href="#procurement-and-pooled-demand-wave-c" title="Permanent link">&para;</a></h1>
+<h1 id="procurement-and-pooled-demand">Procurement and pooled demand<a class="headerlink" href="#procurement-and-pooled-demand" title="Permanent link">&para;</a></h1>
 <p>Dimension 1 (parametric procurement) and dimension 7 (demand pooling). The model ranks nothing and decides
 nothing here: every number below is computed by deterministic code, and every award still goes through the
 policy engine and the shopper's own approval.</p>
 <p>Code: <code>src/procurement.ts</code> (utility, landed cost, bargaining strategies), <code>src/rfq.ts</code> (lifecycle, record, replay),
 <code>src/reverse-auction.ts</code> (pools), <code>src/collusion.ts</code> (collusion signals), the service in <code>src/app/service.ts</code>
-(<code>createRfq</code> ... <code>replayRfq</code>, <code>submitPoolBid</code>, <code>closeSealedPool</code>, <code>getPoolAward</code>). Proofs: <code>AUDIT.md</code> section 5,
-Wave C rows.</p>
+(<code>createRfq</code>... <code>replayRfq</code>, <code>submitPoolBid</code>, <code>closeSealedPool</code>, <code>getPoolAward</code>). Proofs: <code>AUDIT.md</code> section 5, procurement rows.</p>
 <h2 id="1-request-for-quotes">1. Request for quotes<a class="headerlink" href="#1-request-for-quotes" title="Permanent link">&para;</a></h2>
 <p><code>POST /magister/v1/rfqs</code> with the parameter card:</p>
 <table>
@@ -1804,7 +1749,7 @@ category, not excluded), best response score first, then store id. Never by what
 answers with signed Relay <code>offer</code> envelopes carrying <code>quantity</code>, <code>deliveryFee</code>, <code>tax</code> and <code>negotiable</code>; a quote
 that does not verify, or whose numbers are not whole amounts, is dropped.</p>
 <h2 id="2-the-utility-weights-procurement-v1">2. The utility (weights <code>procurement-v1</code>)<a class="headerlink" href="#2-the-utility-weights-procurement-v1" title="Permanent link">&para;</a></h2>
-<p>Feasible set first, then utility (Vol I §22.1 Eqs. 15-16, monograph §6.1-6.2):</p>
+<p>Feasible set first, then utility:</p>
 <div class="highlight"><pre><span></span><code>landed L(q)   = unit x quantity + delivery + tax                 (in the quote's currency)
                 x fx[currency], rounded up                        (only when converted)
 feasible(q)   = fresh, store not avoided, quantity matches, currency comparable,
@@ -1815,17 +1760,14 @@ U(q) = 0.60 x L_min / L(q)                       cost: 1 for the cheapest landed
      + 0.25 x (D - deliveryDays(q) + 1) / (D + 1) arrival: 1 for today, 1/(D+1) on the deadline
      + 0.15 x wilsonLower(fulfilled, placed)      trust: lower bound of the store's delivery record, 0 when new
 </code></pre></div>
-<ul>
-<li><code>L_min</code> is the lowest landed cost among the ranked quotes; <code>D</code> is <code>deadlineDays</code>.</li>
-<li>Trust record: of our orders the store accepted (<code>accepted_by_store</code> in the history), how many reached
-  <code>fulfilled</code> (a signed delivery proof). Lower bound, never the mean (Vol II §12).</li>
-<li>Order: within the limit before over it; known landed cost before uncertain (delivery or tax unknown,
-  Vol II §10.3); then utility; ties by landed cost, store id, sku. Never by arrival order (proved).</li>
-<li>Price enters only as landed cost. Fees, sponsorship and tier are not fields the ranker can read: the G5
-  proof wraps every quote in a proxy that throws if one is read.</li>
-<li>Every term is returned (<code>terms.cost</code>, <code>terms.arrival</code>, <code>terms.trust</code>) with reasons, so the explanation is the
-  arithmetic.</li>
-</ul>
+<p><code>L_min</code> is the lowest landed cost among the ranked quotes; <code>D</code> is <code>deadlineDays</code>.
+- Trust record: of our orders the store accepted (<code>accepted_by_store</code> in the history), how many reached
+  <code>fulfilled</code> (a signed delivery proof). Lower bound, never the mean.
+- Order: within the limit before over it; known landed cost before uncertain (delivery or tax unknown); then utility; ties by landed cost, store id, sku. Never by arrival order (proved).
+- Price enters only as landed cost. Fees, sponsorship and tier are not fields the ranker can read: the G5
+  proof wraps every quote in a proxy that throws if one is read.
+- Every term is returned (<code>terms.cost</code>, <code>terms.arrival</code>, <code>terms.trust</code>) with reasons, so the explanation is the
+  arithmetic.</p>
 <h3 id="worked-example-testprocurementtestts">Worked example (<code>test/procurement.test.ts</code>)<a class="headerlink" href="#worked-example-testprocurementtestts" title="Permanent link">&para;</a></h3>
 <p>Two lamps, limit SGD 200.00, deadline 5 days.</p>
 <table>
@@ -1915,7 +1857,7 @@ the store rule schema and in the service. A sixth caller-priced counter-offer is
 agent 2,241 / store 2,366 / 2,304 / 2,335 / 2,320 / 2,328 / 2,324 / 2,326 / 2,325 / 2,326, then the agent
 accepts 2,326 after round 5.</p>
 <p>Accept (<code>POST /rfqs/{id}/accept</code>): at the agreed price; at the store's current signed price while a negotiation is
-open; or at the fixed price re-checked with the store through <code>requote()</code> (Vol II Table 41: a price that rose is
+open; or at the fixed price re-checked with the store through <code>requote()</code> (a price that rose is
 refused with 409 <code>price-changed</code> and the quote updated; a price that fell goes through at the lower price; a store
 that does not answer the re-check leaves its signed, unexpired quote standing). A store agent that fails or sends
 an answer that does not verify ends its negotiation (<code>no_deal</code>) or drops its quote; it never fails the request. Landed
@@ -2000,6 +1942,8 @@ price. No targets are set here.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2077,7 +2021,7 @@ price. No targets are set here.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

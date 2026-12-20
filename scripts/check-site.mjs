@@ -10,7 +10,7 @@ import { join, dirname, normalize } from "node:path";
 const root = process.cwd();
 const problems = [];
 const walk = (d) => readdirSync(d).flatMap((f) => {
-  if (f === ".git" || f === "node_modules") return [];
+  if (f === ".git" || f === "node_modules" || f === ".docs-build" || f === "docs-src") return [];
   const p = join(d, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
