@@ -40,16 +40,19 @@ for (const page of pages) {
   if (!/<html[^>]*\blang=/i.test(html)) problems.push(`${name}: <html> has no lang`);
   if (!/<meta[^>]+name=["']?viewport/i.test(html)) problems.push(`${name}: no viewport meta`);
   // A <script> must close before the next one opens (tags inside a script's own strings are its data).
+  // The text outside scripts is collected on the way, for the claim check below (no regex stripping of tags).
   let at = 0;
+  let outside = "";
   for (;;) {
     const o = html.slice(at).search(/<script[\s>]/i);
-    if (o < 0) break;
-    const c = html.slice(at + o).search(/<\/script>/i);
-    if (c < 0) { problems.push(`${name}: a <script> never closes`); break; }
-    at += o + c + 9;
+    if (o < 0) { outside += html.slice(at); break; }
+    outside += html.slice(at, at + o);
+    const close = /<\/script\s*>/i.exec(html.slice(at + o));
+    if (!close) { problems.push(`${name}: a <script> never closes`); break; }
+    at += o + close.index + close[0].length;
   }
   if ((html.match(/<style[\s>]/gi) ?? []).length !== (html.match(/<\/style>/gi) ?? []).length) problems.push(`${name}: <style> and </style> don't pair up`);
-  if (/\blive (money|payments?)\b/i.test(html.replace(/<script[\s\S]*?<\/script>/gi, "")) && !/test mode|not live|isn't live|preview/i.test(html))
+  if (/\blive (money|payments?)\b/i.test(outside) && !/test mode|not live|isn't live|preview/i.test(html))
     problems.push(`${name}: mentions live money without saying test mode (claim guard)`);
   for (const m of html.matchAll(/\b(?:href|src|poster)="([^"#?]+)[^"]*"/g)) {
     const url = m[1];
