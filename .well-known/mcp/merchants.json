@@ -3,7 +3,7 @@
  "title": "FOYU for merchants",
  "version": "1.0.0",
  "description": "Run a FOYU Agentic Mini-Store from your assistant: store home, readiness, listings, orders, payouts, agent visibility, draft listings, and stock and price changes through a signed connection.",
- "websiteUrl": "https://foyu.ai/docs/mcp",
+ "websiteUrl": "https://foyu.ai/docs/mcp/",
  "icons": [
   {
    "src": "https://foyu.ai/docs/assets/brand/logo-512.png",

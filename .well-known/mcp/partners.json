@@ -3,7 +3,7 @@
  "title": "FOYU for partners",
  "version": "1.0.0",
  "description": "Read a partner's FOYU Mini-Programmes: reports in totals only, releases, card-linked offers and a preview of the shelf customers see.",
- "websiteUrl": "https://foyu.ai/docs/mcp",
+ "websiteUrl": "https://foyu.ai/docs/mcp/",
  "icons": [
   {
    "src": "https://foyu.ai/docs/assets/brand/logo-512.png",

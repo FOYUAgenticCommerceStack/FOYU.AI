@@ -51,7 +51,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/site/extra.css">
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -88,9 +88,11 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://foyu.ai/docs" title="FOYU Pay" class="md-header__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-header__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -169,169 +171,34 @@
     <div class="md-container" data-md-component="container">
       
       
-        
-          
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../architecture/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../runbooks/local-stack/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../api/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../runbooks/ledger/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Operations
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../security/stride/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Trust and security
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Changelog
-
-      </a>
-    </li>
-  
-
-      
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/pay/" class="md-tabs__link" aria-current="page">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
     </ul>
   </div>
 </nav>
-          
-        
-      
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -343,12 +210,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://foyu.ai/docs" title="FOYU Pay" class="md-nav__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Pay" class="md-nav__button md-logo" aria-label="FOYU Pay" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -408,19 +273,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -609,23 +474,35 @@
       
         
       
-    
-    
-    
+        
       
+        
+      
+        
+      
+        
+      
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -653,6 +530,174 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/accept-a-payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accept a payment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/refunds-and-returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refunds, returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/disputes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handle disputes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for events with webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/retries-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retries and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/verify-a-receipt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify a receipt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -738,19 +783,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -917,19 +962,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1070,19 +1115,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1195,9 +1240,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1444,9 +1486,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1916,19 +1955,17 @@
 <li>Brand: product logo from the official FOYU logo files (#48)</li>
 <li>Bring the repository to A2A-level presentation (#47)</li>
 <li>Record per-event Agent Store fees (#46)</li>
-<li>Ship W4 Pay: pool member cart as a passkey ceiling; Pay pools marked unused (#45)</li>
-<li>Ship W1 Pay: evidence after auth, tenant ledger, period budgets, revocation feed (#44)</li>
-<li>Wave C deep-tech builds (stacked on Wave B) (#43)</li>
-<li>Wave B deep-tech builds (#42)</li>
+<li>Pool member cart as a passkey ceiling; Pay pools marked unused (#45)</li>
+<li>Evidence after auth, tenant ledger, period budgets, revocation feed (#44)</li>
 <li>B2 reconciliation cases: nightly ledger vs Stripe test, one case per break (#41)</li>
-<li>Wave A: one check command, coverage floors, supply-chain scans, reviewer docs, status routes (#40)</li>
+<li>One check command, coverage floors, supply-chain scans, reviewer docs, status routes (#40)</li>
 <li>Live readiness: E5 done with its evidence (#39)</li>
-<li>Sync contracts: Proposal.autoBuyEligible (Mini-Store M7) (#38)</li>
+<li>Sync contracts: Proposal.autoBuyEligible (#38)</li>
 <li>Contracts: resync the @foyu/schemas copy and pin its hash; test time limit (#37)</li>
 <li>Gateway-ready: Checkout.com, PayPal and HitPay adapters, routing by capability, gates per gateway (sandbox only) (#36)</li>
 <li>Mini-Store stores on Stripe TEST staging, and a dispute-drill store (refunds and disputes proof) (#35)</li>
 <li>Subscriptions: recurring mandates (#34)</li>
-<li>Agent payment tokens: Stripe shared payment token pays its one charge; network tokens wait for enrolment (gap 3) (#33)</li>
+<li>Agent payment tokens: Stripe shared payment token pays its one charge; network tokens wait for enrolment (#33)</li>
 <li>Pretend bank: agent tokens that pay only with FOYU's signed checkout permission (#32)</li>
 <li>Sandbox partner keeps its charges in Postgres when hosted (#31)</li>
 <li>Live-money readiness: go-live checklist and read-only readiness check ( stays on) (#30)</li>
@@ -1936,26 +1973,26 @@
 <li>Render: generated key for FOYU Bridge (charges and receipts only) (#28)</li>
 <li>Backup runbook: first real restore passed; restore without pasting a password (#27)</li>
 <li>Stripe cards: confirm without a return URL (found by the sandbox check) (#26)</li>
-<li>W1 step 4: family payments (child allowance, senior care) (#25)</li>
-<li>W1 step 3: staging uptime alert and the restore check (#24)</li>
-<li>W1 step 2: Stripe sandbox check (one real test order, nightly) (#23)</li>
-<li>W1-6 fix: new Idempotency-Key for the staging shopper (#22)</li>
-<li>W1-6 fix: name alias for the Singapore test accounts (#21)</li>
-<li>W1-6: staging on Stripe (Pay sets up its test stores, shoppers and webhook) (#20)</li>
-<li>W1-5: staging merchants (Magister's demo stores) and a default sandbox customer (#19)</li>
-<li>W1-3: share Pay's app key with Magister (env group foyu-pay-link) (#18)</li>
-<li>W1-2: Render blueprint for Pay staging (#17)</li>
+<li>Step 4: family payments (child allowance, senior care) (#25)</li>
+<li>Step 3: staging uptime alert and the restore check (#24)</li>
+<li>Step 2: Stripe sandbox check (one real test order, nightly) (#23)</li>
+<li>New Idempotency-Key for the staging shopper (#22)</li>
+<li>Name alias for the Singapore test accounts (#21)</li>
+<li>Staging on Stripe (Pay sets up its test stores, shoppers and webhook) (#20)</li>
+<li>Staging merchants (Magister's demo stores) and a default sandbox customer (#19)</li>
+<li>Share Pay's app key with Magister (env group foyu-pay-link) (#18)</li>
+<li>Render blueprint for Pay staging (#17)</li>
 <li>Contracts: mirror PoC #26 (proof source and reference) and #22 (decideCart) (#16)</li>
-<li>M10: proof of finish (load, failover, reconciliation, Magister end to end, docs) (#15)</li>
-<li>M9: keys and hardening (signer with KMS slot and rotation, webhook secret rotation, fuzz and chaos, CI scans, STRIDE) (#14)</li>
-<li>M8: ledger at scale (partitions, retention, daily signed anchors, indexed reads, recon ageing) (#13)</li>
-<li>M7 reach: PayNow, ACH and SEPA, FX quote at 0.8%, x402 off, real-refusal failover (#12)</li>
-<li>M6: Trust Score, dispute desk (#11)</li>
-<li>M5: Result Dividend, Mandate Wallet, Price-Guard, Auto-Claims, Commerce Vault) (#10)</li>
-<li>M4: revenue engine (#9)</li>
-<li>M3: Pay-on-Proof, merchant-initiated re-authorisation, pools (#8)</li>
-<li>M2: OpenAPI 3.1 API, SDKs, four consoles and docker compose (#7)</li>
-<li>M1: zero custody (Stripe direct charges, Adyen split at authorisation, 1M-sequence property test) (#6)</li>
+<li>Proof of finish (load, failover, reconciliation, Magister end to end, docs) (#15)</li>
+<li>Keys and hardening (signer with KMS slot and rotation, webhook secret rotation, fuzz and chaos, CI scans, STRIDE) (#14)</li>
+<li>Ledger at scale (partitions, retention, daily signed anchors, indexed reads, recon ageing) (#13)</li>
+<li>Reach: PayNow, ACH and SEPA, FX quote at 0.8%, x402 off, real-refusal failover (#12)</li>
+<li>Trust Score, dispute desk (#11)</li>
+<li>Result Dividend, Mandate Wallet, Price-Guard, Auto-Claims, Commerce Vault) (#10)</li>
+<li>Revenue engine (#9)</li>
+<li>Pay-on-Proof, merchant-initiated re-authorisation, pools (#8)</li>
+<li>OpenAPI 3.1 API, SDKs, four consoles and docker compose (#7)</li>
+<li>Zero custody (Stripe direct charges, Adyen split at authorisation, 1M-sequence property test) (#6)</li>
 </ul>
 <h2 id="030-24-nov-2026">0.3.0 (24 Nov 2026)<a class="headerlink" href="#030-24-nov-2026" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1982,6 +2019,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2043,7 +2082,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -1,0 +1,73 @@
+# The docs hub at https://foyu.ai/docs/ (Get started, MCP, Platform API). Built by docs-src/build.py together with the
+# Magister, Pay, Bridge and Trust sites, which share its theme (docs-src/shared) and its search.
+site_name: Docs
+site_description: Guides, MCP servers, the FOYU API with a sandbox, and the docs for FOYU Magister, Pay, Bridge and Trust.
+site_url: https://foyu.ai/docs/
+copyright: Copyright © 2026 FOYU
+docs_dir: docs
+site_dir: ../../.docs-build/hub
+use_directory_urls: true
+
+theme:
+  name: material
+  custom_dir: ../shared/theme
+  language: en
+  logo: assets/brand/wordmark-gradient.png
+  favicon: assets/brand/logo-512.png
+  font:
+    text: Instrument Sans
+    code: JetBrains Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+
+extra_css:
+  - assets/foyu/foyu-docs.css
+
+extra:
+  generator: false
+  homepage: https://foyu.ai/docs/
+  foyu:
+    product: hub
+
+hooks:
+  - hooks.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Get started: index.md
+  - MCP servers: mcp/index.md
+  - Platform API:
+      - Quickstart: api/index.md
+      - Reference: api/reference.md
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: ignore

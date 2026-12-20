@@ -84,8 +84,12 @@
         "tags": [
           "System"
         ],
-        "x-since": "M2",
         "security": [],
+        "x-example": {
+          "role": "developer",
+          "path": "/healthz",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -93,6 +97,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "status": "ok",
+                  "mode": "test",
+                  "version": "1.0.0",
+                  "checks": {
+                    "database": true,
+                    "keyDirectory": true
+                  }
                 }
               }
             }
@@ -117,8 +130,12 @@
         "tags": [
           "System"
         ],
-        "x-since": "Wave A",
         "security": [],
+        "x-example": {
+          "role": "partner",
+          "path": "/readyz",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -126,6 +143,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "status": "ok",
+                  "mode": "test",
+                  "version": "1.0.0",
+                  "checks": {
+                    "database": true,
+                    "keyDirectory": true
+                  }
                 }
               }
             }
@@ -150,8 +176,12 @@
         "tags": [
           "System"
         ],
-        "x-since": "Wave A",
         "security": [],
+        "x-example": {
+          "role": "developer",
+          "path": "/v1/version",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -159,6 +189,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Version"
+                },
+                "example": {
+                  "gitSha": "dev",
+                  "buildTime": "2026-12-19T06:07:07.785Z",
+                  "packageVersion": "1.0.3",
+                  "apiVersion": "1.0.0",
+                  "contract": {
+                    "source": "FOYU_POC_Q4_2026 schemas/src/contracts.ts",
+                    "sourceCommit": "claude/project-thread-divojy",
+                    "bodySha256": "531b3f91a5374761f4ccf04fdfa8abed679b0abc74017f360f2c552d09f7060b"
+                  },
+                  "mode": "test"
                 }
               }
             }
@@ -183,8 +225,12 @@
         "tags": [
           "System"
         ],
-        "x-since": "M2",
         "security": [],
+        "x-example": {
+          "role": "other",
+          "path": "/pay/v1/openapi.json",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -192,6 +238,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpenApiDocument"
+                },
+                "example": {
+                  "openapi": "3.1.0",
+                  "info": {
+                    "title": "FOYU Pay",
+                    "version": "1.0.0",
+                    "description": "FOYU's zero-custody commerce kernel. TEST MODE ONLY: no live keys, no live money. FOYU sends instructions to a licensed partner; the partner moves the money. Amounts are integers in minor units. Every POST needs an Idempotency-Key. Errors are RFC 9457 problem details.",
+                    "license": {
+                      "name": "Proprietary. All rights reserved."
+                    }
+                  }
                 }
               }
             }
@@ -216,7 +273,6 @@
         "tags": [
           "Charges"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -240,12 +296,25 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/fee-quotes",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FeeQuoteRequest"
+              },
+              "example": {
+                "merchant": "demo-shoes",
+                "total": {
+                  "amountMinor": 15900,
+                  "currency": "SGD"
+                },
+                "shopperCurrency": "USD"
               }
             }
           }
@@ -257,6 +326,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FeeQuoteResult"
+                },
+                "example": {
+                  "feeQuote": {
+                    "currency": "SGD",
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "amountMinor": 559,
+                        "payer": "merchant"
+                      },
+                      {
+                        "kind": "fx_spread",
+                        "label": "Currency conversion by the licensed partner: SGD to USD at mid 0.74000000 plus 0.80% (you pay 11861 USD minor units)",
+                        "amountMinor": 128,
+                        "payer": "shopper"
+                      }
+                    ],
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 16028,
+                    "quotedAt": "2026-12-20T06:18:22.250Z"
+                  },
+                  "fx": {
+                    "from": "SGD",
+                    "to": "USD",
+                    "merchantMinor": 15900,
+                    "shopperMinor": 11861,
+                    "midRate": "0.74000000",
+                    "spreadBps": 80,
+                    "appliedRate": "0.74592000",
+                    "spreadMinor": 128,
+                    "rateSource": "SAMPLE (not market data)",
+                    "rateAsOf": "2026-12-20T06:18:22.250Z",
+                    "expiresAt": "2026-12-20T06:19:22.250Z",
+                    "collectedBy": "licensed_partner"
+                  },
+                  "livemode": false
                 }
               }
             }
@@ -281,7 +387,6 @@
         "tags": [
           "Charges"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -303,12 +408,119 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ChargeCreate"
+              },
+              "example": {
+                "mandateId": "im_9efb16c7-bce",
+                "policyDecisionId": "pd_dc63cb43a3a55463e278",
+                "proposalId": "prop_ebe7976b-410",
+                "merchant": "demo-shoes",
+                "total": {
+                  "amountMinor": 15900,
+                  "currency": "SGD"
+                },
+                "orderId": "ord_6ba6f875-874",
+                "cartHash": "e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37",
+                "shopperApprovedAt": "2026-12-20T06:17:45.212Z",
+                "evidence": {
+                  "decisionToken": {
+                    "body": {
+                      "decisionId": "pd_dc63cb43a3a55463e278",
+                      "proposalId": "prop_ebe7976b-410",
+                      "mandateId": "im_9efb16c7-bce",
+                      "merchant": "demo-shoes",
+                      "amount": {
+                        "amountMinor": 15900,
+                        "currency": "SGD"
+                      },
+                      "cartHash": "e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37",
+                      "outcome": "ask",
+                      "reasonsHash": "64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde",
+                      "issuedAt": "2026-12-20T06:17:45.212Z",
+                      "expiresAt": "2026-12-20T06:18:45.212Z"
+                    },
+                    "verificationMethod": "did:foyu:policy#k1",
+                    "signature": "Gy7R6K62gDh2/k4GL2nxkWbSqjmOWkWZuzzxJJ/kD6hJGE5QEmLgqb/fA8n8ipUDbz6OsVju6eJhf4VE4QPmCw=="
+                  },
+                  "cart": {
+                    "orderId": "ord_6ba6f875-874",
+                    "merchant": "demo-shoes",
+                    "lines": [
+                      {
+                        "sku": "DEMO-1",
+                        "qty": 1,
+                        "totalMinor": 15900
+                      }
+                    ],
+                    "currency": "SGD"
+                  },
+                  "intentMandate": {
+                    "body": {
+                      "id": "im_9efb16c7-bce",
+                      "principal": "did:foyu:shopper:demo",
+                      "agent": "did:foyu:agent:demo",
+                      "scope": {
+                        "merchants": [
+                          "demo-shoes",
+                          "demo-grocer",
+                          "demo-books"
+                        ]
+                      },
+                      "limits": [
+                        {
+                          "kind": "per_order",
+                          "max": {
+                            "amountMinor": 5000000,
+                            "currency": "SGD"
+                          }
+                        },
+                        {
+                          "kind": "auto_approve_below",
+                          "max": {
+                            "amountMinor": 20000,
+                            "currency": "SGD"
+                          }
+                        }
+                      ],
+                      "validFrom": "2026-12-19T06:17:45.212Z",
+                      "validTo": "2027-12-20T06:17:45.212Z"
+                    },
+                    "verificationMethod": "did:foyu:shopper:demo#passkey-1",
+                    "signature": "uLfvMsZjjX/Nt+J8uuOuALMhu/r9TSGHuI9nua2hJ9qEERKfxx+qq2Df/Sa0/hvGfbA2RyhyFECy3NQgxrp0Cw=="
+                  },
+                  "cartMandate": {
+                    "body": {
+                      "type": "CartMandate",
+                      "id": "cm_5686180e-f0e",
+                      "intentMandateId": "im_9efb16c7-bce",
+                      "principal": "did:foyu:shopper:demo",
+                      "agent": "did:foyu:agent:demo",
+                      "merchant": "demo-shoes",
+                      "proposalId": "prop_ebe7976b-410",
+                      "total": {
+                        "amountMinor": 15900,
+                        "currency": "SGD"
+                      },
+                      "cartHash": "e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37",
+                      "nonce": "f1fe3c00-0963-472c-bdb0-8a163d3d6c2b",
+                      "approvedAt": "2026-12-20T06:17:45.212Z",
+                      "approvalMethod": "passkey_tap",
+                      "expiresAt": "2026-12-20T06:32:45.212Z"
+                    },
+                    "verificationMethod": "did:foyu:shopper:demo#passkey-1",
+                    "signature": "GB4Mhuxpuaha3TuCpdT7M5U+JBJ1vsoNSg6WtqgR3MlLmXoJsd2E+tFK5b95HeATc+WvM0jQtbIZwNe0F7HMBw=="
+                  }
+                }
               }
             }
           }
@@ -330,6 +542,65 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ChargeCreated"
+                },
+                "example": {
+                  "instruction": {
+                    "id": "pi_0642532c9f0ba4829533",
+                    "policyDecisionId": "pd_dc63cb43a3a55463e278",
+                    "status": "sent_to_partner",
+                    "partnerMode": "test",
+                    "created": true,
+                    "feeQuote": {
+                      "currency": "SGD",
+                      "lines": [
+                        {
+                          "kind": "partner_processing",
+                          "label": "Card processing (merchant's own partner contract)",
+                          "amountMinor": 559,
+                          "payer": "merchant"
+                        }
+                      ],
+                      "collection": "application_fee",
+                      "shopperTotalMinor": 15900,
+                      "quotedAt": "2026-12-20T06:17:45.233Z"
+                    }
+                  },
+                  "charge": {
+                    "id": "pi_0642532c9f0ba4829533",
+                    "status": "authorised",
+                    "chargeId": "pi_sim_fbdee061d20b415e9351",
+                    "partner": "stripe-connect",
+                    "mandateId": "im_9efb16c7-bce",
+                    "proposalId": "prop_ebe7976b-410",
+                    "orderId": "ord_6ba6f875-874",
+                    "merchant": "demo-shoes",
+                    "total": {
+                      "currency": "SGD",
+                      "amountMinor": 15900
+                    },
+                    "refundedMinor": 0,
+                    "feeQuote": {
+                      "lines": [
+                        {
+                          "kind": "partner_processing",
+                          "label": "Card processing (merchant's own partner contract)",
+                          "payer": "merchant",
+                          "amountMinor": 559
+                        }
+                      ],
+                      "currency": "SGD",
+                      "quotedAt": "2026-12-20T06:17:45.233Z",
+                      "collection": "application_fee",
+                      "shopperTotalMinor": 15900
+                    },
+                    "receiptId": "rcpt_0642532c9f0ba4829533",
+                    "hold": {
+                      "expiresAt": "2026-12-27T06:17:45.241Z",
+                      "releaseOn": "shipment"
+                    },
+                    "updatedAt": "2026-12-20T06:17:45.241Z",
+                    "livemode": false
+                  }
                 }
               }
             }
@@ -352,7 +623,6 @@
         "tags": [
           "Charges"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -387,6 +657,11 @@
             "description": "Page size (default 100)"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -394,6 +669,83 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ChargeList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "pi_576a9125e2dea789b3d0",
+                      "status": "partially_refunded",
+                      "chargeId": "pi_sim_e5f7d2aff1cd4ef19d60",
+                      "partner": "stripe-connect",
+                      "mandateId": "im_96637896-d80",
+                      "proposalId": "prop_af55f120-7ca",
+                      "orderId": "ord_0cdd9fe5-dde",
+                      "merchant": "demo-shoes",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 15900
+                      },
+                      "refundedMinor": 2000,
+                      "feeQuote": {
+                        "lines": [
+                          {
+                            "kind": "partner_processing",
+                            "label": "Card processing (merchant's own partner contract)",
+                            "payer": "merchant",
+                            "amountMinor": 559
+                          }
+                        ],
+                        "currency": "SGD",
+                        "quotedAt": "2026-12-20T06:18:30.409Z",
+                        "collection": "application_fee",
+                        "shopperTotalMinor": 15900
+                      },
+                      "receiptId": "rcpt_576a9125e2dea789b3d0",
+                      "hold": {
+                        "expiresAt": "2026-12-27T06:18:30.415Z",
+                        "releaseOn": "shipment"
+                      },
+                      "updatedAt": "2026-12-20T06:18:30.462Z",
+                      "livemode": false
+                    },
+                    {
+                      "id": "pi_b16e2f223fa31db810d6",
+                      "status": "authorised",
+                      "chargeId": "pi_sim_6c1528179ae04669a4d8",
+                      "partner": "stripe-connect",
+                      "mandateId": "im_96637896-d80",
+                      "proposalId": "prop_0feda211-537",
+                      "orderId": "ord_4f42b21c-057",
+                      "merchant": "demo-shoes",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 2000
+                      },
+                      "refundedMinor": 0,
+                      "feeQuote": {
+                        "lines": [
+                          {
+                            "kind": "partner_processing",
+                            "label": "Card processing (merchant's own partner contract)",
+                            "payer": "merchant",
+                            "amountMinor": 114
+                          }
+                        ],
+                        "currency": "SGD",
+                        "quotedAt": "2026-12-20T06:18:30.457Z",
+                        "collection": "application_fee",
+                        "shopperTotalMinor": 2000
+                      },
+                      "receiptId": "rcpt_b16e2f223fa31db810d6",
+                      "hold": {
+                        "expiresAt": "2026-12-27T06:18:30.458Z",
+                        "releaseOn": "shipment"
+                      },
+                      "updatedAt": "2026-12-20T06:18:30.458Z",
+                      "livemode": false
+                    }
+                  ],
+                  "hasMore": false
                 }
               }
             }
@@ -418,7 +770,6 @@
         "tags": [
           "Charges"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -441,6 +792,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges/pi_641dba386a62510530b6",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -448,6 +804,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_641dba386a62510530b6",
+                  "status": "captured",
+                  "chargeId": "pi_sim_0370a4c84f284389bd94",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_83ebfadd-262",
+                  "proposalId": "prop_a12057ec-bd8",
+                  "orderId": "ord_e5da119a-633",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 15900
+                  },
+                  "refundedMinor": 0,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 559
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:58.934Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 15900
+                  },
+                  "receiptId": "rcpt_641dba386a62510530b6",
+                  "hold": {
+                    "poolId": "pool_8fcbcf26fe15d23ad248",
+                    "expiresAt": "2026-12-22T06:17:58.917Z",
+                    "releaseOn": "pool_fill"
+                  },
+                  "updatedAt": "2026-12-20T06:17:58.990Z",
+                  "livemode": false
                 }
               }
             }
@@ -472,7 +865,6 @@
         "tags": [
           "Charges"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -502,6 +894,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges/pi_d090f0d6d99494832a53/confirm",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -509,6 +906,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_d090f0d6d99494832a53",
+                  "status": "authorised",
+                  "chargeId": "pi_sim_9e0ece8de0cf4e8496c4",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_be080eb0-0ec",
+                  "proposalId": "prop_45bdb823-56c",
+                  "orderId": "ord_b8d34fe9-7e0",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 15900
+                  },
+                  "refundedMinor": 0,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 559
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:47.270Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 15900
+                  },
+                  "receiptId": "rcpt_d090f0d6d99494832a53",
+                  "hold": {
+                    "expiresAt": "2026-12-27T06:17:47.273Z",
+                    "releaseOn": "shipment"
+                  },
+                  "updatedAt": "2026-12-20T06:17:47.273Z",
+                  "livemode": false
                 }
               }
             }
@@ -533,7 +966,6 @@
         "tags": [
           "Captures"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -563,6 +995,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/charges/pi_abb6694a6c26cba37a71/capture",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -570,6 +1007,37 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_abb6694a6c26cba37a71",
+                  "status": "captured",
+                  "chargeId": "pi_sim_3192fe54eb9c46959bf1",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_93e57d42-4b8",
+                  "proposalId": "prop_d4a84375-341",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 4500
+                  },
+                  "refundedMinor": 0,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 194
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:45.571Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 4500
+                  },
+                  "receiptId": "rcpt_abb6694a6c26cba37a71",
+                  "updatedAt": "2026-12-20T06:17:45.583Z",
+                  "livemode": false
                 }
               }
             }
@@ -594,7 +1062,6 @@
         "tags": [
           "Voids"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -624,6 +1091,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/charges/pi_916db4e4a19a72952a90/void",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -631,6 +1103,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_916db4e4a19a72952a90",
+                  "status": "voided",
+                  "chargeId": "pi_sim_1469caf0f6854aa0a6d2",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_579832e1-b4c",
+                  "proposalId": "prop_f058f533-9e2",
+                  "orderId": "ord_f53e7541-f02",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 15900
+                  },
+                  "refundedMinor": 0,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 559
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:45.547Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 15900
+                  },
+                  "receiptId": "rcpt_916db4e4a19a72952a90",
+                  "hold": {
+                    "expiresAt": "2026-12-27T06:17:45.553Z",
+                    "releaseOn": "shipment"
+                  },
+                  "updatedAt": "2026-12-20T06:17:45.599Z",
+                  "livemode": false
                 }
               }
             }
@@ -655,7 +1163,6 @@
         "tags": [
           "Refunds"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -677,12 +1184,20 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/refunds",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RefundCreate"
+              },
+              "example": {
+                "chargeId": "pi_66a832ce964b458fbd0c"
               }
             }
           }
@@ -694,6 +1209,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_66a832ce964b458fbd0c",
+                  "status": "refunded",
+                  "chargeId": "pi_sim_6e71b889a2af4a10b714",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_68fc1bd7-506",
+                  "proposalId": "prop_b43bbf12-4f1",
+                  "orderId": "ord_fc41848b-87e",
+                  "merchant": "demo-grocer",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 4850
+                  },
+                  "refundedMinor": 4850,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 205
+                      },
+                      {
+                        "kind": "dividend_redeemed",
+                        "label": "Result Dividend: the price and FOYU's fee are both cut by this amount",
+                        "payer": "shopper",
+                        "amountMinor": 150
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:56.239Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 4850
+                  },
+                  "receiptId": "rcpt_66a832ce964b458fbd0c",
+                  "hold": {
+                    "expiresAt": "2026-12-27T06:17:56.241Z",
+                    "releaseOn": "shipment"
+                  },
+                  "updatedAt": "2026-12-20T06:17:56.267Z",
+                  "livemode": false
                 }
               }
             }
@@ -718,7 +1275,6 @@
         "tags": [
           "Returns"
         ],
-        "x-since": "Wave C",
         "security": [
           {
             "bearer": [
@@ -748,12 +1304,39 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges/pi_2514a50931b506ea0c5f/returns",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ReturnCreate"
+              },
+              "example": {
+                "lines": [
+                  {
+                    "lineId": "socks",
+                    "quantity": 1
+                  }
+                ],
+                "orderLines": [
+                  {
+                    "lineId": "shoe",
+                    "quantity": 1,
+                    "unitMinor": 11900,
+                    "sku": "RUN-43"
+                  },
+                  {
+                    "lineId": "socks",
+                    "quantity": 2,
+                    "unitMinor": 2000
+                  }
+                ],
+                "reason": "changed_mind"
               }
             }
           }
@@ -775,6 +1358,60 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReturnResult"
+                },
+                "example": {
+                  "return": {
+                    "key": "rt_888a49ae9c0844217f12",
+                    "kind": "return",
+                    "reason": "changed_mind",
+                    "lines": [
+                      {
+                        "lineId": "socks",
+                        "quantity": 1
+                      }
+                    ],
+                    "valueMinor": 2000,
+                    "restockingFeeBps": 1000,
+                    "restockingFeeMinor": 200,
+                    "refundMinor": 1800,
+                    "at": "2026-12-20T06:18:27.236Z"
+                  },
+                  "charge": {
+                    "id": "pi_2514a50931b506ea0c5f",
+                    "status": "partially_refunded",
+                    "chargeId": "pi_sim_d5679e51989b498e84ce",
+                    "partner": "stripe-connect",
+                    "mandateId": "im_099d2d75-6d9",
+                    "proposalId": "prop_0af89717-805",
+                    "orderId": "ord_409a9e13-c80",
+                    "merchant": "demo-shoes",
+                    "total": {
+                      "currency": "SGD",
+                      "amountMinor": 15900
+                    },
+                    "refundedMinor": 1800,
+                    "feeQuote": {
+                      "lines": [
+                        {
+                          "kind": "partner_processing",
+                          "label": "Card processing (merchant's own partner contract)",
+                          "payer": "merchant",
+                          "amountMinor": 559
+                        }
+                      ],
+                      "currency": "SGD",
+                      "quotedAt": "2026-12-20T06:18:27.191Z",
+                      "collection": "application_fee",
+                      "shopperTotalMinor": 15900
+                    },
+                    "receiptId": "rcpt_2514a50931b506ea0c5f",
+                    "hold": {
+                      "expiresAt": "2026-12-27T06:18:27.197Z",
+                      "releaseOn": "shipment"
+                    },
+                    "updatedAt": "2026-12-20T06:18:27.236Z",
+                    "livemode": false
+                  }
                 }
               }
             }
@@ -797,7 +1434,6 @@
         "tags": [
           "Returns"
         ],
-        "x-since": "Wave C",
         "security": [
           {
             "bearer": [
@@ -822,6 +1458,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/charges/pi_2514a50931b506ea0c5f/returns",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -829,6 +1470,39 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReturnList"
+                },
+                "example": {
+                  "orderLines": [
+                    {
+                      "sku": "RUN-43",
+                      "lineId": "shoe",
+                      "quantity": 1,
+                      "unitMinor": 11900
+                    },
+                    {
+                      "lineId": "socks",
+                      "quantity": 2,
+                      "unitMinor": 2000
+                    }
+                  ],
+                  "data": [
+                    {
+                      "at": "2026-12-20T06:18:27.236Z",
+                      "key": "rt_888a49ae9c0844217f12",
+                      "kind": "return",
+                      "lines": [
+                        {
+                          "lineId": "socks",
+                          "quantity": 1
+                        }
+                      ],
+                      "reason": "changed_mind",
+                      "valueMinor": 2000,
+                      "refundMinor": 1800,
+                      "restockingFeeBps": 1000,
+                      "restockingFeeMinor": 200
+                    }
+                  ]
                 }
               }
             }
@@ -853,7 +1527,6 @@
         "tags": [
           "Returns"
         ],
-        "x-since": "Wave C",
         "security": [
           {
             "bearer": [
@@ -883,12 +1556,142 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ExchangeCreate"
+              },
+              "example": {
+                "lines": [
+                  {
+                    "lineId": "socks",
+                    "quantity": 1
+                  }
+                ],
+                "orderLines": [
+                  {
+                    "lineId": "shoe",
+                    "quantity": 1,
+                    "unitMinor": 11900,
+                    "sku": "RUN-43"
+                  },
+                  {
+                    "lineId": "socks",
+                    "quantity": 2,
+                    "unitMinor": 2000
+                  }
+                ],
+                "reason": "wrong_size",
+                "replacement": {
+                  "mandateId": "im_96637896-d80",
+                  "policyDecisionId": "pd_4ecae3b7ad7c3fa19219",
+                  "proposalId": "prop_0feda211-537",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "amountMinor": 2000,
+                    "currency": "SGD"
+                  },
+                  "orderId": "ord_4f42b21c-057",
+                  "cartHash": "815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7",
+                  "shopperApprovedAt": "2026-12-20T06:18:30.442Z",
+                  "evidence": {
+                    "decisionToken": {
+                      "body": {
+                        "decisionId": "pd_4ecae3b7ad7c3fa19219",
+                        "proposalId": "prop_0feda211-537",
+                        "mandateId": "im_96637896-d80",
+                        "merchant": "demo-shoes",
+                        "amount": {
+                          "amountMinor": 2000,
+                          "currency": "SGD"
+                        },
+                        "cartHash": "815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7",
+                        "outcome": "ask",
+                        "reasonsHash": "64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde",
+                        "issuedAt": "2026-12-20T06:18:30.442Z",
+                        "expiresAt": "2026-12-20T06:19:30.442Z"
+                      },
+                      "verificationMethod": "did:foyu:policy#k1",
+                      "signature": "LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="
+                    },
+                    "cart": {
+                      "orderId": "ord_4f42b21c-057",
+                      "merchant": "demo-shoes",
+                      "lines": [
+                        {
+                          "sku": "DEMO-1",
+                          "qty": 1,
+                          "totalMinor": 2000
+                        }
+                      ],
+                      "currency": "SGD"
+                    },
+                    "intentMandate": {
+                      "body": {
+                        "id": "im_96637896-d80",
+                        "principal": "did:foyu:shopper:demo",
+                        "agent": "did:foyu:agent:demo",
+                        "scope": {
+                          "merchants": [
+                            "demo-shoes",
+                            "demo-grocer",
+                            "demo-books"
+                          ]
+                        },
+                        "limits": [
+                          {
+                            "kind": "per_order",
+                            "max": {
+                              "amountMinor": 5000000,
+                              "currency": "SGD"
+                            }
+                          },
+                          {
+                            "kind": "auto_approve_below",
+                            "max": {
+                              "amountMinor": 20000,
+                              "currency": "SGD"
+                            }
+                          }
+                        ],
+                        "validFrom": "2026-12-19T06:18:30.394Z",
+                        "validTo": "2027-12-20T06:18:30.394Z"
+                      },
+                      "verificationMethod": "did:foyu:shopper:demo#passkey-1",
+                      "signature": "drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="
+                    },
+                    "cartMandate": {
+                      "body": {
+                        "type": "CartMandate",
+                        "id": "cm_4754ee30-086",
+                        "intentMandateId": "im_96637896-d80",
+                        "principal": "did:foyu:shopper:demo",
+                        "agent": "did:foyu:agent:demo",
+                        "merchant": "demo-shoes",
+                        "proposalId": "prop_0feda211-537",
+                        "total": {
+                          "amountMinor": 2000,
+                          "currency": "SGD"
+                        },
+                        "cartHash": "815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7",
+                        "nonce": "cf6851c3-ff53-46e7-a14d-094c3de7bbd4",
+                        "approvedAt": "2026-12-20T06:18:30.442Z",
+                        "approvalMethod": "passkey_tap",
+                        "expiresAt": "2026-12-20T06:33:30.442Z"
+                      },
+                      "verificationMethod": "did:foyu:shopper:demo#passkey-1",
+                      "signature": "CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="
+                    }
+                  },
+                  "idempotencyKey": "replacement-1"
+                }
               }
             }
           }
@@ -910,6 +1713,120 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ExchangeResult"
+                },
+                "example": {
+                  "return": {
+                    "key": "rt_6482efae83541ab7191f",
+                    "kind": "exchange",
+                    "reason": "wrong_size",
+                    "lines": [
+                      {
+                        "lineId": "socks",
+                        "quantity": 1
+                      }
+                    ],
+                    "valueMinor": 2000,
+                    "restockingFeeBps": 0,
+                    "restockingFeeMinor": 0,
+                    "refundMinor": 2000,
+                    "at": "2026-12-20T06:18:30.462Z",
+                    "replacementChargeId": "pi_b16e2f223fa31db810d6"
+                  },
+                  "charge": {
+                    "id": "pi_576a9125e2dea789b3d0",
+                    "status": "partially_refunded",
+                    "chargeId": "pi_sim_e5f7d2aff1cd4ef19d60",
+                    "partner": "stripe-connect",
+                    "mandateId": "im_96637896-d80",
+                    "proposalId": "prop_af55f120-7ca",
+                    "orderId": "ord_0cdd9fe5-dde",
+                    "merchant": "demo-shoes",
+                    "total": {
+                      "currency": "SGD",
+                      "amountMinor": 15900
+                    },
+                    "refundedMinor": 2000,
+                    "feeQuote": {
+                      "lines": [
+                        {
+                          "kind": "partner_processing",
+                          "label": "Card processing (merchant's own partner contract)",
+                          "payer": "merchant",
+                          "amountMinor": 559
+                        }
+                      ],
+                      "currency": "SGD",
+                      "quotedAt": "2026-12-20T06:18:30.409Z",
+                      "collection": "application_fee",
+                      "shopperTotalMinor": 15900
+                    },
+                    "receiptId": "rcpt_576a9125e2dea789b3d0",
+                    "hold": {
+                      "expiresAt": "2026-12-27T06:18:30.415Z",
+                      "releaseOn": "shipment"
+                    },
+                    "updatedAt": "2026-12-20T06:18:30.462Z",
+                    "livemode": false
+                  },
+                  "replacement": {
+                    "instruction": {
+                      "id": "pi_b16e2f223fa31db810d6",
+                      "policyDecisionId": "pd_4ecae3b7ad7c3fa19219",
+                      "status": "sent_to_partner",
+                      "partnerMode": "test",
+                      "created": true,
+                      "feeQuote": {
+                        "currency": "SGD",
+                        "lines": [
+                          {
+                            "kind": "partner_processing",
+                            "label": "Card processing (merchant's own partner contract)",
+                            "amountMinor": 114,
+                            "payer": "merchant"
+                          }
+                        ],
+                        "collection": "application_fee",
+                        "shopperTotalMinor": 2000,
+                        "quotedAt": "2026-12-20T06:18:30.457Z"
+                      }
+                    },
+                    "charge": {
+                      "id": "pi_b16e2f223fa31db810d6",
+                      "status": "authorised",
+                      "chargeId": "pi_sim_6c1528179ae04669a4d8",
+                      "partner": "stripe-connect",
+                      "mandateId": "im_96637896-d80",
+                      "proposalId": "prop_0feda211-537",
+                      "orderId": "ord_4f42b21c-057",
+                      "merchant": "demo-shoes",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 2000
+                      },
+                      "refundedMinor": 0,
+                      "feeQuote": {
+                        "lines": [
+                          {
+                            "kind": "partner_processing",
+                            "label": "Card processing (merchant's own partner contract)",
+                            "payer": "merchant",
+                            "amountMinor": 114
+                          }
+                        ],
+                        "currency": "SGD",
+                        "quotedAt": "2026-12-20T06:18:30.457Z",
+                        "collection": "application_fee",
+                        "shopperTotalMinor": 2000
+                      },
+                      "receiptId": "rcpt_b16e2f223fa31db810d6",
+                      "hold": {
+                        "expiresAt": "2026-12-27T06:18:30.458Z",
+                        "releaseOn": "shipment"
+                      },
+                      "updatedAt": "2026-12-20T06:18:30.458Z",
+                      "livemode": false
+                    }
+                  }
                 }
               }
             }
@@ -934,7 +1851,6 @@
         "tags": [
           "Disputes"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -947,6 +1863,11 @@
           "disputes:read",
           "charges:read"
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/disputes",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -954,6 +1875,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DisputeList"
+                },
+                "example": {
+                  "data": []
                 }
               }
             }
@@ -978,7 +1902,6 @@
         "tags": [
           "Disputes"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1001,6 +1924,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/disputes/dp_sim_ex1",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1008,6 +1936,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Dispute"
+                },
+                "example": {
+                  "chargeId": "pi_d77bad82131f3838f17f",
+                  "dispute": {
+                    "id": "dp_sim_ex1",
+                    "state": "open",
+                    "reason": "product_not_received",
+                    "openedAt": "2026-12-20T06:17:48.994Z",
+                    "amountMinor": 12000,
+                    "evidenceDueBy": "2026-12-25T06:17:48.993Z"
+                  }
                 }
               }
             }
@@ -1032,7 +1971,6 @@
         "tags": [
           "Receipts"
         ],
-        "x-since": "Wave C",
         "security": [
           {
             "bearer": [
@@ -1055,6 +1993,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/receipts/pi_9f3e0d529e62a143b5b1/signed",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1062,6 +2005,90 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SignedReceipt"
+                },
+                "example": {
+                  "body": {
+                    "format": "foyu-pay-receipt/1",
+                    "id": "srcpt_27ad011d09af8db76fe0",
+                    "instructionId": "pi_9f3e0d529e62a143b5b1",
+                    "issuer": "foyu-pay",
+                    "mode": "test",
+                    "issuedAt": "2026-12-20T06:18:32.949Z",
+                    "asOf": "2026-12-20T06:18:32.945Z",
+                    "asked": {
+                      "mandateId": "im_58c8a3a0-108",
+                      "proposalId": "prop_bdeb221a-97e",
+                      "cartMandateId": "cm_e272bd96-63b",
+                      "principal": "did:foyu:shopper:demo",
+                      "agent": "did:foyu:agent:demo",
+                      "orderId": "ord_203007c6-429",
+                      "cartHash": "3d2661dedab5e3aa929157615562031a4e0a6c5d2f5116ccbd4b6380bad227dd"
+                    },
+                    "decided": {
+                      "policyDecisionId": "pd_de8fba8515f8d2a13648",
+                      "outcome": "ask",
+                      "decidedAt": "2026-12-20T06:18:32.863Z",
+                      "merchant": "demo-shoes",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 15900
+                      },
+                      "lines": [
+                        {
+                          "label": "Merchant receives",
+                          "party": "merchant",
+                          "amountMinor": 14546
+                        },
+                        {
+                          "label": "Card processing (merchant's own contract)",
+                          "party": "card_processing",
+                          "amountMinor": 559
+                        },
+                        {
+                          "label": "FOYU platform fee",
+                          "party": "foyu",
+                          "amountMinor": 556
+                        }
+                      ],
+                      "reasons": [],
+                      "preAuthorisationReceiptHash": "92a6365151bbc946f6a47df68158c2bb1ecc97ecb858a295bbf5dcfd42a7a4a0"
+                    },
+                    "charged": {
+                      "status": "captured",
+                      "partner": "stripe-connect",
+                      "chargeId": "pi_sim_2b16173c9361479c955a",
+                      "capturedMinor": 15900,
+                      "currency": "SGD",
+                      "authorisedAt": "2026-12-20T06:18:32.891Z",
+                      "capturedAt": "2026-12-20T06:18:32.931Z"
+                    },
+                    "refunded": {
+                      "refundedMinor": 0,
+                      "refunds": [],
+                      "returns": []
+                    },
+                    "ledger": {
+                      "entries": [
+                        {
+                          "seq": 1,
+                          "id": "je_1bb7bbf5ded1ad25097e",
+                          "event": "authorisation",
+                          "hash": "cdd99d79b2bf43f9a74e8de6aa85192eb0456e6319da3b63bf4cb22fa7f1b091"
+                        },
+                        {
+                          "seq": 2,
+                          "id": "je_899f7b7c31c0da7dbdc9",
+                          "event": "capture_partner_originated",
+                          "hash": "86957644f360dea6f323de0e046b14393fd98db65da01cb5e4471f1c0d1b8984"
+                        }
+                      ]
+                    }
+                  },
+                  "signature": {
+                    "alg": "EdDSA",
+                    "kid": "pay-anchor-dev-1",
+                    "sig": "wXBQn1-LwCg6tJkCrNVEsBD40Qz35CJ_md2B0ZYvxueV1tpoueUAAfecjDMksIgh7JZvtGbB7e8BMlieXR9zAg"
+                  }
                 }
               }
             }
@@ -1086,7 +2113,6 @@
         "tags": [
           "Receipts"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1109,6 +2135,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/receipts/pi_bc7b732242c5d51628a8",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1116,6 +2147,40 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Receipt"
+                },
+                "example": {
+                  "id": "rcpt_bc7b732242c5d51628a8",
+                  "lines": [
+                    {
+                      "label": "Merchant receives",
+                      "party": "merchant",
+                      "amountMinor": 14546
+                    },
+                    {
+                      "label": "Card processing (merchant's own contract)",
+                      "party": "card_processing",
+                      "amountMinor": 559
+                    },
+                    {
+                      "label": "FOYU platform fee",
+                      "party": "foyu",
+                      "amountMinor": 556
+                    }
+                  ],
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 15900
+                  },
+                  "reasons": [],
+                  "issuedAt": "2026-12-20T06:18:03.551Z",
+                  "merchant": "demo-shoes",
+                  "mandateId": "im_5a54524c-25f",
+                  "proposalId": "prop_246cd8c1-095",
+                  "partnerMode": "test",
+                  "cartMandateId": "cm_b27476a6-7af",
+                  "instructionId": "pi_bc7b732242c5d51628a8",
+                  "policyDecisionId": "pd_064623da7597a7f2661a",
+                  "hash": "cef079ebd954c9ba0933e71301a473d3dfabc5bfcc2a2c9b78cd5fd0ec862c3b"
                 }
               }
             }
@@ -1140,7 +2205,6 @@
         "tags": [
           "Ledger"
         ],
-        "x-since": "v0.3",
         "security": [
           {
             "bearer": [
@@ -1172,6 +2236,11 @@
             "description": "Only this mandate"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/ledger",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1179,6 +2248,45 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LedgerPage"
+                },
+                "example": {
+                  "entries": [
+                    {
+                      "at": "2026-12-20T06:18:03.564Z",
+                      "id": "je_d72f77ddfc3ebdf52f0a",
+                      "seq": 1,
+                      "hash": "9eb973dae726c1a093c32752834abed8a01f86fedbcb160feac443ca8dd00136",
+                      "event": "authorisation",
+                      "currency": "SGD",
+                      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+                      "mandateId": "im_5a54524c-25f",
+                      "idempotencyKey": "foyu-shopper-app:order-1:auth"
+                    },
+                    {
+                      "at": "2026-12-20T06:18:03.624Z",
+                      "id": "je_3f3f6a9bddfdca669239",
+                      "seq": 2,
+                      "hash": "e1265fb2b6ff81c2436c4519e3b0849a063d039b4a4b7d657a16d7ed0cf99f8a",
+                      "event": "capture_partner_originated",
+                      "currency": "SGD",
+                      "prevHash": "9eb973dae726c1a093c32752834abed8a01f86fedbcb160feac443ca8dd00136",
+                      "mandateId": "im_5a54524c-25f",
+                      "idempotencyKey": "foyu-shopper-app:order-1:capture"
+                    },
+                    {
+                      "at": "2026-12-20T06:18:03.632Z",
+                      "id": "je_c33f3564e7f48e5cb33c",
+                      "seq": 3,
+                      "hash": "63663cf41309d7d26c12dec632b3d4f9f6f286d2937168ecfda57780099f9513",
+                      "event": "dividend_granted",
+                      "currency": "SGD",
+                      "prevHash": "e1265fb2b6ff81c2436c4519e3b0849a063d039b4a4b7d657a16d7ed0cf99f8a",
+                      "mandateId": "im_5a54524c-25f",
+                      "idempotencyKey": "dividend:dvd_4cbb219d3adeb6d26257:1"
+                    }
+                  ],
+                  "head": "2aefd98013a62519c3fb4bad6ce21c19cfa92d8d749a199e991b28f8c07df07b",
+                  "chainIntact": true
                 }
               }
             }
@@ -1203,7 +2311,6 @@
         "tags": [
           "Ledger"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1224,6 +2331,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/ledger/entries/je_3f3f6a9bddfdca669239/proof",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1231,6 +2343,37 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MerkleProof"
+                },
+                "example": {
+                  "entry": {
+                    "at": "2026-12-20T06:18:03.624Z",
+                    "id": "je_3f3f6a9bddfdca669239",
+                    "seq": 2,
+                    "hash": "e1265fb2b6ff81c2436c4519e3b0849a063d039b4a4b7d657a16d7ed0cf99f8a",
+                    "event": "capture_partner_originated",
+                    "currency": "SGD",
+                    "prevHash": "9eb973dae726c1a093c32752834abed8a01f86fedbcb160feac443ca8dd00136",
+                    "mandateId": "im_5a54524c-25f",
+                    "idempotencyKey": "foyu-shopper-app:order-1:capture"
+                  },
+                  "leaf": "e1265fb2b6ff81c2436c4519e3b0849a063d039b4a4b7d657a16d7ed0cf99f8a",
+                  "proof": [
+                    {
+                      "sibling": "9eb973dae726c1a093c32752834abed8a01f86fedbcb160feac443ca8dd00136",
+                      "side": "left"
+                    },
+                    {
+                      "sibling": "86b2e1a55d228dc07a6e02f237fdf4b39a570575080ae586024a901da400d5c9",
+                      "side": "right"
+                    },
+                    {
+                      "sibling": "2aefd98013a62519c3fb4bad6ce21c19cfa92d8d749a199e991b28f8c07df07b",
+                      "side": "right"
+                    }
+                  ],
+                  "root": "3b54b39f993316dd3e3a04ce8b2e92c729e70ab1b983bdf25a4bf0b2bad1d106",
+                  "day": "2026-12-20",
+                  "count": 5
                 }
               }
             }
@@ -1255,7 +2398,6 @@
         "tags": [
           "Webhooks"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1277,12 +2419,23 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/webhook-endpoints",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WebhookEndpointCreate"
+              },
+              "example": {
+                "url": "https://hooks.test/foyu",
+                "events": [
+                  "charge.captured"
+                ]
               }
             }
           }
@@ -1304,6 +2457,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebhookEndpoint"
+                },
+                "example": {
+                  "id": "we_cf2d47ba0cc953c98d90",
+                  "url": "https://hooks.test/foyu",
+                  "events": [
+                    "charge.captured"
+                  ],
+                  "active": true,
+                  "secret": "••••",
+                  "createdAt": "2026-12-20T06:17:50.550Z"
                 }
               }
             }
@@ -1326,7 +2489,6 @@
         "tags": [
           "Webhooks"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1339,6 +2501,11 @@
           "webhooks:write",
           "webhooks:read"
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/webhook-endpoints",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1346,6 +2513,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebhookEndpointList"
+                },
+                "example": {
+                  "data": []
                 }
               }
             }
@@ -1370,7 +2540,6 @@
         "tags": [
           "Webhooks"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1391,6 +2560,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/webhook-endpoints/we_cf2d47ba0cc953c98d90",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1398,6 +2572,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebhookEndpoint"
+                },
+                "example": {
+                  "id": "we_cf2d47ba0cc953c98d90",
+                  "url": "https://hooks.test/foyu",
+                  "events": [
+                    "charge.captured"
+                  ],
+                  "active": false,
+                  "createdAt": "2026-12-20T06:17:50.550Z"
                 }
               }
             }
@@ -1422,7 +2605,6 @@
         "tags": [
           "Webhooks"
         ],
-        "x-since": "M2",
         "security": [
           {
             "bearer": [
@@ -1448,6 +2630,11 @@
             "description": "Event id to start after"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/events",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1455,6 +2642,52 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EventList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "evt_b1c59b9d24999791c229",
+                      "tenant": "foyu-shopper-app",
+                      "type": "charge.authorised",
+                      "createdAt": "2026-12-20T06:18:08.268Z",
+                      "data": {
+                        "status": "authorised",
+                        "chargeId": "pi_sim_ac8c8998566f4d069ba6",
+                        "mandateId": "im_dada682a-2bc",
+                        "receiptId": "rcpt_636941eed63808531c14",
+                        "offSession": false,
+                        "instructionId": "pi_636941eed63808531c14"
+                      }
+                    },
+                    {
+                      "id": "evt_90288201bdbaf730028a",
+                      "tenant": "foyu-shopper-app",
+                      "type": "charge.captured",
+                      "createdAt": "2026-12-20T06:18:08.279Z",
+                      "data": {
+                        "reason": "shipped proven by foyu-promise (proof dp_f1632932-c2c)",
+                        "status": "captured",
+                        "mandateId": "im_dada682a-2bc",
+                        "fromPartner": false,
+                        "instructionId": "pi_636941eed63808531c14"
+                      }
+                    },
+                    {
+                      "id": "evt_807b9cddedf19098a300",
+                      "tenant": "foyu-shopper-app",
+                      "type": "charge.proof_applied",
+                      "createdAt": "2026-12-20T06:18:08.285Z",
+                      "data": {
+                        "issuer": "foyu-promise",
+                        "status": "captured",
+                        "outcome": "shipped",
+                        "proofId": "dp_f1632932-c2c",
+                        "mandateId": "im_dada682a-2bc",
+                        "proofHash": "442f263fb3aefb3c4128efc9996aa6bd898f4db362f3341d4ef2428ac86bcb1c",
+                        "instructionId": "pi_636941eed63808531c14"
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1479,7 +2712,6 @@
         "tags": [
           "Pay-on-Proof"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1501,12 +2733,36 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/proofs",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SignedDeliveryProof"
+              },
+              "example": {
+                "body": {
+                  "id": "dp_087b3c93-496",
+                  "orderId": "ord_6ba6f875-874",
+                  "cartHash": "e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37",
+                  "outcome": "shipped",
+                  "issuer": "foyu-promise",
+                  "source": "carrier",
+                  "evidence": {
+                    "carrier": "DEMO-POST",
+                    "trackingRef": "TRKA2D422A7",
+                    "reference": "TRKA2D422A7",
+                    "observedAt": "2026-12-20T06:17:45.263Z"
+                  },
+                  "issuedAt": "2026-12-20T06:17:45.263Z"
+                },
+                "verificationMethod": "did:foyu:promise#k1",
+                "signature": "74JMr3RVzdSHADN2Mn4T6A7qvAmcY2ylUyjerPYlbQRWW7eZEbaGSLtbQ/+LHfluXNpPeWP7U4/qAP42DDbaAQ=="
               }
             }
           }
@@ -1518,6 +2774,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProofResult"
+                },
+                "example": {
+                  "proofId": "dp_087b3c93-496",
+                  "instructionId": "pi_0642532c9f0ba4829533",
+                  "outcome": "shipped",
+                  "action": "captured",
+                  "charge": {
+                    "id": "pi_0642532c9f0ba4829533",
+                    "status": "captured",
+                    "chargeId": "pi_sim_fbdee061d20b415e9351",
+                    "partner": "stripe-connect",
+                    "mandateId": "im_9efb16c7-bce",
+                    "proposalId": "prop_ebe7976b-410",
+                    "orderId": "ord_6ba6f875-874",
+                    "merchant": "demo-shoes",
+                    "total": {
+                      "currency": "SGD",
+                      "amountMinor": 15900
+                    },
+                    "refundedMinor": 0,
+                    "feeQuote": {
+                      "lines": [
+                        {
+                          "kind": "partner_processing",
+                          "label": "Card processing (merchant's own partner contract)",
+                          "payer": "merchant",
+                          "amountMinor": 559
+                        }
+                      ],
+                      "currency": "SGD",
+                      "quotedAt": "2026-12-20T06:17:45.233Z",
+                      "collection": "application_fee",
+                      "shopperTotalMinor": 15900
+                    },
+                    "receiptId": "rcpt_0642532c9f0ba4829533",
+                    "hold": {
+                      "expiresAt": "2026-12-27T06:17:45.241Z",
+                      "releaseOn": "shipment"
+                    },
+                    "updatedAt": "2026-12-20T06:17:45.281Z",
+                    "livemode": false
+                  }
                 }
               }
             }
@@ -1542,7 +2840,6 @@
         "tags": [
           "Pay-on-Proof"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1572,12 +2869,20 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/charges/pi_b4d4b2ac9a42fca6f76c/reauthorise",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ReauthoriseRequest"
+              },
+              "example": {
+                "reason": "parcel delayed"
               }
             }
           }
@@ -1589,6 +2894,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Charge"
+                },
+                "example": {
+                  "id": "pi_b4d4b2ac9a42fca6f76c",
+                  "status": "authorised",
+                  "chargeId": "pi_sim_d3c65c1342894e8293fc",
+                  "partner": "stripe-connect",
+                  "mandateId": "im_demo_standing",
+                  "proposalId": "prop_3b9c5fc4-98d",
+                  "orderId": "ord_04449b9e-9f0",
+                  "merchant": "demo-shoes",
+                  "total": {
+                    "currency": "SGD",
+                    "amountMinor": 15900
+                  },
+                  "refundedMinor": 0,
+                  "feeQuote": {
+                    "lines": [
+                      {
+                        "kind": "partner_processing",
+                        "label": "Card processing (merchant's own partner contract)",
+                        "payer": "merchant",
+                        "amountMinor": 559
+                      }
+                    ],
+                    "currency": "SGD",
+                    "quotedAt": "2026-12-20T06:17:45.307Z",
+                    "collection": "application_fee",
+                    "shopperTotalMinor": 15900
+                  },
+                  "receiptId": "rcpt_b4d4b2ac9a42fca6f76c",
+                  "hold": {
+                    "expiresAt": "2026-12-27T06:17:45.344Z",
+                    "releaseOn": "shipment"
+                  },
+                  "updatedAt": "2026-12-20T06:17:45.344Z",
+                  "livemode": false
                 }
               }
             }
@@ -1609,11 +2950,10 @@
     "/pay/v1/pools": {
       "post": {
         "operationId": "createPool",
-        "summary": "Open a pool: members authorise on join, capture on fill, void on expiry (not used by FOYU Magister pools, which hold each member's own charge; J2-06)",
+        "summary": "Open a pool: members authorise on join, capture on fill, void on expiry (not used by FOYU Magister pools, which hold each member's own charge)",
         "tags": [
           "Pools"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1635,12 +2975,24 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/pools",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PoolCreate"
+              },
+              "example": {
+                "merchant": "demo-shoes",
+                "currency": "SGD",
+                "targetMembers": 2,
+                "expiresAt": "2026-12-22T06:17:58.917Z",
+                "title": "Trail shoes group buy"
               }
             }
           }
@@ -1662,6 +3014,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Pool"
+                },
+                "example": {
+                  "id": "pool_8fcbcf26fe15d23ad248",
+                  "merchant": "demo-shoes",
+                  "currency": "SGD",
+                  "title": "Trail shoes group buy",
+                  "targetMembers": 2,
+                  "createdAt": "2026-12-20T06:17:58.920Z",
+                  "expiresAt": "2026-12-22T06:17:58.917Z",
+                  "status": "open",
+                  "members": []
                 }
               }
             }
@@ -1684,7 +3047,6 @@
         "tags": [
           "Pools"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1697,6 +3059,11 @@
           "pools:write",
           "pools:read"
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/pools",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1704,6 +3071,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PoolList"
+                },
+                "example": {
+                  "data": []
                 }
               }
             }
@@ -1728,7 +3098,6 @@
         "tags": [
           "Pools"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1753,6 +3122,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/pools/pool_8a3f20537ffe9aa242c9",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1760,6 +3134,25 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Pool"
+                },
+                "example": {
+                  "id": "pool_8a3f20537ffe9aa242c9",
+                  "title": "Group buy",
+                  "status": "expired",
+                  "members": [
+                    {
+                      "state": "voided",
+                      "joinedAt": "2026-12-20T06:18:00.789Z",
+                      "amountMinor": 15900,
+                      "instructionId": "pi_22dd44ce06e8d11326e0"
+                    }
+                  ],
+                  "closedAt": "2026-12-22T06:18:00.792Z",
+                  "currency": "SGD",
+                  "merchant": "demo-shoes",
+                  "createdAt": "2026-12-20T06:18:00.763Z",
+                  "expiresAt": "2026-12-21T06:18:00.760Z",
+                  "targetMembers": 3
                 }
               }
             }
@@ -1780,11 +3173,10 @@
     "/pay/v1/pools/{id}/members": {
       "post": {
         "operationId": "joinPool",
-        "summary": "Join a pool with an authorised charge (not used by FOYU Magister pools; J2-06)",
+        "summary": "Join a pool with an authorised charge (not used by FOYU Magister pools)",
         "tags": [
           "Pools"
         ],
-        "x-since": "M3",
         "security": [
           {
             "bearer": [
@@ -1814,12 +3206,20 @@
             }
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/pools/pool_8fcbcf26fe15d23ad248/members",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PoolJoin"
+              },
+              "example": {
+                "chargeId": "pi_4a5c572df62dfe693c52"
               }
             }
           }
@@ -1831,6 +3231,31 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Pool"
+                },
+                "example": {
+                  "id": "pool_8fcbcf26fe15d23ad248",
+                  "title": "Trail shoes group buy",
+                  "status": "filled",
+                  "members": [
+                    {
+                      "state": "captured",
+                      "joinedAt": "2026-12-20T06:17:58.973Z",
+                      "amountMinor": 15900,
+                      "instructionId": "pi_641dba386a62510530b6"
+                    },
+                    {
+                      "state": "captured",
+                      "joinedAt": "2026-12-20T06:17:58.988Z",
+                      "amountMinor": 15900,
+                      "instructionId": "pi_4a5c572df62dfe693c52"
+                    }
+                  ],
+                  "closedAt": "2026-12-20T06:17:58.989Z",
+                  "currency": "SGD",
+                  "merchant": "demo-shoes",
+                  "createdAt": "2026-12-20T06:17:58.920Z",
+                  "expiresAt": "2026-12-22T06:17:58.917Z",
+                  "targetMembers": 2
                 }
               }
             }
@@ -1855,7 +3280,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -1877,6 +3301,14 @@
             "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/wallet",
+          "query": {
+            "principal": "did:foyu:shopper:demo"
+          },
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1884,6 +3316,99 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Wallet"
+                },
+                "example": {
+                  "principal": "did:foyu:shopper:demo",
+                  "mandates": [
+                    {
+                      "id": "im_wallet",
+                      "scope": {
+                        "merchants": [
+                          "demo-shoes",
+                          "demo-grocer",
+                          "demo-books"
+                        ]
+                      },
+                      "limits": [
+                        {
+                          "max": {
+                            "currency": "SGD",
+                            "amountMinor": 5000000
+                          },
+                          "kind": "per_order"
+                        },
+                        {
+                          "max": {
+                            "currency": "SGD",
+                            "amountMinor": 20000
+                          },
+                          "kind": "auto_approve_below"
+                        }
+                      ],
+                      "validFrom": "2026-12-19T06:17:58.068Z",
+                      "validTo": "2027-12-20T06:17:58.068Z",
+                      "revoked": false,
+                      "spentMinor": {
+                        "SGD": 20000
+                      },
+                      "orders": 2
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "id": "pi_7c7893a1f5421fff5248",
+                      "merchant": "demo-grocer",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 20000
+                      },
+                      "status": "captured",
+                      "refundedMinor": 0,
+                      "mandateId": "im_wallet",
+                      "receiptId": "rcpt_7c7893a1f5421fff5248",
+                      "orderId": "ord_52c64e58-905",
+                      "updatedAt": "2026-12-20T06:17:58.113Z"
+                    },
+                    {
+                      "id": "pi_c9884e7d433e1082b806",
+                      "merchant": "demo-grocer",
+                      "total": {
+                        "currency": "SGD",
+                        "amountMinor": 3000
+                      },
+                      "status": "authorised",
+                      "refundedMinor": 0,
+                      "mandateId": "im_wallet",
+                      "receiptId": "rcpt_c9884e7d433e1082b806",
+                      "orderId": "ord_d4c50d79-931",
+                      "updatedAt": "2026-12-20T06:17:58.126Z"
+                    }
+                  ],
+                  "dividends": [
+                    {
+                      "id": "dvd_73516c6f4455a859dbce",
+                      "state": "available",
+                      "history": [
+                        {
+                          "at": "2026-12-20T06:17:58.108Z",
+                          "what": "granted",
+                          "amountMinor": 150,
+                          "instructionId": "pi_7c7893a1f5421fff5248"
+                        }
+                      ],
+                      "currency": "SGD",
+                      "expiresAt": "2027-12-20T06:17:58.108Z",
+                      "grantedAt": "2026-12-20T06:17:58.108Z",
+                      "principal": "did:foyu:shopper:demo",
+                      "usedMinor": 0,
+                      "adjustments": 1,
+                      "amountMinor": 150,
+                      "sourceInstructionId": "pi_7c7893a1f5421fff5248"
+                    }
+                  ],
+                  "claims": [],
+                  "note": "FOYU holds no money for you. Your card is charged by the licensed payment partner; Result Dividends are price cuts on a later order, never cash.",
+                  "livemode": false
                 }
               }
             }
@@ -1908,7 +3433,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -1930,6 +3454,14 @@
             "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/dividends",
+          "query": {
+            "principal": "did:foyu:shopper:demo"
+          },
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -1937,6 +3469,63 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DividendList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "dvd_69c152fdfcb9b59a74de",
+                      "state": "available",
+                      "history": [
+                        {
+                          "at": "2026-12-20T06:17:52.754Z",
+                          "what": "granted",
+                          "amountMinor": 150,
+                          "instructionId": "pi_3e774dcbb4c5af2fca40"
+                        },
+                        {
+                          "at": "2026-12-20T06:17:52.778Z",
+                          "what": "reserved",
+                          "amountMinor": 0,
+                          "instructionId": "pi_1c55685d4a30f154abcd"
+                        },
+                        {
+                          "at": "2026-12-20T06:17:52.811Z",
+                          "what": "redeemed as a cut in price and fee",
+                          "amountMinor": -100,
+                          "instructionId": "pi_1c55685d4a30f154abcd"
+                        }
+                      ],
+                      "currency": "SGD",
+                      "expiresAt": "2027-12-20T06:17:52.754Z",
+                      "grantedAt": "2026-12-20T06:17:52.754Z",
+                      "principal": "did:foyu:shopper:demo",
+                      "usedMinor": 100,
+                      "adjustments": 1,
+                      "amountMinor": 50,
+                      "sourceInstructionId": "pi_3e774dcbb4c5af2fca40"
+                    },
+                    {
+                      "id": "dvd_1a4140beddeb58ac1e83",
+                      "state": "available",
+                      "history": [
+                        {
+                          "at": "2026-12-20T06:17:52.815Z",
+                          "what": "granted",
+                          "amountMinor": 60,
+                          "instructionId": "pi_1c55685d4a30f154abcd"
+                        }
+                      ],
+                      "currency": "SGD",
+                      "expiresAt": "2027-12-20T06:17:52.815Z",
+                      "grantedAt": "2026-12-20T06:17:52.815Z",
+                      "principal": "did:foyu:shopper:demo",
+                      "usedMinor": 0,
+                      "adjustments": 1,
+                      "amountMinor": 60,
+                      "sourceInstructionId": "pi_1c55685d4a30f154abcd"
+                    }
+                  ],
+                  "note": "Each grant is a price cut on a later order with any FOYU merchant in the same currency. Never cash."
                 }
               }
             }
@@ -1961,7 +3550,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -1983,12 +3571,29 @@
             }
           }
         ],
+        "x-example": {
+          "role": "magister",
+          "path": "/pay/v1/price-observations",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SignedPriceObservation"
+              },
+              "example": {
+                "body": {
+                  "id": "po_8500_s",
+                  "merchant": "demo-shoes",
+                  "sku": "SHOE-42",
+                  "currency": "SGD",
+                  "unitPriceMinor": 8500,
+                  "observedAt": "2026-12-20T06:18:00.093Z"
+                },
+                "verificationMethod": "did:foyu:magister#k1",
+                "signature": "z6XIO81EIll7XFvG5VknR156aSiYe175IlJeW1sgfrUSjnSHXTGG5x3nzZ8yJUoA9k7Nmn5cnl3o6DN4QzIOAg=="
               }
             }
           }
@@ -2000,6 +3605,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClaimList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "clm_34929ba0aad5b4a9d0e2",
+                      "sku": "SHOE-42",
+                      "why": "demo-shoes sold SHOE-42 for 8500 (you paid 10000) within 14 days: the difference is refunded by the merchant",
+                      "kind": "price_drop",
+                      "state": "paid",
+                      "steps": [
+                        {
+                          "at": "2026-12-20T06:18:00.049Z",
+                          "evidence": "po_9000_s",
+                          "amountMinor": 2000,
+                          "idempotencyKey": "claim:clm_34929ba0aad5b4a9d0e2:1"
+                        },
+                        {
+                          "at": "2026-12-20T06:18:00.096Z",
+                          "amountMinor": 1000,
+                          "idempotencyKey": "claim:clm_34929ba0aad5b4a9d0e2:2",
+                          "evidence": "po_8500_s"
+                        }
+                      ],
+                      "currency": "SGD",
+                      "evidence": [
+                        "po_9000_s",
+                        "po_9500_s",
+                        "po_8500_s"
+                      ],
+                      "merchant": "demo-shoes",
+                      "openedAt": "2026-12-20T06:18:00.049Z",
+                      "paidMinor": 3000,
+                      "principal": "did:foyu:shopper:demo",
+                      "updatedAt": "2026-12-20T06:18:00.096Z",
+                      "instructionId": "pi_00080dd166b68a826ca3"
+                    }
+                  ]
                 }
               }
             }
@@ -2024,7 +3666,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -2046,6 +3687,14 @@
             "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/claims",
+          "query": {
+            "principal": "did:foyu:shopper:demo"
+          },
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2053,6 +3702,44 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClaimList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "clm_5f74a0253ae9226a8c45",
+                      "why": "foyu-promise signed \"partially_delivered\": refunded automatically through the partner",
+                      "kind": "partial_delivery",
+                      "state": "paid",
+                      "steps": [],
+                      "currency": "SGD",
+                      "evidence": [
+                        "dp_26dcb34d-381"
+                      ],
+                      "merchant": "demo-grocer",
+                      "openedAt": "2026-12-20T06:18:01.865Z",
+                      "paidMinor": 4000,
+                      "principal": "did:foyu:shopper:demo",
+                      "updatedAt": "2026-12-20T06:18:01.865Z",
+                      "instructionId": "pi_2193d0014787ca0ca268"
+                    },
+                    {
+                      "id": "clm_755eaba83780cfafe5a5",
+                      "why": "foyu-promise signed \"not_delivered\" before capture: the authorisation was voided, nothing was charged",
+                      "kind": "not_delivered",
+                      "state": "nothing_charged",
+                      "steps": [],
+                      "currency": "SGD",
+                      "evidence": [
+                        "dp_b8c84dd4-026"
+                      ],
+                      "merchant": "demo-grocer",
+                      "openedAt": "2026-12-20T06:18:01.866Z",
+                      "paidMinor": 0,
+                      "principal": "did:foyu:shopper:demo",
+                      "updatedAt": "2026-12-20T06:18:01.866Z",
+                      "instructionId": "pi_00c2454cbc7f7568c79b"
+                    }
+                  ]
                 }
               }
             }
@@ -2077,7 +3764,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -2099,6 +3785,14 @@
             "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/vault",
+          "query": {
+            "principal": "did:foyu:shopper:demo"
+          },
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2106,6 +3800,106 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Vault"
+                },
+                "example": {
+                  "principal": "did:foyu:shopper:demo",
+                  "generatedAt": "2026-12-20T06:18:03.682Z",
+                  "root": "61ea1487e521e99745005423ee975486f5a5d13da2f61fd50fa64003949fa1bc",
+                  "count": 10,
+                  "items": [
+                    {
+                      "kind": "claim",
+                      "id": "clm_d08252410d226c586a56",
+                      "record": {
+                        "id": "clm_d08252410d226c586a56",
+                        "why": "foyu-promise signed \"partially_delivered\": refunded automatically through the partner",
+                        "kind": "partial_delivery",
+                        "state": "paid",
+                        "steps": [],
+                        "currency": "SGD",
+                        "evidence": [
+                          "dp_01fa86a4-573"
+                        ],
+                        "merchant": "demo-grocer",
+                        "openedAt": "2026-12-20T06:18:03.678Z",
+                        "paidMinor": 1000,
+                        "principal": "did:foyu:shopper:demo",
+                        "updatedAt": "2026-12-20T06:18:03.678Z",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "3e873f39471a39f0c7e298a1fdbacbea63292c48949a8804aa851312fe0d49a4",
+                      "proof": [
+                        {
+                          "sibling": "eae145289b477b76eea34238e387e285bdd557a8aaf0c0d5738c812f60afdf3a",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "11a5c37f576de0e72503b32c7b3af90d050f3896afc341c37956a1e436c65cf8",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "delivery_proof",
+                      "id": "dp_01fa86a4-573",
+                      "record": {
+                        "at": "2026-12-20T06:18:03.659Z",
+                        "id": "dp_01fa86a4-573",
+                        "hash": "1b9d15cfb898e2f58f59effb15819e0751297d987875b6029e78468912eb2b60",
+                        "issuer": "foyu-promise",
+                        "outcome": "partially_delivered",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "eae145289b477b76eea34238e387e285bdd557a8aaf0c0d5738c812f60afdf3a",
+                      "proof": [
+                        {
+                          "sibling": "3e873f39471a39f0c7e298a1fdbacbea63292c48949a8804aa851312fe0d49a4",
+                          "side": "left"
+                        },
+                        {
+                          "sibling": "11a5c37f576de0e72503b32c7b3af90d050f3896afc341c37956a1e436c65cf8",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "delivery_proof",
+                      "id": "dp_09fda9e8-f1a",
+                      "record": {
+                        "at": "2026-12-20T06:18:03.640Z",
+                        "id": "dp_09fda9e8-f1a",
+                        "hash": "2fa0d8f813c3e505c0d0ad1ddfc54b8b79c6eb7a67f60ba338e70d74e0f72590",
+                        "issuer": "foyu-promise",
+                        "outcome": "shipped",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "641599a54036b479128f1f4bff7ec4a5e598e42bc1f7941ea7caf6ebba47f1a5",
+                      "proof": [
+                        {
+                          "sibling": "3cb2f733b13dcfa96c6982bcffffdf83e451e9040fb8ffa6939e11adb2f08174",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "da3feeeb2f8893a3152e96b6451b7978369acbf0541352af7a2472ed9e27490e",
+                          "side": "left"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    }
+                  ],
+                  "howToVerify": "For each item: leaf = sha256(canonical JSON of record) (receipts: the receipt hash). Fold the proof steps (hex strings concatenated; sibling on the left: sha256(sibling+leaf), on the right: sha256(leaf+sibling)) and compare with root.",
+                  "livemode": false
                 }
               }
             }
@@ -2130,7 +3924,6 @@
         "tags": [
           "Shopper"
         ],
-        "x-since": "M5",
         "security": [
           {
             "bearer": [
@@ -2152,6 +3945,14 @@
             "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
           }
         ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/vault/export",
+          "query": {
+            "principal": "did:foyu:shopper:demo"
+          },
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2159,6 +3960,106 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Vault"
+                },
+                "example": {
+                  "principal": "did:foyu:shopper:demo",
+                  "generatedAt": "2026-12-20T06:18:03.693Z",
+                  "root": "61ea1487e521e99745005423ee975486f5a5d13da2f61fd50fa64003949fa1bc",
+                  "count": 10,
+                  "items": [
+                    {
+                      "kind": "claim",
+                      "id": "clm_d08252410d226c586a56",
+                      "record": {
+                        "id": "clm_d08252410d226c586a56",
+                        "why": "foyu-promise signed \"partially_delivered\": refunded automatically through the partner",
+                        "kind": "partial_delivery",
+                        "state": "paid",
+                        "steps": [],
+                        "currency": "SGD",
+                        "evidence": [
+                          "dp_01fa86a4-573"
+                        ],
+                        "merchant": "demo-grocer",
+                        "openedAt": "2026-12-20T06:18:03.678Z",
+                        "paidMinor": 1000,
+                        "principal": "did:foyu:shopper:demo",
+                        "updatedAt": "2026-12-20T06:18:03.678Z",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "3e873f39471a39f0c7e298a1fdbacbea63292c48949a8804aa851312fe0d49a4",
+                      "proof": [
+                        {
+                          "sibling": "eae145289b477b76eea34238e387e285bdd557a8aaf0c0d5738c812f60afdf3a",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "11a5c37f576de0e72503b32c7b3af90d050f3896afc341c37956a1e436c65cf8",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "delivery_proof",
+                      "id": "dp_01fa86a4-573",
+                      "record": {
+                        "at": "2026-12-20T06:18:03.659Z",
+                        "id": "dp_01fa86a4-573",
+                        "hash": "1b9d15cfb898e2f58f59effb15819e0751297d987875b6029e78468912eb2b60",
+                        "issuer": "foyu-promise",
+                        "outcome": "partially_delivered",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "eae145289b477b76eea34238e387e285bdd557a8aaf0c0d5738c812f60afdf3a",
+                      "proof": [
+                        {
+                          "sibling": "3e873f39471a39f0c7e298a1fdbacbea63292c48949a8804aa851312fe0d49a4",
+                          "side": "left"
+                        },
+                        {
+                          "sibling": "11a5c37f576de0e72503b32c7b3af90d050f3896afc341c37956a1e436c65cf8",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "delivery_proof",
+                      "id": "dp_09fda9e8-f1a",
+                      "record": {
+                        "at": "2026-12-20T06:18:03.640Z",
+                        "id": "dp_09fda9e8-f1a",
+                        "hash": "2fa0d8f813c3e505c0d0ad1ddfc54b8b79c6eb7a67f60ba338e70d74e0f72590",
+                        "issuer": "foyu-promise",
+                        "outcome": "shipped",
+                        "instructionId": "pi_11fa408c67d43d757fa4"
+                      },
+                      "leaf": "641599a54036b479128f1f4bff7ec4a5e598e42bc1f7941ea7caf6ebba47f1a5",
+                      "proof": [
+                        {
+                          "sibling": "3cb2f733b13dcfa96c6982bcffffdf83e451e9040fb8ffa6939e11adb2f08174",
+                          "side": "right"
+                        },
+                        {
+                          "sibling": "da3feeeb2f8893a3152e96b6451b7978369acbf0541352af7a2472ed9e27490e",
+                          "side": "left"
+                        },
+                        {
+                          "sibling": "f908fb88bb15e723d756abd12153752114fbe4c2a10cca29d319bae746bbde71",
+                          "side": "right"
+                        }
+                      ]
+                    }
+                  ],
+                  "howToVerify": "For each item: leaf = sha256(canonical JSON of record) (receipts: the receipt hash). Fold the proof steps (hex strings concatenated; sibling on the left: sha256(sibling+leaf), on the right: sha256(leaf+sibling)) and compare with root.",
+                  "livemode": false
                 }
               }
             }
@@ -2183,7 +4084,6 @@
         "tags": [
           "Trust"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2194,6 +4094,11 @@
         "x-scopes": [
           "trust:read"
         ],
+        "x-example": {
+          "role": "operator",
+          "path": "/pay/v1/trust",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2201,6 +4106,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TrustScoreList"
+                },
+                "example": {
+                  "data": []
                 }
               }
             }
@@ -2225,7 +4133,6 @@
         "tags": [
           "Trust"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2246,6 +4153,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "other",
+          "path": "/pay/v1/trust/merchants/demo-grocer",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2253,6 +4165,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TrustScore"
+                },
+                "example": {
+                  "subject": {
+                    "kind": "merchant",
+                    "id": "demo-grocer"
+                  },
+                  "score": 1000,
+                  "band": "insufficient_history",
+                  "use": "partner_risk_signal_only",
+                  "window": {
+                    "days": 180,
+                    "from": "2026-06-23T06:18:01.187Z",
+                    "to": "2026-12-20T06:18:01.187Z"
+                  },
+                  "inputs": {
+                    "orders": 1,
+                    "settled": 1,
+                    "disputes": 0,
+                    "lostDisputes": 0,
+                    "fullRefunds": 0,
+                    "deliveryProofs": 1,
+                    "failedDeliveries": 0
+                  },
+                  "rates": {
+                    "disputeBps": 0,
+                    "lostDisputeBps": 0,
+                    "refundBps": 0,
+                    "failedDeliveryBps": 0
+                  },
+                  "penalties": {
+                    "disputes": 0,
+                    "lostDisputes": 0,
+                    "refunds": 0,
+                    "failedDeliveries": 0
+                  },
+                  "suggestedPartnerReserveBps": 300,
+                  "reasons": [
+                    "only 1 settled orders in 180 days (needs 20)"
+                  ],
+                  "computedAt": "2026-12-20T06:18:01.187Z"
                 }
               }
             }
@@ -2277,7 +4229,6 @@
         "tags": [
           "Trust"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2298,6 +4249,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "operator",
+          "path": "/pay/v1/trust/agents/did%3Afoyu%3Aagent%3Ademo",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2305,6 +4261,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TrustScore"
+                },
+                "example": {
+                  "subject": {
+                    "kind": "agent",
+                    "id": "did:foyu:agent:demo"
+                  },
+                  "score": 1000,
+                  "band": "insufficient_history",
+                  "use": "partner_risk_signal_only",
+                  "window": {
+                    "days": 180,
+                    "from": "2026-06-23T06:18:01.188Z",
+                    "to": "2026-12-20T06:18:01.188Z"
+                  },
+                  "inputs": {
+                    "orders": 1,
+                    "settled": 1,
+                    "disputes": 0,
+                    "lostDisputes": 0,
+                    "fullRefunds": 0,
+                    "deliveryProofs": 1,
+                    "failedDeliveries": 0
+                  },
+                  "rates": {
+                    "disputeBps": 0,
+                    "lostDisputeBps": 0,
+                    "refundBps": 0,
+                    "failedDeliveryBps": 0
+                  },
+                  "penalties": {
+                    "disputes": 0,
+                    "lostDisputes": 0,
+                    "refunds": 0,
+                    "failedDeliveries": 0
+                  },
+                  "suggestedPartnerReserveBps": 300,
+                  "reasons": [
+                    "only 1 settled orders in 180 days (needs 20)"
+                  ],
+                  "computedAt": "2026-12-20T06:18:01.188Z"
                 }
               }
             }
@@ -2329,7 +4325,6 @@
         "tags": [
           "Disputes"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2352,6 +4347,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/disputes/dp_sim_1/evidence-pack",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2359,6 +4359,88 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EvidencePack"
+                },
+                "example": {
+                  "disputeId": "dp_sim_1",
+                  "instructionId": "pi_9d496d6ca47762d0a951",
+                  "chargeId": "pi_sim_58d1d043d4dd4c02b4cc",
+                  "summary": [
+                    "The shopper's agent placed this order under mandate im_73c8bd24-8ed.",
+                    "The shopper approved this exact basket (120.00 SGD, merchant demo-shoes) at 2026-12-20T06:18:03.139Z by a passkey tap on their own device.",
+                    "FOYU's deterministic policy engine returned \"ask\" (decision pd_4a9c8820933e1f9c521e) at 2026-12-20T06:18:03.139Z."
+                  ],
+                  "documents": [
+                    {
+                      "kind": "intent_mandate",
+                      "sha256": "3070ee8db961527918242e9d462a4cbc69887ea3876194373a0851d2759cbd1d",
+                      "body": {
+                        "id": "im_73c8bd24-8ed",
+                        "agent": "did:foyu:agent:demo",
+                        "scope": {
+                          "merchants": [
+                            "demo-shoes",
+                            "demo-grocer",
+                            "demo-books"
+                          ]
+                        },
+                        "limits": [
+                          {
+                            "max": {
+                              "currency": "SGD",
+                              "amountMinor": 5000000
+                            },
+                            "kind": "per_order"
+                          },
+                          {
+                            "max": {
+                              "currency": "SGD",
+                              "amountMinor": 20000
+                            },
+                            "kind": "auto_approve_below"
+                          }
+                        ],
+                        "validTo": "2027-12-20T06:18:03.139Z",
+                        "principal": "did:foyu:shopper:demo",
+                        "validFrom": "2026-12-19T06:18:03.139Z"
+                      }
+                    },
+                    {
+                      "kind": "cart_mandate",
+                      "sha256": "f25f20b72f59b2c6f0c0a3800a9b1f78a7acf1fb22485708002fb2e1bd0070a8",
+                      "body": {
+                        "id": "cm_4bd3e161-434",
+                        "type": "CartMandate",
+                        "agent": "did:foyu:agent:demo",
+                        "nonce": "42d48462-3e7f-4434-bad9-8442895c1e4c",
+                        "total": {
+                          "currency": "SGD",
+                          "amountMinor": 12000
+                        },
+                        "cartHash": "741868982c665de1ef56db658dc601f61ea1442526e6b2d1389db1869dbb65e2",
+                        "merchant": "demo-shoes",
+                        "expiresAt": "2026-12-20T06:33:03.139Z",
+                        "principal": "did:foyu:shopper:demo",
+                        "approvedAt": "2026-12-20T06:18:03.139Z",
+                        "proposalId": "prop_e9b85c65-98f",
+                        "approvalMethod": "passkey_tap",
+                        "intentMandateId": "im_73c8bd24-8ed"
+                      }
+                    },
+                    {
+                      "kind": "policy_decision",
+                      "sha256": "6ba0ad733f455d2f71b5dd2b40feee900c3c8b117870146f5893e24e56c6d67e",
+                      "body": {
+                        "id": "pd_4a9c8820933e1f9c521e",
+                        "proposalId": "prop_e9b85c65-98f",
+                        "mandateId": "im_73c8bd24-8ed",
+                        "outcome": "ask",
+                        "reasons": [],
+                        "decidedAt": "2026-12-20T06:18:03.139Z"
+                      }
+                    }
+                  ],
+                  "packHash": "1350d05f985abe7bb76971d42e7c76dbb5b0ba2f277d412bf038ae9505686665",
+                  "assembledAt": "2026-12-20T06:18:03.207Z"
                 }
               }
             }
@@ -2383,7 +4465,6 @@
         "tags": [
           "Disputes"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2413,6 +4494,11 @@
             }
           }
         ],
+        "x-example": {
+          "role": "merchant",
+          "path": "/pay/v1/disputes/dp_sim_1/evidence",
+          "status": 200
+        },
         "requestBody": {
           "required": true,
           "content": {
@@ -2430,6 +4516,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeskAction"
+                },
+                "example": {
+                  "instructionId": "pi_9d496d6ca47762d0a951",
+                  "disputeId": "dp_sim_1",
+                  "action": "submitted",
+                  "dueBy": "2026-12-25T06:18:03.201Z",
+                  "packHash": "1350d05f985abe7bb76971d42e7c76dbb5b0ba2f277d412bf038ae9505686665",
+                  "assemblyMs": 1
                 }
               }
             }
@@ -2454,7 +4548,6 @@
         "tags": [
           "Referrals"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2476,12 +4569,20 @@
             }
           }
         ],
+        "x-example": {
+          "role": "partner",
+          "path": "/pay/v1/referrals",
+          "status": 201
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ReferralCreate"
+              },
+              "example": {
+                "referee": "demo-books"
               }
             }
           }
@@ -2503,6 +4604,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Referral"
+                },
+                "example": {
+                  "id": "ref_d5cf30fb60723bdbc737",
+                  "referrer": {
+                    "kind": "partner",
+                    "id": "demo-partner",
+                    "tenant": "demo-partner"
+                  },
+                  "referee": "demo-books",
+                  "state": "pending",
+                  "createdAt": "2026-12-20T06:18:09.943Z",
+                  "reward": "per_contract",
+                  "progress": {
+                    "settledOrders": 0,
+                    "needed": 3,
+                    "byDate": "2027-03-20T06:18:09.943Z"
+                  }
                 }
               }
             }
@@ -2525,7 +4643,6 @@
         "tags": [
           "Referrals"
         ],
-        "x-since": "M6",
         "security": [
           {
             "bearer": [
@@ -2538,6 +4655,11 @@
           "referrals:write",
           "referrals:read"
         ],
+        "x-example": {
+          "role": "partner",
+          "path": "/pay/v1/referrals",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2545,6 +4667,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReferralList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "ref_d5cf30fb60723bdbc737",
+                      "state": "qualified",
+                      "reward": "per_contract",
+                      "referee": "demo-books",
+                      "progress": {
+                        "byDate": "2027-03-20T06:18:09.943Z",
+                        "needed": 3,
+                        "settledOrders": 3
+                      },
+                      "referrer": {
+                        "id": "demo-partner",
+                        "kind": "partner",
+                        "tenant": "demo-partner"
+                      },
+                      "createdAt": "2026-12-20T06:18:09.943Z",
+                      "qualifiedAt": "2026-12-20T06:18:10.053Z"
+                    }
+                  ]
                 }
               }
             }
@@ -2569,8 +4713,12 @@
         "tags": [
           "System"
         ],
-        "x-since": "M9",
         "security": [],
+        "x-example": {
+          "role": null,
+          "path": "/pay/v1/keys",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2578,6 +4726,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SigningKeyList"
+                },
+                "example": {
+                  "keys": [
+                    {
+                      "kid": "pay-anchor-dev-1",
+                      "algorithm": "Ed25519",
+                      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiyTutI8kJvJIcKOwbokFzxToZ8JtBmTKq61FlA+jZi8=\n-----END PUBLIC KEY-----\n",
+                      "status": "active",
+                      "notBefore": "2026-12-20T06:18:04.119Z"
+                    }
+                  ]
                 }
               }
             }
@@ -2602,7 +4761,6 @@
         "tags": [
           "Ledger"
         ],
-        "x-since": "M8",
         "security": [
           {
             "bearer": [
@@ -2613,6 +4771,11 @@
         "x-scopes": [
           "reports:read"
         ],
+        "x-example": {
+          "role": "operator",
+          "path": "/pay/v1/ledger/anchors",
+          "status": 200
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2620,6 +4783,24 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LedgerAnchorList"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "day": "2026-12-20",
+                      "kid": "anchor-dev",
+                      "root": "18f3beda6290f5c539b5f67f8bfa6dfcc6ee876d6a8236159c3fc8e8b5d477b5",
+                      "count": 3,
+                      "lastSeq": 3,
+                      "firstSeq": 1,
+                      "signedAt": "2026-12-21T06:18:17.312Z",
+                      "chainHead": "3894d6887e520ede6c74d9acdf5fc0c3c9889b25cc71b88c1cc605409870e656",
+                      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZlRnox8ZPcKpphyse+Y/QkEKe9Y3bIc1zbXxJR2W06k=\n-----END PUBLIC KEY-----\n",
+                      "signatureB64": "Y8JNyi06Dmd4ArTxr/lp1T0Xu/BA4dZA/7nUvaQhHZ6fibmiDbKwtmwolWnitbei4UktCds6K99YjkQVrte6Dg==",
+                      "prevAnchorHash": "0000000000000000000000000000000000000000000000000000000000000000"
+                    }
+                  ],
+                  "auditOk": true
                 }
               }
             }
@@ -2779,18 +4960,18 @@
           "dividendMinor": {
             "type": "integer",
             "minimum": 0,
-            "description": "Result Dividend the shopper will use (M5): the total is after the cut, and FOYU's fee is cut by the same amount"
+            "description": "Result Dividend the shopper will use: the total is after the cut, and FOYU's fee is cut by the same amount"
           },
           "shopperCurrency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$",
-            "description": "M7: the shopper pays in this currency; the quote shows the mid rate and the disclosed 0.8% spread"
+            "description": "The shopper pays in this currency; the quote shows the mid rate and the disclosed 0.8% spread"
           }
         }
       },
       "FxQuote": {
         "type": "object",
-        "description": "M7: conversion done by the licensed partner, disclosed before authorisation. Integer minor units.",
+        "description": "Conversion done by the licensed partner, disclosed before authorisation. Integer minor units.",
         "required": [
           "from",
           "to",
@@ -2860,11 +5041,6 @@
         "properties": {
           "feeQuote": {
             "$ref": "#/components/schemas/FeeQuote"
-          },
-          "merchantNetMinor": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "What the merchant receives"
           },
           "fx": {
             "$ref": "#/components/schemas/FxQuote"
@@ -2970,7 +5146,7 @@
               "grantId",
               "amountMinor"
             ],
-            "description": "Use one Result Dividend grant: the total is already cut by amountMinor, and FOYU's fee is cut by the same amount (M5). Only the shopper who signed the cart may use it.",
+            "description": "Use one Result Dividend grant: the total is already cut by amountMinor, and FOYU's fee is cut by the same amount. Only the shopper who signed the cart may use it.",
             "properties": {
               "grantId": {
                 "type": "string"

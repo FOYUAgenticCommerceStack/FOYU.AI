@@ -1,0 +1,1453 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Connect Claude, Claude Code or any MCP client to the four remote MCP servers, one each for shoppers, merchants, partners and developers.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/mcp/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Connect your assistant - Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#connect-your-assistant" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Connect your assistant
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/mcp/" class="md-tabs__link" aria-current="page">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-nav__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP servers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your server address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other assistants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shoppers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For shoppers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merchants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For merchants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For partners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#developers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For developers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs without an account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts and CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If it doesn't connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For AI tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What your assistant can and can't do
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your server address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other assistants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shoppers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For shoppers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merchants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For merchants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For partners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#developers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For developers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs without an account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts and CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If it doesn't connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For AI tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What your assistant can and can't do
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="connect-your-assistant">Connect your assistant<a class="headerlink" href="#connect-your-assistant" title="Permanent link">&para;</a></h1>
+<p>Use agentic commerce from the AI assistant you already use. Pick who you are, copy one address, and you are set up in under a minute.</p>
+<h2 id="address">Your server address<a class="headerlink" href="#address" title="Permanent link">&para;</a></h2>
+<p>Each audience has its own remote MCP server over Streamable HTTP. Your assistant signs you in with OAuth 2.1 and your passkey, so there is no API key to manage. You only ever see your own data.</p>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Address</th>
+<th>Name to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#shoppers">Shoppers</a></td>
+<td><code>https://foyu.ai/mcp</code></td>
+<td><code>foyu</code></td>
+</tr>
+<tr>
+<td><a href="#merchants">Merchants</a></td>
+<td><code>https://foyu.ai/merchants/mcp</code></td>
+<td><code>foyu-merchants</code></td>
+</tr>
+<tr>
+<td><a href="#partners">Partners</a></td>
+<td><code>https://foyu.ai/partners/mcp</code></td>
+<td><code>foyu-partners</code></td>
+</tr>
+<tr>
+<td><a href="#developers">Developers</a></td>
+<td><code>https://foyu.ai/developers/mcp</code></td>
+<td><code>foyu-developers</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Transport</th>
+<th>Sign-in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streamable HTTP</td>
+<td>OAuth 2.1 with your passkey</td>
+</tr>
+</tbody>
+</table>
+<h2 id="get-access">Get access<a class="headerlink" href="#get-access" title="Permanent link">&para;</a></h2>
+<p>Accounts are by invitation. Already invited? Your assistant asks you to approve with your passkey the first time it connects. Not invited yet? Join the waiting list for your audience: <a href="/join">shoppers</a>, <a href="/business/merchants/join">merchants</a>, <a href="/business/partners/contact">partners</a> or <a href="/business/developers/register-interest">developers</a>.</p>
+<h2 id="claude">Claude<a class="headerlink" href="#claude" title="Permanent link">&para;</a></h2>
+<p>Claude adds the server as a custom connector.</p>
+<ol>
+<li>In Claude, open <strong>Settings</strong>, then <strong>Connectors</strong>.</li>
+<li>Choose <strong>Add custom connector</strong> and paste the address for your audience:</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Shoppers</label><label for="__tabbed_1_2">Merchants</label><label for="__tabbed_1_3">Partners</label><label for="__tabbed_1_4">Developers</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>https://foyu.ai/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>https://foyu.ai/merchants/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>https://foyu.ai/partners/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>https://foyu.ai/developers/mcp
+</code></pre></div>
+</div>
+</div>
+</div>
+<ol>
+<li>Select <strong>Connect</strong> and approve with your passkey.</li>
+</ol>
+<h2 id="claude-code">Claude Code<a class="headerlink" href="#claude-code" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Add the server. Run this in your terminal:</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Shoppers</label><label for="__tabbed_2_2">Merchants</label><label for="__tabbed_2_3">Partners</label><label for="__tabbed_2_4">Developers</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>foyu<span class="w"> </span>https://foyu.ai/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>foyu-merchants<span class="w"> </span>https://foyu.ai/merchants/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>foyu-partners<span class="w"> </span>https://foyu.ai/partners/mcp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>foyu-developers<span class="w"> </span>https://foyu.ai/developers/mcp
+</code></pre></div>
+</div>
+</div>
+</div>
+<ol>
+<li>In Claude Code, type <code>/mcp</code> and sign in with your passkey.</li>
+</ol>
+<h2 id="other">Other assistants<a class="headerlink" href="#other" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Add a remote MCP server with Streamable HTTP and your audience's address. Most MCP clients also read a file like this:</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Shoppers</label><label for="__tabbed_3_2">Merchants</label><label for="__tabbed_3_3">Partners</label><label for="__tabbed_3_4">Developers</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"foyu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/mcp"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"foyu-merchants"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/merchants/mcp"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"foyu-partners"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/partners/mcp"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"foyu-developers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/developers/mcp"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<ol>
+<li>Sign in when asked: OAuth 2.1 and your passkey. No API key needed.</li>
+</ol>
+<p>We list an assistant by name once we have tested it ourselves.</p>
+<h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
+<p>Every tool carries its rules in <code>_meta["ai.foyu/trust"]</code>: what it reads, whether it can change anything, and that an assistant can never approve. <strong>Reads</strong> show your own data. <strong>Tries</strong> test or prepare without changing anything. <strong>Changes</strong> go through a connection you signed with your passkey, and the policy engine decides each one. <strong>Stops</strong> pause at once; only a person can resume.</p>
+<p>Want fewer tools? Add <code>?tools=</code> with the names you want, for example <code>https://foyu.ai/developers/mcp?tools=search_docs,get_api_reference</code>.</p>
+<h3 id="shoppers">For shoppers<a class="headerlink" href="#shoppers" title="Permanent link">&para;</a></h3>
+<p>For people who shop with an AI assistant. Your agent orders only inside the limits you sign. Address: <code>https://foyu.ai/mcp</code>. <a href="/app/">Open the app</a> · <a href="/join">Join the waiting list</a></p>
+<p><strong>What it can do:</strong> Find and compare products, order inside your signed limits, show your orders and pause your agent.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kind</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find_products</code></td>
+<td>Tries</td>
+<td>Up to three picks for a request, with reasons and checks</td>
+</tr>
+<tr>
+<td><code>place_order</code></td>
+<td>Orders</td>
+<td>Orders a pick inside your signed limits; the policy engine decides</td>
+</tr>
+<tr>
+<td><code>get_order</code></td>
+<td>Reads</td>
+<td>One order's status</td>
+</tr>
+<tr>
+<td><code>list_orders</code></td>
+<td>Reads</td>
+<td>Your recent orders</td>
+</tr>
+<tr>
+<td><code>get_my_limits</code></td>
+<td>Reads</td>
+<td>Your signed limits and what is left</td>
+</tr>
+<tr>
+<td><code>pause_all_orders</code></td>
+<td>Stops</td>
+<td>Pauses your agent at once; resume only in the app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try asking:</strong> "Find me a quiet desk fan under $80" · "Order the second one" · "What are my spending limits?"</p>
+<div class="admonition note">
+<p class="admonition-title">What your assistant can and can't do</p>
+<p>Your agent never spends above the limits you signed, and asks for your yes in the app when your limits say so. Your assistant can pause your agent but can't resume it or change your limits.</p>
+</div>
+<h3 id="merchants">For merchants<a class="headerlink" href="#merchants" title="Permanent link">&para;</a></h3>
+<p>For merchants with a Mini-Store. Your assistant only sees the stores you can open in the app. Address: <code>https://foyu.ai/merchants/mcp</code>. <a href="/merchants/app/">Open the app</a> · <a href="/business/merchants/join">Join the waiting list</a></p>
+<p><strong>What it can do:</strong> Read your store, draft products, ask your store agent, change stock and prices through the connection you signed, and pause your store.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kind</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_my_stores</code></td>
+<td>Reads</td>
+<td>Your stores and your role in each</td>
+</tr>
+<tr>
+<td><code>get_store_home</code></td>
+<td>Reads</td>
+<td>Today: orders, sales and what needs you</td>
+</tr>
+<tr>
+<td><code>get_store_readiness</code></td>
+<td>Reads</td>
+<td>What agents still need before they can buy</td>
+</tr>
+<tr>
+<td><code>list_listings</code></td>
+<td>Reads</td>
+<td>Products, versions, prices and stock</td>
+</tr>
+<tr>
+<td><code>list_store_orders</code></td>
+<td>Reads</td>
+<td>Orders agents placed, no shopper names</td>
+</tr>
+<tr>
+<td><code>list_order_approvals</code></td>
+<td>Reads</td>
+<td>Orders waiting for your yes (you answer in the app)</td>
+</tr>
+<tr>
+<td><code>get_payouts</code></td>
+<td>Reads</td>
+<td>What Pay owes and paid (owners)</td>
+</tr>
+<tr>
+<td><code>get_agent_visibility</code></td>
+<td>Reads</td>
+<td>How agents see you, score out of 100, best fixes</td>
+</tr>
+<tr>
+<td><code>get_onboarding_status</code></td>
+<td>Reads</td>
+<td>Set-up progress and the store agent's questions</td>
+</tr>
+<tr>
+<td><code>get_feed_report</code></td>
+<td>Reads</td>
+<td>Last product-feed import</td>
+</tr>
+<tr>
+<td><code>draft_listings</code></td>
+<td>Tries</td>
+<td>Turns notes into product drafts; nothing saved</td>
+</tr>
+<tr>
+<td><code>ask_store_agent</code></td>
+<td>Tries</td>
+<td>Your store agent prepares changes; you press Do it in the app</td>
+</tr>
+<tr>
+<td><code>test_agent_rules</code></td>
+<td>Tries</td>
+<td>Six tricky agent requests against your price rules</td>
+</tr>
+<tr>
+<td><code>update_stock</code></td>
+<td>Changes</td>
+<td>In or out of stock, through your signed Store connection</td>
+</tr>
+<tr>
+<td><code>update_price</code></td>
+<td>Changes</td>
+<td>A new price, through your signed Store connection</td>
+</tr>
+<tr>
+<td><code>pause_store</code></td>
+<td>Stops</td>
+<td>Hides the store from every agent; resume in the app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try asking:</strong> "How is my store doing with shopping agents?" · "What stops agents from buying from my store?" · "Draft products from: olive oil 500 ml S$28, 40 in stock" · "Mark the olive oil out of stock"</p>
+<div class="admonition note">
+<p class="admonition-title">What your assistant can and can't do</p>
+<p>Your assistant only sees stores you can open in the app. It can't say yes to an order, refund, charge, sign terms, publish products or resume a paused store: you do that in the app with Face ID.</p>
+</div>
+<h3 id="partners">For partners<a class="headerlink" href="#partners" title="Permanent link">&para;</a></h3>
+<p>For partners running a Mini-Program. Reports are totals only. Address: <code>https://foyu.ai/partners/mcp</code>. <a href="/partners/app/">Open the app</a> · <a href="/business/partners/contact">Join the waiting list</a></p>
+<p><strong>What it can do:</strong> Read your programmes, reports in totals, releases and card-linked offers, preview the shelf and check a sign-in token.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kind</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_programmes</code></td>
+<td>Reads</td>
+<td>Your programmes, stage and your role</td>
+</tr>
+<tr>
+<td><code>get_programme_report</code></td>
+<td>Reads</td>
+<td>One programme's report, totals only</td>
+</tr>
+<tr>
+<td><code>list_programme_versions</code></td>
+<td>Reads</td>
+<td>Release history</td>
+</tr>
+<tr>
+<td><code>list_card_offers</code></td>
+<td>Reads</td>
+<td>Card-linked offers and the perk cap</td>
+</tr>
+<tr>
+<td><code>preview_partner_shelf</code></td>
+<td>Tries</td>
+<td>What your customers would see</td>
+</tr>
+<tr>
+<td><code>check_partner_sign_in</code></td>
+<td>Tries</td>
+<td>Checks a token from your sign-in, without using it</td>
+</tr>
+<tr>
+<td><code>get_mini_program_setup</code></td>
+<td>Reads</td>
+<td>Hosted or embedded, and the set-up steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try asking:</strong> "Give me this month's report for my programme" · "What would our customers see for 'a quiet kettle'?" · "Which set-up steps does my programme still need?"</p>
+<div class="admonition note">
+<p class="admonition-title">What your assistant can and can't do</p>
+<p>Reports never show a person's name, email or orders. Your assistant can't change settings, release a version, put an offer live, approve anything or move money.</p>
+</div>
+<h3 id="developers">For developers<a class="headerlink" href="#developers" title="Permanent link">&para;</a></h3>
+<p>For developers building agents and apps. The sandbox uses fictional stores. Address: <code>https://foyu.ai/developers/mcp</code>. <a href="/developers/app/">Open the app</a> · <a href="/business/developers/register-interest">Join the waiting list</a></p>
+<p><strong>What it can do:</strong> Search the docs and API, try the sandbox, use your Commerce Tools connections, search the Agent Store, run the safety check and see your earnings.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kind</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_docs</code></td>
+<td>Reads</td>
+<td>Search the developer docs</td>
+</tr>
+<tr>
+<td><code>get_api_reference</code></td>
+<td>Reads</td>
+<td>Every Platform API route</td>
+</tr>
+<tr>
+<td><code>sandbox_search</code></td>
+<td>Tries</td>
+<td>The ranking with fictional stores</td>
+</tr>
+<tr>
+<td><code>check_agent_manifest</code></td>
+<td>Tries</td>
+<td>Listing rules check for a manifest</td>
+</tr>
+<tr>
+<td><code>preview_trust_agent</code></td>
+<td>Tries</td>
+<td>What a Trust agent would publish</td>
+</tr>
+<tr>
+<td><code>check_store_agent</code></td>
+<td>Tries</td>
+<td>Seven checks on a self-hosted store agent</td>
+</tr>
+<tr>
+<td><code>list_commerce_tools</code></td>
+<td>Reads</td>
+<td>Tools and your signed connections</td>
+</tr>
+<tr>
+<td><code>call_commerce_tool</code></td>
+<td>Changes</td>
+<td>Read or write through a connection; writes decided by the policy engine</td>
+</tr>
+<tr>
+<td><code>list_tool_calls</code></td>
+<td>Reads</td>
+<td>Your recent tool calls</td>
+</tr>
+<tr>
+<td><code>search_agents</code></td>
+<td>Reads</td>
+<td>Agent Store, ranked by results, never by payment</td>
+</tr>
+<tr>
+<td><code>get_agent_details</code></td>
+<td>Reads</td>
+<td>One agent and its safety report</td>
+</tr>
+<tr>
+<td><code>list_my_agents</code></td>
+<td>Reads</td>
+<td>Your agents and their status</td>
+</tr>
+<tr>
+<td><code>certify_agent</code></td>
+<td>Changes</td>
+<td>Runs the DP-17 safety check; no pass, no listing</td>
+</tr>
+<tr>
+<td><code>list_agent_installs</code></td>
+<td>Reads</td>
+<td>Agents you switched on</td>
+</tr>
+<tr>
+<td><code>get_earnings</code></td>
+<td>Reads</td>
+<td>Earnings per result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try asking:</strong> "How is an order decided?" · "Help me build an agent that restocks coffee" · "Search the Agent Store for restock agents" · "List my Commerce Tools connections"</p>
+<div class="admonition note">
+<p class="admonition-title">What your assistant can and can't do</p>
+<p>Your assistant can't place orders for anyone, sign a connection, switch an agent on or make API keys: those need your passkey in the app. It never sees other people's data.</p>
+</div>
+<h2 id="no-account">Docs without an account<a class="headerlink" href="#no-account" title="Permanent link">&para;</a></h2>
+<p>The docs and sandbox tools of the developer server also answer without an account. Use this address; nothing personal is shown and nothing is stored.</p>
+<div class="highlight"><pre><span></span><code>https://foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest
+</code></pre></div>
+<p>You can try it from a terminal. This call asks the sandbox for a desk fan; the stores are fictional:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://foyu.ai/developers/mcp?tools=sandbox_search"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json, text/event-stream"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sandbox_search","arguments":{"request":"a quiet desk fan under 80"}}}'</span>
+</code></pre></div>
+<p>The answer, recorded on 20 Dec 2026:</p>
+<div class="highlight"><pre><span></span><code>Sandbox picks for "a quiet desk fan under 80" (fictional stores, nothing stored):
+1. Black metal desk fan from brightcart, S$59.00, score 1.2153. Seller checked; 30-day returns
+2. Retro desk fan from homecircuit, S$64.00, score 0.9778. Seller checked
+3. Quiet electric kettle from Brewline, S$69.00, score 0.9301. Seller checked; 30-day returns
+</code></pre></div>
+<h2 id="api-key">Scripts and CI<a class="headerlink" href="#api-key" title="Permanent link">&para;</a></h2>
+<p>For a script or a CI job with no one to approve a passkey, send one of your developer API keys (Console › Keys) as the token. A key opens the read and try tools only: anything that changes something needs a connection you signed with your passkey.</p>
+<div class="highlight"><pre><span></span><code><span class="err">Authorization: Bearer fyk_test_…</span>
+</code></pre></div>
+<h2 id="help">If it doesn't connect<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401 or "unauthorized" before you sign in</td>
+<td>Normal: the server waits for your assistant to sign you in. Choose Connect in your assistant.</td>
+</tr>
+<tr>
+<td>"Cancelled. Nothing was connected."</td>
+<td>Your device offered an old passkey. Delete old foyu.ai passkeys in your password manager, sign in at <a href="/app/">foyu.ai/app</a> with an email code, add a new passkey, then connect again.</td>
+</tr>
+<tr>
+<td>"This account isn't invited."</td>
+<td>Accounts are by invitation. Join the waiting list for your audience (see <a href="#get-access">Get access</a>).</td>
+</tr>
+<tr>
+<td>A tool says it was refused</td>
+<td>The reason follows. Most often your role can't do it, or it needs your passkey in the app.</td>
+</tr>
+<tr>
+<td>429 "slow down"</td>
+<td>Each connection may make 60 calls a minute. Wait a minute.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="machine">For AI tools<a class="headerlink" href="#machine" title="Permanent link">&para;</a></h2>
+<p>A plain-text guide to these docs for AI tools is at <a href="/llms.txt">foyu.ai/llms.txt</a>. The Platform API reference is <a href="/api/v1/openapi.json">foyu.ai/api/v1/openapi.json</a> (OpenAPI 3.1). No real money moves.</p>
+<h2 id="try">Try it<a class="headerlink" href="#try" title="Permanent link">&para;</a></h2>
+<p>Once connected, ask in your own words. Each audience above lists prompts to start with.</p>
+<h2 id="limits">What your assistant can and can't do<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>Every tool is scoped to what your audience may do, and no tool can approve an order, move money or change your limits for you. Those steps always need you, with your passkey, in the app.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Get started">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Get started
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Next: Quickstart">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Quickstart
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2469 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How FOYU Bridge turns traffic from every assistant into FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/bridge/protocols/versions/">
+      
+      
+        <link rel="prev" href="../pay-callback/">
+      
+      
+        <link rel="next" href="../../conformance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Pinned versions - FOYU Bridge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pinned-protocol-versions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="FOYU Bridge" class="md-header__button md-logo" aria-label="FOYU Bridge" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOYU Bridge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pinned versions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/bridge/" class="md-tabs__link" aria-current="page">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="FOYU Bridge" class="md-nav__button md-logo" aria-label="FOYU Bridge" data-md-component="logo">
+      
+  <img src="../../assets/brand/lockup.svg" alt="logo">
+
+    </a>
+    FOYU Bridge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first hour in the code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../every-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every assistant, one FOYU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../canonical/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../canonical/mapping-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The order path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connected-assistants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../merchants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Onboard a store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host a store agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trust-profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check an agent's Trust Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Take returns and exchanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Protocols
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../a2a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A2A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ucp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ap2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mpp-and-tap-doors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPP and Visa TAP doors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mpp-foyu-method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPP FOYU method
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foyu-pay-ucp-handler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FOYU Pay as a UCP payment handler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pay-callback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment status callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinned versions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinned versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#not-verified-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not verified yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../conformance/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conformance and proofs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conformance and proofs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proof/exactly-once/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exactly-once ordering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proof/six-doors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Six front doors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/render/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Render
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../runbooks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/bridge-down/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge down
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/downstream-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downstream errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/event-sink-backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sink backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/high-error-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High error rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/no-placed-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    No placed orders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/policy-deny-spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy deny spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/signature-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signature failures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/slow-requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slow requests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust and security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-typescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0001 TypeScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0002-canonical-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0002 Canonical model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0003-x402-off/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003 x402 off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#not-verified-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not verified yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pinned-protocol-versions">Pinned protocol versions<a class="headerlink" href="#pinned-protocol-versions" title="Permanent link">&para;</a></h1>
+<p>Checked on 25 Nov 2026 from each owner's official repository (git tags) and the npm registry. Re-checked on 19 Dec 2026: the conformance kits moved, and Stripe, Visa and Mastercard were read from their own developer pages. Never build from a main branch. A protocol with no release is pinned to a commit hash and marked unreleased.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol or kit</th>
+<th>Pinned to</th>
+<th>Source checked</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP specification</td>
+<td><code>2026-07-28</code></td>
+<td>tag in modelcontextprotocol/modelcontextprotocol</td>
+<td>Latest final tag (<code>2026-07-28-RC</code> also exists). 2025-11-25 clients served during the twelve-month deprecation window</td>
+</tr>
+<tr>
+<td>MCP TypeScript SDK</td>
+<td><code>@modelcontextprotocol/server</code> 2.4.0</td>
+<td>npm</td>
+<td>Whether 2.4.0 implements 2026-07-28 is checked by the MCP conformance suite</td>
+</tr>
+<tr>
+<td>MCP conformance</td>
+<td>0.2.0</td>
+<td>npm <code>@modelcontextprotocol/conformance</code> (published 17 Dec 2026)</td>
+<td>First kit that tests 2026-07-28 itself (stateless requests, caching hints). Run twice in CI: 2026-07-28 and <code>--spec-version 2025-11-25</code></td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>v1.0.1</td>
+<td>tag in a2aproject/A2A</td>
+<td>v1.1.0-rc is tagged: on the drift watch</td>
+</tr>
+<tr>
+<td>A2A JS SDK</td>
+<td><code>@a2a-js/sdk</code> 1.3.0</td>
+<td>npm and tag</td>
+<td></td>
+</tr>
+<tr>
+<td>A2A TCK</td>
+<td>1.0.0.alpha3</td>
+<td>tag in a2aproject/a2a-tck</td>
+<td>Alpha for 1.0</td>
+</tr>
+<tr>
+<td>UCP</td>
+<td>v2026-08-25</td>
+<td>tag in Universal-Commerce-Protocol/ucp</td>
+<td>Latest tag</td>
+</tr>
+<tr>
+<td>ucp-schema</td>
+<td>v2.0.0</td>
+<td>tag</td>
+<td></td>
+</tr>
+<tr>
+<td>UCP JS SDK</td>
+<td>tag v0.5.2; npm <code>@ucp-js/sdk</code> 0.5.1</td>
+<td>tag and npm</td>
+<td>npm is one release behind the tag</td>
+</tr>
+<tr>
+<td>UCP conformance</td>
+<td>commit <code>5d9e214</code> (newest on 19 Dec 2026)</td>
+<td>Universal-Commerce-Protocol/conformance</td>
+<td>No tags: unreleased. Now tests the release named in <code>fixtures/kits/ucp/conformance_input.json</code> (2026-08-25)</td>
+</tr>
+<tr>
+<td>ACP</td>
+<td>folder <code>spec/2026-04-17</code> at commit <code>7fdd78d</code> (17 Jul 2026)</td>
+<td>agentic-commerce-protocol/agentic-commerce-protocol</td>
+<td>No tags; newest dated folder. <code>spec/unreleased</code> is ignored</td>
+</tr>
+<tr>
+<td>AP2</td>
+<td>v0.2.0</td>
+<td>tag in google-agentic-commerce/AP2</td>
+<td>v0.1 Intent and Cart Mandates read-only for recorded samples</td>
+</tr>
+<tr>
+<td>Verifiable Intent</td>
+<td>v0.1.0</td>
+<td>tag in agent-intent/verifiable-intent</td>
+<td>Draft</td>
+</tr>
+<tr>
+<td>AG-UI</td>
+<td><code>@ag-ui/core</code> 1.0.5</td>
+<td>npm</td>
+<td></td>
+</tr>
+<tr>
+<td>Web Bot Auth</td>
+<td><code>web-bot-auth</code> 0.2.0</td>
+<td>npm and tag in cloudflare/web-bot-auth</td>
+<td></td>
+</tr>
+<tr>
+<td>MPP</td>
+<td>commit <code>aeaeb83</code> (24 Nov 2026)</td>
+<td>tempoxyz/mpp-specs</td>
+<td>Only <code>spec-artifacts-&lt;commit&gt;</code> tags: unreleased. Methods <code>card</code> (draft-card-charge-00) and <code>stripe</code> (draft-stripe-charge-00), plus FOYU's own <code>foyu</code> (foyu-charge-00, not in the MPP registry)</td>
+</tr>
+<tr>
+<td>Stripe Shared Payment Tokens</td>
+<td>API version <code>2026-09-30.preview</code></td>
+<td>docs.stripe.com (agentic commerce, shared payment tokens; API reference for SharedPaymentGrantedToken)</td>
+<td>Re-checked 19 Dec 2026: every field Bridge reads exists with the same name and type. Stripe's concepts page still uses <code>2026-09-30.preview</code> and the testing page says "Private preview"; the API reference pages also show <code>2026-11-18.endive</code>. Test helper <code>/v1/test_helpers/shared_payment/granted_tokens</code>. Test mode only</td>
+</tr>
+<tr>
+<td>Visa Trusted Agent Protocol</td>
+<td>RFC 9421 + Web Bot Auth 0.2.0 (tags <code>agent-browser-auth</code>, <code>agent-payer-auth</code>)</td>
+<td>developer.visa.com TAP specifications (read 19 Dec 2026) and visa/trusted-agent-protocol</td>
+<td>Visa publishes no protocol version (its API reference is "Version: 1", product terms dated 10 Oct 2025). The signature rules Bridge checks match Visa's page: <code>@authority</code> and <code>@path</code> covered, created, expires, keyid, alg, nonce and tag required, at most 8 minutes between created and expires, nonce once, Ed25519. Nothing is vendored</td>
+</tr>
+<tr>
+<td>Mastercard Agent Pay</td>
+<td>Verifiable Intent v0.1.0 (L1, L2, L3 SD-JWT), plus the names on Mastercard's Agent Pay pages ("August 2026 Sandbox release")</td>
+<td>agent-intent/verifiable-intent tag v0.1.0; developer.mastercard.com Agent Pay Verifiable Intent and Testing pages (read 19 Dec 2026)</td>
+<td>Mastercard publishes no Agent Pay version. Since 19 Dec 2026 Bridge also accepts Mastercard's names: L1 signed RS256 (2048-bit or longer) with vct <code>mastercard.digitalpaymentcredential.1</code>, mandates <code>mandate.checkout.1</code>, <code>mandate.payment.1</code>, <code>mandate.checkout.open.1</code>, and the amount as <code>payment_amount</code></td>
+</tr>
+<tr>
+<td>OpenTelemetry JS</td>
+<td><code>@opentelemetry/api</code> 1.10.0, <code>@opentelemetry/sdk-node</code> 0.301.2, <code>@opentelemetry/exporter-trace-otlp-http</code> 0.301.2, <code>@opentelemetry/resources</code> 3.1.1</td>
+<td>npm</td>
+<td>Traces only; metrics are Bridge's own Prometheus endpoint</td>
+</tr>
+<tr>
+<td>Observability images</td>
+<td><code>prom/prometheus:v3.16.0</code>, <code>grafana/grafana:13.2.7</code>, <code>jaegertracing/jaeger:2.23.0</code></td>
+<td>Docker Hub tags</td>
+<td>docker compose <code>observability</code> profile only</td>
+</tr>
+<tr>
+<td>x402</td>
+<td>v1</td>
+<td>tag in x402-foundation/x402</td>
+<td>Flag off; drift watch only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-verified-yet">Not verified yet<a class="headerlink" href="#not-verified-yet" title="Permanent link">&para;</a></h2>
+<ul>
+<li>AP2 v0.2.0: the JSON Schemas fix <code>vct</code> to <code>mandate.checkout.1</code> (and <code>.open.1</code>, <code>mandate.payment.1</code>, <code>mandate.payment.open.1</code>) while their descriptions say <code>mandate.checkout</code>. Bridge writes the schema constant and accepts both. Two schema <code>$id</code>s are irregular (<code>open_checkout_mandate</code> without <code>.json</code>, <code>payment_mandate_open.json</code>).</li>
+<li>MCP Tasks extension (<code>io.modelcontextprotocol/tasks</code>): the shape Bridge serves (CreateTaskResult with <code>resultType: "task"</code>, <code>tasks/get</code>, <code>tasks/update</code>, <code>tasks/cancel</code>, statuses working, input_required, completed, failed, cancelled) is taken from <code>docs/extensions/tasks/overview.mdx</code> in the 2026-07-28 specification. The <code>experimental-ext-tasks</code> repository has no release tag, so Bridge does not pin it. Unverified until it tags a release.</li>
+<li>UCP AP2 mandate capability: fixed 19 Dec 2026. Bridge declared <code>dev.ucp.shopping.ap2_mandate</code> with the 2026-04-08 addresses; the v2026-08-25 release moved it to <code>dev.ucp.common.payment.ap2_mandate</code> (<code>specification/payment/extensions/ap2-mandates</code>, <code>schemas/common/payment_ap2_mandate.json</code>), with the same <code>ap2.merchant_authorization</code> and <code>ap2.checkout_mandate</code> fields. The profile's spec and schema addresses now use the release's versioned form (<code>https://ucp.dev/2026-08-25/...</code>). Found by UCP kit 5d9e214, which fetches every address in the profile.</li>
+<li>FIDO Alliance standardisation of AP2: not checked from the build machine. Bridge pins the AP2 project's own v0.2.0 tag and will re-pin if a FIDO-published version appears (the drift watcher reports new tags).</li>
+<li>Shopify's UCP edition page date (the brief says it shows 2026-08-07; the git tag is authoritative).</li>
+<li>Visa TAP (read on developer.visa.com 19 Dec 2026). Verified: the message-signature rules above. Not built: Visa's two body objects, the Agentic Consumer Recognition Object (<code>agenticConsumer</code>: nonce, idToken, contextualData, kid, alg, signature) and the Agentic Payment Container (<code>agenticPaymentContainer</code>), and <code>browsingIOU</code> for 402 answers. Not verified: where Visa publishes its own agent keys (the page names a well-known location but the URL could not be read whole); Bridge reads keys from the <code>Signature-Agent</code> directory (Web Bot Auth). Visa's sample <code>Signature-Input</code> spans 3,600 seconds, which breaks Visa's own 8-minute rule; Bridge keeps the 8 minutes. Visa's product terms license the specification only for implementing "the most current version of the Specification in its entirety in strict conformance", with updates within six months of a Visa update: Bridge implements part of it, so counsel should read those terms before FOYU says it supports TAP. Visa's sandbox is <code>sandbox.api.visa.com</code>; access needs a Visa Developer account and Visa's onboarding.</li>
+<li>Mastercard Agent Pay (read on developer.mastercard.com 19 Dec 2026). Mastercard's pages describe the agent platform registering the whole chain with Mastercard (layers joined with <code>~~</code> in standard base64, encrypted as a JWE to Mastercard's key) and the merchant receiving an Agentic Token (an MDES network token with a DSRP cryptogram or a DTVC). They do not describe a merchant checking the chain itself, which is what Bridge's adapter does. So Bridge's VI check stays a second check; taking Agentic Tokens at checkout goes through FOYU Pay's payment partner. Mastercard's L2 example discloses only the payment mandate; Bridge still needs the checkout mandate. The Testing page lists sandbox test cards and says to confirm fields and onboarding "with your Mastercard representative" before production.</li>
+<li>Stripe SPT (read 19 Dec 2026): the field names match. Stripe has added <code>usage_details.amount_captured</code> and <code>payment_method_details.billing_details</code>; Bridge does not read them. The testing page shows a top-level <code>shared_payment_granted_token</code> parameter where the concepts page and changelog use <code>payment_method_data[shared_payment_granted_token]</code>; Bridge uses the second. Stripe says SPTs are available to sellers in the US, Canada and select European countries: a Singapore Stripe account may not get them. Still a preview API; names can change before general availability.</li>
+<li>Product Deep Dive 24 (FOYU Bridge): not found in the project files or repositories.</li>
+<li>MPP card method: the <code>encryptedPayload</code> format (JWE to the Server Enabler's key) is passed through opaque. Bridge does not decrypt it and has not tested it against a real Server Enabler. Checked 19 Dec 2026: no Server Enabler for the card method offers a test mode we could find. Stripe's MPP server runs in Stripe sandbox through the separate <code>stripe</code> method (<code>spt</code> credential, a Stripe profile <code>profile_test_...</code>), not the card method. The other MPP methods (Tempo, stablecoins, Lightning and other chains) are crypto and stay off (ADR 0003). The card method text did not change between <code>aeaeb83</code> and the newest commit <code>7904052</code>.</li>
+<li>MPP <code>stripe</code> method (read 20 Dec 2026 from <code>specs/methods/stripe/draft-stripe-charge-00.md</code> at <code>aeaeb83</code> and <code>7904052</code>, vendored in <code>fixtures/specs/mpp/aeaeb83</code>): Bridge offers it only when <code>BRIDGE_MPP_STRIPE_PROFILE</code> holds a <code>profile_test_</code> id. Bridge does not create the PaymentIntent itself as the draft describes: FOYU Pay does, after Magister's decision, with the <code>shared_payment_granted_token</code> path it already has for Stripe shared payment tokens. So the receipt <code>reference</code> is FOYU Pay's instruction id, not a Stripe <code>pi_...</code> id. Not tested against a real SPT: that needs a Stripe test account in a country where SPTs are offered. <code>7904052</code> only adds the optional <code>methodDetails.livemode</code> and requirement anchors; Bridge does not send <code>livemode</code>.</li>
+<li>MPP <code>foyu</code> method: FOYU's own text, <code>docs/protocols/mpp-foyu-method.md</code>. The method name follows the core rule (lowercase letters). It is not registered with the MPP registry; other agents will not use it unless FOYU publishes it.</li>
+<li>AG-UI <code>ACTIVITY_SNAPSHOT</code> activity types <code>foyu.cart</code> and <code>foyu.order</code> are FOYU's own names; AG-UI 1.0 leaves activity types open.</li>
+<li>Merchant importers: the Shopify reader follows the Admin REST <code>products.json</code> product and variant fields; the WooCommerce reader follows the REST API v3 product fields, with variations supplied inline as <code>variations_data</code>. Both were built from the public field references and tested on fictional exports only. They have not been run against a live Shopify or WooCommerce store, because that needs a merchant's own credentials.</li>
+<li>Real FOYU Pay in strict mode asks for FOYU ID-signed intent and cart mandates with each charge. Orders from a linked assistant carry them (the shopper-signed link mandate plus Bridge's <code>auto_within_limit</code> or the shopper's passkey cart mandate, since 28 Nov 2026). Carts from an agent with no link still have none, so strict Pay stops them; they wait for the shopper.</li>
+<li>Real Magister's <code>carts/decide</code> takes the outside agent since FOYU-MAGISTER #33 (29 Nov 2026): Bridge sends <code>agent: { id, protocol, verified, verifiedBy }</code> (ids and credential codes only; an id with other characters is sent as its sha256), Magister holds an unverified agent at ask in the policy engine itself and answers with its agent risk score (<code>risk</code>, rule agent-risk/1), which Bridge logs on <code>policy.decided</code>. Bridge's own hold stays as a second check. A Magister older than #33 refuses the extra field; Bridge then asks again without it, so orders keep working during a deploy.</li>
+<li>The FOYU Pay UCP handler page is served by Bridge (<code>/handlers/ai.foyu.pay</code>); the public page on foyu.ai is not published yet.</li>
+<li>Attribution (<code>/bridge/v1/attribution</code>) counts FOYU's fee from the Pay test double's ledger; with the real Pay the fee column needs Pay's reporting API.</li>
+<li>A2A TCK 1.0.0.alpha3 requirement CORE-SEND-003 contradicts the A2A 1.0 specification (see <code>kit-gaps.md</code>).</li>
+<li>Listing feeds (gap 1, 29 Nov 2026). Google: each store serves Merchant Center product data at <code>/ucp/{merchant}/merchant-center.tsv</code> (and <code>.json</code> with the items left out and why), one Merchant Center sub-account per store under one FOYU advanced account, item <code>id</code> = the store's sku so Google's UCP checkout reaches <code>/ucp/{merchant}</code>. Attribute names follow the Merchant Center product data specification; <code>native_commerce</code> marks items for UCP-powered checkout (Google Merchant Center help article 17251586 and the UCP "Prepare your Merchant Center account" guide, read 29 Nov 2026). The exact accepted values of <code>native_commerce</code>, and whether UCP checkout on Google is open to Singapore stores, are not verified. OpenAI: the ACP product feed at <code>/acp/{merchant}/feed</code> (spec 2026-04-17). Neither feed is submitted anywhere: the owner signs up the Merchant Center and OpenAI merchant accounts. Items without an https landing page or image are left out, not invented.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../pay-callback/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Payment status callback">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Payment status callback
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../conformance/" class="md-footer__link md-footer__link--next" aria-label="Next: Conformance suites">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Conformance suites
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

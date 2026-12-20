@@ -3,7 +3,7 @@
  "title": "FOYU for developers",
  "version": "1.0.0",
  "description": "Build commerce agents on FOYU: docs, API reference, sandbox search, Commerce Tools, the Agent Store, the DP-17 safety check and earnings.",
- "websiteUrl": "https://foyu.ai/docs/mcp",
+ "websiteUrl": "https://foyu.ai/docs/mcp/",
  "icons": [
   {
    "src": "https://foyu.ai/docs/assets/brand/logo-512.png",

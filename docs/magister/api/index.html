@@ -53,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/site/extra.css">
+      <link rel="stylesheet" href="../assets/foyu/foyu-docs.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -90,9 +90,11 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-header__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -171,169 +173,34 @@
     <div class="md-container" data-md-component="container">
       
       
-        
-          
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../four-sides/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../demo/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
-          
-  
-  
-    
-  
-  API reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../operability/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Operations
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../threat-model/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Trust and security
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../changelog/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Changelog
-
-      </a>
-    </li>
-  
-
-      
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/magister/" class="md-tabs__link" aria-current="page">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
     </ul>
   </div>
 </nav>
-          
-        
-      
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -345,12 +212,10 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://foyu.ai/docs" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
+    <a href="https://foyu.ai/docs/" title="FOYU Magister" class="md-nav__button md-logo" aria-label="FOYU Magister" data-md-component="logo">
       
   <img src="../assets/brand/lockup.svg" alt="logo">
 
@@ -406,19 +271,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -555,23 +420,29 @@
       
         
       
-    
-    
-    
+        
       
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -599,6 +470,90 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/place-an-order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Place an order within a shopper's limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/check-a-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check a decision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listen for order events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -743,9 +698,6 @@
     
       
         
-        
-      
-      
         
       
     
@@ -1035,19 +987,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1126,9 +1078,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1342,19 +1291,19 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1457,9 +1406,6 @@
     
     
     
-      
-      
-        
       
     
     
@@ -1695,15 +1641,13 @@
 </code></pre></div>
 <p>Sandbox API keys are in <code>compose.yaml</code> (<code>MAGISTER_API_KEYS</code>). Replace them for anything but a local demo.</p>
 <h2 id="every-call">Every call<a class="headerlink" href="#every-call" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>Authorization: Bearer &lt;api key&gt;</code>. The key fixes your role, your cell and, for an agent, its agent id.
-  Nothing in a request body can change them.</li>
-<li><code>Idempotency-Key</code> on every POST. The same key with the same body replays the first answer, with
-  <code>Idempotent-Replayed: true</code>. The same key with a different body is refused (422).</li>
-<li>Errors are RFC 9457 problems. Branch on <code>type</code>, for example
-  <code>https://foyu.ai/problems/policy-denied</code>, never on <code>detail</code>.</li>
-<li><code>429</code> carries <code>Retry-After</code>. Limits apply per mandate, agent, partner and merchant.</li>
-</ul>
+<p><code>Authorization: Bearer &lt;api key&gt;</code>. The key fixes your role, your cell and, for an agent, its agent id.
+  Nothing in a request body can change them.
+<code>Idempotency-Key</code> on every POST. The same key with the same body replays the first answer, with
+  <code>Idempotent-Replayed: true</code>. The same key with a different body is refused (422).
+- Errors are RFC 9457 problems. Branch on <code>type</code>, for example
+  <code>https://foyu.ai/problems/policy-denied</code>, never on <code>detail</code>.
+<code>429</code> carries <code>Retry-After</code>. Limits apply per mandate, agent, partner and merchant.</p>
 <h2 id="a-shoppers-first-order">A shopper's first order<a class="headerlink" href="#a-shoppers-first-order" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nv">B</span><span class="o">=</span>http://localhost:8080/magister/v1
 <span class="nv">K</span><span class="o">=</span><span class="s2">"authorization: Bearer test_shopper_ana"</span>
@@ -1721,7 +1665,7 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><
 curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$B</span><span class="s2">/orders"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"</span><span class="nv">$K</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"idempotency-key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"proposalId":"prop_..."}'</span>
 </code></pre></div>
-<p>An order whose decision was <code>ask</code> has <code>awaitingApproval: true</code>. The shopper approves it with a passkey (M4)
+<p>An order whose decision was <code>ask</code> has <code>awaitingApproval: true</code>. The shopper approves it with a passkey
 or, in the sandbox, with a signed body:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"signed"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;64 hex&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"approvedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-25T04:00:00.000Z"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">              </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;base64&gt;"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
@@ -1770,11 +1714,11 @@ merchant, a failed authenticity check, or the kill switch. A denied order never 
 <div class="highlight"><pre><span></span><code>Foyu-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256 of "&lt;t&gt;.&lt;raw body&gt;"&gt;
 </code></pre></div>
 <p>Check it with the raw body, reject a timestamp more than 5 minutes old, and answer 2xx. Deliveries retry up
-to 8 times with exponential backoff. <code>verifyWebhook()</code> in both SDKs does the check for you.</p>
+to 8 times with exponential backoff. <a href="../guides/webhooks/">Listen for order events</a> has the check in Node and Python.</p>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p><code>GET /magister/v1/orders/{id}/evidence</code> returns the signed decision, the decision token, the approval, every
 event for that order, the Merkle root of those events, the chain head and whether the chain verifies. The
-target is under 60 seconds (Vol II Table 12); in practice it answers in milliseconds.</p>
+target is under 60 seconds; in practice it answers in milliseconds.</p>
 
 
 
@@ -1792,6 +1736,8 @@ target is under 60 seconds (Vol II Table 12); in practice it answers in millisec
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1869,7 +1815,7 @@ target is under 60 seconds (Vol II Table 12); in practice it answers in millisec
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

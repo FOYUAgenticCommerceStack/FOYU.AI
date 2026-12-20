@@ -81,6 +81,30 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://foyu.ai/docs/pay/guides/accept-a-payment/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/pay/guides/disputes/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/pay/guides/refunds-and-returns/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/pay/guides/retries-and-errors/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/pay/guides/verify-a-receipt/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/pay/guides/webhooks/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://foyu.ai/docs/pay/reference/python/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>

@@ -1,82 +1,944 @@
+
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FOYU | Documentation</title>
-<meta name="description" content="FOYU documentation: guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API, SDKs for TypeScript and Python, and how every order is decided.">
-<link rel="canonical" href="https://foyu.ai/docs">
-<meta property="og:type" content="article"><meta property="og:site_name" content="FOYU"><meta property="og:title" content="FOYU | Documentation"><meta property="og:description" content="FOYU documentation: guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API, SDKs for TypeScript and Python, and how every order is decided."><meta property="og:url" content="https://foyu.ai/docs"><meta property="og:image" content="https://foyu.ai/media/og/dev.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "FOYU | Documentation", "description": "FOYU documentation: guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API, SDKs for TypeScript and Python, and how every order is decided.", "url": "https://foyu.ai/docs", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "FOYU", "url": "https://foyu.ai/", "logo": "https://foyu.ai/docs/assets/brand/logo-512.png"}}</script>
-<link rel="icon" type="image/svg+xml" href="/media/favicon/harbour.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
-<link rel="stylesheet" href="/docs/docs.css?v=4">
-</head>
-<body data-page="overview">
-<div class="dgrid">
-<aside class="dside" id="dside" aria-label="Docs"></aside>
-<article id="doc" tabindex="-1">
-  <h1>Documentation</h1>
-  <p class="lede">Explore guides and examples to integrate FOYU and sell to, through and with AI shopping agents.</p>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API with a sandbox, and the docs for Magister, Pay, Bridge and Trust.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/">
+      
+      
+      
+        <link rel="next" href="mcp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Documentation - Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
 
-  <h2 id="start">Start here</h2>
-  <div class="hcards"><a class="hcard" href="/docs/mcp#merchants"><b>Sell to AI agents</b><span>Publish a catalog agents can read, set your terms and receive agent orders.</span><em>Get started <span aria-hidden="true">›</span></em></a><a class="hcard" href="/docs/mcp#partners"><b>Launch a Mini-Program</b><span>Give your customers a branded shopping agent, embedded or hosted.</span><em>Get started <span aria-hidden="true">›</span></em></a><a class="hcard" href="/docs/mcp#claude"><b>Connect an agent over MCP</b><span>Add FOYU to Claude or any MCP client in a few steps.</span><em>Get started <span aria-hidden="true">›</span></em></a><a class="hcard" href="/docs/api"><b>Make your first API request</b><span>Sign in, call an endpoint and read the response.</span><em>Get started <span aria-hidden="true">›</span></em></a></div>
 
-  <h2 id="products">Browse by product</h2>
-  <div class="bcols"><div><h3>Agentic Mini-Store</h3><ul><li><a href="/docs/mcp#merchants">MCP server for merchants</a></li><li><a href="/docs#decided">How every order is decided</a></li><li><a href="/business/merchants">Product overview</a></li><li><a href="/business/merchants/faq">Merchant FAQs</a></li></ul></div><div><h3>Agentic Mini-Program</h3><ul><li><a href="/docs/mcp#partners">MCP server for partners</a></li><li><a href="/business/guides/banks-and-wallets">Guide for banks and wallets</a></li><li><a href="/business/partners">Product overview</a></li><li><a href="/business/partners/faq">Partner FAQs</a></li></ul></div><div><h3>Agentic Dev Platform</h3><ul><li><a href="/docs/mcp#developers">MCP server for developers</a></li><li><a href="/docs/api#sandbox">Sandbox</a></li><li><a href="https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec" rel="noopener">FOYU Agent Spec</a></li><li><a href="/developers/app/">Developer console</a></li></ul></div><div><h3>Developer tools</h3><ul><li><a href="/docs/api#reference">API reference</a></li><li><a href="/docs/mcp">MCP servers</a></li><li><a href="/docs#sdks">SDKs</a></li><li><a href="/docs/api#basics">Sign-in and tokens</a></li><li><a href="/docs/magister/">FOYU Magister docs</a></li><li><a href="/docs/pay/">FOYU Pay docs</a></li></ul></div></div>
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
-  <div class="hpair">
-    <section class="hbox sand" aria-labelledby="llms"><h2 id="llms">Build with LLMs</h2><p>Bring the docs into your AI coding tools.</p><ul><li><a href="/llms.txt">llms.txt</a> and <a href="https://foyu.ai/llms-full.txt">llms-full.txt</a></li><li><a href="/docs/mcp#no-account">Docs search over MCP</a></li><li><a href="/api/v1/openapi.json">OpenAPI 3.1 specification</a></li></ul></section>
-    <section class="hbox" aria-labelledby="popular"><h2 id="popular">Popular guides</h2><ul><li><a href="#decided">How every order is decided</a></li><li><a href="/business/guides/agentic-commerce">Guide to agentic commerce</a></li><li><a href="/docs/api#sandbox">Test your integration in the sandbox</a></li><li><a href="/docs/mcp#claude-code">Connect Claude Code</a></li></ul></section>
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Documentation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <h2 id="sdks">SDKs</h2>
-  <p>Client libraries for the REST API, with source, install steps and examples on GitHub under the Apache 2.0 licence.</p>
-  <div class="tscroll"><table class="tbl">
-    <thead><tr><th scope="col">Language</th><th scope="col">Repository</th><th scope="col">Notes</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">TypeScript</th><td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-typescript" rel="noopener">foyu-typescript</a></td><td>The <code>@foyu/client</code> package</td></tr>
-      <tr><th scope="row">Python</th><td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-python" rel="noopener">foyu-python</a></td><td>Standard library only, Python 3.10 and later</td></tr>
-      <tr><th scope="row">Data schemas</th><td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas" rel="noopener">foyu-schemas</a></td><td>The data contracts both SDKs follow</td></tr>
-      <tr><th scope="row">Examples</th><td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-examples" rel="noopener">foyu-examples</a></td><td>Small programs that use the SDKs</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2 id="choose">MCP or API</h2>
-  <p>There are two ways to work with the stack from software.</p>
-  <div class="tscroll"><table class="tbl">
-    <thead><tr><th scope="col"><span class="sr"></span></th><th scope="col">MCP</th><th scope="col">API</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Best for</th><td>AI assistants and coding agents</td><td>Your own apps and integrations</td></tr>
-      <tr><th scope="row">Offered as</th><td>Four remote MCP servers, one per audience</td><td>REST API with an OpenAPI 3.1 reference</td></tr>
-      <tr><th scope="row">Sign-in</th><td>OAuth 2.1 with your passkey, handled by your assistant</td><td>Bearer token from <code>auth/start</code></td></tr>
-      <tr><th scope="row"></th><td><a href="/docs/mcp">Get started with MCP →</a></td><td><a href="/docs/api">Get started with the API →</a></td></tr>
-    </tbody>
-  </table></div>
-
-  <h2 id="servers">Pick your server</h2>
-  <p>Each audience has its own MCP server address, with tools scoped to what that audience is allowed to do.</p>
-  <div class="cards">
-    <a class="card" href="/docs/mcp#shoppers"><b>Shoppers</b><span>Find, compare and order inside the limits you signed.</span><code>foyu.ai/mcp</code><span class="arr" aria-hidden="true">→</span></a>
-    <a class="card" href="/docs/mcp#merchants"><b>Merchants</b><span>Read your store, draft products, ask your store agent, change stock and prices through the connection you signed.</span><code>foyu.ai/merchants/mcp</code><span class="arr" aria-hidden="true">→</span></a>
-    <a class="card" href="/docs/mcp#partners"><b>Partners</b><span>Your programmes, reports in totals, releases and offers, and a preview of what your customers would see.</span><code>foyu.ai/partners/mcp</code><span class="arr" aria-hidden="true">→</span></a>
-    <a class="card" href="/docs/mcp#developers"><b>Developers</b><span>Docs, sandbox, Commerce Tools, the Agent Store and its safety check.</span><code>foyu.ai/developers/mcp</code><span class="arr" aria-hidden="true">→</span></a>
-  </div>
-
-  <h2 id="decided">How every order is decided</h2>
-  <p>Whichever way you connect, the same chain of authority applies. No call and no assistant can skip a step.</p>
-  <ol class="steps">
-    <li><b>The person sets the limits</b>A shopper signs their limits with a passkey on their own device.</li>
-    <li><b>The policy engine decides</b>Each order is checked against those limits: it goes ahead, waits for the person's yes, or is refused, with the reason.</li>
-    <li><b>The payment provider authorises</b>Payment is authorised by the bank or payment provider, never by an assistant.</li>
-    <li><b>The store stays the seller</b>The store accepts the order and keeps the customer relationship.</li>
-  </ol>
-
-  <nav class="pn" aria-label="Next page"><a class="nx" href="/docs/mcp"><small>Next</small><b>MCP introduction →</b></a></nav>
-</article>
-<aside class="dtoc" id="dtoc" aria-label="On this page"></aside>
 </div>
-<script src="/docs/docs.js?v=3"></script>
-</body>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/" class="md-tabs__link" aria-current="page">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/api/" class="md-tabs__link">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-nav__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse by product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build with LLMs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#popular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Popular guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP or API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick your server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How every order is decided
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browse by product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build with LLMs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#popular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Popular guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP or API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick your server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How every order is decided
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
+<p>Explore guides and examples to integrate agentic commerce and sell to, through and with AI shopping agents.</p>
+<h2 id="start">Start here<a class="headerlink" href="#start" title="Permanent link">&para;</a></h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong><a href="mcp/#merchants">Sell to AI agents</a></strong></p>
+<p>Publish a catalog agents can read, set your terms and receive agent orders.</p>
+</li>
+<li>
+<p><strong><a href="mcp/#partners">Launch a Mini-Program</a></strong></p>
+<p>Give your customers a branded shopping agent, embedded or hosted.</p>
+</li>
+<li>
+<p><strong><a href="mcp/#claude">Connect an agent over MCP</a></strong></p>
+<p>Add the MCP servers to Claude or any MCP client in a few steps.</p>
+</li>
+<li>
+<p><strong><a href="api/">Make your first API request</a></strong></p>
+<p>Try the sandbox, sign in, call an endpoint and read the answer.</p>
+</li>
+</ul>
+</div>
+<h2 id="products">Browse by product<a class="headerlink" href="#products" title="Permanent link">&para;</a></h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong><a href="/docs/magister/">Magister</a></strong></p>
+<p>The orchestrator and policy engine. It turns a request into ranked proposals and decides every order: allow, ask or deny, signed and replayable.</p>
+</li>
+<li>
+<p><strong><a href="/docs/pay/">Pay</a></strong></p>
+<p>The fintech kernel. It sends payment instructions to a licensed partner, never holds funds, and keeps a ledger anyone can check.</p>
+</li>
+<li>
+<p><strong><a href="/docs/bridge/">Bridge</a></strong></p>
+<p>One adapter per agent protocol. It turns traffic from assistants into orders that pass Magister's policy engine.</p>
+</li>
+<li>
+<p><strong><a href="/docs/trust/">Trust</a></strong></p>
+<p>The Agent Spec and the guard. An agent's limits only ever narrow its owner's mandate.</p>
+</li>
+<li>
+<p><strong><a href="mcp/">MCP servers</a></strong></p>
+<p>Four remote MCP servers, one each for shoppers, merchants, partners and developers.</p>
+</li>
+<li>
+<p><strong><a href="api/">Platform API</a></strong></p>
+<p>The same actions the apps and the MCP servers use, for your own code, with a reference and examples.</p>
+</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Agentic Mini-Store</th>
+<th>Agentic Mini-Program</th>
+<th>Agentic Dev Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="mcp/#merchants">MCP server for merchants</a></td>
+<td><a href="mcp/#partners">MCP server for partners</a></td>
+<td><a href="mcp/#developers">MCP server for developers</a></td>
+</tr>
+<tr>
+<td><a href="#decided">How every order is decided</a></td>
+<td><a href="/business/guides/banks-and-wallets">Guide for banks and wallets</a></td>
+<td><a href="api/#sandbox">Sandbox</a></td>
+</tr>
+<tr>
+<td><a href="/business/merchants">Product overview</a></td>
+<td><a href="/business/partners">Product overview</a></td>
+<td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec">Agent Spec</a></td>
+</tr>
+<tr>
+<td><a href="/business/merchants/faq">Merchant FAQs</a></td>
+<td><a href="/business/partners/faq">Partner FAQs</a></td>
+<td><a href="/developers/app/">Developer console</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="llms">Build with LLMs<a class="headerlink" href="#llms" title="Permanent link">&para;</a></h2>
+<p>Bring the docs into your AI coding tools.</p>
+<ul>
+<li><a href="/llms.txt">llms.txt</a> and <a href="https://foyu.ai/llms-full.txt">llms-full.txt</a></li>
+<li><a href="mcp/#no-account">Docs search over MCP, no account needed</a></li>
+<li><a href="/api/v1/openapi.json">OpenAPI 3.1 file for the Platform API</a></li>
+</ul>
+<h2 id="popular">Popular guides<a class="headerlink" href="#popular" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#decided">How every order is decided</a></li>
+<li><a href="/business/guides/agentic-commerce">Guide to agentic commerce</a></li>
+<li><a href="api/#sandbox">Test your integration in the sandbox</a></li>
+<li><a href="mcp/#claude-code">Connect Claude Code</a></li>
+</ul>
+<h2 id="sdks">SDKs<a class="headerlink" href="#sdks" title="Permanent link">&para;</a></h2>
+<p>Client libraries for the Platform API, with source, install steps and examples on GitHub under the Apache 2.0 licence.
+They are not on npm or PyPI yet: install them from the repository.</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Repository</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript</td>
+<td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-typescript">foyu-typescript</a></td>
+<td>The <code>@foyu/client</code> package</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-python">foyu-python</a></td>
+<td>Standard library only, Python 3.10 and later</td>
+</tr>
+<tr>
+<td>Data schemas</td>
+<td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas">foyu-schemas</a></td>
+<td>The data contracts both SDKs follow</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><a href="https://github.com/FOYUAgenticCommerceStack/foyu-examples">foyu-examples</a></td>
+<td>Small programs that use the SDKs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="choose">MCP or API<a class="headerlink" href="#choose" title="Permanent link">&para;</a></h2>
+<p>There are two ways to work with the stack from software.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>MCP</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best for</td>
+<td>AI assistants and coding agents</td>
+<td>Your own apps and integrations</td>
+</tr>
+<tr>
+<td>Offered as</td>
+<td>Four remote MCP servers, one per audience</td>
+<td>REST API with an OpenAPI 3.1 reference</td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td>OAuth 2.1 with your passkey, handled by your assistant</td>
+<td>Bearer token from <code>auth/start</code></td>
+</tr>
+<tr>
+<td></td>
+<td><a href="mcp/">Get started with MCP →</a></td>
+<td><a href="api/">Get started with the API →</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="servers">Pick your server<a class="headerlink" href="#servers" title="Permanent link">&para;</a></h2>
+<p>Each audience has its own MCP server address, with tools scoped to what that audience is allowed to do.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong><a href="mcp/#shoppers">Shoppers</a></strong> · <code>foyu.ai/mcp</code></p>
+<p>Find, compare and order inside the limits you signed.</p>
+</li>
+<li>
+<p><strong><a href="mcp/#merchants">Merchants</a></strong> · <code>foyu.ai/merchants/mcp</code></p>
+<p>Read your store, draft products, ask your store agent, change stock and prices through the connection you signed.</p>
+</li>
+<li>
+<p><strong><a href="mcp/#partners">Partners</a></strong> · <code>foyu.ai/partners/mcp</code></p>
+<p>Your programmes, reports in totals, releases and offers, and a preview of what your customers would see.</p>
+</li>
+<li>
+<p><strong><a href="mcp/#developers">Developers</a></strong> · <code>foyu.ai/developers/mcp</code></p>
+<p>Docs, sandbox, Commerce Tools, the Agent Store and its safety check.</p>
+</li>
+</ul>
+</div>
+<h2 id="decided">How every order is decided<a class="headerlink" href="#decided" title="Permanent link">&para;</a></h2>
+<p>Whichever way you connect, the same chain of authority applies. No call and no assistant can skip a step.</p>
+<ol>
+<li><strong>The person sets the limits.</strong> A shopper signs their limits with a passkey on their own device.</li>
+<li><strong>The policy engine decides.</strong> <a href="/docs/magister/">Magister</a> checks each order against those limits: it goes ahead, waits for the person's yes, or is refused, with the reason.</li>
+<li><strong>The payment provider authorises.</strong> <a href="/docs/pay/">Pay</a> sends the instruction; the bank or payment provider authorises it, never an assistant.</li>
+<li><strong>The store stays the seller.</strong> The store accepts the order and keeps the customer relationship.</li>
+</ol>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="mcp/" class="md-footer__link md-footer__link--next" aria-label="Next: MCP servers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                MCP servers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
 </html>

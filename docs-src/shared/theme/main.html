@@ -1,0 +1,6 @@
+{#- Shared FOYU docs theme (canonical copy: foyu.ai docs-src/shared/theme). Every docs site under foyu.ai/docs uses it,
+    so the hub, Magister, Pay, Bridge and Trust have one look and one product bar. -#}
+{% extends "base.html" %}
+{% block tabs %}
+  {% include "partials/foyu-products.html" %}
+{% endblock %}
