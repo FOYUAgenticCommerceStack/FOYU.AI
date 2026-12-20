@@ -1,0 +1,4957 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FOYU Pay",
+    "version": "1.0.0",
+    "description": "FOYU's zero-custody commerce kernel. FOYU sends instructions to a licensed partner; the partner moves the money. Amounts are integers in minor units. Every POST needs an Idempotency-Key. Errors are RFC 9457 problem details.",
+    "license": {
+      "name": "Proprietary. All rights reserved."
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "docker compose, on your machine"
+    }
+  ],
+  "tags": [
+    {
+      "name": "System",
+      "description": "Health, version, the OpenAPI file and the public keys that verify Pay's signed records"
+    },
+    {
+      "name": "Charges",
+      "description": "Fee quotes and charges: Pay tells the licensed partner to authorise, after checking the mandate and the policy decision"
+    },
+    {
+      "name": "Captures",
+      "description": "Take the money for an authorised charge"
+    },
+    {
+      "name": "Voids",
+      "description": "Release an authorisation without taking the money"
+    },
+    {
+      "name": "Refunds",
+      "description": "Give back all or part of a captured charge"
+    },
+    {
+      "name": "Returns",
+      "description": "Return or exchange order lines"
+    },
+    {
+      "name": "Disputes",
+      "description": "Chargebacks and inquiries, with the evidence pack Pay builds"
+    },
+    {
+      "name": "Receipts",
+      "description": "What was asked, decided, charged and refunded for one order, signed"
+    },
+    {
+      "name": "Ledger",
+      "description": "Ledger entries, Merkle proofs and the daily signed anchors"
+    },
+    {
+      "name": "Webhooks",
+      "description": "Signed events sent to your endpoint, and the same events as a list"
+    },
+    {
+      "name": "Pay-on-Proof",
+      "description": "Capture on a signed delivery proof, refund when the goods do not arrive"
+    },
+    {
+      "name": "Pools",
+      "description": "Group orders that capture when the pool fills"
+    },
+    {
+      "name": "Shopper",
+      "description": "Mandate Wallet, Result Dividend, Price-Guard, Auto-Claims and Commerce Vault for one shopper"
+    },
+    {
+      "name": "Trust",
+      "description": "Trust Scores of merchants and agents, for the licensed partner's risk team only"
+    },
+    {
+      "name": "Referrals",
+      "description": "Refer a new merchant"
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "health",
+        "summary": "Liveness and readiness",
+        "tags": [
+          "System"
+        ],
+        "x-since": "M2",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "ready",
+        "summary": "Readiness: the database answers and the key directory is loaded (same checks as /healthz)",
+        "tags": [
+          "System"
+        ],
+        "x-since": "Wave A",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "operationId": "getVersion",
+        "summary": "Git commit, build time, package and API version, pinned contract hash and mode",
+        "tags": [
+          "System"
+        ],
+        "x-since": "Wave A",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Version"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "This document",
+        "tags": [
+          "System"
+        ],
+        "x-since": "M2",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenApiDocument"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/fee-quotes": {
+      "post": {
+        "operationId": "createFeeQuote",
+        "summary": "Preview every fee before authorisation",
+        "tags": [
+          "Charges"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "charges:write",
+              "charges:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write",
+          "charges:read"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeeQuoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeeQuoteResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges": {
+      "post": {
+        "operationId": "createCharge",
+        "summary": "Instruct the partner to authorise a charge",
+        "tags": [
+          "Charges"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChargeCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargeCreated"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargeCreated"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listCharges",
+        "summary": "List this tenant's charges",
+        "tags": [
+          "Charges"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated statuses"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "description": "Page size (default 100)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChargeList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}": {
+      "get": {
+        "operationId": "getCharge",
+        "summary": "Get a charge",
+        "tags": [
+          "Charges"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/confirm": {
+      "post": {
+        "operationId": "confirmCharge",
+        "summary": "After 3-D Secure: ask the partner whether the shopper finished",
+        "tags": [
+          "Charges"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/capture": {
+      "post": {
+        "operationId": "captureCharge",
+        "summary": "Capture an authorised charge",
+        "tags": [
+          "Captures"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/void": {
+      "post": {
+        "operationId": "voidCharge",
+        "summary": "Void an authorisation",
+        "tags": [
+          "Voids"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/refunds": {
+      "post": {
+        "operationId": "createRefund",
+        "summary": "Refund all or part of a captured charge",
+        "tags": [
+          "Refunds"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "refunds:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "refunds:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/returns": {
+      "post": {
+        "operationId": "createReturn",
+        "summary": "Return lines of a captured charge: refund their value less any restocking fee",
+        "tags": [
+          "Returns"
+        ],
+        "x-since": "Wave C",
+        "security": [
+          {
+            "bearer": [
+              "refunds:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "refunds:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listReturns",
+        "summary": "Returns and exchanges on a charge, with its order lines",
+        "tags": [
+          "Returns"
+        ],
+        "x-since": "Wave C",
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "charges:write",
+              "refunds:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "charges:write",
+          "refunds:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/exchanges": {
+      "post": {
+        "operationId": "createExchange",
+        "summary": "Exchange lines: charge the replacement under the same mandate, then refund the lines (needs refunds:write and charges:write)",
+        "tags": [
+          "Returns"
+        ],
+        "x-since": "Wave C",
+        "security": [
+          {
+            "bearer": [
+              "refunds:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "refunds:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExchangeCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/disputes": {
+      "get": {
+        "operationId": "listDisputes",
+        "summary": "Disputes on this tenant's charges",
+        "tags": [
+          "Disputes"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "disputes:read",
+              "charges:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "disputes:read",
+          "charges:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/disputes/{id}": {
+      "get": {
+        "operationId": "getDispute",
+        "summary": "Get a dispute by its partner id",
+        "tags": [
+          "Disputes"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "disputes:read",
+              "charges:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "disputes:read",
+          "charges:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/receipts/{id}/signed": {
+      "get": {
+        "operationId": "getSignedReceipt",
+        "summary": "Signed receipt of a completed order: what was asked, decided, charged and refunded, with its ledger entry hashes",
+        "tags": [
+          "Receipts"
+        ],
+        "x-since": "Wave C",
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "receipts:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "receipts:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/receipts/{id}": {
+      "get": {
+        "operationId": "getReceipt",
+        "summary": "Get the receipt of a charge (by receipt or charge id)",
+        "tags": [
+          "Receipts"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "receipts:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "receipts:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/ledger": {
+      "get": {
+        "operationId": "listLedger",
+        "summary": "Ledger entries for this tenant's mandates",
+        "tags": [
+          "Ledger"
+        ],
+        "x-since": "v0.3",
+        "security": [
+          {
+            "bearer": [
+              "ledger:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "ledger:read"
+        ],
+        "parameters": [
+          {
+            "name": "afterSeq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Only entries after this sequence number"
+          },
+          {
+            "name": "mandateId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only this mandate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/ledger/entries/{id}/proof": {
+      "get": {
+        "operationId": "getLedgerProof",
+        "summary": "Merkle inclusion proof of a ledger entry in its day's root",
+        "tags": [
+          "Ledger"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "ledger:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "ledger:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerkleProof"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/webhook-endpoints": {
+      "post": {
+        "operationId": "createWebhookEndpoint",
+        "summary": "Register an https endpoint for events (the secret is shown once)",
+        "tags": [
+          "Webhooks"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "webhooks:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "webhooks:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookEndpointCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookEndpoint"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookEndpoint"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listWebhookEndpoints",
+        "summary": "List webhook endpoints",
+        "tags": [
+          "Webhooks"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "webhooks:write",
+              "webhooks:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "webhooks:write",
+          "webhooks:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookEndpointList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/webhook-endpoints/{id}": {
+      "delete": {
+        "operationId": "deleteWebhookEndpoint",
+        "summary": "Disable a webhook endpoint",
+        "tags": [
+          "Webhooks"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "webhooks:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "webhooks:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookEndpoint"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/events": {
+      "get": {
+        "operationId": "listEvents",
+        "summary": "Events for this tenant (the same ones webhooks deliver)",
+        "tags": [
+          "Webhooks"
+        ],
+        "x-since": "M2",
+        "security": [
+          {
+            "bearer": [
+              "webhooks:read",
+              "webhooks:write",
+              "charges:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "webhooks:read",
+          "webhooks:write",
+          "charges:read"
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Event id to start after"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/proofs": {
+      "post": {
+        "operationId": "submitProof",
+        "summary": "Apply a signed delivery proof: capture on shipment, refund on non-delivery",
+        "tags": [
+          "Pay-on-Proof"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "proofs:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "proofs:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignedDeliveryProof"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProofResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/charges/{id}/reauthorise": {
+      "post": {
+        "operationId": "reauthoriseCharge",
+        "summary": "Re-authorise a held charge as a merchant-initiated transaction under its mandate",
+        "tags": [
+          "Pay-on-Proof"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReauthoriseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/pools": {
+      "post": {
+        "operationId": "createPool",
+        "summary": "Open a pool: members authorise on join, capture on fill, void on expiry (not used by FOYU Magister pools, which hold each member's own charge; J2-06)",
+        "tags": [
+          "Pools"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "pools:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "pools:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoolCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pool"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pool"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listPools",
+        "summary": "Pools this tenant opened",
+        "tags": [
+          "Pools"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "pools:write",
+              "pools:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "pools:write",
+          "pools:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/pools/{id}": {
+      "get": {
+        "operationId": "getPool",
+        "summary": "Get a pool",
+        "tags": [
+          "Pools"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "pools:write",
+              "pools:read",
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "pools:write",
+          "pools:read",
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pool"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/pools/{id}/members": {
+      "post": {
+        "operationId": "joinPool",
+        "summary": "Join a pool with an authorised charge (not used by FOYU Magister pools; J2-06)",
+        "tags": [
+          "Pools"
+        ],
+        "x-since": "M3",
+        "security": [
+          {
+            "bearer": [
+              "charges:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoolJoin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pool"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/wallet": {
+      "get": {
+        "operationId": "getWallet",
+        "summary": "Mandate Wallet: mandates, orders, dividend grants and claims (no balance)",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "wallet:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "wallet:read"
+        ],
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wallet"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/dividends": {
+      "get": {
+        "operationId": "listDividends",
+        "summary": "Result Dividend grants, one by one (never a total)",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "wallet:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "wallet:read"
+        ],
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DividendList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/price-observations": {
+      "post": {
+        "operationId": "submitPriceObservation",
+        "summary": "Price-Guard: a Magister-signed lower price refunds the difference automatically",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "prices:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "prices:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignedPriceObservation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/claims": {
+      "get": {
+        "operationId": "listClaims",
+        "summary": "Auto-Claims paid for the shopper (price drops, non-delivery, partial delivery)",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "claims:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "claims:read"
+        ],
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/vault": {
+      "get": {
+        "operationId": "getVault",
+        "summary": "Commerce Vault with Merkle inclusion proofs",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "vault:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "vault:read"
+        ],
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vault"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/vault/export": {
+      "get": {
+        "operationId": "exportVault",
+        "summary": "Download the Commerce Vault as JSON",
+        "tags": [
+          "Shopper"
+        ],
+        "x-since": "M5",
+        "security": [
+          {
+            "bearer": [
+              "vault:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "vault:read"
+        ],
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The shopper (FOYU ID principal) whose records to show; must have ordered through this key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vault"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/trust": {
+      "get": {
+        "operationId": "listTrustScores",
+        "summary": "Trust Scores of every merchant and agent (partner risk signal only)",
+        "tags": [
+          "Trust"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "trust:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "trust:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustScoreList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/trust/merchants/{id}": {
+      "get": {
+        "operationId": "getMerchantTrust",
+        "summary": "A merchant's Trust Score (partner risk signal only)",
+        "tags": [
+          "Trust"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "trust:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "trust:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustScore"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/trust/agents/{id}": {
+      "get": {
+        "operationId": "getAgentTrust",
+        "summary": "An agent's Trust Score (partner risk signal only)",
+        "tags": [
+          "Trust"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "trust:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "trust:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustScore"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/disputes/{id}/evidence-pack": {
+      "get": {
+        "operationId": "getEvidencePack",
+        "summary": "Preview the evidence pack FOYU would send for this dispute",
+        "tags": [
+          "Disputes"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "disputes:read",
+              "disputes:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "disputes:read",
+          "disputes:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidencePack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/disputes/{id}/evidence": {
+      "post": {
+        "operationId": "submitDisputeEvidence",
+        "summary": "Build the evidence pack and submit it through the partner's dispute API now",
+        "tags": [
+          "Disputes"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "disputes:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "disputes:write"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisputeSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeskAction"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/referrals": {
+      "post": {
+        "operationId": "createReferral",
+        "summary": "Refer a new merchant (hook: referral.qualified after its first settled orders)",
+        "tags": [
+          "Referrals"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "referrals:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "referrals:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReferralCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Replay of an earlier request with the same Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Referral"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Referral"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listReferrals",
+        "summary": "Referrals made with this key",
+        "tags": [
+          "Referrals"
+        ],
+        "x-since": "M6",
+        "security": [
+          {
+            "bearer": [
+              "referrals:write",
+              "referrals:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "referrals:write",
+          "referrals:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferralList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/keys": {
+      "get": {
+        "operationId": "listSigningKeys",
+        "summary": "Public keys that verify FOYU Pay's signed records (active and retired)",
+        "tags": [
+          "System"
+        ],
+        "x-since": "M9",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SigningKeyList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/ledger/anchors": {
+      "get": {
+        "operationId": "listLedgerAnchors",
+        "summary": "Daily signed Merkle anchors of the ledger, in chain order",
+        "tags": [
+          "Ledger"
+        ],
+        "x-since": "M8",
+        "security": [
+          {
+            "bearer": [
+              "reports:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "reports:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerAnchorList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "required": [
+          "amountMinor",
+          "currency"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Integer amount in minor units (cents)"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "description": "RFC 9457 problem details",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "URI of the problem type",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short summary"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Explanation for this occurrence"
+          },
+          "instance": {
+            "type": "string",
+            "description": "Request path"
+          }
+        }
+      },
+      "FeeQuoteLine": {
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "amountMinor",
+          "payer"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "foyu_take_rate",
+              "partner_processing",
+              "fx_spread",
+              "dividend_redeemed"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor units"
+          },
+          "payer": {
+            "enum": [
+              "merchant",
+              "shopper"
+            ]
+          }
+        }
+      },
+      "FeeQuote": {
+        "type": "object",
+        "required": [
+          "currency",
+          "lines",
+          "collection",
+          "shopperTotalMinor",
+          "quotedAt"
+        ],
+        "additionalProperties": false,
+        "description": "Every fee, shown before authorisation (Route A: application fee; Route B: monthly invoice).",
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeeQuoteLine"
+            }
+          },
+          "collection": {
+            "enum": [
+              "application_fee",
+              "invoice"
+            ]
+          },
+          "shopperTotalMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "What the shopper pays"
+          },
+          "quotedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "FeeQuoteRequest": {
+        "type": "object",
+        "required": [
+          "merchant",
+          "total"
+        ],
+        "properties": {
+          "merchant": {
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "dividendMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Result Dividend the shopper will use (M5): the total is after the cut, and FOYU's fee is cut by the same amount"
+          },
+          "shopperCurrency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "M7: the shopper pays in this currency; the quote shows the mid rate and the disclosed 0.8% spread"
+          }
+        }
+      },
+      "FxQuote": {
+        "type": "object",
+        "description": "M7: conversion done by the licensed partner, disclosed before authorisation. Integer minor units.",
+        "required": [
+          "from",
+          "to",
+          "merchantMinor",
+          "shopperMinor",
+          "midRate",
+          "spreadBps",
+          "appliedRate",
+          "spreadMinor",
+          "rateSource",
+          "rateAsOf",
+          "expiresAt",
+          "collectedBy"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "merchantMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Merchant is paid this, in its own currency"
+          },
+          "shopperMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Shopper pays this, in their currency, spread included"
+          },
+          "midRate": {
+            "type": "string"
+          },
+          "spreadBps": {
+            "type": "integer"
+          },
+          "appliedRate": {
+            "type": "string"
+          },
+          "spreadMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The spread in the merchant's currency"
+          },
+          "rateSource": {
+            "type": "string"
+          },
+          "rateAsOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "collectedBy": {
+            "const": "licensed_partner"
+          }
+        }
+      },
+      "FeeQuoteResult": {
+        "type": "object",
+        "required": [
+          "feeQuote"
+        ],
+        "properties": {
+          "feeQuote": {
+            "$ref": "#/components/schemas/FeeQuote"
+          },
+          "merchantNetMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "What the merchant receives"
+          },
+          "fx": {
+            "$ref": "#/components/schemas/FxQuote"
+          },
+          "livemode": {
+            "const": false
+          }
+        }
+      },
+      "AgentPaymentCredential": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false,
+        "description": "An agent's own payment credential for this one charge: a Stripe shared payment token (spt_) or a network agent token (ntk_, only once FOYU is enrolled through its partner). It pays instead of the saved method, is never stored and never reused. FOYU Bridge's canonical shape (tokenRef, kinds visa_tap_token and mastercard_agentic_token, limits) is read too; kind foyu_pay means the method on file. Never card data.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "stripe_spt",
+              "network_agent_token",
+              "visa_tap_token",
+              "mastercard_agentic_token",
+              "foyu_pay",
+              "acp_delegated",
+              "ucp_token",
+              "mpp_card"
+            ]
+          },
+          "token": {
+            "type": "string"
+          },
+          "tokenRef": {
+            "type": "string"
+          },
+          "handlerId": {
+            "type": "string"
+          },
+          "network": {
+            "enum": [
+              "visa",
+              "mastercard",
+              "amex",
+              "other"
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "limits": {
+            "type": "object"
+          }
+        }
+      },
+      "ChargeCreate": {
+        "type": "object",
+        "required": [
+          "mandateId",
+          "policyDecisionId",
+          "proposalId",
+          "merchant",
+          "total"
+        ],
+        "description": "A payment instruction. Refused without a signed policy decision and a valid mandate.",
+        "properties": {
+          "mandateId": {
+            "type": "string"
+          },
+          "policyDecisionId": {
+            "type": "string"
+          },
+          "proposalId": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "shopperApprovedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "cartHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "credential": {
+            "$ref": "#/components/schemas/AgentPaymentCredential"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional; must equal the Idempotency-Key header"
+          },
+          "redeemDividend": {
+            "type": "object",
+            "required": [
+              "grantId",
+              "amountMinor"
+            ],
+            "description": "Use one Result Dividend grant: the total is already cut by amountMinor, and FOYU's fee is cut by the same amount (M5). Only the shopper who signed the cart may use it.",
+            "properties": {
+              "grantId": {
+                "type": "string"
+              },
+              "amountMinor": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Minor units"
+              }
+            }
+          }
+        }
+      },
+      "Instruction": {
+        "type": "object",
+        "required": [
+          "id",
+          "policyDecisionId",
+          "status",
+          "partnerMode",
+          "created"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "policyDecisionId": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "sent_to_partner",
+              "rejected",
+              "needs_shopper",
+              "pending"
+            ]
+          },
+          "partnerMode": {
+            "const": "test"
+          },
+          "created": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "nextAction": {
+            "$ref": "#/components/schemas/NextAction"
+          },
+          "feeQuote": {
+            "$ref": "#/components/schemas/FeeQuote"
+          }
+        }
+      },
+      "NextAction": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "authenticate"
+          },
+          "clientSecret": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "Charge": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "mandateId",
+          "merchant",
+          "total",
+          "refundedMinor",
+          "livemode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_flight",
+              "pending",
+              "needs_shopper",
+              "authorised",
+              "captured",
+              "voided",
+              "partially_refunded",
+              "refunded",
+              "rejected",
+              "returned"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "chargeId": {
+            "type": "string",
+            "description": "The partner's charge id"
+          },
+          "partner": {
+            "type": "string"
+          },
+          "mandateId": {
+            "type": "string"
+          },
+          "proposalId": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "refundedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Refunded so far"
+          },
+          "feeQuote": {
+            "$ref": "#/components/schemas/FeeQuote"
+          },
+          "receiptId": {
+            "type": "string"
+          },
+          "nextAction": {
+            "$ref": "#/components/schemas/NextAction"
+          },
+          "hold": {
+            "type": "object"
+          },
+          "dispute": {
+            "$ref": "#/components/schemas/DisputeSummary"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "livemode": {
+            "const": false
+          }
+        }
+      },
+      "ChargeCreated": {
+        "type": "object",
+        "required": [
+          "instruction"
+        ],
+        "properties": {
+          "instruction": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/Charge"
+          }
+        }
+      },
+      "ChargeList": {
+        "type": "object",
+        "required": [
+          "data",
+          "hasMore"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Charge"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RefundCreate": {
+        "type": "object",
+        "required": [
+          "chargeId"
+        ],
+        "properties": {
+          "chargeId": {
+            "type": "string",
+            "description": "FOYU instruction id"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Leave out for the whole remaining amount"
+          }
+        }
+      },
+      "OrderLine": {
+        "type": "object",
+        "required": [
+          "lineId",
+          "quantity",
+          "unitMinor"
+        ],
+        "additionalProperties": false,
+        "description": "One line of the order as charged. All lines together add up to the charge total exactly.",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Units bought"
+          },
+          "unitMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Price per unit in minor units"
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "ReturnLine": {
+        "type": "object",
+        "required": [
+          "lineId",
+          "quantity"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Units coming back"
+          }
+        }
+      },
+      "ReturnReason": {
+        "enum": [
+          "changed_mind",
+          "wrong_size",
+          "no_longer_needed",
+          "defective",
+          "not_as_described",
+          "wrong_item",
+          "damaged_in_transit"
+        ],
+        "description": "defective, not_as_described, wrong_item and damaged_in_transit waive the restocking fee"
+      },
+      "ReturnCreate": {
+        "type": "object",
+        "required": [
+          "lines",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "description": "Return lines of a captured charge. The refund is their value less the merchant's restocking fee (floor, at most 50%), never more than is still refundable. The first return declares orderLines.",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/ReturnLine"
+            }
+          },
+          "orderLines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReturnReason"
+          }
+        }
+      },
+      "ExchangeCreate": {
+        "type": "object",
+        "required": [
+          "lines",
+          "reason",
+          "replacement"
+        ],
+        "additionalProperties": false,
+        "description": "Return lines and charge a replacement under the same mandate (its own policy decision; replacement.idempotencyKey is required and differs from this request's key). The replacement is authorised first; then the lines are refunded with no restocking fee.",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/ReturnLine"
+            }
+          },
+          "orderLines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReturnReason"
+          },
+          "replacement": {
+            "$ref": "#/components/schemas/ChargeCreate"
+          }
+        }
+      },
+      "Return": {
+        "type": "object",
+        "required": [
+          "key",
+          "kind",
+          "reason",
+          "lines",
+          "valueMinor",
+          "restockingFeeBps",
+          "restockingFeeMinor",
+          "refundMinor",
+          "at"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "return",
+              "exchange"
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReturnReason"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReturnLine"
+            }
+          },
+          "valueMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Value of the returned lines"
+          },
+          "restockingFeeBps": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Basis points applied"
+          },
+          "restockingFeeMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Kept by the merchant"
+          },
+          "refundMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Refunded to the shopper"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "replacementChargeId": {
+            "type": "string",
+            "description": "Exchanges: the replacement charge"
+          }
+        }
+      },
+      "ReturnResult": {
+        "type": "object",
+        "required": [
+          "return",
+          "charge"
+        ],
+        "properties": {
+          "return": {
+            "$ref": "#/components/schemas/Return"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/Charge"
+          }
+        }
+      },
+      "ExchangeResult": {
+        "type": "object",
+        "required": [
+          "return",
+          "charge",
+          "replacement"
+        ],
+        "properties": {
+          "return": {
+            "$ref": "#/components/schemas/Return"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/Charge"
+          },
+          "replacement": {
+            "$ref": "#/components/schemas/ChargeCreated"
+          }
+        }
+      },
+      "SignedReceipt": {
+        "type": "object",
+        "required": [
+          "body",
+          "signature"
+        ],
+        "additionalProperties": false,
+        "description": "A completed order's receipt, signed with Ed25519 over the canonical JSON of body (keys sorted at every level). Verify with the public key of signature.kid from GET /pay/v1/keys, or offline with `pnpm receipt:verify` (ADR 0006).",
+        "properties": {
+          "body": {
+            "type": "object",
+            "required": [
+              "format",
+              "id",
+              "instructionId",
+              "issuer",
+              "mode",
+              "issuedAt",
+              "asOf",
+              "asked",
+              "decided",
+              "charged",
+              "refunded",
+              "ledger"
+            ],
+            "properties": {
+              "format": {
+                "const": "foyu-pay-receipt/1"
+              },
+              "id": {
+                "type": "string"
+              },
+              "instructionId": {
+                "type": "string"
+              },
+              "issuer": {
+                "const": "foyu-pay"
+              },
+              "mode": {
+                "const": "test"
+              },
+              "issuedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When it was signed (inside the key's validity)"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time of the order state described"
+              },
+              "asked": {
+                "type": "object",
+                "description": "Mandate, cart mandate, proposal, shopper, agent, order and cart hash"
+              },
+              "decided": {
+                "type": "object",
+                "description": "Policy decision id and outcome, merchant, total, fee lines, reasons, pre-authorisation receipt hash"
+              },
+              "charged": {
+                "type": "object",
+                "description": "Status, partner, charge id, captured amount"
+              },
+              "refunded": {
+                "type": "object",
+                "description": "Refunds, returns and exchanges, and the total refunded"
+              },
+              "dispute": {
+                "type": "object"
+              },
+              "ledger": {
+                "type": "object",
+                "description": "seq, id, event and hash of every ledger entry booked for the order"
+              }
+            }
+          },
+          "signature": {
+            "type": "object",
+            "required": [
+              "alg",
+              "kid",
+              "sig"
+            ],
+            "properties": {
+              "alg": {
+                "const": "EdDSA"
+              },
+              "kid": {
+                "type": "string"
+              },
+              "sig": {
+                "type": "string",
+                "description": "base64url Ed25519 signature"
+              }
+            }
+          }
+        }
+      },
+      "ReturnList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "orderLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Return"
+            }
+          }
+        }
+      },
+      "DisputeSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "amountMinor"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "inquiry",
+              "open",
+              "evidence_submitted",
+              "won",
+              "lost",
+              "inquiry_closed"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Disputed"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "openedAt": {
+            "type": "string"
+          },
+          "evidenceDueBy": {
+            "type": "string"
+          },
+          "packHash": {
+            "type": "string"
+          }
+        }
+      },
+      "Dispute": {
+        "type": "object",
+        "required": [
+          "chargeId",
+          "dispute"
+        ],
+        "properties": {
+          "chargeId": {
+            "type": "string"
+          },
+          "dispute": {
+            "$ref": "#/components/schemas/DisputeSummary"
+          }
+        }
+      },
+      "DisputeList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dispute"
+            }
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "id",
+          "instructionId",
+          "mandateId",
+          "policyDecisionId",
+          "merchant",
+          "total",
+          "lines",
+          "partnerMode",
+          "issuedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "instructionId": {
+            "type": "string"
+          },
+          "mandateId": {
+            "type": "string"
+          },
+          "cartMandateId": {
+            "type": "string"
+          },
+          "policyDecisionId": {
+            "type": "string"
+          },
+          "proposalId": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "party",
+                "label",
+                "amountMinor"
+              ],
+              "properties": {
+                "party": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "amountMinor": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "partnerMode": {
+            "const": "test"
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "demo": {
+            "const": true
+          },
+          "hash": {
+            "type": "string"
+          }
+        }
+      },
+      "LedgerLine": {
+        "type": "object",
+        "required": [
+          "account"
+        ],
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "debitMinor": {
+            "type": "integer"
+          },
+          "creditMinor": {
+            "type": "integer"
+          }
+        }
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "seq",
+          "at",
+          "event",
+          "currency",
+          "mandateId",
+          "idempotencyKey",
+          "lines",
+          "prevHash",
+          "hash"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer"
+          },
+          "at": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "mandateId": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerLine"
+            }
+          },
+          "reverses": {
+            "type": "string"
+          },
+          "prevHash": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          }
+        }
+      },
+      "LedgerPage": {
+        "type": "object",
+        "required": [
+          "entries",
+          "head",
+          "chainIntact"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntry"
+            }
+          },
+          "head": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chainIntact": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MerkleProof": {
+        "type": "object",
+        "required": [
+          "entry",
+          "leaf",
+          "proof",
+          "root",
+          "day",
+          "count"
+        ],
+        "description": "Inclusion proof of one ledger entry in its day's Merkle tree",
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/LedgerEntry"
+          },
+          "leaf": {
+            "type": "string"
+          },
+          "proof": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sibling",
+                "side"
+              ],
+              "properties": {
+                "sibling": {
+                  "type": "string"
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                }
+              }
+            }
+          },
+          "root": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "anchor": {
+            "type": "object"
+          }
+        }
+      },
+      "WebhookEndpointCreate": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event types, or [\"*\"]"
+          }
+        }
+      },
+      "WebhookEndpoint": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "events",
+          "active"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Shown once, at creation"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        }
+      },
+      "WebhookEndpointList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpoint"
+            }
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "createdAt",
+          "data"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      },
+      "EventList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ]
+          },
+          "mode": {
+            "const": "test"
+          },
+          "version": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "object"
+          }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "required": [
+          "gitSha",
+          "buildTime",
+          "packageVersion",
+          "apiVersion",
+          "contract",
+          "mode"
+        ],
+        "description": "Which build is running. No secrets.",
+        "properties": {
+          "gitSha": {
+            "type": "string",
+            "description": "RENDER_GIT_COMMIT on Render, GIT_SHA elsewhere, \"dev\" when neither is set"
+          },
+          "buildTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "BUILD_TIME if set, else when the running code was compiled"
+          },
+          "packageVersion": {
+            "type": "string"
+          },
+          "apiVersion": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "object",
+            "required": [
+              "source",
+              "sourceCommit",
+              "bodySha256"
+            ],
+            "description": "The pinned @foyu/schemas contract (contracts.sync.json)",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "sourceCommit": {
+                "type": "string"
+              },
+              "bodySha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "mode": {
+            "const": "test",
+            "description": "PAY_MODE=live is refused at start-up"
+          }
+        }
+      },
+      "DeliveryProof": {
+        "type": "object",
+        "required": [
+          "id",
+          "orderId",
+          "cartHash",
+          "outcome",
+          "issuer",
+          "issuedAt"
+        ],
+        "description": "Signed by FOYU Promise or FOYU Magister's saga. A merchant self-report is refused.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "cartHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "outcome": {
+            "enum": [
+              "shipped",
+              "delivered",
+              "not_delivered",
+              "partially_delivered"
+            ]
+          },
+          "deliveredMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Partial delivery: the value that did arrive"
+          },
+          "issuer": {
+            "enum": [
+              "foyu-promise",
+              "foyu-magister"
+            ]
+          },
+          "source": {
+            "enum": [
+              "carrier",
+              "courier",
+              "pickup"
+            ],
+            "description": "Who observed the event; a merchant's own word is not a source"
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "carrier": {
+                "type": "string"
+              },
+              "trackingRef": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Tracking or pickup reference; never a name, address or phone number"
+              },
+              "observedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SignedDeliveryProof": {
+        "type": "object",
+        "required": [
+          "body",
+          "verificationMethod",
+          "signature"
+        ],
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/DeliveryProof"
+          },
+          "verificationMethod": {
+            "type": "string",
+            "description": "did:foyu:promise#k1 or did:foyu:magister#k1"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Ed25519 over the canonical JSON of body (base64)"
+          }
+        }
+      },
+      "ProofResult": {
+        "type": "object",
+        "required": [
+          "proofId",
+          "instructionId",
+          "outcome",
+          "action",
+          "charge"
+        ],
+        "properties": {
+          "proofId": {
+            "type": "string"
+          },
+          "instructionId": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "captured",
+              "refunded",
+              "partially_refunded",
+              "recorded",
+              "already_done"
+            ]
+          },
+          "charge": {
+            "$ref": "#/components/schemas/Charge"
+          }
+        }
+      },
+      "ReauthoriseRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "PoolCreate": {
+        "type": "object",
+        "required": [
+          "merchant",
+          "currency",
+          "targetMembers",
+          "expiresAt"
+        ],
+        "properties": {
+          "merchant": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "targetMembers": {
+            "type": "integer",
+            "minimum": 2,
+            "description": "Fills at this many members"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Must fall inside a card authorisation's life"
+          }
+        }
+      },
+      "PoolJoin": {
+        "type": "object",
+        "required": [
+          "chargeId"
+        ],
+        "properties": {
+          "chargeId": {
+            "type": "string",
+            "description": "An authorised FOYU charge at the pool's merchant"
+          }
+        }
+      },
+      "PoolMember": {
+        "type": "object",
+        "required": [
+          "state",
+          "amountMinor"
+        ],
+        "properties": {
+          "instructionId": {
+            "type": "string",
+            "description": "Only shown to the pool's owner and the member"
+          },
+          "joinedAt": {
+            "type": "string"
+          },
+          "amountMinor": {
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "held",
+              "captured",
+              "voided",
+              "error"
+            ]
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Pool": {
+        "type": "object",
+        "required": [
+          "id",
+          "merchant",
+          "currency",
+          "targetMembers",
+          "status",
+          "expiresAt",
+          "members"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "targetMembers": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "filled",
+              "expired"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoolMember"
+            }
+          },
+          "closedAt": {
+            "type": "string"
+          }
+        }
+      },
+      "PoolList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pool"
+            }
+          }
+        }
+      },
+      "DividendGrant": {
+        "type": "object",
+        "required": [
+          "id",
+          "currency",
+          "amountMinor",
+          "grantedAt",
+          "expiresAt",
+          "state"
+        ],
+        "description": "One Result Dividend grant: 15% of FOYU's net fee on one order, usable only as an equal cut in price and fee on a later order, by the same shopper, in the same currency, within 12 months. Never cash.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "principal": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "sourceInstructionId": {
+            "type": "string"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "What is left to use, minor units"
+          },
+          "usedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Already used as a price cut"
+          },
+          "grantedAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "available",
+              "reserved",
+              "redeemed",
+              "expired",
+              "clawed_back"
+            ]
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "DividendList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DividendGrant"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "Claim": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "instructionId",
+          "paidMinor",
+          "state"
+        ],
+        "description": "Opened and paid automatically from signed evidence; the shopper never files it.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "price_drop",
+              "not_delivered",
+              "partial_delivery"
+            ]
+          },
+          "principal": {
+            "type": "string"
+          },
+          "instructionId": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "paidMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Refunded to the shopper so far"
+          },
+          "state": {
+            "enum": [
+              "paid",
+              "nothing_charged",
+              "refused"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "why": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "ClaimList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            }
+          }
+        }
+      },
+      "Wallet": {
+        "type": "object",
+        "required": [
+          "principal",
+          "mandates",
+          "orders",
+          "dividends",
+          "claims",
+          "livemode"
+        ],
+        "description": "Mandate Wallet: mandates, orders, dividend grants and claims. No stored value, no total.",
+        "properties": {
+          "principal": {
+            "type": "string"
+          },
+          "mandates": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dividends": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DividendGrant"
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "livemode": {
+            "const": false
+          }
+        }
+      },
+      "PriceObservation": {
+        "type": "object",
+        "required": [
+          "id",
+          "merchant",
+          "sku",
+          "currency",
+          "unitPriceMinor",
+          "observedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "merchant": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "unitPriceMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Observed unit price"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "SignedPriceObservation": {
+        "type": "object",
+        "required": [
+          "body",
+          "verificationMethod",
+          "signature"
+        ],
+        "description": "Signed by FOYU Magister.",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/PriceObservation"
+          },
+          "verificationMethod": {
+            "type": "string",
+            "description": "did:foyu:magister#k1"
+          },
+          "signature": {
+            "type": "string"
+          }
+        }
+      },
+      "Vault": {
+        "type": "object",
+        "required": [
+          "principal",
+          "root",
+          "count",
+          "items"
+        ],
+        "description": "Commerce Vault: every record as a sha256 Merkle leaf, each with its inclusion proof.",
+        "properties": {
+          "principal": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "id",
+                "leaf",
+                "proof",
+                "record"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "receipt",
+                    "delivery_proof",
+                    "claim",
+                    "dividend_grant",
+                    "ledger_entry"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "leaf": {
+                  "type": "string"
+                },
+                "proof": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "record": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "howToVerify": {
+            "type": "string"
+          },
+          "livemode": {
+            "const": false
+          }
+        }
+      },
+      "SigningKeyList": {
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kid",
+                "algorithm",
+                "publicKeyPem",
+                "status",
+                "notBefore"
+              ],
+              "properties": {
+                "kid": {
+                  "type": "string"
+                },
+                "algorithm": {
+                  "const": "Ed25519"
+                },
+                "publicKeyPem": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "active",
+                    "retired"
+                  ]
+                },
+                "notBefore": {
+                  "type": "string"
+                },
+                "notAfter": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "LedgerAnchor": {
+        "type": "object",
+        "required": [
+          "day",
+          "count",
+          "root",
+          "firstSeq",
+          "lastSeq",
+          "chainHead",
+          "prevAnchorHash",
+          "kid",
+          "publicKeyPem",
+          "signatureB64",
+          "signedAt"
+        ],
+        "description": "Ed25519-signed Merkle root over one closed day's ledger entries, chained to the previous anchor.",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "root": {
+            "type": "string"
+          },
+          "firstSeq": {
+            "type": "integer"
+          },
+          "lastSeq": {
+            "type": "integer"
+          },
+          "chainHead": {
+            "type": "string"
+          },
+          "prevAnchorHash": {
+            "type": "string"
+          },
+          "kid": {
+            "type": "string"
+          },
+          "publicKeyPem": {
+            "type": "string"
+          },
+          "signatureB64": {
+            "type": "string"
+          },
+          "signedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LedgerAnchorList": {
+        "type": "object",
+        "required": [
+          "data",
+          "auditOk"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerAnchor"
+            }
+          },
+          "auditOk": {
+            "type": "boolean",
+            "description": "Every anchor re-checked against the stored ledger and the anchor chain"
+          },
+          "firstBadDay": {
+            "type": "string"
+          }
+        }
+      },
+      "TrustScore": {
+        "type": "object",
+        "required": [
+          "subject",
+          "score",
+          "band",
+          "use"
+        ],
+        "description": "A risk signal for the licensed payment partner only. Never used for consumer credit or to rank offers; no shopper has a score.",
+        "properties": {
+          "subject": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "merchant",
+                  "agent"
+                ]
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "band": {
+            "enum": [
+              "insufficient_history",
+              "good",
+              "watch",
+              "high_risk"
+            ]
+          },
+          "use": {
+            "const": "partner_risk_signal_only"
+          },
+          "window": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "rates": {
+            "type": "object"
+          },
+          "penalties": {
+            "type": "object"
+          },
+          "suggestedPartnerReserveBps": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "computedAt": {
+            "type": "string"
+          }
+        }
+      },
+      "TrustScoreList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrustScore"
+            }
+          }
+        }
+      },
+      "EvidencePack": {
+        "type": "object",
+        "required": [
+          "disputeId",
+          "instructionId",
+          "summary",
+          "documents",
+          "packHash"
+        ],
+        "properties": {
+          "disputeId": {
+            "type": "string"
+          },
+          "instructionId": {
+            "type": "string"
+          },
+          "chargeId": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "body": {}
+              }
+            }
+          },
+          "packHash": {
+            "type": "string"
+          },
+          "assembledAt": {
+            "type": "string"
+          }
+        }
+      },
+      "DisputeSubmission": {
+        "type": "object",
+        "properties": {}
+      },
+      "DeskAction": {
+        "type": "object",
+        "required": [
+          "instructionId",
+          "disputeId",
+          "action"
+        ],
+        "properties": {
+          "instructionId": {
+            "type": "string"
+          },
+          "disputeId": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "submitted",
+              "overdue",
+              "skipped",
+              "error"
+            ]
+          },
+          "dueBy": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "packHash": {
+            "type": "string"
+          },
+          "assemblyMs": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReferralCreate": {
+        "type": "object",
+        "required": [
+          "referee"
+        ],
+        "properties": {
+          "referee": {
+            "type": "string",
+            "description": "Merchant id of the merchant being referred"
+          }
+        }
+      },
+      "Referral": {
+        "type": "object",
+        "required": [
+          "id",
+          "referrer",
+          "referee",
+          "state"
+        ],
+        "description": "A hook: qualification sends referral.qualified; any reward is set by contract and paid from FOYU's own fee.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "referrer": {
+            "type": "object"
+          },
+          "referee": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "qualified",
+              "expired"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "qualifiedAt": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "object"
+          },
+          "reward": {
+            "const": "per_contract"
+          }
+        }
+      },
+      "ReferralList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Referral"
+            }
+          }
+        }
+      },
+      "OpenApiDocument": {
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "API key from the operator. Scopes are attached to the key."
+      }
+    }
+  }
+}
