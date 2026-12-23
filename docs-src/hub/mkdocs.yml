@@ -25,7 +25,6 @@ theme:
     - navigation.sections
     - navigation.top
     - navigation.footer
-    - navigation.indexes
     - search.highlight
     - content.code.copy
     - content.tabs.link
@@ -49,6 +48,7 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
+      title: On this page
       permalink: true
   - pymdownx.details
   - pymdownx.highlight
@@ -58,7 +58,7 @@ markdown_extensions:
       alternate_style: true
 
 nav:
-  - Get started: index.md
+  - Overview: index.md
   - MCP servers: mcp/index.md
   - Platform API:
       - Quickstart: api/index.md
