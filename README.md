@@ -38,9 +38,10 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | Mini-Program | FOYU-POC (`surfaces/mini-program-sdk`) | [foyu.ai/partners/app](https://foyu.ai/partners/app) |
 | Developer Platform | FOYU-POC (`surfaces/dev-platform`) | [foyu.ai/developers/app](https://foyu.ai/developers/app) |
 | FOYU Magister | FOYU-MAGISTER | [foyu.ai/docs/magister](https://foyu.ai/docs/magister/) |
-| FOYU Pay | FOYU-PAY |   |
-| FOYU Bridge | FOYU-BRIDGE |   |
-| FOYU Trust | FOYU-TRUST |   |
+| FOYU Pay | FOYU-PAY | [foyu.ai/docs/pay](https://foyu.ai/docs/pay/) |
+| FOYU Bridge | FOYU-BRIDGE | [foyu.ai/docs/bridge](https://foyu.ai/docs/bridge/) |
+| FOYU Trust | FOYU-TRUST | [foyu.ai/docs/trust](https://foyu.ai/docs/trust/) |
+| FOYU Foundry | FOYU-FOUNDRY | [foyu.ai/docs/foundry](https://foyu.ai/docs/foundry/) |
 | Website and developer docs | **foyu.ai** | [foyu.ai](https://foyu.ai), [foyu.ai/docs](https://foyu.ai/docs/) |
 | FOYU for Claude Code | [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | `/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin` |
 | Open-source clients and contracts | [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas), [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi), [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript), [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python), [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec), [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | Apache-2.0 |

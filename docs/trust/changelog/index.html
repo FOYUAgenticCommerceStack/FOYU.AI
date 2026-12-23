@@ -680,6 +680,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#050-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#030-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -760,6 +782,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#050-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#030-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -812,7 +856,22 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Every notable change to FOYU Trust, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="050-23-dec-2026">0.5.0 (23 Dec 2026)<a class="headerlink" href="#050-23-dec-2026" title="Permanent link">&para;</a></h2>
+<p>Conformance rule 28. No database change.</p>
 <ul>
+<li>Outside minds: a host skill can name a developer's own agent as its mind (<code>skill.mind</code>, <code>host.mind</code>). It proposes, the same guard decides, and no FOYU model ever stands in for it.</li>
+</ul>
+<h2 id="040-23-dec-2026">0.4.0 (23 Dec 2026)<a class="headerlink" href="#040-23-dec-2026" title="Permanent link">&para;</a></h2>
+<p>Spec v0.3, conformance rules 21 to 27. Run <code>sql/0005_host_skills.sql</code> before upgrading.</p>
+<ul>
+<li>Host skills: a host brings its own skills and tools (<code>createEngine(host, { skills })</code>, <code>host.tools</code>). A write runs only through the guard; no host tool can order or pay.</li>
+<li>Harder promotion: only a run that worked on something counts, and a skill that writes or orders needs 3 of them per stage (was: any one clean run).</li>
+<li>Exams and ceilings: a host skill stays in Sandbox until FOYU has examined its exact contract, and never passes its ceiling ("suggest only" by default).</li>
+<li>FOYU's own agents: scope <code>foyu</code>, for FOYU admins only.</li>
+<li>Events: <code>engine.signal</code> wakes the agents that wait for an event, once per event.</li>
+<li>One ping limit across all of an owner's agents (5 in 24 hours).</li>
+<li>Conversations: <code>engine.model</code> puts an assistant's model under the same switches, with caps per turn and per person per day, and a signed record without words.</li>
+<li>Prices: Opus 5.6, Sonnet 5.6, and Haiku 5.5's higher price for long prompts.</li>
 <li>Releases carry signed build provenance (Sigstore) for the package tarball, as in FOYU-MAGISTER and FOYU-PAY; Scorecard reads a private repository.</li>
 </ul>
 <h2 id="030-19-dec-2026">0.3.0 (19 Dec 2026)<a class="headerlink" href="#030-19-dec-2026" title="Permanent link">&para;</a></h2>

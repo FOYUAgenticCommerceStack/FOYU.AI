@@ -715,6 +715,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../outside-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prove who your agent is
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../order-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sign your part of an order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../trust-profile/" class="md-nav__link">
         
   
@@ -2224,6 +2280,8 @@
 cover <code>@method</code>, <code>@authority</code>, <code>@path</code> and <code>content-digest</code>, so nobody can change the cart on the way. A nonce can
 be used once. An unsigned order gets 401 with <code>WWW-Authenticate: Signature</code>. Bridge never presents the agent as a
 human (G4).</p>
+<p>Bridge knows an agent's keys once the agent has proved them (<a href="../../outside-agents/">Prove who your agent is</a>). A proven
+agent may look at products; an order from one that FOYU has not set <code>live</code> gets 403 <code>agent_not_live</code>.</p>
 <p>The body holds only <code>lines</code> (sku and quantity) and an optional <code>mandate_id</code>. Any other field is refused, so store or
 agent text cannot reach policy (G6). Every order needs an <code>Idempotency-Key</code> header (up to 128 characters).</p>
 <h2 id="visa-tap-post-mmerchantcheckout">Visa TAP: <code>POST /m/{merchant}/checkout</code><a class="headerlink" href="#visa-tap-post-mmerchantcheckout" title="Permanent link">&para;</a></h2>

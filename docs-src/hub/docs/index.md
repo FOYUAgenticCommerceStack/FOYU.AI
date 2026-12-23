@@ -49,6 +49,10 @@ Explore guides and examples to integrate agentic commerce and sell to, through a
 
     The Agent Spec and the guard. An agent's limits only ever narrow its owner's mandate.
 
+-   **[Foundry](foundry/index.md)**
+
+    It finds work the agents cannot do yet and proposes a new one. A person says yes at three gates.
+
 -   **[MCP servers](mcp/index.md)**
 
     Four remote MCP servers, one each for shoppers, merchants, partners and developers.

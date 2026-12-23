@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FOYU Magister API
-  version: 1.0.0-rc.3
+  version: 1.0.0-rc.4
   summary: Multi-agent commerce orchestrator. Rankings cannot be bought; every decision
     is signed and replayable.
   description: "The public API of FOYU Magister, versioned under `/magister/v1`.\n\
@@ -550,6 +550,17 @@ paths:
       parameters:
       - $ref: '#/components/parameters/ProposalId'
       - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                plan:
+                  $ref: '#/components/schemas/PlanRef'
+            example: {}
       responses:
         '200':
           description: The decision and, unless denied, a signed 60-second token
@@ -756,6 +767,17 @@ paths:
         schema:
           type: string
       - name: merchant
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: mandateId
+        in: query
+        required: false
+        description: 'Required for an agent: a mandate that names it'
+        schema:
+          type: string
+      - name: proposalId
         in: query
         required: false
         schema:
@@ -1801,6 +1823,302 @@ paths:
       x-example:
         role: shopper
         path: /magister/v1/orders/ord_21514c1be8d17b86c81c/receipt
+        status: 200
+  /magister/v1/orders/{orderId}/file:
+    get:
+      operationId: getOrderFile
+      tags:
+      - Orders
+      summary: The order's file, in which every party signed its own part, sealed
+        by Magister, with the public keys that check it
+      description: 'One file per order (foyu-order-file/1). The assistant, the shopper,
+        the store, the partner, FOYU Magister and FOYU
+
+        Pay each sign only what they said themselves. Every part names the same order
+        and the same cart hash. Magister
+
+        chains the parts and signs the head of the list. `check` is the result of
+        the same check anyone can run with
+
+        `keys`. Visible to the same parties as the order. Test mode only.
+
+
+        A cart an outside assistant brought through FOYU Bridge has a file too, once
+        FOYU Pay accepted it: use the
+
+        policy decision''s id as `orderId`. Its `state` is `paid`.'
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: The sealed file, what it proves and the public keys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderFileView'
+              example:
+                orderId: ord_98243ff8ffd2fd5d8abb
+                state: settled
+                mode: test
+                file:
+                  format: foyu-order-file/1
+                  orderId: ord_98243ff8ffd2fd5d8abb
+                  cart:
+                    merchant: did:foyu:store:pantry-plus
+                    lines:
+                    - sku: RUN-43
+                      total:
+                        amountMinor: 15900
+                        currency: SGD
+                    total:
+                      amountMinor: 15900
+                      currency: SGD
+                  cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                  entries:
+                  - seq: 1
+                    part:
+                      body:
+                        format: foyu-order-part/1
+                        orderId: ord_98243ff8ffd2fd5d8abb
+                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                        party: magister
+                        at: '2026-12-23T09:49:49.060Z'
+                        ref: pd_1bd1cb0e05b0e600c23e
+                        outcome: ask
+                        says: decided
+                        by: did:foyu:svc:magister
+                      verificationMethod: did:foyu:svc:magister#policy-1
+                      signature: g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ==
+                    prev: '0000000000000000000000000000000000000000000000000000000000000000'
+                    hash: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                  - seq: 2
+                    part:
+                      body:
+                        format: foyu-order-part/1
+                        orderId: ord_98243ff8ffd2fd5d8abb
+                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                        party: shopper
+                        at: '2026-12-23T09:49:49.065Z'
+                        says: approved
+                        by: did:foyu:shopper:ana
+                      verificationMethod: did:foyu:shopper:ana#passkey-1
+                      signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
+                    prev: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                    hash: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
+                  - seq: 3
+                    part:
+                      body:
+                        format: foyu-order-part/1
+                        orderId: ord_98243ff8ffd2fd5d8abb
+                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                        party: assistant
+                        at: '2026-12-23T09:49:49.071Z'
+                        ref: chat-1
+                        says: asked
+                        by: did:foyu:assistant:chat-1
+                      verificationMethod: did:foyu:assistant:chat-1#order-1
+                      signature: qwnn0LLIZY36py2xDv/+gKHT4Xb84V16DGjWVr89KAeGzcAoP7Xsz5PH7Lz04Iy77NscJq8rLeyNY29sc2qCAA==
+                    prev: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
+                    hash: f7b6bb9a40d8a06864a677b8a4b69e3c6021eda89f1d191606a442db6444f810
+                  seal:
+                    body:
+                      format: foyu-order-file/1
+                      orderId: ord_98243ff8ffd2fd5d8abb
+                      cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                      count: 5
+                      head: 3d7259c91a006e5837cdd48cb99fb2c57622c966441ee7cc2fe28edb012db580
+                      at: '2026-12-23T09:49:49.091Z'
+                    verificationMethod: did:foyu:svc:magister#policy-1
+                    signature: Tc+SF0DinPSBnGMTLKT+DjQJsQXSGMn+ehVnueukkvG082I6VhhNgLW+z6rxCRgrp5tqN6VFoEvz9YJgzs8uAA==
+                check:
+                  ok: true
+                  problems: []
+                  parties:
+                    shopper: approved
+                    assistant: did:foyu:assistant:chat-1
+                    store: null
+                    partner: did:foyu:programme:bank-1
+                    decision: pd_1bd1cb0e05b0e600c23e
+                    paidMinor: 15900
+                    refundedMinor: 0
+                keys:
+                  did:foyu:svc:magister#policy-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+                  did:foyu:shopper:ana#passkey-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+                  did:foyu:assistant:chat-1#order-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAMFCkjOIcEGXhVWCQ2lpxqkZHxHTtcJlg4e5bacpoZIw=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+                  did:foyu:programme:bank-1#order-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAeNqHNVSz7Zj/f+JTiuR36Y2cLPTonq+tlzKDZms0h3c=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+                  did:foyu:svc:pay#testpay-bc65c99a: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAHdBXUc37o6181YbKw/DpyrdFtowjhFpgJj0+ys7dYGw=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+        default:
+          $ref: '#/components/responses/Problem'
+      x-example:
+        role: shopper
+        path: /magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file
+        status: 200
+  /magister/v1/orders/{orderId}/parts:
+    post:
+      operationId: addOrderPart
+      tags:
+      - Orders
+      summary: Add one party's own signed part to the order's file
+      description: 'Send a foyu-order-part/1 body signed with Ed25519 over its canonical
+        JSON. The signer must be that party of this
+
+        order; the part must name this order and its exact cart. The same statement
+        twice changes nothing. Magister and
+
+        Pay write their own parts, so a part for either is refused. One exception:
+        for a cart decided for an outside
+
+        assistant, the agent the mandate names brings the part FOYU Pay signed, because
+        it holds the charge.'
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignedOrderPart'
+            example:
+              body:
+                format: foyu-order-part/1
+                orderId: ord_98243ff8ffd2fd5d8abb
+                cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                party: shopper
+                at: '2026-12-23T09:49:49.065Z'
+                says: approved
+                by: did:foyu:shopper:ana
+              verificationMethod: did:foyu:shopper:ana#passkey-1
+              signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
+      responses:
+        '200':
+          description: The file with the new part
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderFileView'
+              example:
+                orderId: ord_98243ff8ffd2fd5d8abb
+                state: accepted_by_store
+                mode: test
+                file:
+                  format: foyu-order-file/1
+                  orderId: ord_98243ff8ffd2fd5d8abb
+                  cart:
+                    merchant: did:foyu:store:pantry-plus
+                    lines:
+                    - sku: RUN-43
+                      total:
+                        amountMinor: 15900
+                        currency: SGD
+                    total:
+                      amountMinor: 15900
+                      currency: SGD
+                  cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                  entries:
+                  - seq: 1
+                    part:
+                      body:
+                        format: foyu-order-part/1
+                        orderId: ord_98243ff8ffd2fd5d8abb
+                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                        party: magister
+                        at: '2026-12-23T09:49:49.060Z'
+                        ref: pd_1bd1cb0e05b0e600c23e
+                        outcome: ask
+                        says: decided
+                        by: did:foyu:svc:magister
+                      verificationMethod: did:foyu:svc:magister#policy-1
+                      signature: g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ==
+                    prev: '0000000000000000000000000000000000000000000000000000000000000000'
+                    hash: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                  - seq: 2
+                    part:
+                      body:
+                        format: foyu-order-part/1
+                        orderId: ord_98243ff8ffd2fd5d8abb
+                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                        party: shopper
+                        at: '2026-12-23T09:49:49.065Z'
+                        says: approved
+                        by: did:foyu:shopper:ana
+                      verificationMethod: did:foyu:shopper:ana#passkey-1
+                      signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
+                    prev: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                    hash: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
+                  seal:
+                    body:
+                      format: foyu-order-file/1
+                      orderId: ord_98243ff8ffd2fd5d8abb
+                      cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                      count: 2
+                      head: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
+                      at: '2026-12-23T09:49:49.068Z'
+                    verificationMethod: did:foyu:svc:magister#policy-1
+                    signature: 4ospl/nFNBLEVtM16GNSx3oitQFDU2lwSkLuzW6KoeAFEL6Tn5WNUzDlJBbIdYdD+QB/dCHXqRbqx6qCfAY6Cw==
+                pending: FOYU Pay signs the receipt once the order is captured, refunded
+                  or voided; this order is not complete yet
+                check:
+                  ok: true
+                  problems: []
+                  parties:
+                    shopper: approved
+                    assistant: null
+                    store: null
+                    partner: null
+                    decision: pd_1bd1cb0e05b0e600c23e
+                    paidMinor: null
+                    refundedMinor: null
+                keys:
+                  did:foyu:svc:magister#policy-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+                  did:foyu:shopper:ana#passkey-1: '-----BEGIN PUBLIC KEY-----
+
+                    MCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=
+
+                    -----END PUBLIC KEY-----
+
+                    '
+        default:
+          $ref: '#/components/responses/Problem'
+      x-example:
+        role: shopper
+        path: /magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts
         status: 200
   /magister/v1/shoppers/{principal}/rewards:
     get:
@@ -5565,7 +5883,7 @@ paths:
                 name: FOYU Magister
                 description: Multi-agent commerce orchestrator. Rankings cannot be
                   bought; every decision is signed and replayable.
-                version: 1.0.0-rc.3
+                version: 1.0.0-rc.4
                 supportedInterfaces:
                 - url: http://localhost:8080/magister/v1
                   protocolBinding: JSONRPC
@@ -5780,13 +6098,13 @@ paths:
                 $ref: '#/components/schemas/VersionInfo'
               example:
                 service: foyu-magister
-                version: 1.0.0-rc.3
+                version: 1.0.0-rc.4
                 buildTime: '2026-12-19T06:07:06.215Z'
                 contract:
                   source: FOYU_POC_Q4_2026 schemas/src/contracts.ts
-                  bodySha256: 531b3f91a5374761f4ccf04fdfa8abed679b0abc74017f360f2c552d09f7060b
+                  bodySha256: 81a68b74e346c8ed04a9b30c8ce3e73ad62532964fd353fc1791a5e73db8f967
                 openapi:
-                  version: 1.0.0-rc.3
+                  version: 1.0.0-rc.4
                   specification: 3.1.0
                 mode: test
                 gitSha: dev
@@ -6475,6 +6793,19 @@ components:
         decidedAt:
           type: string
           format: date-time
+        plan:
+          type: object
+          required:
+          - planId
+          - version
+          - step
+          properties:
+            planId:
+              type: string
+            version:
+              type: integer
+            step:
+              type: string
     DecisionToken:
       allOf:
       - $ref: '#/components/schemas/Signed'
@@ -6574,6 +6905,204 @@ components:
           $ref: '#/components/schemas/PartnerTag'
         payEvidence:
           $ref: '#/components/schemas/PayEvidence'
+        plan:
+          $ref: '#/components/schemas/PlanRef'
+    PlanRef:
+      type: object
+      description: 'The step of the shopper''s saved plan this order is for. Ids and
+        whole numbers only. The policy engine reads it to ask sooner: over what is
+        left for the step or the plan, or before an earlier step is done. It never
+        allows more.'
+      required:
+      - planId
+      - version
+      - step
+      - currency
+      additionalProperties: false
+      properties:
+        planId:
+          type: string
+          minLength: 1
+          maxLength: 80
+        version:
+          type: integer
+          minimum: 1
+        step:
+          type: string
+          minLength: 1
+          maxLength: 60
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        leftMinor:
+          type: integer
+        stepLeftMinor:
+          type: integer
+        waits:
+          type: boolean
+    OrderPartBody:
+      type: object
+      required:
+      - format
+      - orderId
+      - cartHash
+      - party
+      - by
+      - says
+      - at
+      additionalProperties: false
+      properties:
+        format:
+          const: foyu-order-part/1
+        orderId:
+          type: string
+          minLength: 1
+          maxLength: 200
+        cartHash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        party:
+          type: string
+          enum:
+          - shopper
+          - assistant
+          - store
+          - partner
+          - magister
+          - pay
+        by:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Who signs; the part before "#" of the verification method
+        says:
+          type: string
+          enum:
+          - asked
+          - approved
+          - accepted
+          - introduced
+          - decided
+          - paid
+        at:
+          type: string
+          format: date-time
+        ref:
+          type: string
+          maxLength: 200
+        outcome:
+          type: string
+          enum:
+          - allow
+          - ask
+          - deny
+        capturedMinor:
+          type: integer
+          minimum: 0
+        refundedMinor:
+          type: integer
+          minimum: 0
+    SignedOrderPart:
+      type: object
+      required:
+      - body
+      - verificationMethod
+      - signature
+      additionalProperties: false
+      properties:
+        body:
+          $ref: '#/components/schemas/OrderPartBody'
+        verificationMethod:
+          type: string
+          minLength: 3
+          maxLength: 260
+        signature:
+          type: string
+          minLength: 1
+          maxLength: 200
+    OrderFileView:
+      type: object
+      required:
+      - orderId
+      - state
+      - mode
+      - file
+      - check
+      - keys
+      properties:
+        orderId:
+          type: string
+        state:
+          type: string
+        mode:
+          const: test
+        pending:
+          type: string
+          description: Why FOYU Pay's part is not there yet
+        file:
+          type: object
+          required:
+          - format
+          - orderId
+          - cart
+          - cartHash
+          - entries
+          - seal
+          properties:
+            format:
+              const: foyu-order-file/1
+            orderId:
+              type: string
+            cart:
+              type: object
+              additionalProperties: true
+            cartHash:
+              type: string
+              pattern: ^[0-9a-f]{64}$
+            entries:
+              type: array
+              maxItems: 60
+              items:
+                type: object
+                required:
+                - seq
+                - part
+                - prev
+                - hash
+                properties:
+                  seq:
+                    type: integer
+                    minimum: 1
+                  part:
+                    $ref: '#/components/schemas/SignedOrderPart'
+                  prev:
+                    type: string
+                  hash:
+                    type: string
+            seal:
+              $ref: '#/components/schemas/Signed'
+        check:
+          type: object
+          description: What the file proves about each party
+          required:
+          - ok
+          - problems
+          - parties
+          properties:
+            ok:
+              type: boolean
+            problems:
+              type: array
+              items:
+                type: string
+            parties:
+              type: object
+              additionalProperties: true
+        keys:
+          type: object
+          description: Public keys (SPKI PEM) by verification method
+          additionalProperties:
+            type: string
     PayEvidence:
       type: object
       description: FOYU ID's signed cart mandate for this proposal (AP2-shaped). Magister

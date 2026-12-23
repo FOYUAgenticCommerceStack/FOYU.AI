@@ -193,12 +193,12 @@
                 "example": {
                   "gitSha": "dev",
                   "buildTime": "2026-12-19T06:07:07.785Z",
-                  "packageVersion": "1.0.3",
+                  "packageVersion": "1.1.0",
                   "apiVersion": "1.0.0",
                   "contract": {
                     "source": "FOYU_POC_Q4_2026 schemas/src/contracts.ts",
                     "sourceCommit": "claude/project-thread-divojy",
-                    "bodySha256": "531b3f91a5374761f4ccf04fdfa8abed679b0abc74017f360f2c552d09f7060b"
+                    "bodySha256": "81a68b74e346c8ed04a9b30c8ce3e73ad62532964fd353fc1791a5e73db8f967"
                   },
                   "mode": "test"
                 }
@@ -2089,6 +2089,80 @@
                     "kid": "pay-anchor-dev-1",
                     "sig": "wXBQn1-LwCg6tJkCrNVEsBD40Qz35CJ_md2B0ZYvxueV1tpoueUAAfecjDMksIgh7JZvtGbB7e8BMlieXR9zAg"
                   }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay/v1/receipts/{id}/order-part": {
+      "get": {
+        "operationId": "getOrderPart",
+        "summary": "FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart",
+        "tags": [
+          "Receipts"
+        ],
+        "security": [
+          {
+            "bearer": [
+              "charges:read",
+              "receipts:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "charges:read",
+          "receipts:read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-example": {
+          "role": "shopper",
+          "path": "/pay/v1/receipts/pi_fbab0a3f990ae050c342/order-part",
+          "status": 200
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedOrderPart"
+                },
+                "example": {
+                  "body": {
+                    "format": "foyu-order-part/1",
+                    "orderId": "ord_f2418569-ac7",
+                    "cartHash": "382913508910c320fc0e158984e29c2ea5bfba9af2d6aa1b38b4ec83ba879ce6",
+                    "party": "pay",
+                    "by": "did:foyu:svc:pay",
+                    "says": "paid",
+                    "at": "2026-12-23T09:49:24.599Z",
+                    "ref": "pi_fbab0a3f990ae050c342",
+                    "capturedMinor": 15900,
+                    "refundedMinor": 0
+                  },
+                  "verificationMethod": "did:foyu:svc:pay#pay-anchor-dev-1",
+                  "signature": "mQRFIO/x5hXmb70vIGrzstuGqNUEOCizGmUElf2QB8iTkiKPnkHOQrSk+RCjZukRjHhx3wgQU4XiF7lLBVfRDw=="
                 }
               }
             }
@@ -5563,6 +5637,79 @@
           },
           "replacement": {
             "$ref": "#/components/schemas/ChargeCreated"
+          }
+        }
+      },
+      "SignedOrderPart": {
+        "type": "object",
+        "required": [
+          "body",
+          "verificationMethod",
+          "signature"
+        ],
+        "additionalProperties": false,
+        "description": "One party's part of an order file (foyu-order-part/1), signed with Ed25519 over the canonical JSON of body. Verify it with the public key from GET /pay/v1/keys whose kid follows did:foyu:svc:pay#.",
+        "properties": {
+          "body": {
+            "type": "object",
+            "required": [
+              "format",
+              "orderId",
+              "cartHash",
+              "party",
+              "by",
+              "says",
+              "at",
+              "ref",
+              "capturedMinor",
+              "refundedMinor"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "const": "foyu-order-part/1"
+              },
+              "orderId": {
+                "type": "string",
+                "description": "The order's id, or the policy decision's id when the charge names no order"
+              },
+              "cartHash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "party": {
+                "const": "pay"
+              },
+              "by": {
+                "const": "did:foyu:svc:pay"
+              },
+              "says": {
+                "const": "paid"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "ref": {
+                "type": "string",
+                "description": "The charge id"
+              },
+              "capturedMinor": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "refundedMinor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "verificationMethod": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64"
           }
         }
       },
