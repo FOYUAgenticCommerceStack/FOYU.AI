@@ -1,8 +1,6 @@
 ---
 title: Documentation
 description: Guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API with a sandbox, and the docs for Magister, Pay, Bridge and Trust.
-hide:
-  - navigation
 ---
 
 # Documentation
