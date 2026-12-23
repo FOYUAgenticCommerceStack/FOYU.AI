@@ -713,6 +713,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../outside-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prove who your agent is
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sign your part of an order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../trust-profile/" class="md-nav__link">
         
   
@@ -2107,6 +2163,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#030-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2176,6 +2243,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#030-23-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3.0 (23 Dec 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020-19-dec-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2218,7 +2296,10 @@
 <p>Every notable change to FOYU Bridge, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
 <p>Early work landed as direct commits; those entries have no pull request link.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="030-23-dec-2026">0.3.0 (23 Dec 2026)<a class="headerlink" href="#030-23-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Outside agents prove who they are. An agent gives its domain (<code>POST /bridge/v1/outside-agents</code>); Bridge reads its Web Bot Auth key directory and accepts only keys that signed the answer. A proven agent may look at products; it may bring orders only after FOYU's owner sets it <code>live</code>, and each order still goes to FOYU Magister. Proofs are renewed every day (docs).</li>
+<li>The signed order file covers orders an outside assistant brings: <code>GET /bridge/v1/orders/{id}/file</code> and <code>POST /bridge/v1/orders/{id}/parts</code>. The assistant signs its own part with its own key, listed at <code>/.well-known/foyu-assistant-keys.json</code>; Bridge carries FOYU Pay's signed part to FOYU Magister. Contracts resynced with FOYU-POC.</li>
 <li>MPP door: two new payment methods next to <code>card</code>. <code>stripe</code> (draft-stripe-charge-00) takes a Stripe Shared Payment Token and hands it to FOYU Pay as <code>stripe_spt</code>, offered only with a <code>profile_test_</code> Stripe profile (<code>BRIDGE_MPP_STRIPE_PROFILE</code>). <code>foyu</code> is FOYU's own method for FOYU agents: no payment data, only the owner's passkey-signed mandate; Magister decides and FOYU Pay charges the method on file (<code>docs/protocols/mpp-foyu-method.md</code>).</li>
 <li>Releases ship an image: <code>release.yml</code> builds, smoke-tests and pushes <code>ghcr.io/foyuagenticcommercestack/foyu-bridge:&lt;version&gt;</code> with signed build provenance; the SBOM job no longer fails on a release; Scorecard reads a private repository.</li>
 </ul>

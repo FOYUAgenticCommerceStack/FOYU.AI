@@ -1251,6 +1251,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#getorderpart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#getreceipt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2293,6 +2304,17 @@
     <span class="md-ellipsis">
       
         SignedDeliveryProof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-signedorderpart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SignedOrderPart
       
     </span>
   </a>
@@ -3631,6 +3653,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#getorderpart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#getreceipt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4680,6 +4713,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#schema-signedorderpart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SignedOrderPart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#schema-signedpriceobservation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4823,7 +4867,7 @@
 
 
 <h1 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h1>
-<p>API version 1.0.0 · Pay 1.0.3 · OpenAPI 3.1.0 · <a href="../pay-v1.public.json">download the OpenAPI file</a></p>
+<p>API version 1.0.0 · Pay 1.1.0 · OpenAPI 3.1.0 · <a href="../pay-v1.public.json">download the OpenAPI file</a></p>
 <p>Every route is under <code>/pay/v1</code>, apart from the health and version checks. Send your API key as <code>Authorization: Bearer &lt;key&gt;</code>; each key carries scopes. Every <code>POST</code> needs an <code>Idempotency-Key</code> header: a retry with the same key returns the first answer and never creates a second charge. Amounts are integers in minor units. Errors are RFC 9457 problem documents.</p>
 <p>The examples set two environment variables: <code>FOYU_PAY_URL</code>, your sandbox's address, and <code>FOYU_PAY_KEY</code>, your sandbox key (see <a href="../../api/">Using the API</a>). Every answer shown is a real answer from the API, recorded by its test suite against the payment partners' test simulators; lists are cut to three items. FOYU's own fee lines and the ledger's postings are left out of the examples. Operator routes are not listed.</p>
 <h2 id="system">System<a class="headerlink" href="#system" title="Permanent link">&para;</a></h2>
@@ -5029,12 +5073,12 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"gitSha"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"buildTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-19T06:07:07.785Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"packageVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.3"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"packageVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1.0"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"contract"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU_POC_Q4_2026 schemas/src/contracts.ts"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"sourceCommit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude/project-thread-divojy"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"bodySha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"531b3f91a5374761f4ccf04fdfa8abed679b0abc74017f360f2c552d09f7060b"</span>
+<span class="w">    </span><span class="nt">"bodySha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"81a68b74e346c8ed04a9b30c8ce3e73ad62532964fd353fc1791a5e73db8f967"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span>
 <span class="p">}</span>
@@ -7737,6 +7781,95 @@
 </code></pre></div>
 </div>
 </div>
+<h3 id="getorderpart">FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart<a class="headerlink" href="#getorderpart" title="Permanent link">&para;</a></h3>
+<div class="api-op">
+<div class="api-op__text">
+<p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/receipts/{id}/order-part</code></p>
+<p><strong>Scopes:</strong> <code>charges:read</code> or <code>receipts:read</code></p>
+<p class="api-label">Parameters</p>
+<div class="api-params">
+<p><code>id</code> <span class="api-param__meta">string · path · required</span></p>
+</div>
+<p class="api-label">Responses</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td><a href="#schema-signedorderpart">SignedOrderPart</a></td>
+</tr>
+<tr>
+<td>default</td>
+<td>Problem</td>
+<td><a href="#schema-problem">Problem</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="api-op__code">
+<div class="tabbed-set tabbed-alternate" data-tabs="22:3"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio" /><input id="__tabbed_22_2" name="__tabbed_22" type="radio" /><input id="__tabbed_22_3" name="__tabbed_22" type="radio" /><div class="tabbed-labels"><label for="__tabbed_22_1">curl</label><label for="__tabbed_22_2">Node</label><label for="__tabbed_22_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/receipts/pi_fbab0a3f990ae050c342/order-part"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_URL</span><span class="si">}</span><span class="sb">/pay/v1/receipts/pi_fbab0a3f990ae050c342/order-part`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/pay/v1/receipts/pi_fbab0a3f990ae050c342/order-part"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_PAY_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>200</code></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_f2418569-ac7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"382913508910c320fc0e158984e29c2ea5bfba9af2d6aa1b38b4ec83ba879ce6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pay"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:pay"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:24.599Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pi_fbab0a3f990ae050c342"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"capturedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:pay#pay-anchor-dev-1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mQRFIO/x5hXmb70vIGrzstuGqNUEOCizGmUElf2QB8iTkiKPnkHOQrSk+RCjZukRjHhx3wgQU4XiF7lLBVfRDw=="</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
 <h3 id="getreceipt">Get the receipt of a charge (by receipt or charge id)<a class="headerlink" href="#getreceipt" title="Permanent link">&para;</a></h3>
 <div class="api-op">
 <div class="api-op__text">
@@ -7770,7 +7903,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="22:3"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio" /><input id="__tabbed_22_2" name="__tabbed_22" type="radio" /><input id="__tabbed_22_3" name="__tabbed_22" type="radio" /><div class="tabbed-labels"><label for="__tabbed_22_1">curl</label><label for="__tabbed_22_2">Node</label><label for="__tabbed_22_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="23:3"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio" /><input id="__tabbed_23_2" name="__tabbed_23" type="radio" /><input id="__tabbed_23_3" name="__tabbed_23" type="radio" /><div class="tabbed-labels"><label for="__tabbed_23_1">curl</label><label for="__tabbed_23_2">Node</label><label for="__tabbed_23_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/receipts/pi_bc7b732242c5d51628a8"</span><span class="w"> </span><span class="se">\</span>
@@ -7880,7 +8013,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="23:3"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio" /><input id="__tabbed_23_2" name="__tabbed_23" type="radio" /><input id="__tabbed_23_3" name="__tabbed_23" type="radio" /><div class="tabbed-labels"><label for="__tabbed_23_1">curl</label><label for="__tabbed_23_2">Node</label><label for="__tabbed_23_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="24:3"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio" /><input id="__tabbed_24_2" name="__tabbed_24" type="radio" /><input id="__tabbed_24_3" name="__tabbed_24" type="radio" /><div class="tabbed-labels"><label for="__tabbed_24_1">curl</label><label for="__tabbed_24_2">Node</label><label for="__tabbed_24_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/ledger"</span><span class="w"> </span><span class="se">\</span>
@@ -7992,7 +8125,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="24:3"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio" /><input id="__tabbed_24_2" name="__tabbed_24" type="radio" /><input id="__tabbed_24_3" name="__tabbed_24" type="radio" /><div class="tabbed-labels"><label for="__tabbed_24_1">curl</label><label for="__tabbed_24_2">Node</label><label for="__tabbed_24_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="25:3"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">curl</label><label for="__tabbed_25_2">Node</label><label for="__tabbed_25_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/ledger/entries/je_3f3f6a9bddfdca669239/proof"</span><span class="w"> </span><span class="se">\</span>
@@ -8092,7 +8225,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="25:3"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">curl</label><label for="__tabbed_25_2">Node</label><label for="__tabbed_25_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="26:3"><input checked="checked" id="__tabbed_26_1" name="__tabbed_26" type="radio" /><input id="__tabbed_26_2" name="__tabbed_26" type="radio" /><input id="__tabbed_26_3" name="__tabbed_26" type="radio" /><div class="tabbed-labels"><label for="__tabbed_26_1">curl</label><label for="__tabbed_26_2">Node</label><label for="__tabbed_26_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/ledger/anchors"</span><span class="w"> </span><span class="se">\</span>
@@ -8181,7 +8314,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="26:3"><input checked="checked" id="__tabbed_26_1" name="__tabbed_26" type="radio" /><input id="__tabbed_26_2" name="__tabbed_26" type="radio" /><input id="__tabbed_26_3" name="__tabbed_26" type="radio" /><div class="tabbed-labels"><label for="__tabbed_26_1">curl</label><label for="__tabbed_26_2">Node</label><label for="__tabbed_26_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="27:3"><input checked="checked" id="__tabbed_27_1" name="__tabbed_27" type="radio" /><input id="__tabbed_27_2" name="__tabbed_27" type="radio" /><input id="__tabbed_27_3" name="__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="__tabbed_27_1">curl</label><label for="__tabbed_27_2">Node</label><label for="__tabbed_27_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/webhook-endpoints"</span><span class="w"> </span><span class="se">\</span>
@@ -8268,7 +8401,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="27:3"><input checked="checked" id="__tabbed_27_1" name="__tabbed_27" type="radio" /><input id="__tabbed_27_2" name="__tabbed_27" type="radio" /><input id="__tabbed_27_3" name="__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="__tabbed_27_1">curl</label><label for="__tabbed_27_2">Node</label><label for="__tabbed_27_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="28:3"><input checked="checked" id="__tabbed_28_1" name="__tabbed_28" type="radio" /><input id="__tabbed_28_2" name="__tabbed_28" type="radio" /><input id="__tabbed_28_3" name="__tabbed_28" type="radio" /><div class="tabbed-labels"><label for="__tabbed_28_1">curl</label><label for="__tabbed_28_2">Node</label><label for="__tabbed_28_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/webhook-endpoints"</span><span class="w"> </span><span class="se">\</span>
@@ -8369,7 +8502,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="28:3"><input checked="checked" id="__tabbed_28_1" name="__tabbed_28" type="radio" /><input id="__tabbed_28_2" name="__tabbed_28" type="radio" /><input id="__tabbed_28_3" name="__tabbed_28" type="radio" /><div class="tabbed-labels"><label for="__tabbed_28_1">curl</label><label for="__tabbed_28_2">Node</label><label for="__tabbed_28_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="29:3"><input checked="checked" id="__tabbed_29_1" name="__tabbed_29" type="radio" /><input id="__tabbed_29_2" name="__tabbed_29" type="radio" /><input id="__tabbed_29_3" name="__tabbed_29" type="radio" /><div class="tabbed-labels"><label for="__tabbed_29_1">curl</label><label for="__tabbed_29_2">Node</label><label for="__tabbed_29_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/webhook-endpoints/we_cf2d47ba0cc953c98d90"</span><span class="w"> </span><span class="se">\</span>
@@ -8449,7 +8582,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="29:3"><input checked="checked" id="__tabbed_29_1" name="__tabbed_29" type="radio" /><input id="__tabbed_29_2" name="__tabbed_29" type="radio" /><input id="__tabbed_29_3" name="__tabbed_29" type="radio" /><div class="tabbed-labels"><label for="__tabbed_29_1">curl</label><label for="__tabbed_29_2">Node</label><label for="__tabbed_29_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="30:3"><input checked="checked" id="__tabbed_30_1" name="__tabbed_30" type="radio" /><input id="__tabbed_30_2" name="__tabbed_30" type="radio" /><input id="__tabbed_30_3" name="__tabbed_30" type="radio" /><div class="tabbed-labels"><label for="__tabbed_30_1">curl</label><label for="__tabbed_30_2">Node</label><label for="__tabbed_30_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/events"</span><span class="w"> </span><span class="se">\</span>
@@ -8577,7 +8710,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="30:3"><input checked="checked" id="__tabbed_30_1" name="__tabbed_30" type="radio" /><input id="__tabbed_30_2" name="__tabbed_30" type="radio" /><input id="__tabbed_30_3" name="__tabbed_30" type="radio" /><div class="tabbed-labels"><label for="__tabbed_30_1">curl</label><label for="__tabbed_30_2">Node</label><label for="__tabbed_30_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="31:3"><input checked="checked" id="__tabbed_31_1" name="__tabbed_31" type="radio" /><input id="__tabbed_31_2" name="__tabbed_31" type="radio" /><input id="__tabbed_31_3" name="__tabbed_31" type="radio" /><div class="tabbed-labels"><label for="__tabbed_31_1">curl</label><label for="__tabbed_31_2">Node</label><label for="__tabbed_31_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/proofs"</span><span class="w"> </span><span class="se">\</span>
@@ -8742,7 +8875,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="31:3"><input checked="checked" id="__tabbed_31_1" name="__tabbed_31" type="radio" /><input id="__tabbed_31_2" name="__tabbed_31" type="radio" /><input id="__tabbed_31_3" name="__tabbed_31" type="radio" /><div class="tabbed-labels"><label for="__tabbed_31_1">curl</label><label for="__tabbed_31_2">Node</label><label for="__tabbed_31_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="32:3"><input checked="checked" id="__tabbed_32_1" name="__tabbed_32" type="radio" /><input id="__tabbed_32_2" name="__tabbed_32" type="radio" /><input id="__tabbed_32_3" name="__tabbed_32" type="radio" /><div class="tabbed-labels"><label for="__tabbed_32_1">curl</label><label for="__tabbed_32_2">Node</label><label for="__tabbed_32_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_b4d4b2ac9a42fca6f76c/reauthorise"</span><span class="w"> </span><span class="se">\</span>
@@ -8861,7 +8994,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="32:3"><input checked="checked" id="__tabbed_32_1" name="__tabbed_32" type="radio" /><input id="__tabbed_32_2" name="__tabbed_32" type="radio" /><input id="__tabbed_32_3" name="__tabbed_32" type="radio" /><div class="tabbed-labels"><label for="__tabbed_32_1">curl</label><label for="__tabbed_32_2">Node</label><label for="__tabbed_32_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="33:3"><input checked="checked" id="__tabbed_33_1" name="__tabbed_33" type="radio" /><input id="__tabbed_33_2" name="__tabbed_33" type="radio" /><input id="__tabbed_33_3" name="__tabbed_33" type="radio" /><div class="tabbed-labels"><label for="__tabbed_33_1">curl</label><label for="__tabbed_33_2">Node</label><label for="__tabbed_33_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/pools"</span><span class="w"> </span><span class="se">\</span>
@@ -8951,7 +9084,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="33:3"><input checked="checked" id="__tabbed_33_1" name="__tabbed_33" type="radio" /><input id="__tabbed_33_2" name="__tabbed_33" type="radio" /><input id="__tabbed_33_3" name="__tabbed_33" type="radio" /><div class="tabbed-labels"><label for="__tabbed_33_1">curl</label><label for="__tabbed_33_2">Node</label><label for="__tabbed_33_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="34:3"><input checked="checked" id="__tabbed_34_1" name="__tabbed_34" type="radio" /><input id="__tabbed_34_2" name="__tabbed_34" type="radio" /><input id="__tabbed_34_3" name="__tabbed_34" type="radio" /><div class="tabbed-labels"><label for="__tabbed_34_1">curl</label><label for="__tabbed_34_2">Node</label><label for="__tabbed_34_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/pools"</span><span class="w"> </span><span class="se">\</span>
@@ -9055,7 +9188,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="34:3"><input checked="checked" id="__tabbed_34_1" name="__tabbed_34" type="radio" /><input id="__tabbed_34_2" name="__tabbed_34" type="radio" /><input id="__tabbed_34_3" name="__tabbed_34" type="radio" /><div class="tabbed-labels"><label for="__tabbed_34_1">curl</label><label for="__tabbed_34_2">Node</label><label for="__tabbed_34_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="35:3"><input checked="checked" id="__tabbed_35_1" name="__tabbed_35" type="radio" /><input id="__tabbed_35_2" name="__tabbed_35" type="radio" /><input id="__tabbed_35_3" name="__tabbed_35" type="radio" /><div class="tabbed-labels"><label for="__tabbed_35_1">curl</label><label for="__tabbed_35_2">Node</label><label for="__tabbed_35_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/pools/pool_8a3f20537ffe9aa242c9"</span><span class="w"> </span><span class="se">\</span>
@@ -9153,7 +9286,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="35:3"><input checked="checked" id="__tabbed_35_1" name="__tabbed_35" type="radio" /><input id="__tabbed_35_2" name="__tabbed_35" type="radio" /><input id="__tabbed_35_3" name="__tabbed_35" type="radio" /><div class="tabbed-labels"><label for="__tabbed_35_1">curl</label><label for="__tabbed_35_2">Node</label><label for="__tabbed_35_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="36:3"><input checked="checked" id="__tabbed_36_1" name="__tabbed_36" type="radio" /><input id="__tabbed_36_2" name="__tabbed_36" type="radio" /><input id="__tabbed_36_3" name="__tabbed_36" type="radio" /><div class="tabbed-labels"><label for="__tabbed_36_1">curl</label><label for="__tabbed_36_2">Node</label><label for="__tabbed_36_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/pools/pool_8fcbcf26fe15d23ad248/members"</span><span class="w"> </span><span class="se">\</span>
@@ -9265,7 +9398,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="36:3"><input checked="checked" id="__tabbed_36_1" name="__tabbed_36" type="radio" /><input id="__tabbed_36_2" name="__tabbed_36" type="radio" /><input id="__tabbed_36_3" name="__tabbed_36" type="radio" /><div class="tabbed-labels"><label for="__tabbed_36_1">curl</label><label for="__tabbed_36_2">Node</label><label for="__tabbed_36_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="37:3"><input checked="checked" id="__tabbed_37_1" name="__tabbed_37" type="radio" /><input id="__tabbed_37_2" name="__tabbed_37" type="radio" /><input id="__tabbed_37_3" name="__tabbed_37" type="radio" /><div class="tabbed-labels"><label for="__tabbed_37_1">curl</label><label for="__tabbed_37_2">Node</label><label for="__tabbed_37_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/wallet?principal=did:foyu:shopper:demo"</span><span class="w"> </span><span class="se">\</span>
@@ -9431,7 +9564,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="37:3"><input checked="checked" id="__tabbed_37_1" name="__tabbed_37" type="radio" /><input id="__tabbed_37_2" name="__tabbed_37" type="radio" /><input id="__tabbed_37_3" name="__tabbed_37" type="radio" /><div class="tabbed-labels"><label for="__tabbed_37_1">curl</label><label for="__tabbed_37_2">Node</label><label for="__tabbed_37_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="38:3"><input checked="checked" id="__tabbed_38_1" name="__tabbed_38" type="radio" /><input id="__tabbed_38_2" name="__tabbed_38" type="radio" /><input id="__tabbed_38_3" name="__tabbed_38" type="radio" /><div class="tabbed-labels"><label for="__tabbed_38_1">curl</label><label for="__tabbed_38_2">Node</label><label for="__tabbed_38_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/dividends?principal=did:foyu:shopper:demo"</span><span class="w"> </span><span class="se">\</span>
@@ -9568,7 +9701,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="38:3"><input checked="checked" id="__tabbed_38_1" name="__tabbed_38" type="radio" /><input id="__tabbed_38_2" name="__tabbed_38" type="radio" /><input id="__tabbed_38_3" name="__tabbed_38" type="radio" /><div class="tabbed-labels"><label for="__tabbed_38_1">curl</label><label for="__tabbed_38_2">Node</label><label for="__tabbed_38_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="39:3"><input checked="checked" id="__tabbed_39_1" name="__tabbed_39" type="radio" /><input id="__tabbed_39_2" name="__tabbed_39" type="radio" /><input id="__tabbed_39_3" name="__tabbed_39" type="radio" /><div class="tabbed-labels"><label for="__tabbed_39_1">curl</label><label for="__tabbed_39_2">Node</label><label for="__tabbed_39_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/price-observations"</span><span class="w"> </span><span class="se">\</span>
@@ -9708,7 +9841,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="39:3"><input checked="checked" id="__tabbed_39_1" name="__tabbed_39" type="radio" /><input id="__tabbed_39_2" name="__tabbed_39" type="radio" /><input id="__tabbed_39_3" name="__tabbed_39" type="radio" /><div class="tabbed-labels"><label for="__tabbed_39_1">curl</label><label for="__tabbed_39_2">Node</label><label for="__tabbed_39_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="40:3"><input checked="checked" id="__tabbed_40_1" name="__tabbed_40" type="radio" /><input id="__tabbed_40_2" name="__tabbed_40" type="radio" /><input id="__tabbed_40_3" name="__tabbed_40" type="radio" /><div class="tabbed-labels"><label for="__tabbed_40_1">curl</label><label for="__tabbed_40_2">Node</label><label for="__tabbed_40_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/claims?principal=did:foyu:shopper:demo"</span><span class="w"> </span><span class="se">\</span>
@@ -9819,7 +9952,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="40:3"><input checked="checked" id="__tabbed_40_1" name="__tabbed_40" type="radio" /><input id="__tabbed_40_2" name="__tabbed_40" type="radio" /><input id="__tabbed_40_3" name="__tabbed_40" type="radio" /><div class="tabbed-labels"><label for="__tabbed_40_1">curl</label><label for="__tabbed_40_2">Node</label><label for="__tabbed_40_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="41:3"><input checked="checked" id="__tabbed_41_1" name="__tabbed_41" type="radio" /><input id="__tabbed_41_2" name="__tabbed_41" type="radio" /><input id="__tabbed_41_3" name="__tabbed_41" type="radio" /><div class="tabbed-labels"><label for="__tabbed_41_1">curl</label><label for="__tabbed_41_2">Node</label><label for="__tabbed_41_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/vault?principal=did:foyu:shopper:demo"</span><span class="w"> </span><span class="se">\</span>
@@ -9992,7 +10125,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="41:3"><input checked="checked" id="__tabbed_41_1" name="__tabbed_41" type="radio" /><input id="__tabbed_41_2" name="__tabbed_41" type="radio" /><input id="__tabbed_41_3" name="__tabbed_41" type="radio" /><div class="tabbed-labels"><label for="__tabbed_41_1">curl</label><label for="__tabbed_41_2">Node</label><label for="__tabbed_41_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="42:3"><input checked="checked" id="__tabbed_42_1" name="__tabbed_42" type="radio" /><input id="__tabbed_42_2" name="__tabbed_42" type="radio" /><input id="__tabbed_42_3" name="__tabbed_42" type="radio" /><div class="tabbed-labels"><label for="__tabbed_42_1">curl</label><label for="__tabbed_42_2">Node</label><label for="__tabbed_42_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/vault/export?principal=did:foyu:shopper:demo"</span><span class="w"> </span><span class="se">\</span>
@@ -10163,7 +10296,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="42:3"><input checked="checked" id="__tabbed_42_1" name="__tabbed_42" type="radio" /><input id="__tabbed_42_2" name="__tabbed_42" type="radio" /><input id="__tabbed_42_3" name="__tabbed_42" type="radio" /><div class="tabbed-labels"><label for="__tabbed_42_1">curl</label><label for="__tabbed_42_2">Node</label><label for="__tabbed_42_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="43:3"><input checked="checked" id="__tabbed_43_1" name="__tabbed_43" type="radio" /><input id="__tabbed_43_2" name="__tabbed_43" type="radio" /><input id="__tabbed_43_3" name="__tabbed_43" type="radio" /><div class="tabbed-labels"><label for="__tabbed_43_1">curl</label><label for="__tabbed_43_2">Node</label><label for="__tabbed_43_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/trust"</span><span class="w"> </span><span class="se">\</span>
@@ -10239,7 +10372,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="43:3"><input checked="checked" id="__tabbed_43_1" name="__tabbed_43" type="radio" /><input id="__tabbed_43_2" name="__tabbed_43" type="radio" /><input id="__tabbed_43_3" name="__tabbed_43" type="radio" /><div class="tabbed-labels"><label for="__tabbed_43_1">curl</label><label for="__tabbed_43_2">Node</label><label for="__tabbed_43_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="44:3"><input checked="checked" id="__tabbed_44_1" name="__tabbed_44" type="radio" /><input id="__tabbed_44_2" name="__tabbed_44" type="radio" /><input id="__tabbed_44_3" name="__tabbed_44" type="radio" /><div class="tabbed-labels"><label for="__tabbed_44_1">curl</label><label for="__tabbed_44_2">Node</label><label for="__tabbed_44_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/trust/merchants/demo-grocer"</span><span class="w"> </span><span class="se">\</span>
@@ -10352,7 +10485,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="44:3"><input checked="checked" id="__tabbed_44_1" name="__tabbed_44" type="radio" /><input id="__tabbed_44_2" name="__tabbed_44" type="radio" /><input id="__tabbed_44_3" name="__tabbed_44" type="radio" /><div class="tabbed-labels"><label for="__tabbed_44_1">curl</label><label for="__tabbed_44_2">Node</label><label for="__tabbed_44_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="45:3"><input checked="checked" id="__tabbed_45_1" name="__tabbed_45" type="radio" /><input id="__tabbed_45_2" name="__tabbed_45" type="radio" /><input id="__tabbed_45_3" name="__tabbed_45" type="radio" /><div class="tabbed-labels"><label for="__tabbed_45_1">curl</label><label for="__tabbed_45_2">Node</label><label for="__tabbed_45_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/trust/agents/did%3Afoyu%3Aagent%3Ademo"</span><span class="w"> </span><span class="se">\</span>
@@ -10463,7 +10596,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="45:3"><input checked="checked" id="__tabbed_45_1" name="__tabbed_45" type="radio" /><input id="__tabbed_45_2" name="__tabbed_45" type="radio" /><input id="__tabbed_45_3" name="__tabbed_45" type="radio" /><div class="tabbed-labels"><label for="__tabbed_45_1">curl</label><label for="__tabbed_45_2">Node</label><label for="__tabbed_45_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="46:3"><input checked="checked" id="__tabbed_46_1" name="__tabbed_46" type="radio" /><input id="__tabbed_46_2" name="__tabbed_46" type="radio" /><input id="__tabbed_46_3" name="__tabbed_46" type="radio" /><div class="tabbed-labels"><label for="__tabbed_46_1">curl</label><label for="__tabbed_46_2">Node</label><label for="__tabbed_46_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/referrals"</span><span class="w"> </span><span class="se">\</span>
@@ -10568,7 +10701,7 @@
 </table>
 </div>
 <div class="api-op__code">
-<div class="tabbed-set tabbed-alternate" data-tabs="46:3"><input checked="checked" id="__tabbed_46_1" name="__tabbed_46" type="radio" /><input id="__tabbed_46_2" name="__tabbed_46" type="radio" /><input id="__tabbed_46_3" name="__tabbed_46" type="radio" /><div class="tabbed-labels"><label for="__tabbed_46_1">curl</label><label for="__tabbed_46_2">Node</label><label for="__tabbed_46_3">Python</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="47:3"><input checked="checked" id="__tabbed_47_1" name="__tabbed_47" type="radio" /><input id="__tabbed_47_2" name="__tabbed_47" type="radio" /><input id="__tabbed_47_3" name="__tabbed_47" type="radio" /><div class="tabbed-labels"><label for="__tabbed_47_1">curl</label><label for="__tabbed_47_2">Node</label><label for="__tabbed_47_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/referrals"</span><span class="w"> </span><span class="se">\</span>
@@ -13082,6 +13215,38 @@
 <td>string</td>
 <td>yes</td>
 <td>Ed25519 over the canonical JSON of body (base64)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schema-signedorderpart">SignedOrderPart<a class="headerlink" href="#schema-signedorderpart" title="Permanent link">&para;</a></h3>
+<p>One party's part of an order file (foyu-order-part/1), signed with Ed25519 over the canonical JSON of body. Verify it with the public key from GET /pay/v1/keys whose kid follows did:foyu:svc:pay#.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td>object</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>verificationMethod</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Base64</td>
 </tr>
 </tbody>
 </table>

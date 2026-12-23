@@ -580,6 +580,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-who-said-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check who said what
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1528,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-who-said-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check who said what
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1852,6 +1874,337 @@ serves it with the keys that verify it. <a href="https://foyu.ai/docs/pay/guides
 <span class="w">      </span><span class="nt">"notBefore"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:24:11.657Z"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="check-who-said-what">Check who said what<a class="headerlink" href="#check-who-said-what" title="Permanent link">&para;</a></h2>
+<p>The order's file holds one signed part for each party: the assistant that asked, the shopper who said yes, the store
+that accepted, the partner that brought the order, Magister's decision and what FOYU Pay took and gave back. Each party
+signs only its own part. Magister seals the list, so a missing or changed part shows. <code>check</code> says what the file proves,
+and <code>keys</code> lets you run the same check yourself with <code>verifyOrderFile</code> from the Magister package.</p>
+<p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/file</code> · <a href="../../reference/rest/#getorderfile">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>200</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"settled"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUN-43"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.071Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chat-1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"asked"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1#order-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwnn0LLIZY36py2xDv/+gKHT4Xb84V16DGjWVr89KAeGzcAoP7Xsz5PH7Lz04Iy77NscJq8rLeyNY29sc2qCAA=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f7b6bb9a40d8a06864a677b8a4b69e3c6021eda89f1d191606a442db6444f810"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3d7259c91a006e5837cdd48cb99fb2c57622c966441ee7cc2fe28edb012db580"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.091Z"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tc+SF0DinPSBnGMTLKT+DjQJsQXSGMn+ehVnueukkvG082I6VhhNgLW+z6rxCRgrp5tqN6VFoEvz9YJgzs8uAA=="</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"problems"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"parties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"shopper"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:programme:bank-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:assistant:chat-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMFCkjOIcEGXhVWCQ2lpxqkZHxHTtcJlg4e5bacpoZIw=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:programme:bank-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAeNqHNVSz7Zj/f+JTiuR36Y2cLPTonq+tlzKDZms0h3c=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:pay#testpay-bc65c99a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAHdBXUc37o6181YbKw/DpyrdFtowjhFpgJj0+ys7dYGw=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>To add your own part, sign the canonical JSON of the body with your Ed25519 key and send it.</p>
+<p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/parts</code> · <a href="../../reference/rest/#addorderpart">reference</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">curl</label><label for="__tabbed_5_2">Node</label><label for="__tabbed_5_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_98243ff8ffd2fd5d8abb","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","at":"2026-12-23T09:49:49.065Z","says":"approved","by":"did:foyu:shopper:ana"},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="}'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span>
+<span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">    </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"format"</span><span class="o">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"party"</span><span class="o">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"at"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"says"</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"by"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">uuid</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
+    <span class="p">},</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+            <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+            <span class="s2">"party"</span><span class="p">:</span> <span class="s2">"shopper"</span><span class="p">,</span>
+            <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+            <span class="s2">"says"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span>
+            <span class="s2">"by"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p class="api-answer">Answer <code>200</code></p>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUN-43"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.068Z"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4ospl/nFNBLEVtM16GNSx3oitQFDU2lwSkLuzW6KoeAFEL6Tn5WNUzDlJBbIdYdD+QB/dCHXqRbqx6qCfAY6Cw=="</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU Pay signs the receipt once the order is captured, refunded or voided; this order is not complete yet"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"problems"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"parties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"shopper"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 

@@ -5,6 +5,10 @@ Every notable change to foyu.ai, the FOYU website and developer docs, newest fir
 The site deploys continuously from `main`, so this log is grouped by week rather than by version.
 
 
+## Week of 21 Dec 2026
+
+- Docs: a Foundry page at /docs/foundry; Magister, Pay, Bridge and Trust docs rebuilt for their December releases (order file, shared plans, proof of who an outside agent is).
+
 ## Week of 14 Dec 2026
 
 - Freeze sweep: GitHub Actions updated (checkout 7, setup-node 7, upload-artifact 7); README screens from the live site.
