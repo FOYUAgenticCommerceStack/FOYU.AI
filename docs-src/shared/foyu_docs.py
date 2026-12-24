@@ -389,7 +389,7 @@ def example_block(spec: dict, method: str, path: str, op: dict, env_url: str, en
             out += [f'<p class="api-answer">Answer <code>{status}</code></p>', ""]
             out += ["```json", _json(scrub(answer["example"])), "```", ""]
         elif ex.get("built_from_schema"):
-            out += ['<p class="api-answer">Answer</p>', "", "The request above is built from the schema. Answers for signed-in routes are not recorded on this page yet; the table on the left lists each status.", ""]
+            out += ['<p class="api-answer">Answer</p>', "", "No example answer for this route. The Responses table lists each status.", ""]
         else:
             out += [f'<p class="api-answer">Answer <code>{status}</code></p>', "", "No body.", ""]
     else:
@@ -422,6 +422,22 @@ def expand_api_snippets(markdown: str, spec: dict, *, env_url: str, env_key: str
         return "\n".join(head + example_block(spec, method, path, op, env_url, env_key, base_url))
 
     return _SNIPPET.sub(one, markdown)
+
+
+_RUN = re.compile(r"<!--\s*run:\s*([\w./-]+)\s*-->")
+
+
+def expand_run_scripts(markdown: str, root) -> str:
+    """Replace <!-- run: examples/guides/x.mjs --> in a guide with that script, whole, folded under its name. CI runs
+    the same file, so what a reader copies is what was tested. `root` is the repository's folder (a Path)."""
+
+    def one(m: re.Match) -> str:
+        name = m.group(1)
+        lang = {"mjs": "js", "py": "python", "sh": "bash"}.get(name.rsplit(".", 1)[-1], "")
+        code = (root / name).read_text(encoding="utf-8").rstrip()
+        return f'??? example "The whole script: {name}"\n\n' + _indent(f"```{lang}\n{code}\n```")
+
+    return _RUN.sub(one, markdown)
 
 
 # ----------------------------------------------------------------------------------------------- page helpers

@@ -89,6 +89,17 @@ Claude adds the server as a custom connector.
 
 2. In Claude Code, type `/mcp` and sign in with your passkey.
 
+### The plugin for developers { #plugin }
+
+Building with Claude Code? The plugin adds the developer server and four skills: mandates and policy, Commerce Tools, listing on the Agent Store and building a store agent. In Claude Code, type:
+
+```text
+/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin
+/plugin install foyu@foyu
+```
+
+Then type `/mcp` and sign in with your passkey. The source is on [GitHub](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin).
+
 ## Other assistants { #other }
 
 1. Add a remote MCP server with Streamable HTTP and your audience's address. Most MCP clients also read a file like this:
@@ -271,7 +282,7 @@ Sandbox picks for "a quiet desk fan under 80" (fictional stores, nothing stored)
 
 ## Scripts and CI { #api-key }
 
-For a script or a CI job with no one to approve a passkey, send one of your developer API keys (Console › Keys) as the token. A key opens the read and try tools only: anything that changes something needs a connection you signed with your passkey.
+For a script or a CI job with no one to approve a passkey, send one of your developer API keys (Console › Keys) as the token. On this server a key opens the read and try tools only. To write from a script, use the [Platform API](../onboarding/scripts.md#writes) with a key that has `tools:write`, through a connection you signed with your passkey.
 
 ```http
 Authorization: Bearer fyk_test_…

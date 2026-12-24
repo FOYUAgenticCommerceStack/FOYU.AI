@@ -59,6 +59,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -2075,6 +2078,12 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to FOYU Magister. Versions follow <a href="https://semver.org">Semantic Versioning</a>.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docs: every page is also plain Markdown, at the page's address plus <code>index.md</code>, for AI tools.</li>
+<li>Every guide has one runnable script (<code>examples/guides</code>), shown whole on its page: it makes its own key, mandate and ids. CI runs them all (<code>node scripts/guides.mjs</code>), and the requests and answers on a guide page now belong to one order.</li>
+<li>The public TypeScript client is kept built with its types in <code>sdk-public/typescript</code>, so <code>npm install ./foyu-magister/sdk-public/typescript</code> works with no build step. CI installs it outside the repository, imports it and type-checks it.</li>
+<li>Install steps for both clients, and how to ask for access to the repository.</li>
+</ul>
 <h2 id="100-rc4-23-dec-2026">1.0.0-rc.4 (23 Dec 2026)<a class="headerlink" href="#100-rc4-23-dec-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The order file: <code>GET /orders/{orderId}/file</code> gives one file per order in which the assistant, the shopper, the store, the partner, Magister and FOYU Pay each signed their own part. <code>POST /orders/{orderId}/parts</code> adds a party's part. <code>verifyOrderFile</code> checks a file with public keys only.</li>

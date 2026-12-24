@@ -59,6 +59,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -2398,8 +2401,14 @@ protocol version is one adapter's change.</p>
 </table>
 <p>x402 and every crypto rail stay off. <a href="adr/0003-x402-off/">ADR 0003</a> gives the reason.</p>
 <h2 id="run-it-from-source">Run it from source<a class="headerlink" href="#run-it-from-source" title="Permanent link">&para;</a></h2>
-<p>Needs Node 22, pnpm 10 and Docker.</p>
-<div class="highlight"><pre><span></span><code>corepack<span class="w"> </span><span class="nb">enable</span>
+<p>The Bridge repository is open by invitation:
+<a href="https://foyu.ai/business/developers/register-interest">ask for access</a> and we send you one. To connect an assistant or an
+agent without it, see <a href="https://foyu.ai/docs/mcp/">MCP servers</a> and
+<a href="outside-agents/">Prove who your agent is</a>.</p>
+<p>With access, you need Node 22, pnpm 10 and Docker:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git
+<span class="nb">cd</span><span class="w"> </span>foyu-bridge
+corepack<span class="w"> </span><span class="nb">enable</span>
 pnpm<span class="w"> </span>install
 pnpm<span class="w"> </span>verify<span class="w">                  </span><span class="c1"># lint, types, build, tests with coverage, layout, secret scan, conformance</span>
 node<span class="w"> </span>stack/quickstart.mjs<span class="w">    </span><span class="c1"># Bridge with the released Magister and Pay, checked end to end</span>

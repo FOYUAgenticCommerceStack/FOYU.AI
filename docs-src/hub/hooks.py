@@ -2,15 +2,17 @@
 
 1. Generate the Platform API reference (api/reference.md) from platform-openapi.json, a snapshot of
    https://foyu.ai/api/v1/openapi.json that `python docs-src/build.py --refresh-platform` updates. Admin and review
-   routes are left out. Answers recorded live from the open routes (platform-examples.json, written by the same
-   command) are shown as they came back; for signed-in routes the request is built from the schema and says so.
-2. Use the shared helpers in docs-src/shared/foyu_docs.py, the same ones every product site uses.
+   routes are left out. Each answer is the one the spec carries, recorded by the platform's own tests; answers read
+   live from the open routes (platform-examples.json, written by the same command) are shown as they came back.
+2. Show a script from docs-src/hub/examples in full where a page says <!-- file: examples/x.mjs -->.
+3. Use the shared helpers in docs-src/shared/foyu_docs.py, the same ones every product site uses.
 """
 
 from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -56,6 +58,18 @@ def _example_from_schema(schema: dict | None, comps: dict, depth: int = 0):
     return {"email": "you@example.com", "date-time": "2026-12-20T00:00:00Z", "uri": "https://example.com"}.get(fmt, "string")
 
 
+def _who(op: dict) -> str:
+    """Who can call a route, in words, from its security list. An empty list means the route says so itself."""
+    if op.get("security") == []:
+        return ""
+    ways = {name for need in op.get("security") or [] for name in need}
+    if "developerKey" in ways:
+        return "**Sign-in:** a signed-in developer or a developer API key."
+    if "session" in ways:
+        return "**Sign-in:** a signed-in person's token."
+    return "**Sign-in:** none."
+
+
 def public_platform_spec() -> dict:
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     recorded = json.loads(EXAMPLES.read_text(encoding="utf-8")).get("examples", {}) if EXAMPLES.exists() else {}
@@ -77,10 +91,13 @@ def public_platform_spec() -> dict:
                 ok = op.setdefault("responses", {}).setdefault(str(rec["status"]), {"description": "OK"})
                 ok.setdefault("content", {}).setdefault("application/json", {})["example"] = rec["response"]
             else:
-                op["x-example"] = {"path": path, "built_from_schema": True}
+                answered = next((c for c, r in op.get("responses", {}).items() if c.startswith("2")
+                                 and "example" in ((r.get("content") or {}).get("application/json") or {})), None)
+                op["x-example"] = {"path": path, "status": answered} if answered else {"path": path, "built_from_schema": True}
                 media = op.get("requestBody", {}).get("content", {}).get("application/json")
                 if media and "example" not in media:
                     media["example"] = _example_from_schema(media.get("schema"), comps)
+            op["description"] = f"{_who(op)}\n\n{op.get('description', '')}".strip()
             kept[method] = op
         if kept:
             paths[path] = kept
@@ -100,12 +117,23 @@ def reference_markdown() -> str:
         "[`auth/start`](index.md#basics) as `Authorization: Bearer <token>`; developer routes also take a developer "
         "API key. Amounts are integers in minor units. Admin and review routes are not listed.",
         "",
-        "Each route shows the same request in curl, Node and Python. Answers from the open routes were recorded "
-        "from the live API; for signed-in routes the request is built from the schema.",
+        "Each route shows the same request in curl, Node and Python, and an answer recorded when the API was tested. "
+        "`…` stands for a secret or a long value.",
     ]
     md = foyu_docs.rest_reference(spec, title="Platform API reference", intro=intro, env_url="", env_key="FOYU_TOKEN",
                                   base_url="https://foyu.ai/api")
     return foyu_docs.public_text(md)
+
+
+_FILE = re.compile(r"<!--\s*file:\s*(examples/[\w.-]+)\s*-->")
+
+
+def on_page_markdown(markdown, page, config, files):
+    def one(m: re.Match) -> str:
+        code = (HERE / m.group(1)).read_text(encoding="utf-8").rstrip()
+        return f"```js\n{code}\n```"
+
+    return _FILE.sub(one, markdown)
 
 
 def on_files(files, config):

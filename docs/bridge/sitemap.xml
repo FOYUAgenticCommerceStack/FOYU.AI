@@ -2,194 +2,194 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://foyu.ai/docs/bridge/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/connected-assistants/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/every-assistant/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/merchants/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/observability/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/onboarding/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/order-file/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/outside-agents/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/store-agents/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/trust-profile/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/adr/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/adr/0001-typescript/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/adr/0002-canonical-model/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/adr/0003-x402-off/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/canonical/mapping-matrix/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/canonical/model/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/conformance/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/hosting/render/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/proof/exactly-once/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/proof/six-doors/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/a2a/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/acp/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/ap2/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/foyu-pay-ucp-handler/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/mcp/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/mpp-foyu-method/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/order-path/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/pay-callback/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/payments/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/returns/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/ucp/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/protocols/versions/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/bridge-down/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/downstream-errors/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/event-sink-backlog/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/high-error-rate/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/no-placed-orders/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/policy-deny-spike/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/signature-failures/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/runbooks/slow-requests/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/security/threat-model/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/quickstart/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/examples/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/security/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://foyu.ai/docs/bridge/changelog/</loc>
-         <lastmod>2026-12-23</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
 </urlset>

@@ -76,11 +76,11 @@ paths:
             schema:
               $ref: '#/components/schemas/KeyRegistration'
             example:
-              verificationMethod: did:foyu:shopper:ana#passkey-1
+              verificationMethod: did:foyu:shopper:ana#guide-1
               publicKeyJwk:
-                crv: Ed25519
-                x: RWP5HeTv7831k4mK3CNm0DvbJa0eHxnY0ypKkngrOzA
                 kty: OKP
+                crv: Ed25519
+                x: U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0
       responses:
         '201':
           description: Registered
@@ -89,7 +89,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/KeyRegistered'
               example:
-                verificationMethod: did:foyu:shopper:ana#passkey-1
+                verificationMethod: did:foyu:shopper:ana#guide-1
                 owner: did:foyu:shopper:ana
         default:
           $ref: '#/components/responses/Problem'
@@ -113,7 +113,7 @@ paths:
               $ref: '#/components/schemas/SignedMandate'
             example:
               body:
-                id: mnd_limits_1
+                id: mnd_guide_1
                 principal: did:foyu:shopper:ana
                 agent: did:foyu:agent:ana-assistant
                 scope:
@@ -122,21 +122,12 @@ paths:
                 limits:
                 - kind: per_order
                   max:
-                    amountMinor: 20000
-                    currency: SGD
-                - kind: per_period
-                  max:
                     amountMinor: 50000
                     currency: SGD
-                  period: month
-                - kind: auto_approve_below
-                  max:
-                    amountMinor: 8000
-                    currency: SGD
                 validFrom: '2026-01-01T00:00:00.000Z'
-                validTo: '2027-12-31T00:00:00.000Z'
-              verificationMethod: did:foyu:shopper:ana#passkey-1
-              signature: bwvqRLeHilj5TMRgaMcpHGiMw3H1VnLjQ0i2mE6H/HuyNCuMhj1nZ/KpbA/J6xiY5Wwi6cAiSZ6lRWm83aUZDA==
+                validTo: '2030-12-31T00:00:00.000Z'
+              verificationMethod: did:foyu:shopper:ana#guide-1
+              signature: cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw==
       responses:
         '201':
           description: Stored
@@ -145,9 +136,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/MandateCreated'
               example:
-                id: mnd_limits_1
+                id: mnd_guide_1
                 mandate:
-                  id: mnd_limits_1
+                  id: mnd_guide_1
                   principal: did:foyu:shopper:ana
                   agent: did:foyu:agent:ana-assistant
                   scope:
@@ -156,19 +147,10 @@ paths:
                   limits:
                   - kind: per_order
                     max:
-                      amountMinor: 20000
-                      currency: SGD
-                  - kind: per_period
-                    max:
                       amountMinor: 50000
                       currency: SGD
-                    period: month
-                  - kind: auto_approve_below
-                    max:
-                      amountMinor: 8000
-                      currency: SGD
                   validFrom: '2026-01-01T00:00:00.000Z'
-                  validTo: '2027-12-31T00:00:00.000Z'
+                  validTo: '2030-12-31T00:00:00.000Z'
         default:
           $ref: '#/components/responses/Problem'
       x-example:
@@ -268,8 +250,8 @@ paths:
             schema:
               $ref: '#/components/schemas/IntentCreate'
             example:
-              mandateId: mnd_store_1
-              intent: jasmine rice 5 kg
+              mandateId: mnd_guide_1
+              intent: running shoes size 43
       responses:
         '201':
           description: Proposals (and orders when autoPlace is true)
@@ -278,60 +260,37 @@ paths:
               schema:
                 $ref: '#/components/schemas/IntentResult'
               example:
-                id: int_2835d71e7f810c960794
+                id: int_89591c2e1ea521aedc00
                 tenant: cell-sg-1
-                mandateId: mnd_store_1
+                mandateId: mnd_guide_1
                 principal: did:foyu:shopper:ana
-                intent: jasmine rice 5 kg
+                intent: running shoes size 43
                 proposalIds:
-                - prop_328aadf77fd471e6c601
-                - prop_7fb2ea722ea097f6f9e8
+                - prop_58ab81a02c64086004ed
                 orderIds: []
-                createdAt: '2026-12-20T06:23:26.573Z'
+                createdAt: '2026-12-24T02:03:59.783Z'
                 proposals:
-                - id: prop_328aadf77fd471e6c601
-                  mandateId: mnd_store_1
-                  merchant: did:foyu:store:bright-grocer
+                - id: prop_58ab81a02c64086004ed
+                  mandateId: mnd_guide_1
+                  merchant: did:foyu:store:pantry-plus
                   total:
-                    amountMinor: 1290
+                    amountMinor: 15900
                     currency: SGD
                   reasons:
                   - lowest price
                   - fastest delivery
                   - 30-day returns, free
                   lines:
-                  - sku: RICE-5KG
-                    category: pantry
+                  - sku: RUN-43
+                    category: footwear
                     total:
-                      amountMinor: 1290
+                      amountMinor: 15900
                       currency: SGD
-                    name: Jasmine rice 5 kg
+                    name: Running shoes size 43
                   signed: true
-                  createdAt: '2026-12-20T06:23:26.569Z'
+                  createdAt: '2026-12-24T02:03:59.783Z'
                   delivery:
-                    daysLatest: 2
-                    returnsDays: 30
-                    freeReturns: true
-                - id: prop_7fb2ea722ea097f6f9e8
-                  mandateId: mnd_store_1
-                  merchant: did:foyu:store:kopi-corner
-                  total:
-                    amountMinor: 1390
-                    currency: SGD
-                  reasons:
-                  - fastest delivery
-                  - 30-day returns, free
-                  lines:
-                  - sku: TEA-JASMINE-100
-                    category: pantry
-                    total:
-                      amountMinor: 1390
-                      currency: SGD
-                    name: Jasmine tea 100 bags
-                  signed: true
-                  createdAt: '2026-12-20T06:23:26.573Z'
-                  delivery:
-                    daysLatest: 2
+                    daysLatest: 3
                     returnsDays: 30
                     freeReturns: true
                 orders: []
@@ -570,19 +529,19 @@ paths:
                 $ref: '#/components/schemas/DecideResult'
               example:
                 decision:
-                  id: pd_cdcff94cfbebb3090fcf
-                  proposalId: prop_8f8b83753454efa4308c
-                  mandateId: mnd_ex_1
+                  id: pd_8db04828490d7a2c7860
+                  proposalId: prop_58ab81a02c64086004ed
+                  mandateId: mnd_guide_1
                   outcome: ask
                   reasons:
                   - auto-approve is off
                   - new merchant for this shopper
-                  decidedAt: '2026-12-20T06:50:46.066Z'
+                  decidedAt: '2026-12-24T02:03:59.784Z'
                 token:
                   body:
-                    decisionId: pd_cdcff94cfbebb3090fcf
-                    proposalId: prop_8f8b83753454efa4308c
-                    mandateId: mnd_ex_1
+                    decisionId: pd_8db04828490d7a2c7860
+                    proposalId: prop_58ab81a02c64086004ed
+                    mandateId: mnd_guide_1
                     merchant: did:foyu:store:pantry-plus
                     amount:
                       amountMinor: 15900
@@ -590,15 +549,15 @@ paths:
                     cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                     outcome: ask
                     reasonsHash: 964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02
-                    issuedAt: '2026-12-20T06:50:46.066Z'
-                    expiresAt: '2026-12-20T06:51:46.066Z'
+                    issuedAt: '2026-12-24T02:03:59.784Z'
+                    expiresAt: '2026-12-24T02:04:59.784Z'
                   verificationMethod: did:foyu:svc:magister#policy-1
-                  signature: b2oFdgaw7wxJB4IqD315oVOUrsRdcaZasH0VledK4QupGDr9OmhlcMW3YRki8DFGGeeCgtD1YGxcfhGA430gBA==
+                  signature: antrb2XuBa2KogWPMcST7u8I/zuKZAA9O85hTHu1Y+637vCf6agHsFDscklGgosvLpVNSLLZRQ+mR4a7GyjzAA==
         default:
           $ref: '#/components/responses/Problem'
       x-example:
         role: shopper
-        path: /magister/v1/proposals/prop_8f8b83753454efa4308c/decide
+        path: /magister/v1/proposals/prop_58ab81a02c64086004ed/decide
         status: 200
   /magister/v1/proposals/{proposalId}/approvals:
     post:
@@ -675,7 +634,7 @@ paths:
             schema:
               $ref: '#/components/schemas/OrderCreate'
             example:
-              proposalId: prop_0f4fdb3ab5c11351d6c6
+              proposalId: prop_58ab81a02c64086004ed
       responses:
         '201':
           description: The order
@@ -684,66 +643,57 @@ paths:
               schema:
                 $ref: '#/components/schemas/Order'
               example:
-                id: ord_6111b14f1316b59531a0
+                id: ord_59cec1b32fa9bbfa4771
                 tenant: cell-sg-1
-                proposalId: prop_0f4fdb3ab5c11351d6c6
-                mandateId: mnd_host_2
+                proposalId: prop_58ab81a02c64086004ed
+                mandateId: mnd_guide_1
                 principal: did:foyu:shopper:ana
-                merchant: did:foyu:store:foyu-proof-refund
+                merchant: did:foyu:store:pantry-plus
                 total:
-                  amountMinor: 1290
+                  amountMinor: 15900
                   currency: SGD
                 lines:
-                - sku: RICE-5KG
-                  category: pantry
+                - sku: RUN-43
+                  category: footwear
                   total:
-                    amountMinor: 1290
+                    amountMinor: 15900
                     currency: SGD
-                state: accepted_by_store
-                awaitingApproval: false
+                state: proposed
+                awaitingApproval: true
                 decision:
-                  id: pd_fe1c48fdc2e174e277ad
-                  proposalId: prop_0f4fdb3ab5c11351d6c6
-                  mandateId: mnd_host_2
-                  outcome: allow
-                  reasons: []
-                  decidedAt: '2026-12-20T06:23:28.847Z'
+                  id: pd_8db04828490d7a2c7860
+                  proposalId: prop_58ab81a02c64086004ed
+                  mandateId: mnd_guide_1
+                  outcome: ask
+                  reasons:
+                  - auto-approve is off
+                  - new merchant for this shopper
+                  decidedAt: '2026-12-24T02:03:59.784Z'
                 decisionToken:
                   body:
-                    decisionId: pd_fe1c48fdc2e174e277ad
-                    proposalId: prop_0f4fdb3ab5c11351d6c6
-                    mandateId: mnd_host_2
-                    merchant: did:foyu:store:foyu-proof-refund
+                    decisionId: pd_8db04828490d7a2c7860
+                    proposalId: prop_58ab81a02c64086004ed
+                    mandateId: mnd_guide_1
+                    merchant: did:foyu:store:pantry-plus
                     amount:
-                      amountMinor: 1290
+                      amountMinor: 15900
                       currency: SGD
-                    cartHash: cf5ba74d94246d9cc9a4b7dd756986a2858eb666684f7b1936723550917e5f5d
-                    outcome: allow
-                    reasonsHash: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-                    issuedAt: '2026-12-20T06:23:28.847Z'
-                    expiresAt: '2026-12-20T06:24:28.847Z'
+                    cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
+                    outcome: ask
+                    reasonsHash: 964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02
+                    issuedAt: '2026-12-24T02:03:59.784Z'
+                    expiresAt: '2026-12-24T02:04:59.784Z'
                   verificationMethod: did:foyu:svc:magister#policy-1
-                  signature: I9i/KXZgEjydrtbkrLq3qpabxFj8vEVMCZ6H+oKrtbG3k6K2qLmZTUPOg8SMypY7Fr7YpO89RSoeWfEtgpkCCQ==
+                  signature: antrb2XuBa2KogWPMcST7u8I/zuKZAA9O85hTHu1Y+637vCf6agHsFDscklGgosvLpVNSLLZRQ+mR4a7GyjzAA==
                 history:
                 - from: null
                   to: proposed
-                  at: '2026-12-20T06:23:28.848Z'
+                  at: '2026-12-24T02:03:59.785Z'
                   by: did:foyu:shopper:ana
-                  reason: policy allow
-                - from: proposed
-                  to: approved
-                  at: '2026-12-20T06:23:28.848Z'
-                  by: system
-                  reason: policy allow under the signed mandate
-                - from: approved
-                  to: authorised
-                  at: '2026-12-20T06:23:28.849Z'
-                  by: system
-                idempotencyKey: 8f35b6c0-5596-418a-8f36-41f253747960
-                createdAt: '2026-12-20T06:23:28.848Z'
-                updatedAt: '2026-12-20T06:23:28.849Z'
-                payment:
-                  authorisationId: auth_749736bc74cff2ae59e0
+                  reason: policy ask
+                idempotencyKey: 285217a7-2391-4d10-a5f1-84d2b7a2a6b8
+                createdAt: '2026-12-24T02:03:59.785Z'
+                updatedAt: '2026-12-24T02:03:59.785Z'
         default:
           $ref: '#/components/responses/Problem'
       x-example:
@@ -1019,11 +969,11 @@ paths:
             example:
               signed:
                 body:
-                  orderId: ord_defa03efdb1d628fd09c
+                  orderId: ord_59cec1b32fa9bbfa4771
                   cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
-                  approvedAt: '2026-12-20T06:23:29.547Z'
-                verificationMethod: did:foyu:shopper:ana#passkey-1
-                signature: CiIQ4FYNJkjdf4jbHLGvNEOZRYqnLzRnZ5j9tox2cu6Cq+YKaP2+ALSqjbb5yVJtpEWM6Jd/IXLxSNClzlBtBw==
+                  approvedAt: '2026-12-24T02:03:59.785Z'
+                verificationMethod: did:foyu:shopper:ana#guide-1
+                signature: 4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA==
       responses:
         '200':
           description: The order after approval
@@ -1032,10 +982,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/Order'
               example:
-                id: ord_defa03efdb1d628fd09c
+                id: ord_59cec1b32fa9bbfa4771
                 tenant: cell-sg-1
-                proposalId: prop_d16a378c99f4ed4cfc3e
-                mandateId: im_ask
+                proposalId: prop_58ab81a02c64086004ed
+                mandateId: mnd_guide_1
                 principal: did:foyu:shopper:ana
                 merchant: did:foyu:store:pantry-plus
                 total:
@@ -1050,59 +1000,59 @@ paths:
                 state: accepted_by_store
                 awaitingApproval: false
                 decision:
-                  id: pd_c18c52680465db08de3d
-                  proposalId: prop_d16a378c99f4ed4cfc3e
-                  mandateId: im_ask
+                  id: pd_40715dc676c25afdae36
+                  proposalId: prop_58ab81a02c64086004ed
+                  mandateId: mnd_guide_1
                   outcome: ask
                   reasons:
-                  - at or above the auto-approve limit of SGD 50.00
+                  - auto-approve is off
                   - new merchant for this shopper
-                  decidedAt: '2026-12-20T06:23:29.548Z'
+                  decidedAt: '2026-12-24T02:03:59.788Z'
                 decisionToken:
                   body:
-                    decisionId: pd_c18c52680465db08de3d
-                    proposalId: prop_d16a378c99f4ed4cfc3e
-                    mandateId: im_ask
+                    decisionId: pd_40715dc676c25afdae36
+                    proposalId: prop_58ab81a02c64086004ed
+                    mandateId: mnd_guide_1
                     merchant: did:foyu:store:pantry-plus
                     amount:
                       amountMinor: 15900
                       currency: SGD
                     cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                     outcome: ask
-                    reasonsHash: d7c3571d894f4854f1466b0062f449da5011ae410e8cdc13239bf5d403c39459
-                    issuedAt: '2026-12-20T06:23:29.548Z'
-                    expiresAt: '2026-12-20T06:24:29.548Z'
+                    reasonsHash: 964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02
+                    issuedAt: '2026-12-24T02:03:59.788Z'
+                    expiresAt: '2026-12-24T02:04:59.788Z'
                   verificationMethod: did:foyu:svc:magister#policy-1
-                  signature: RMtyaND66hkhufigYeI0YkHYeNslS3j8Z+fmhlLyy+pyiDrltM2+TGkoLvS/KcLWj40Vft9UoT29AX7Oz3wMDw==
+                  signature: 5nv42dbA0MZ+PXnqeagzyAObjLQ5b3FfUjNt5UpI+ywxMKTB3VZDoATMcD/WeDtjW6fsmLssNmUID36WqeS7Bw==
                 history:
                 - from: null
                   to: proposed
-                  at: '2026-12-20T06:23:29.546Z'
+                  at: '2026-12-24T02:03:59.785Z'
                   by: did:foyu:shopper:ana
                   reason: policy ask
                 - from: proposed
                   to: approved
-                  at: '2026-12-20T06:23:29.549Z'
+                  at: '2026-12-24T02:03:59.788Z'
                   by: did:foyu:shopper:ana
                   reason: approved by signed_key
                 - from: approved
                   to: authorised
-                  at: '2026-12-20T06:23:29.549Z'
+                  at: '2026-12-24T02:03:59.789Z'
                   by: system
-                idempotencyKey: a8ef7dc9-c0e1-487a-ac47-2772b2a9adb7
-                createdAt: '2026-12-20T06:23:29.546Z'
-                updatedAt: '2026-12-20T06:23:29.549Z'
+                idempotencyKey: 285217a7-2391-4d10-a5f1-84d2b7a2a6b8
+                createdAt: '2026-12-24T02:03:59.785Z'
+                updatedAt: '2026-12-24T02:03:59.789Z'
                 approval:
-                  at: '2026-12-20T06:23:29.549Z'
+                  at: '2026-12-24T02:03:59.788Z'
                   method: signed_key
-                  credentialId: did:foyu:shopper:ana#passkey-1
+                  credentialId: did:foyu:shopper:ana#guide-1
                 payment:
-                  authorisationId: auth_4f0d884cde4147f28d22
+                  authorisationId: auth_5afe2046dac3fa8eea41
         default:
           $ref: '#/components/responses/Problem'
       x-example:
         role: shopper
-        path: /magister/v1/orders/ord_defa03efdb1d628fd09c/approve
+        path: /magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve
         status: 200
   /magister/v1/orders/{orderId}/advance:
     post:
@@ -1857,12 +1807,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/OrderFileView'
               example:
-                orderId: ord_98243ff8ffd2fd5d8abb
-                state: settled
+                orderId: ord_59cec1b32fa9bbfa4771
+                state: accepted_by_store
                 mode: test
                 file:
                   format: foyu-order-file/1
-                  orderId: ord_98243ff8ffd2fd5d8abb
+                  orderId: ord_59cec1b32fa9bbfa4771
                   cart:
                     merchant: did:foyu:store:pantry-plus
                     lines:
@@ -1879,100 +1829,66 @@ paths:
                     part:
                       body:
                         format: foyu-order-part/1
-                        orderId: ord_98243ff8ffd2fd5d8abb
+                        orderId: ord_59cec1b32fa9bbfa4771
                         cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                         party: magister
-                        at: '2026-12-23T09:49:49.060Z'
-                        ref: pd_1bd1cb0e05b0e600c23e
+                        at: '2026-12-24T02:03:59.788Z'
+                        ref: pd_40715dc676c25afdae36
                         outcome: ask
                         says: decided
                         by: did:foyu:svc:magister
                       verificationMethod: did:foyu:svc:magister#policy-1
-                      signature: g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ==
+                      signature: wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg==
                     prev: '0000000000000000000000000000000000000000000000000000000000000000'
-                    hash: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                    hash: 82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d
                   - seq: 2
                     part:
                       body:
                         format: foyu-order-part/1
-                        orderId: ord_98243ff8ffd2fd5d8abb
+                        orderId: ord_59cec1b32fa9bbfa4771
                         cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                         party: shopper
-                        at: '2026-12-23T09:49:49.065Z'
-                        says: approved
                         by: did:foyu:shopper:ana
-                      verificationMethod: did:foyu:shopper:ana#passkey-1
-                      signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
-                    prev: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
-                    hash: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
-                  - seq: 3
-                    part:
-                      body:
-                        format: foyu-order-part/1
-                        orderId: ord_98243ff8ffd2fd5d8abb
-                        cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
-                        party: assistant
-                        at: '2026-12-23T09:49:49.071Z'
-                        ref: chat-1
-                        says: asked
-                        by: did:foyu:assistant:chat-1
-                      verificationMethod: did:foyu:assistant:chat-1#order-1
-                      signature: qwnn0LLIZY36py2xDv/+gKHT4Xb84V16DGjWVr89KAeGzcAoP7Xsz5PH7Lz04Iy77NscJq8rLeyNY29sc2qCAA==
-                    prev: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
-                    hash: f7b6bb9a40d8a06864a677b8a4b69e3c6021eda89f1d191606a442db6444f810
+                        says: approved
+                        at: '2026-12-24T02:03:59.793Z'
+                      verificationMethod: did:foyu:shopper:ana#guide-1
+                      signature: c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA==
+                    prev: 82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d
+                    hash: 7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d
                   seal:
                     body:
                       format: foyu-order-file/1
-                      orderId: ord_98243ff8ffd2fd5d8abb
+                      orderId: ord_59cec1b32fa9bbfa4771
                       cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
-                      count: 5
-                      head: 3d7259c91a006e5837cdd48cb99fb2c57622c966441ee7cc2fe28edb012db580
-                      at: '2026-12-23T09:49:49.091Z'
+                      count: 2
+                      head: 7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d
+                      at: '2026-12-24T02:03:59.799Z'
                     verificationMethod: did:foyu:svc:magister#policy-1
-                    signature: Tc+SF0DinPSBnGMTLKT+DjQJsQXSGMn+ehVnueukkvG082I6VhhNgLW+z6rxCRgrp5tqN6VFoEvz9YJgzs8uAA==
+                    signature: WIYXbeWf2tGHGuEOAEuBIhm4Xfr4tcp+bzhIY87Fu7TmoCeGzvBUy15J6jgfA35u4CiCNxdXq8FLAnCc/EH4BA==
+                pending: FOYU Pay signs the receipt once the order is captured, refunded
+                  or voided; this order is not complete yet
                 check:
                   ok: true
                   problems: []
                   parties:
                     shopper: approved
-                    assistant: did:foyu:assistant:chat-1
+                    assistant: null
                     store: null
-                    partner: did:foyu:programme:bank-1
-                    decision: pd_1bd1cb0e05b0e600c23e
-                    paidMinor: 15900
-                    refundedMinor: 0
+                    partner: null
+                    decision: pd_40715dc676c25afdae36
+                    paidMinor: null
+                    refundedMinor: null
                 keys:
                   did:foyu:svc:magister#policy-1: '-----BEGIN PUBLIC KEY-----
 
-                    MCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=
+                    MCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=
 
                     -----END PUBLIC KEY-----
 
                     '
-                  did:foyu:shopper:ana#passkey-1: '-----BEGIN PUBLIC KEY-----
+                  did:foyu:shopper:ana#guide-1: '-----BEGIN PUBLIC KEY-----
 
-                    MCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=
-
-                    -----END PUBLIC KEY-----
-
-                    '
-                  did:foyu:assistant:chat-1#order-1: '-----BEGIN PUBLIC KEY-----
-
-                    MCowBQYDK2VwAyEAMFCkjOIcEGXhVWCQ2lpxqkZHxHTtcJlg4e5bacpoZIw=
-
-                    -----END PUBLIC KEY-----
-
-                    '
-                  did:foyu:programme:bank-1#order-1: '-----BEGIN PUBLIC KEY-----
-
-                    MCowBQYDK2VwAyEAeNqHNVSz7Zj/f+JTiuR36Y2cLPTonq+tlzKDZms0h3c=
-
-                    -----END PUBLIC KEY-----
-
-                    '
-                  did:foyu:svc:pay#testpay-bc65c99a: '-----BEGIN PUBLIC KEY-----
-
-                    MCowBQYDK2VwAyEAHdBXUc37o6181YbKw/DpyrdFtowjhFpgJj0+ys7dYGw=
+                    MCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=
 
                     -----END PUBLIC KEY-----
 
@@ -1981,7 +1897,7 @@ paths:
           $ref: '#/components/responses/Problem'
       x-example:
         role: shopper
-        path: /magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file
+        path: /magister/v1/orders/ord_59cec1b32fa9bbfa4771/file
         status: 200
   /magister/v1/orders/{orderId}/parts:
     post:
@@ -2012,14 +1928,14 @@ paths:
             example:
               body:
                 format: foyu-order-part/1
-                orderId: ord_98243ff8ffd2fd5d8abb
+                orderId: ord_59cec1b32fa9bbfa4771
                 cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                 party: shopper
-                at: '2026-12-23T09:49:49.065Z'
-                says: approved
                 by: did:foyu:shopper:ana
-              verificationMethod: did:foyu:shopper:ana#passkey-1
-              signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
+                says: approved
+                at: '2026-12-24T02:03:59.793Z'
+              verificationMethod: did:foyu:shopper:ana#guide-1
+              signature: c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA==
       responses:
         '200':
           description: The file with the new part
@@ -2028,12 +1944,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/OrderFileView'
               example:
-                orderId: ord_98243ff8ffd2fd5d8abb
+                orderId: ord_59cec1b32fa9bbfa4771
                 state: accepted_by_store
                 mode: test
                 file:
                   format: foyu-order-file/1
-                  orderId: ord_98243ff8ffd2fd5d8abb
+                  orderId: ord_59cec1b32fa9bbfa4771
                   cart:
                     merchant: did:foyu:store:pantry-plus
                     lines:
@@ -2050,42 +1966,42 @@ paths:
                     part:
                       body:
                         format: foyu-order-part/1
-                        orderId: ord_98243ff8ffd2fd5d8abb
+                        orderId: ord_59cec1b32fa9bbfa4771
                         cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                         party: magister
-                        at: '2026-12-23T09:49:49.060Z'
-                        ref: pd_1bd1cb0e05b0e600c23e
+                        at: '2026-12-24T02:03:59.788Z'
+                        ref: pd_40715dc676c25afdae36
                         outcome: ask
                         says: decided
                         by: did:foyu:svc:magister
                       verificationMethod: did:foyu:svc:magister#policy-1
-                      signature: g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ==
+                      signature: wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg==
                     prev: '0000000000000000000000000000000000000000000000000000000000000000'
-                    hash: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
+                    hash: 82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d
                   - seq: 2
                     part:
                       body:
                         format: foyu-order-part/1
-                        orderId: ord_98243ff8ffd2fd5d8abb
+                        orderId: ord_59cec1b32fa9bbfa4771
                         cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                         party: shopper
-                        at: '2026-12-23T09:49:49.065Z'
-                        says: approved
                         by: did:foyu:shopper:ana
-                      verificationMethod: did:foyu:shopper:ana#passkey-1
-                      signature: VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ==
-                    prev: 9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd
-                    hash: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
+                        says: approved
+                        at: '2026-12-24T02:03:59.793Z'
+                      verificationMethod: did:foyu:shopper:ana#guide-1
+                      signature: c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA==
+                    prev: 82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d
+                    hash: 7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d
                   seal:
                     body:
                       format: foyu-order-file/1
-                      orderId: ord_98243ff8ffd2fd5d8abb
+                      orderId: ord_59cec1b32fa9bbfa4771
                       cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
                       count: 2
-                      head: c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e
-                      at: '2026-12-23T09:49:49.068Z'
+                      head: 7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d
+                      at: '2026-12-24T02:03:59.796Z'
                     verificationMethod: did:foyu:svc:magister#policy-1
-                    signature: 4ospl/nFNBLEVtM16GNSx3oitQFDU2lwSkLuzW6KoeAFEL6Tn5WNUzDlJBbIdYdD+QB/dCHXqRbqx6qCfAY6Cw==
+                    signature: lpkwed6/wAuLl61PdqlwFSs+xt4faZE6WIGXDgQy7DTCRdt4ylegzmVzpMXatSHR/ohvTeDAuF5OfdgkLTOEBQ==
                 pending: FOYU Pay signs the receipt once the order is captured, refunded
                   or voided; this order is not complete yet
                 check:
@@ -2096,20 +2012,20 @@ paths:
                     assistant: null
                     store: null
                     partner: null
-                    decision: pd_1bd1cb0e05b0e600c23e
+                    decision: pd_40715dc676c25afdae36
                     paidMinor: null
                     refundedMinor: null
                 keys:
                   did:foyu:svc:magister#policy-1: '-----BEGIN PUBLIC KEY-----
 
-                    MCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=
+                    MCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=
 
                     -----END PUBLIC KEY-----
 
                     '
-                  did:foyu:shopper:ana#passkey-1: '-----BEGIN PUBLIC KEY-----
+                  did:foyu:shopper:ana#guide-1: '-----BEGIN PUBLIC KEY-----
 
-                    MCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=
+                    MCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=
 
                     -----END PUBLIC KEY-----
 
@@ -2118,7 +2034,7 @@ paths:
           $ref: '#/components/responses/Problem'
       x-example:
         role: shopper
-        path: /magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts
+        path: /magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts
         status: 200
   /magister/v1/shoppers/{principal}/rewards:
     get:
@@ -2216,103 +2132,95 @@ paths:
               schema:
                 $ref: '#/components/schemas/Evidence'
               example:
-                orderId: ord_88b221b832e274069df0
-                mandateId: im_s
+                orderId: ord_59cec1b32fa9bbfa4771
+                mandateId: mnd_guide_1
                 decision:
-                  id: pd_cacbdb449980f99a9054
-                  proposalId: prop_3ab979cd90a60cb70dbe
-                  mandateId: im_s
-                  outcome: allow
-                  reasons: []
-                  decidedAt: '2026-12-20T06:23:29.104Z'
+                  id: pd_40715dc676c25afdae36
+                  proposalId: prop_58ab81a02c64086004ed
+                  mandateId: mnd_guide_1
+                  outcome: ask
+                  reasons:
+                  - auto-approve is off
+                  - new merchant for this shopper
+                  decidedAt: '2026-12-24T02:03:59.788Z'
                 decisionToken:
                   body:
-                    decisionId: pd_cacbdb449980f99a9054
-                    proposalId: prop_3ab979cd90a60cb70dbe
-                    mandateId: im_s
+                    decisionId: pd_40715dc676c25afdae36
+                    proposalId: prop_58ab81a02c64086004ed
+                    mandateId: mnd_guide_1
                     merchant: did:foyu:store:pantry-plus
                     amount:
                       amountMinor: 15900
                       currency: SGD
                     cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
-                    outcome: allow
-                    reasonsHash: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-                    issuedAt: '2026-12-20T06:23:29.104Z'
-                    expiresAt: '2026-12-20T06:24:29.104Z'
+                    outcome: ask
+                    reasonsHash: 964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02
+                    issuedAt: '2026-12-24T02:03:59.788Z'
+                    expiresAt: '2026-12-24T02:04:59.788Z'
                   verificationMethod: did:foyu:svc:magister#policy-1
-                  signature: rKJR/IuBnie1nSNsIJv2audnA3cT2JYkbvZG1zWTqT6f525Dr5Kfr8izDa+8MvLsueCcgGyrKj19+6B2HiEDBw==
-                deliveryProofId: dp_5d901f41089350f43b66
-                deliveryProofs:
-                - body:
-                    id: dp_5d901f41089350f43b66
-                    orderId: ord_88b221b832e274069df0
-                    cartHash: 71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589
-                    outcome: shipped
-                    issuer: foyu-magister
-                    source: carrier
-                    evidence:
-                      carrier: NinjaVan
-                      trackingRef: dp_test_1
-                      reference: dp_test_1
-                      observedAt: '2026-01-02T00:00:00.000Z'
-                    issuedAt: '2026-12-20T06:23:29.115Z'
-                  verificationMethod: did:foyu:magister#proof-1
-                  signature: pxe3ElKOOc0BHpE2JwcR8MhwvdWdHr4fmke73+McpbE+NuGEYc/YvBEJdpF8UBakios5gHS9JjileBPSngt5AQ==
+                  signature: 5nv42dbA0MZ+PXnqeagzyAObjLQ5b3FfUjNt5UpI+ywxMKTB3VZDoATMcD/WeDtjW6fsmLssNmUID36WqeS7Bw==
+                approval:
+                  at: '2026-12-24T02:03:59.788Z'
+                  method: signed_key
+                  credentialId: did:foyu:shopper:ana#guide-1
+                deliveryProofId: null
                 payment:
-                  authorisationId: auth_e707e87fd5e144b667e4
-                  captureId: cap_3569a5c23da0e05c9e16
+                  authorisationId: auth_5afe2046dac3fa8eea41
                 events:
-                - seq: 24
+                - seq: 7
                   actor: system
                   type: policy_decided
                   payload:
-                    policyDecisionId: pd_cacbdb449980f99a9054
-                    proposalId: prop_3ab979cd90a60cb70dbe
-                    outcome: allow
-                    reasons: []
-                  mandateId: im_s
-                  idempotencyKey: idk_90512c016033068823ccabf9dcb4a98813d1f06ee1fb6c2ff535761ce20fa270
-                  at: '2026-12-20T06:23:29.104Z'
-                  prevHash: fad527b73c9455dcdf530a2f3a812e4fcb4dd5b191c7781aa01029e1de199bcd
-                  hash: 2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48
-                - seq: 25
+                    policyDecisionId: pd_8db04828490d7a2c7860
+                    proposalId: prop_58ab81a02c64086004ed
+                    outcome: ask
+                    reasons:
+                    - auto-approve is off
+                    - new merchant for this shopper
+                  mandateId: mnd_guide_1
+                  idempotencyKey: idk_528f69ca9a135b7dad7c7649ab177f9de02308d19751e71f18e677e26962f944
+                  at: '2026-12-24T02:03:59.784Z'
+                  prevHash: 541a1d734dc5ed6f77e25261a706833386c3e6321596865697f39b67894f9e26
+                  hash: 25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834
+                - seq: 8
                   actor: system
                   type: order_created
                   payload:
-                    orderId: ord_88b221b832e274069df0
-                    proposalId: prop_3ab979cd90a60cb70dbe
-                    policyDecisionId: pd_cacbdb449980f99a9054
-                    outcome: allow
+                    orderId: ord_59cec1b32fa9bbfa4771
+                    proposalId: prop_58ab81a02c64086004ed
+                    policyDecisionId: pd_8db04828490d7a2c7860
+                    outcome: ask
                     partner: null
-                  mandateId: im_s
-                  idempotencyKey: idk_68c250057d9942c20c7f97a245f0b2b1fa73e2c9583636bc0bb23f17d0e464c6
-                  at: '2026-12-20T06:23:29.104Z'
-                  prevHash: 2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48
-                  hash: 8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd
-                - seq: 26
+                  mandateId: mnd_guide_1
+                  idempotencyKey: idk_a3333cd5dbe56b0b7f1ab69258509c3fdf59ea7c72438439f1794c4a3a5befd8
+                  at: '2026-12-24T02:03:59.785Z'
+                  prevHash: 25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834
+                  hash: 0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814
+                - seq: 9
                   actor: system
-                  type: order_state
+                  type: policy_decided
                   payload:
-                    orderId: ord_88b221b832e274069df0
-                    to: approved
-                    by: system
-                    reason: policy allow under the signed mandate
-                    policyDecisionId: pd_cacbdb449980f99a9054
-                  mandateId: im_s
-                  idempotencyKey: idk_1c71c927e89a66066fd366ec96dd3a99cdbcc0959846d826775a36da140dbfa1
-                  at: '2026-12-20T06:23:29.105Z'
-                  prevHash: 8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd
-                  hash: f56b8d29c056f430ea9db553ebe8069b963b3d5d9f67af060c9827dc0c6854f4
-                merkleRoot: dec30551719215cc49b53d884bb7856a2c813d9c23de40be92d21d9c103fec40
-                chainHead: 74e5e532ad83dea4721803fadd1acb89a666c03f5b2a684f10aafe11c522a6ad
+                    policyDecisionId: pd_40715dc676c25afdae36
+                    proposalId: prop_58ab81a02c64086004ed
+                    outcome: ask
+                    reasons:
+                    - auto-approve is off
+                    - new merchant for this shopper
+                  mandateId: mnd_guide_1
+                  idempotencyKey: idk_94068d6e39e5c24096ef2d0cd290aa96d450cc45b8aa0fdc846284f4f8bbfeee
+                  at: '2026-12-24T02:03:59.788Z'
+                  prevHash: 0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814
+                  hash: aa1aae4356409a07df758c7f5d136b2164f569db16afd1cde0e79ad064d61dc0
+                merkleRoot: 9dcda9e4e0562a633384e7aec1e18b600342c10f22dbf5782c6f9727c8ad2b6a
+                chainHead: cab4b52e12d5a2166ea98f1849d569053505adfd786549d8dfef7c998ef20942
                 chainIntact: true
-                generatedAt: '2026-12-20T06:23:29.119Z'
+                generatedAt: '2026-12-24T02:03:59.791Z'
                 signedBy: did:foyu:svc:magister#policy-1
         default:
           $ref: '#/components/responses/Problem'
       x-example:
         role: shopper
-        path: /magister/v1/orders/ord_88b221b832e274069df0/evidence
+        path: /magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence
         status: 200
   /magister/v1/pools:
     post:
@@ -4043,10 +3951,9 @@ paths:
             schema:
               $ref: '#/components/schemas/WebhookCreate'
             example:
-              url: http://127.0.0.1:45135/hook
+              url: https://hooks.example.com/foyu
               events:
               - order.created
-              - order.accepted_by_store
       responses:
         '201':
           description: Subscription with its secret
@@ -4055,15 +3962,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/WebhookCreated'
               example:
-                id: whk_f11e0fb688f20d000628
+                id: whk_7fbbc3cf19dac9901740
                 tenant: cell-sg-1
                 ownerId: did:foyu:shopper:ana
-                url: http://127.0.0.1:45135/hook
+                url: https://hooks.example.com/foyu
                 events:
                 - order.created
-                - order.accepted_by_store
                 secret: ••••
-                createdAt: '2026-12-20T06:23:32.876Z'
+                createdAt: '2026-12-24T02:03:59.074Z'
                 active: true
         default:
           $ref: '#/components/responses/Problem'
@@ -6030,14 +5936,14 @@ paths:
               example:
                 keys:
                 - crv: Ed25519
-                  x: jR-glldtAvI5Y__96UDcgMx-9UQCSMYneCOLAftUjM0
+                  x: BnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80
                   kty: OKP
                   kid: did:foyu:svc:magister#policy-1
                   use: sig
                   alg: EdDSA
                   foyu:use: policy-decision
                 - crv: Ed25519
-                  x: Ho0zqAGEYLe-4qL7E2FJ4pcbD9KdAB__G_F9Fa0MGSQ
+                  x: A1j4yv20AV6tovpons63qMRZkKSuq43vRoAF7I1reaw
                   kty: OKP
                   kid: did:foyu:magister#proof-1
                   use: sig

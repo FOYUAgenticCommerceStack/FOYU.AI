@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -1616,6 +1619,8 @@
   <code>https://foyu.ai/problems/policy-denied</code>, never on <code>detail</code>.
 <code>429</code> carries <code>Retry-After</code>. Limits apply per mandate, agent, partner and merchant.</p>
 <h2 id="a-shoppers-first-order">A shopper's first order<a class="headerlink" href="#a-shoppers-first-order" title="Permanent link">&para;</a></h2>
+<p><code>node examples/guides/place-an-order.mjs</code> runs these calls start to finish with its own key, mandate and ids
+(<a href="../guides/place-an-order/">the guide</a> explains each one). The shape of each call:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">B</span><span class="o">=</span>http://localhost:8080/magister/v1
 <span class="nv">K</span><span class="o">=</span><span class="s2">"authorization: Bearer test_shopper_ana"</span>
 <span class="nv">I</span><span class="o">=</span><span class="s2">"idempotency-key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span>
@@ -1626,7 +1631,7 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><
 
 <span class="c1"># 2. Ask for proposals.</span>
 curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$B</span><span class="s2">/intents"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"</span><span class="nv">$K</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"idempotency-key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mandateId":"im_1","intent":"coffee pods 50 pack"}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mandateId":"&lt;your mandate&gt;","intent":"running shoes size 43"}'</span>
 
 <span class="c1"># 3. Place one. The answer says whether it went through or needs a tap.</span>
 curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$B</span><span class="s2">/orders"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"</span><span class="nv">$K</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"idempotency-key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>

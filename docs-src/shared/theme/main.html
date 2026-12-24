@@ -1,6 +1,10 @@
 {#- Shared FOYU docs theme (canonical copy: foyu.ai docs-src/shared/theme). Every docs site under foyu.ai/docs uses it,
     so the hub, Magister, Pay, Bridge and Trust have one look and one product bar. -#}
 {% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.file and page.file.src_uri != "404.md" %}<link rel="alternate" type="text/markdown" title="This page as Markdown" href="{{ 'index.md' | url if page.is_homepage else (page.url ~ 'index.md') | url }}">{% endif %}
+{% endblock %}
 {% block tabs %}
   {% include "partials/foyu-products.html" %}
 {% endblock %}

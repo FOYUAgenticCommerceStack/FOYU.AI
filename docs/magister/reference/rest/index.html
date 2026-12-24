@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -5857,7 +5860,7 @@
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"verificationMethod":"did:foyu:shopper:ana#passkey-1","publicKeyJwk":{"crv":"Ed25519","x":"RWP5HeTv7831k4mK3CNm0DvbJa0eHxnY0ypKkngrOzA","kty":"OKP"}}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"verificationMethod":"did:foyu:shopper:ana#guide-1","publicKeyJwk":{"kty":"OKP","crv":"Ed25519","x":"U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0"}}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5869,11 +5872,11 @@
 <span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
-<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"publicKeyJwk"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"kty"</span><span class="o">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"crv"</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"x"</span><span class="o">:</span><span class="w"> </span><span class="s2">"RWP5HeTv7831k4mK3CNm0DvbJa0eHxnY0ypKkngrOzA"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"kty"</span><span class="o">:</span><span class="w"> </span><span class="s2">"OKP"</span>
+<span class="w">      </span><span class="s2">"x"</span><span class="o">:</span><span class="w"> </span><span class="s2">"U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
@@ -5893,11 +5896,11 @@
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
     <span class="p">},</span>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
         <span class="s2">"publicKeyJwk"</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">"crv"</span><span class="p">:</span> <span class="s2">"Ed25519"</span><span class="p">,</span>
-            <span class="s2">"x"</span><span class="p">:</span> <span class="s2">"RWP5HeTv7831k4mK3CNm0DvbJa0eHxnY0ypKkngrOzA"</span><span class="p">,</span>
             <span class="s2">"kty"</span><span class="p">:</span> <span class="s2">"OKP"</span><span class="p">,</span>
+            <span class="s2">"crv"</span><span class="p">:</span> <span class="s2">"Ed25519"</span><span class="p">,</span>
+            <span class="s2">"x"</span><span class="p">:</span> <span class="s2">"U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0"</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
@@ -5910,7 +5913,7 @@
 </div>
 <p class="api-answer">Answer <code>201</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -5957,7 +5960,7 @@
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"id":"mnd_limits_1","principal":"did:foyu:shopper:ana","agent":"did:foyu:agent:ana-assistant","scope":{"categories":["footwear"]},"limits":[{"kind":"per_order","max":{"amountMinor":20000,"currency":"SGD"}},{"kind":"per_period","max":{"amountMinor":50000,"currency":"SGD"},"period":"month"},{"kind":"auto_approve_below","max":{"amountMinor":8000,"currency":"SGD"}}],"validFrom":"2026-01-01T00:00:00.000Z","validTo":"2027-12-31T00:00:00.000Z"},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"bwvqRLeHilj5TMRgaMcpHGiMw3H1VnLjQ0i2mE6H/HuyNCuMhj1nZ/KpbA/J6xiY5Wwi6cAiSZ6lRWm83aUZDA=="}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"id":"mnd_guide_1","principal":"did:foyu:shopper:ana","agent":"did:foyu:agent:ana-assistant","scope":{"categories":["footwear"]},"limits":[{"kind":"per_order","max":{"amountMinor":50000,"currency":"SGD"}}],"validFrom":"2026-01-01T00:00:00.000Z","validTo":"2030-12-31T00:00:00.000Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw=="}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5970,7 +5973,7 @@
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
 <span class="w">    </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mnd_limits_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"principal"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"agent"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"scope"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -5982,31 +5985,16 @@
 <span class="w">        </span><span class="p">{</span>
 <span class="w">          </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"per_order"</span><span class="p">,</span>
 <span class="w">          </span><span class="s2">"max"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">20000</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">          </span><span class="p">}</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"per_period"</span><span class="p">,</span>
-<span class="w">          </span><span class="s2">"max"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">50000</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="s2">"period"</span><span class="o">:</span><span class="w"> </span><span class="s2">"month"</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto_approve_below"</span><span class="p">,</span>
-<span class="w">          </span><span class="s2">"max"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="s2">"amountMinor"</span><span class="o">:</span><span class="w"> </span><span class="mf">8000</span><span class="p">,</span>
 <span class="w">            </span><span class="s2">"currency"</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
 <span class="w">      </span><span class="s2">"validFrom"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00.000Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"validTo"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2027-12-31T00:00:00.000Z"</span>
+<span class="w">      </span><span class="s2">"validTo"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2030-12-31T00:00:00.000Z"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"bwvqRLeHilj5TMRgaMcpHGiMw3H1VnLjQ0i2mE6H/HuyNCuMhj1nZ/KpbA/J6xiY5Wwi6cAiSZ6lRWm83aUZDA=="</span>
+<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw=="</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -6026,7 +6014,7 @@
     <span class="p">},</span>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"mnd_limits_1"</span><span class="p">,</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"mnd_guide_1"</span><span class="p">,</span>
             <span class="s2">"principal"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
             <span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
             <span class="s2">"scope"</span><span class="p">:</span> <span class="p">{</span>
@@ -6038,31 +6026,16 @@
                 <span class="p">{</span>
                     <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"per_order"</span><span class="p">,</span>
                     <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span>
-                        <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">20000</span><span class="p">,</span>
-                        <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
-                    <span class="p">},</span>
-                <span class="p">},</span>
-                <span class="p">{</span>
-                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"per_period"</span><span class="p">,</span>
-                    <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span>
                         <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">50000</span><span class="p">,</span>
-                        <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
-                    <span class="p">},</span>
-                    <span class="s2">"period"</span><span class="p">:</span> <span class="s2">"month"</span><span class="p">,</span>
-                <span class="p">},</span>
-                <span class="p">{</span>
-                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"auto_approve_below"</span><span class="p">,</span>
-                    <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span>
-                        <span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">8000</span><span class="p">,</span>
                         <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">,</span>
                     <span class="p">},</span>
                 <span class="p">},</span>
             <span class="p">],</span>
             <span class="s2">"validFrom"</span><span class="p">:</span> <span class="s2">"2026-01-01T00:00:00.000Z"</span><span class="p">,</span>
-            <span class="s2">"validTo"</span><span class="p">:</span> <span class="s2">"2027-12-31T00:00:00.000Z"</span><span class="p">,</span>
+            <span class="s2">"validTo"</span><span class="p">:</span> <span class="s2">"2030-12-31T00:00:00.000Z"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"bwvqRLeHilj5TMRgaMcpHGiMw3H1VnLjQ0i2mE6H/HuyNCuMhj1nZ/KpbA/J6xiY5Wwi6cAiSZ6lRWm83aUZDA=="</span><span class="p">,</span>
+        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw=="</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
@@ -6074,9 +6047,9 @@
 </div>
 <p class="api-answer">Answer <code>201</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_limits_1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mandate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_limits_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -6088,28 +6061,13 @@
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"per_order"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">20000</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"per_period"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">50000</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"month"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto_approve_below"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">8000</span><span class="p">,</span>
 <span class="w">          </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"validFrom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00.000Z"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"validTo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-12-31T00:00:00.000Z"</span>
+<span class="w">    </span><span class="nt">"validTo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-12-31T00:00:00.000Z"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6489,7 +6447,7 @@ limits never resets this week's budget.</p>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mandateId":"mnd_store_1","intent":"jasmine rice 5 kg"}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mandateId":"mnd_guide_1","intent":"running shoes size 43"}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6501,8 +6459,8 @@ limits never resets this week's budget.</p>
 <span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
-<span class="w">    </span><span class="s2">"mandateId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mnd_store_1"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"intent"</span><span class="o">:</span><span class="w"> </span><span class="s2">"jasmine rice 5 kg"</span>
+<span class="w">    </span><span class="s2">"mandateId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"intent"</span><span class="o">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -6521,8 +6479,8 @@ limits never resets this week's budget.</p>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
     <span class="p">},</span>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"mandateId"</span><span class="p">:</span> <span class="s2">"mnd_store_1"</span><span class="p">,</span>
-        <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"jasmine rice 5 kg"</span><span class="p">,</span>
+        <span class="s2">"mandateId"</span><span class="p">:</span> <span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+        <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"running shoes size 43"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
@@ -6534,24 +6492,23 @@ limits never resets this week's budget.</p>
 </div>
 <p class="api-answer">Answer <code>201</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int_2835d71e7f810c960794"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int_89591c2e1ea521aedc00"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cell-sg-1"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_store_1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"intent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jasmine rice 5 kg"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"intent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"proposalIds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"prop_328aadf77fd471e6c601"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"prop_7fb2ea722ea097f6f9e8"</span>
+<span class="w">    </span><span class="s2">"prop_58ab81a02c64086004ed"</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"orderIds"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:26.573Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.783Z"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"proposals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_328aadf77fd471e6c601"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_store_1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:bright-grocer"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -6561,50 +6518,19 @@ limits never resets this week's budget.</p>
 <span class="w">      </span><span class="p">],</span>
 <span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RICE-5KG"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pantry"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUN-43"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"footwear"</span><span class="p">,</span>
 <span class="w">          </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jasmine rice 5 kg"</span>
+<span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Running shoes size 43"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
 <span class="w">      </span><span class="nt">"signed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:26.569Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.783Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"delivery"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"daysLatest"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"returnsDays"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"freeReturns"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_7fb2ea722ea097f6f9e8"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_store_1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:kopi-corner"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1390</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">"fastest delivery"</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">"30-day returns, free"</span>
-<span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TEA-JASMINE-100"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pantry"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1390</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
-<span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jasmine tea 100 bags"</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"signed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:26.573Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"delivery"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"daysLatest"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"daysLatest"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"returnsDays"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"freeReturns"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">      </span><span class="p">}</span>
@@ -7081,7 +7007,7 @@ limits never resets this week's budget.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:3"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><input id="__tabbed_10_3" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">curl</label><label for="__tabbed_10_2">Node</label><label for="__tabbed_10_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/proposals/prop_8f8b83753454efa4308c/decide"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/proposals/prop_58ab81a02c64086004ed/decide"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
@@ -7089,7 +7015,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/proposals/prop_8f8b83753454efa4308c/decide`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/proposals/prop_58ab81a02c64086004ed/decide`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -7108,7 +7034,7 @@ limits never resets this week's budget.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/proposals/prop_8f8b83753454efa4308c/decide"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/proposals/prop_58ab81a02c64086004ed/decide"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
@@ -7125,21 +7051,21 @@ limits never resets this week's budget.</p>
 <p class="api-answer">Answer <code>200</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cdcff94cfbebb3090fcf"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_8f8b83753454efa4308c"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_ex_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"new merchant for this shopper"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:50:46.066Z"</span>
+<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"token"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cdcff94cfbebb3090fcf"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_8f8b83753454efa4308c"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_ex_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
@@ -7148,11 +7074,11 @@ limits never resets this week's budget.</p>
 <span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:50:46.066Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:51:46.066Z"</span>
+<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:04:59.784Z"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b2oFdgaw7wxJB4IqD315oVOUrsRdcaZasH0VledK4QupGDr9OmhlcMW3YRki8DFGGeeCgtD1YGxcfhGA430gBA=="</span>
+<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"antrb2XuBa2KogWPMcST7u8I/zuKZAA9O85hTHu1Y+637vCf6agHsFDscklGgosvLpVNSLLZRQ+mR4a7GyjzAA=="</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7578,7 +7504,7 @@ limits never resets this week's budget.</p>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"proposalId":"prop_0f4fdb3ab5c11351d6c6"}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"proposalId":"prop_58ab81a02c64086004ed"}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -7590,7 +7516,7 @@ limits never resets this week's budget.</p>
 <span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
-<span class="w">    </span><span class="s2">"proposalId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"prop_0f4fdb3ab5c11351d6c6"</span>
+<span class="w">    </span><span class="s2">"proposalId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -7609,7 +7535,7 @@ limits never resets this week's budget.</p>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
     <span class="p">},</span>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"proposalId"</span><span class="p">:</span> <span class="s2">"prop_0f4fdb3ab5c11351d6c6"</span><span class="p">,</span>
+        <span class="s2">"proposalId"</span><span class="p">:</span> <span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
@@ -7621,83 +7547,70 @@ limits never resets this week's budget.</p>
 </div>
 <p class="api-answer">Answer <code>201</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_6111b14f1316b59531a0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cell-sg-1"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_0f4fdb3ab5c11351d6c6"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_host_2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:foyu-proof-refund"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RICE-5KG"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pantry"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUN-43"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"footwear"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"awaitingApproval"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"awaitingApproval"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_fe1c48fdc2e174e277ad"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_0f4fdb3ab5c11351d6c6"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_host_2"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.847Z"</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"decisionToken"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_fe1c48fdc2e174e277ad"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_0f4fdb3ab5c11351d6c6"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_host_2"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:foyu-proof-refund"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cf5ba74d94246d9cc9a4b7dd756986a2858eb666684f7b1936723550917e5f5d"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.847Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:24:28.847Z"</span>
+<span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:04:59.784Z"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I9i/KXZgEjydrtbkrLq3qpabxFj8vEVMCZ6H+oKrtbG3k6K2qLmZTUPOg8SMypY7Fr7YpO89RSoeWfEtgpkCCQ=="</span>
+<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"antrb2XuBa2KogWPMcST7u8I/zuKZAA9O85hTHu1Y+637vCf6agHsFDscklGgosvLpVNSLLZRQ+mR4a7GyjzAA=="</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposed"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.848Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy allow"</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposed"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.848Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy allow under the signed mandate"</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authorised"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.849Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span>
+<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy ask"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8f35b6c0-5596-418a-8f36-41f253747960"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.848Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:28.849Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"payment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_749736bc74cff2ae59e0"</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"285217a7-2391-4d10-a5f1-84d2b7a2a6b8"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span>
 <span class="p">}</span>
 </code></pre></div>
 </div>
@@ -7884,15 +7797,15 @@ limits never resets this week's budget.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="15:3"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><input id="__tabbed_15_3" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">curl</label><label for="__tabbed_15_2">Node</label><label for="__tabbed_15_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_defa03efdb1d628fd09c/approve"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"signed":{"body":{"orderId":"ord_defa03efdb1d628fd09c","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","approvedAt":"2026-12-20T06:23:29.547Z"},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"CiIQ4FYNJkjdf4jbHLGvNEOZRYqnLzRnZ5j9tox2cu6Cq+YKaP2+ALSqjbb5yVJtpEWM6Jd/IXLxSNClzlBtBw=="}}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"signed":{"body":{"orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","approvedAt":"2026-12-24T02:03:59.785Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA=="}}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_defa03efdb1d628fd09c/approve`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -7902,12 +7815,12 @@ limits never resets this week's budget.</p>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
 <span class="w">    </span><span class="s2">"signed"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_defa03efdb1d628fd09c"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">        </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">"approvedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.547Z"</span>
+<span class="w">        </span><span class="s2">"approvedAt"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"CiIQ4FYNJkjdf4jbHLGvNEOZRYqnLzRnZ5j9tox2cu6Cq+YKaP2+ALSqjbb5yVJtpEWM6Jd/IXLxSNClzlBtBw=="</span>
+<span class="w">      </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA=="</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
@@ -7921,7 +7834,7 @@ limits never resets this week's budget.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_defa03efdb1d628fd09c/approve"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
@@ -7929,12 +7842,12 @@ limits never resets this week's budget.</p>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"signed"</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_defa03efdb1d628fd09c"</span><span class="p">,</span>
+                <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
                 <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-                <span class="s2">"approvedAt"</span><span class="p">:</span> <span class="s2">"2026-12-20T06:23:29.547Z"</span><span class="p">,</span>
+                <span class="s2">"approvedAt"</span><span class="p">:</span> <span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
             <span class="p">},</span>
-            <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-            <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"CiIQ4FYNJkjdf4jbHLGvNEOZRYqnLzRnZ5j9tox2cu6Cq+YKaP2+ALSqjbb5yVJtpEWM6Jd/IXLxSNClzlBtBw=="</span><span class="p">,</span>
+            <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+            <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA=="</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
@@ -7947,10 +7860,10 @@ limits never resets this week's budget.</p>
 </div>
 <p class="api-answer">Answer <code>200</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_defa03efdb1d628fd09c"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cell-sg-1"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_d16a378c99f4ed4cfc3e"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_ask"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -7970,21 +7883,21 @@ limits never resets this week's budget.</p>
 <span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"awaitingApproval"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_c18c52680465db08de3d"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_d16a378c99f4ed4cfc3e"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_ask"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="s2">"at or above the auto-approve limit of SGD 50.00"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"new merchant for this shopper"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.548Z"</span>
+<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"decisionToken"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_c18c52680465db08de3d"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_d16a378c99f4ed4cfc3e"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_ask"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
@@ -7992,45 +7905,45 @@ limits never resets this week's budget.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"d7c3571d894f4854f1466b0062f449da5011ae410e8cdc13239bf5d403c39459"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.548Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:24:29.548Z"</span>
+<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:04:59.788Z"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RMtyaND66hkhufigYeI0YkHYeNslS3j8Z+fmhlLyy+pyiDrltM2+TGkoLvS/KcLWj40Vft9UoT29AX7Oz3wMDw=="</span>
+<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5nv42dbA0MZ+PXnqeagzyAObjLQ5b3FfUjNt5UpI+ywxMKTB3VZDoATMcD/WeDtjW6fsmLssNmUID36WqeS7Bw=="</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposed"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.546Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy ask"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposed"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.549Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved by signed_key"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authorised"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.549Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.789Z"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a8ef7dc9-c0e1-487a-ac47-2772b2a9adb7"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.546Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.549Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"285217a7-2391-4d10-a5f1-84d2b7a2a6b8"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.789Z"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"approval"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.549Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"signed_key"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"credentialId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span>
+<span class="w">    </span><span class="nt">"credentialId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"payment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_4f0d884cde4147f28d22"</span>
+<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_5afe2046dac3fa8eea41"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -9292,12 +9205,12 @@ policy decision's id as <code>orderId</code>. Its <code>state</code> is <code>pa
 <div class="tabbed-set tabbed-alternate" data-tabs="23:3"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio" /><input id="__tabbed_23_2" name="__tabbed_23" type="radio" /><input id="__tabbed_23_3" name="__tabbed_23" type="radio" /><div class="tabbed-labels"><label for="__tabbed_23_1">curl</label><label for="__tabbed_23_2">Node</label><label for="__tabbed_23_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -9313,7 +9226,7 @@ policy decision's id as <code>orderId</code>. Its <code>state</code> is <code>pa
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">},</span>
@@ -9327,12 +9240,12 @@ policy decision's id as <code>orderId</code>. Its <code>state</code> is <code>pa
 </div>
 <p class="api-answer">Answer <code>200</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"settled"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -9356,91 +9269,70 @@ policy decision's id as <code>orderId</code>. Its <code>state</code> is <code>pa
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg=="</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.071Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chat-1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"asked"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span>
-<span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1#order-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwnn0LLIZY36py2xDv/+gKHT4Xb84V16DGjWVr89KAeGzcAoP7Xsz5PH7Lz04Iy77NscJq8rLeyNY29sc2qCAA=="</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f7b6bb9a40d8a06864a677b8a4b69e3c6021eda89f1d191606a442db6444f810"</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3d7259c91a006e5837cdd48cb99fb2c57622c966441ee7cc2fe28edb012db580"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.091Z"</span>
+<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.799Z"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tc+SF0DinPSBnGMTLKT+DjQJsQXSGMn+ehVnueukkvG082I6VhhNgLW+z6rxCRgrp5tqN6VFoEvz9YJgzs8uAA=="</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WIYXbeWf2tGHGuEOAEuBIhm4Xfr4tcp+bzhIY87Fu7TmoCeGzvBUy15J6jgfA35u4CiCNxdXq8FLAnCc/EH4BA=="</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU Pay signs the receipt once the order is captured, refunded or voided; this order is not complete yet"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"problems"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">    </span><span class="nt">"parties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"shopper"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:programme:bank-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:assistant:chat-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMFCkjOIcEGXhVWCQ2lpxqkZHxHTtcJlg4e5bacpoZIw=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:programme:bank-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAeNqHNVSz7Zj/f+JTiuR36Y2cLPTonq+tlzKDZms0h3c=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:pay#testpay-bc65c99a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAHdBXUc37o6181YbKw/DpyrdFtowjhFpgJj0+ys7dYGw=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#guide-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=\n-----END PUBLIC KEY-----\n"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -9493,15 +9385,15 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <div class="tabbed-set tabbed-alternate" data-tabs="24:3"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio" /><input id="__tabbed_24_2" name="__tabbed_24" type="radio" /><input id="__tabbed_24_3" name="__tabbed_24" type="radio" /><div class="tabbed-labels"><label for="__tabbed_24_1">curl</label><label for="__tabbed_24_2">Node</label><label for="__tabbed_24_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_98243ff8ffd2fd5d8abb","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","at":"2026-12-23T09:49:49.065Z","says":"approved","by":"did:foyu:shopper:ana"},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","by":"did:foyu:shopper:ana","says":"approved","at":"2026-12-24T02:03:59.793Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -9511,15 +9403,15 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
 <span class="w">    </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="s2">"format"</span><span class="o">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"party"</span><span class="o">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"at"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"by"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"says"</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"by"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">      </span><span class="s2">"at"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -9532,7 +9424,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
@@ -9540,15 +9432,15 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
             <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
             <span class="s2">"party"</span><span class="p">:</span> <span class="s2">"shopper"</span><span class="p">,</span>
-            <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
-            <span class="s2">"says"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span>
             <span class="s2">"by"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
+            <span class="s2">"says"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span>
+            <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"2026-12-24T02:03:59.793Z"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span><span class="p">,</span>
+        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
@@ -9560,12 +9452,12 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </div>
 <p class="api-answer">Answer <code>200</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -9589,51 +9481,51 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg=="</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.068Z"</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.796Z"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4ospl/nFNBLEVtM16GNSx3oitQFDU2lwSkLuzW6KoeAFEL6Tn5WNUzDlJBbIdYdD+QB/dCHXqRbqx6qCfAY6Cw=="</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lpkwed6/wAuLl61PdqlwFSs+xt4faZE6WIGXDgQy7DTCRdt4ylegzmVzpMXatSHR/ohvTeDAuF5OfdgkLTOEBQ=="</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU Pay signs the receipt once the order is captured, refunded or voided; this order is not complete yet"</span><span class="p">,</span>
@@ -9645,14 +9537,14 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#guide-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=\n-----END PUBLIC KEY-----\n"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -9879,12 +9771,12 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <div class="tabbed-set tabbed-alternate" data-tabs="27:3"><input checked="checked" id="__tabbed_27_1" name="__tabbed_27" type="radio" /><input id="__tabbed_27_2" name="__tabbed_27" type="radio" /><input id="__tabbed_27_3" name="__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="__tabbed_27_1">curl</label><label for="__tabbed_27_2">Node</label><label for="__tabbed_27_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_88b221b832e274069df0/evidence"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_88b221b832e274069df0/evidence`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -9900,7 +9792,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_88b221b832e274069df0/evidence"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">},</span>
@@ -9914,117 +9806,108 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </div>
 <p class="api-answer">Answer <code>200</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"decisionToken"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:24:29.104Z"</span>
+<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:04:59.788Z"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rKJR/IuBnie1nSNsIJv2audnA3cT2JYkbvZG1zWTqT6f525Dr5Kfr8izDa+8MvLsueCcgGyrKj19+6B2HiEDBw=="</span>
+<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5nv42dbA0MZ+PXnqeagzyAObjLQ5b3FfUjNt5UpI+ywxMKTB3VZDoATMcD/WeDtjW6fsmLssNmUID36WqeS7Bw=="</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"deliveryProofId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_5d901f41089350f43b66"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"deliveryProofs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_5d901f41089350f43b66"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipped"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-magister"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"carrier"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"carrier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NinjaVan"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"trackingRef"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_test_1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_test_1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"observedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-02T00:00:00.000Z"</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.115Z"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:magister#proof-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pxe3ElKOOc0BHpE2JwcR8MhwvdWdHr4fmke73+McpbE+NuGEYc/YvBEJdpF8UBakios5gHS9JjileBPSngt5AQ=="</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"approval"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"signed_key"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"credentialId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"deliveryProofId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"payment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_e707e87fd5e144b667e4"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"captureId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cap_3569a5c23da0e05c9e16"</span>
+<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_5afe2046dac3fa8eea41"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_decided"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_90512c016033068823ccabf9dcb4a98813d1f06ee1fb6c2ff535761ce20fa270"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fad527b73c9455dcdf530a2f3a812e4fcb4dd5b191c7781aa01029e1de199bcd"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_528f69ca9a135b7dad7c7649ab177f9de02308d19751e71f18e677e26962f944"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"541a1d734dc5ed6f77e25261a706833386c3e6321596865697f39b67894f9e26"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order_created"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_68c250057d9942c20c7f97a245f0b2b1fa73e2c9583636bc0bb23f17d0e464c6"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_a3333cd5dbe56b0b7f1ab69258509c3fdf59ea7c72438439f1794c4a3a5befd8"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">26</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order_state"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_decided"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy allow under the signed mandate"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_1c71c927e89a66066fd366ec96dd3a99cdbcc0959846d826775a36da140dbfa1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.105Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f56b8d29c056f430ea9db553ebe8069b963b3d5d9f67af060c9827dc0c6854f4"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_94068d6e39e5c24096ef2d0cd290aa96d450cc45b8aa0fdc846284f4f8bbfeee"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aa1aae4356409a07df758c7f5d136b2164f569db16afd1cde0e79ad064d61dc0"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"merkleRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dec30551719215cc49b53d884bb7856a2c813d9c23de40be92d21d9c103fec40"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"chainHead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"74e5e532ad83dea4721803fadd1acb89a666c03f5b2a684f10aafe11c522a6ad"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"merkleRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9dcda9e4e0562a633384e7aec1e18b600342c10f22dbf5782c6f9727c8ad2b6a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chainHead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cab4b52e12d5a2166ea98f1849d569053505adfd786549d8dfef7c998ef20942"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"chainIntact"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"generatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.119Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"generatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.791Z"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"signedBy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -13201,7 +13084,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"url":"http://127.0.0.1:45135/hook","events":["order.created","order.accepted_by_store"]}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"url":"https://hooks.example.com/foyu","events":["order.created"]}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -13213,10 +13096,9 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 <span class="w">    </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
-<span class="w">    </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"http://127.0.0.1:45135/hook"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://hooks.example.com/foyu"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"events"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="s2">"order.created"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"order.accepted_by_store"</span>
+<span class="w">      </span><span class="s2">"order.created"</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
@@ -13236,10 +13118,9 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
     <span class="p">},</span>
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:45135/hook"</span><span class="p">,</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://hooks.example.com/foyu"</span><span class="p">,</span>
         <span class="s2">"events"</span><span class="p">:</span> <span class="p">[</span>
             <span class="s2">"order.created"</span><span class="p">,</span>
-            <span class="s2">"order.accepted_by_store"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
@@ -13252,16 +13133,15 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </div>
 <p class="api-answer">Answer <code>201</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"whk_f11e0fb688f20d000628"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"whk_7fbbc3cf19dac9901740"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cell-sg-1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"ownerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://127.0.0.1:45135/hook"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://hooks.example.com/foyu"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"order.created"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"order.accepted_by_store"</span>
+<span class="w">    </span><span class="s2">"order.created"</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"secret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"••••"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:32.876Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.074Z"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -17209,7 +17089,7 @@ the full verification method. FOYU Pay reads this to verify what Magister signs.
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"crv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jR-glldtAvI5Y__96UDcgMx-9UQCSMYneCOLAftUjM0"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"use"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sig"</span><span class="p">,</span>
@@ -17218,7 +17098,7 @@ the full verification method. FOYU Pay reads this to verify what Magister signs.
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"crv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ho0zqAGEYLe-4qL7E2FJ4pcbD9KdAB__G_F9Fa0MGSQ"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A1j4yv20AV6tovpons63qMRZkKSuq43vRoAF7I1reaw"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:magister#proof-1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"use"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sig"</span><span class="p">,</span>

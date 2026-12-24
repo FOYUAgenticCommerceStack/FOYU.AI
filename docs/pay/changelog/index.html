@@ -59,6 +59,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -1903,6 +1906,12 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Every notable change to FOYU Pay, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docs: every page is also plain Markdown, at the page's address plus <code>index.md</code>, for AI tools.</li>
+<li>Every guide has one runnable script (<code>examples/guides</code>), shown whole on its page: it makes new orders and new signed evidence on every run. CI runs them all (<code>node scripts/guides.mjs</code>). <code>node scripts/sandbox.mjs</code> starts Pay, the simulators and the webhook worker on one machine without Docker.</li>
+<li>The TypeScript clients are kept built with their types, so <code>npm install ./foyu-pay/sdk-public/typescript</code> works with no build step. CI installs it outside the repository, imports it and type-checks it.</li>
+<li>Docs say what was missing: an endpoint hears about its own key's charges, an exchange's replacement carries its own idempotency key and uses the same mandate, how to fold a ledger proof, and that a held charge is captured by a delivery proof, not in the merchant console.</li>
+</ul>
 <h2 id="110-23-dec-2026">1.1.0 (23 Dec 2026)<a class="headerlink" href="#110-23-dec-2026" title="Permanent link">&para;</a></h2>
 <p><code>GET /pay/v1/receipts/{id}/order-part</code>: FOYU Pay's own signed part of the order file, which says what was captured and given back for one order and one exact cart. It carries no fee lines, reasons or shopper id. A charge that names no order, such as one FOYU Bridge sends for an outside assistant, is filed under its policy decision's id.
 - Docs site for foyu.ai/docs/pay: MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>), REST reference generated from the OpenAPI file, SDK pages, CI job that builds it with <code>--strict</code>. Docs drop test-mode labels. Lifecycle diagrams draw guard semicolons as commas so Mermaid renders them.</p>

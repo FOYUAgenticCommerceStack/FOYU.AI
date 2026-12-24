@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -2300,11 +2303,13 @@
 </tr>
 </tbody>
 </table>
+<p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">ask for access</a>.</p>
 <p>You need Docker and Node 22. No registry token and no provider key: the package files are in <code>vendor/</code>, packed
 from the release tags (<code>v1.0.0-rc.2</code> in FOYU Magister, <code>v1.0.2</code> in FOYU Pay), and the Docker build checks each one
 against <code>vendor/SHA256SUMS</code>. Fictional demo stores, in-memory storage and FOYU Pay's sandbox partner: no real money
 moves.</p>
-<div class="highlight"><pre><span></span><code>node<span class="w"> </span>stack/quickstart.mjs<span class="w">                 </span><span class="c1"># build, start, run the checks; the stack keeps running</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>foyu-bridge
+node<span class="w"> </span>stack/quickstart.mjs<span class="w">                 </span><span class="c1"># build, start, run the checks; the stack keeps running</span>
 node<span class="w"> </span>stack/quickstart.mjs<span class="w"> </span>--no-start<span class="w">      </span><span class="c1"># run the checks again</span>
 docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>stack/compose.yaml<span class="w"> </span>down<span class="w"> </span><span class="c1"># stop it</span>
 </code></pre></div>

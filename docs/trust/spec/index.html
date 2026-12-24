@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -1227,7 +1230,7 @@
 <p>Two layers, always both:</p>
 <ol>
 <li><strong>The owner's mandate.</strong> For a shopper: the limits they signed with their passkey (per order, per month, auto-approve below, categories, merchants). For a store or programme: its published terms (discount cap, quote floor, perk cap). FOYU Magister checks this on every order.</li>
-<li><strong>The agent's limits</strong> (in the manifest): <code>perOrderMinor</code>, <code>monthlyMinor</code>, <code>maxActionsPerRun</code>, <code>autoAct</code> (may it act without asking), optional <code>categories</code>, <code>merchants</code>, <code>expiresAt</code>. The engine checks these before it even asks Magister.</li>
+<li><strong>The agent's limits</strong> (in the manifest): <code>perOrderMinor</code>, <code>monthlyMinor</code>, <code>maxActions</code>, <code>autoBuy</code> (may it act without asking), optional <code>categories</code>, <code>merchants</code>, <code>expiresAt</code>. The engine checks these before it even asks Magister.</li>
 <li><strong>The run's cost cap</strong> (optional <code>maxCostUsd</code> in the limits, US$0.001 to US$5; default set by the engine, US$0.10 in FOYU Trust). A cap on what one run may spend on model calls at list prices, set by the owner. It is never a wallet and moves no money. A run that reaches it ends: no second model, no further tool rounds where the host supports it, an <code>agent_run_cost_cap</code> event, and a note asking the owner whether to raise the cap. Every attempt in a run is priced at its own model's list price; a model missing from the price table is counted at the highest list price, never at zero.</li>
 <li><strong>The agent's daily compute cap</strong> (optional <code>maxCostUsdPerDay</code>, US$0.001 to US$100, per UTC day). Also a cost cap set by the owner, never a wallet. Each run's cap is narrowed to what is left of the day. Once the day's cap is reached, runs do not start: the run is recorded as blocked, an <code>agent_period_cost_cap</code> event is written (one idempotency key per agent per day) and the owner is asked, through the outbox.</li>
 </ol>
@@ -1245,12 +1248,12 @@
 <tbody>
 <tr>
 <td><strong>Allow</strong></td>
-<td>Inside the agent's limits, <code>autoAct</code> is on, and Magister allows it</td>
+<td>Inside the agent's limits, <code>autoBuy</code> is on, and Magister allows it</td>
 <td>The action runs; the decision id is recorded</td>
 </tr>
 <tr>
 <td><strong>Ask</strong></td>
-<td>Over an agent limit, <code>autoAct</code> is off, or Magister asks</td>
+<td>Over an agent limit, <code>autoBuy</code> is off, or Magister asks</td>
 <td>The owner gets a request in the app; nothing happens until they say yes (passkey or Face ID for money)</td>
 </tr>
 <tr>

@@ -59,6 +59,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   <script src="assets/site/mermaid-11.17.2.min.js"></script></head>
   
   
@@ -1915,15 +1918,21 @@ easy to prove what happened.</p>
 </div>
 <p>More: <a href="guides/disputes/">Handle disputes</a> · <a href="guides/retries-and-errors/">Retries and errors</a></p>
 <h2 id="quickstart-in-five-minutes">Quickstart in five minutes<a class="headerlink" href="#quickstart-in-five-minutes" title="Permanent link">&para;</a></h2>
-<p>Needs Node 22, pnpm 10 and Docker, and access to the FOYU Pay repository.</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.example<span class="w"> </span>.env<span class="w">          </span><span class="c1"># local simulators, so no keys are needed</span>
+<p>The FOYU Pay repository is open by invitation:
+<a href="https://foyu.ai/business/developers/register-interest">ask for access</a> and we send you one. The tools at
+<a href="https://foyu.ai/docs/mcp/">MCP servers</a> and the <a href="https://foyu.ai/docs/api/">Platform API</a> need no repository.</p>
+<p>With access, you need Node 22, pnpm 10 and Docker:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-pay.git
+<span class="nb">cd</span><span class="w"> </span>foyu-pay
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env<span class="w">          </span><span class="c1"># local simulators, so no keys are needed</span>
 pnpm<span class="w"> </span>install
 pnpm<span class="w"> </span>verify<span class="w">                   </span><span class="c1"># lint, typecheck, build, tests and generated-file checks</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w">     </span><span class="c1"># API on http://localhost:8080, consoles on http://localhost:3000</span>
 python3<span class="w"> </span>scripts/smoke.py<span class="w">      </span><span class="c1"># every step should pass</span>
 </code></pre></div>
-<p>In the shopper console, press <strong>See fees</strong>, then approve and pay. Then open the merchant console to capture or
-refund the charge. <a href="runbooks/local-stack/">Run it locally</a> has the details.</p>
+<p>In the shopper console, press <strong>See fees</strong>, then approve and pay. Open the merchant console to see the charge. It is
+held until the goods ship, so the merchant cannot capture it: a signed delivery proof does. To see that happen, run
+<code>node examples/guides/accept-a-payment.mjs</code> (<a href="guides/accept-a-payment/">the guide</a>). <a href="runbooks/local-stack/">Run it locally</a> has the details.</p>
 <h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
