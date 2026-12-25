@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -546,6 +549,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-the-whole-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the whole guide
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#the-evidence-for-one-order" class="md-nav__link">
@@ -1496,6 +1510,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#run-the-whole-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the whole guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-evidence-for-one-order" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1559,17 +1584,109 @@
 <h1 id="check-a-decision">Check a decision<a class="headerlink" href="#check-a-decision" title="Permanent link">&para;</a></h1>
 <p>Every order carries its evidence: the signed decision, the shopper's approval when there was one, every event in
 order, and a Merkle root over those events. You can check it with Magister's public keys alone.</p>
+<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<p>One script does every step below, with its own key, mandate and ids. Start Magister, then run it:</p>
+<div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pnpm<span class="w"> </span>serve<span class="w">        </span><span class="c1"># http://localhost:8080, three fictional demo stores, kept in memory</span>
+node<span class="w"> </span>examples/guides/check-a-decision.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
+</code></pre></div>
+<details class="example">
+<summary>The whole script: examples/guides/check-a-decision.mjs</summary>
+<div class="highlight"><pre><span></span><code><span class="c1">// Check a decision: place an order, then prove what was decided with public keys alone.</span>
+<span class="c1">//   node examples/guides/check-a-decision.mjs</span>
+<span class="c1">// Needs Node 22 and a running Magister. FOYU_MAGISTER_URL and FOYU_MAGISTER_KEY default to the local sandbox.</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createPublicKey</span><span class="p">,</span><span class="w"> </span><span class="nx">generateKeyPairSync</span><span class="p">,</span><span class="w"> </span><span class="nx">randomUUID</span><span class="p">,</span><span class="w"> </span><span class="nx">sign</span><span class="p">,</span><span class="w"> </span><span class="nx">verify</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:crypto"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"http://localhost:8080"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"test_shopper_ana"</span><span class="p">;</span>
+
+<span class="c1">// One API call. Every POST carries an Idempotency-Key; anything but a 2xx stops the script with the answer.</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="nx">method</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">method</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">      </span><span class="p">...(</span><span class="nx">method</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"POST"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">randomUUID</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{}),</span>
+<span class="w">      </span><span class="p">...(</span><span class="nx">body</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{}),</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">...(</span><span class="nx">body</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">body</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{}),</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">method</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb"> answered </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">answer</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">answer</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Canonical JSON: keys sorted at every level, no spaces. Signatures cover exactly these bytes.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">canonical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"object"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">v</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`[</span><span class="si">${</span><span class="nx">v</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">canonical</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span><span class="si">}</span><span class="sb">]`</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="sb">`{</span><span class="si">${</span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">v</span><span class="p">).</span><span class="nx">filter</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">v</span><span class="p">[</span><span class="nx">k</span><span class="p">]</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="p">).</span><span class="nx">sort</span><span class="p">()</span>
+<span class="w">      </span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">k</span><span class="p">)</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">canonical</span><span class="p">(</span><span class="nx">v</span><span class="p">[</span><span class="nx">k</span><span class="p">])</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span><span class="si">}</span><span class="sb">}`</span><span class="p">;</span>
+
+<span class="c1">// The shopper's key and a signed mandate, new on every run. An Ed25519 key stands in for the passkey.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">shopper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">shopper</span><span class="si">}</span><span class="sb">#guide-</span><span class="si">${</span><span class="nx">randomUUID</span><span class="p">().</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">publicKey</span><span class="p">,</span><span class="w"> </span><span class="nx">privateKey</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">generateKeyPairSync</span><span class="p">(</span><span class="s2">"ed25519"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">signBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">body</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">  </span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="p">,</span><span class="w"> </span><span class="nx">signature</span><span class="o">:</span><span class="w"> </span><span class="nx">sign</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">Buffer</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">canonical</span><span class="p">(</span><span class="nx">body</span><span class="p">)),</span><span class="w"> </span><span class="nx">privateKey</span><span class="p">).</span><span class="nx">toString</span><span class="p">(</span><span class="s2">"base64"</span><span class="p">),</span>
+<span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kty</span><span class="p">,</span><span class="w"> </span><span class="nx">crv</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">publicKey</span><span class="p">.</span><span class="k">export</span><span class="p">({</span><span class="w"> </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s2">"jwk"</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/magister/v1/keys"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="p">,</span><span class="w"> </span><span class="nx">publicKeyJwk</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kty</span><span class="p">,</span><span class="w"> </span><span class="nx">crv</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">24</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">mandateId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`mnd_</span><span class="si">${</span><span class="nx">randomUUID</span><span class="p">().</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/magister/v1/mandates"</span><span class="p">,</span><span class="w"> </span><span class="nx">signBody</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">mandateId</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">principal</span><span class="o">:</span><span class="w"> </span><span class="nx">shopper</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">agent</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scope</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">categories</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"footwear"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">limits</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"per_order"</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="mf">50</span><span class="nx">_000</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto_approve_below"</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="mf">50</span><span class="nx">_000</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">validFrom</span><span class="o">:</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">day</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">validTo</span><span class="o">:</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">day</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">(),</span>
+<span class="p">}));</span>
+
+<span class="c1">// Running shoes for S$159.00: under the auto-approve limit, so the order needs no tap.</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposals</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/magister/v1/intents"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">mandateId</span><span class="p">,</span><span class="w"> </span><span class="nx">intent</span><span class="o">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/magister/v1/orders"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalId</span><span class="o">:</span><span class="w"> </span><span class="nx">proposals</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">id</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`order </span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">decision</span><span class="p">.</span><span class="nx">outcome</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">state</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+
+<span class="c1">// 1. The evidence, and whether the order's events still hash into an unbroken chain.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">evidence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="sb">`/magister/v1/orders/</span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/evidence`</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">evidence</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> events, chain intact: </span><span class="si">${</span><span class="nx">evidence</span><span class="p">.</span><span class="nx">chainIntact</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+
+<span class="c1">// 2. Check the decision's signature yourself, with Magister's public key.</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">keys</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/.well-known/jwks.json"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">checkSigned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="o">:</span><span class="w"> </span><span class="nx">signer</span><span class="p">,</span><span class="w"> </span><span class="nx">signature</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">jwk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">keys</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">kid</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">signer</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="o">!!</span><span class="nx">jwk</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">verify</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">Buffer</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">canonical</span><span class="p">(</span><span class="nx">body</span><span class="p">)),</span><span class="w"> </span><span class="nx">createPublicKey</span><span class="p">({</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="nx">jwk</span><span class="p">,</span><span class="w"> </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s2">"jwk"</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="nx">Buffer</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">signature</span><span class="p">,</span><span class="w"> </span><span class="s2">"base64"</span><span class="p">));</span>
+<span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">evidence</span><span class="p">.</span><span class="nx">decisionToken</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">changed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">token</span><span class="p">.</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">outcome</span><span class="o">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`decision signature valid: </span><span class="si">${</span><span class="nx">checkSigned</span><span class="p">(</span><span class="nx">token</span><span class="p">)</span><span class="si">}</span><span class="sb">; after changing one field: </span><span class="si">${</span><span class="nx">checkSigned</span><span class="p">(</span><span class="nx">changed</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">evidence</span><span class="p">.</span><span class="nx">chainIntact</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">checkSigned</span><span class="p">(</span><span class="nx">token</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">checkSigned</span><span class="p">(</span><span class="nx">changed</span><span class="p">))</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"the evidence does not check out"</span><span class="p">);</span>
+
+<span class="c1">// 3. Add the shopper's own signed part to the order's file, then read who said what.</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="sb">`/magister/v1/orders/</span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/parts`</span><span class="p">,</span><span class="w"> </span><span class="nx">signBody</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">cartHash</span><span class="o">:</span><span class="w"> </span><span class="nx">token</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">cartHash</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">party</span><span class="o">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span><span class="w"> </span><span class="nx">by</span><span class="o">:</span><span class="w"> </span><span class="nx">shopper</span><span class="p">,</span><span class="w"> </span><span class="nx">says</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w"> </span><span class="nx">at</span><span class="o">:</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">().</span><span class="nx">toISOString</span><span class="p">(),</span>
+<span class="p">}));</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="sb">`/magister/v1/orders/</span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/file`</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">part</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">entries</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">party</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">says</span><span class="si">}</span><span class="sb"> (</span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">verificationMethod</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
+</code></pre></div>
+</details>
 <h2 id="the-evidence-for-one-order">The evidence for one order<a class="headerlink" href="#the-evidence-for-one-order" title="Permanent link">&para;</a></h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/evidence</code> · <a href="../../reference/rest/#getevidence">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">curl</label><label for="__tabbed_1_2">Node</label><label for="__tabbed_1_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_88b221b832e274069df0/evidence"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_88b221b832e274069df0/evidence`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -1585,7 +1702,7 @@ order, and a Merkle root over those events. You can check it with Magister's pub
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_88b221b832e274069df0/evidence"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/evidence"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">},</span>
@@ -1600,117 +1717,108 @@ order, and a Merkle root over those events. You can check it with Magister's pub
 <p class="api-answer">Answer <code>200</code></p>
 
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"decidedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"decisionToken"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"amountMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SGD"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:24:29.104Z"</span>
+<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasonsHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"964ce970cdcc6b3fdcca3e1b6aa523685572bbb3999880872131e1fa52711d02"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"expiresAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:04:59.788Z"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rKJR/IuBnie1nSNsIJv2audnA3cT2JYkbvZG1zWTqT6f525Dr5Kfr8izDa+8MvLsueCcgGyrKj19+6B2HiEDBw=="</span>
+<span class="w">    </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5nv42dbA0MZ+PXnqeagzyAObjLQ5b3FfUjNt5UpI+ywxMKTB3VZDoATMcD/WeDtjW6fsmLssNmUID36WqeS7Bw=="</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"deliveryProofId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_5d901f41089350f43b66"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"deliveryProofs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_5d901f41089350f43b66"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shipped"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-magister"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"carrier"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"carrier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NinjaVan"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"trackingRef"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_test_1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dp_test_1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"observedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-02T00:00:00.000Z"</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"issuedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.115Z"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:magister#proof-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pxe3ElKOOc0BHpE2JwcR8MhwvdWdHr4fmke73+McpbE+NuGEYc/YvBEJdpF8UBakios5gHS9JjileBPSngt5AQ=="</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"approval"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"signed_key"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"credentialId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"deliveryProofId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"payment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_e707e87fd5e144b667e4"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"captureId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cap_3569a5c23da0e05c9e16"</span>
+<span class="w">    </span><span class="nt">"authorisationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth_5afe2046dac3fa8eea41"</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_decided"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_90512c016033068823ccabf9dcb4a98813d1f06ee1fb6c2ff535761ce20fa270"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fad527b73c9455dcdf530a2f3a812e4fcb4dd5b191c7781aa01029e1de199bcd"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_528f69ca9a135b7dad7c7649ab177f9de02308d19751e71f18e677e26962f944"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.784Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"541a1d734dc5ed6f77e25261a706833386c3e6321596865697f39b67894f9e26"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order_created"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_3ab979cd90a60cb70dbe"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_8db04828490d7a2c7860"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_68c250057d9942c20c7f97a245f0b2b1fa73e2c9583636bc0bb23f17d0e464c6"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.104Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f5ba8d170b9172e43523f74fcd1327f06e76b037f73d6cd9d4bbeb2c8b09b48"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_a3333cd5dbe56b0b7f1ab69258509c3fdf59ea7c72438439f1794c4a3a5befd8"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25944c93040f585269824f2c30d50f40b8a5a72b822f1f68561e2479d2405834"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">26</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order_state"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy_decided"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_88b221b832e274069df0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"policy allow under the signed mandate"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_cacbdb449980f99a9054"</span>
+<span class="w">        </span><span class="nt">"policyDecisionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"proposalId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prop_58ab81a02c64086004ed"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"reasons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"auto-approve is off"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"new merchant for this shopper"</span>
+<span class="w">        </span><span class="p">]</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"im_s"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_1c71c927e89a66066fd366ec96dd3a99cdbcc0959846d826775a36da140dbfa1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.105Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8fd88408d617a702779432c7462e2369311e09151e050093f53b5884f1ada6bd"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f56b8d29c056f430ea9db553ebe8069b963b3d5d9f67af060c9827dc0c6854f4"</span>
+<span class="w">      </span><span class="nt">"mandateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mnd_guide_1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idk_94068d6e39e5c24096ef2d0cd290aa96d450cc45b8aa0fdc846284f4f8bbfeee"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"prevHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0c72c492862cae3f83c5f7b3c77ff60e9d0bbad219b14e77af912d37fdf6e814"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aa1aae4356409a07df758c7f5d136b2164f569db16afd1cde0e79ad064d61dc0"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"merkleRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dec30551719215cc49b53d884bb7856a2c813d9c23de40be92d21d9c103fec40"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"chainHead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"74e5e532ad83dea4721803fadd1acb89a666c03f5b2a684f10aafe11c522a6ad"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"merkleRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9dcda9e4e0562a633384e7aec1e18b600342c10f22dbf5782c6f9727c8ad2b6a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chainHead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cab4b52e12d5a2166ea98f1849d569053505adfd786549d8dfef7c998ef20942"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"chainIntact"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"generatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:23:29.119Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"generatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.791Z"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"signedBy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1755,7 +1863,7 @@ signed the decision.</p>
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"crv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jR-glldtAvI5Y__96UDcgMx-9UQCSMYneCOLAftUjM0"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"use"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sig"</span><span class="p">,</span>
@@ -1764,7 +1872,7 @@ signed the decision.</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"crv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ho0zqAGEYLe-4qL7E2FJ4pcbD9KdAB__G_F9Fa0MGSQ"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A1j4yv20AV6tovpons63qMRZkKSuq43vRoAF7I1reaw"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:magister#proof-1"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"use"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sig"</span><span class="p">,</span>
@@ -1885,12 +1993,12 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -1906,7 +2014,7 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/file"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/file"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">},</span>
@@ -1921,12 +2029,12 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <p class="api-answer">Answer <code>200</code></p>
 
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"settled"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1950,91 +2058,70 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg=="</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.071Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chat-1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"asked"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span>
-<span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1#order-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwnn0LLIZY36py2xDv/+gKHT4Xb84V16DGjWVr89KAeGzcAoP7Xsz5PH7Lz04Iy77NscJq8rLeyNY29sc2qCAA=="</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f7b6bb9a40d8a06864a677b8a4b69e3c6021eda89f1d191606a442db6444f810"</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3d7259c91a006e5837cdd48cb99fb2c57622c966441ee7cc2fe28edb012db580"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.091Z"</span>
+<span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.799Z"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tc+SF0DinPSBnGMTLKT+DjQJsQXSGMn+ehVnueukkvG082I6VhhNgLW+z6rxCRgrp5tqN6VFoEvz9YJgzs8uAA=="</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WIYXbeWf2tGHGuEOAEuBIhm4Xfr4tcp+bzhIY87Fu7TmoCeGzvBUy15J6jgfA35u4CiCNxdXq8FLAnCc/EH4BA=="</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU Pay signs the receipt once the order is captured, refunded or voided; this order is not complete yet"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"problems"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">    </span><span class="nt">"parties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"shopper"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:assistant:chat-1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:programme:bank-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">15900</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:assistant:chat-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMFCkjOIcEGXhVWCQ2lpxqkZHxHTtcJlg4e5bacpoZIw=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:programme:bank-1#order-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAeNqHNVSz7Zj/f+JTiuR36Y2cLPTonq+tlzKDZms0h3c=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:pay#testpay-bc65c99a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAHdBXUc37o6181YbKw/DpyrdFtowjhFpgJj0+ys7dYGw=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#guide-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=\n-----END PUBLIC KEY-----\n"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2043,15 +2130,15 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">curl</label><label for="__tabbed_5_2">Node</label><label for="__tabbed_5_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_98243ff8ffd2fd5d8abb","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","at":"2026-12-23T09:49:49.065Z","says":"approved","by":"did:foyu:shopper:ana"},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="}'</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","by":"did:foyu:shopper:ana","says":"approved","at":"2026-12-24T02:03:59.793Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="}'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_URL</span><span class="si">}</span><span class="sb">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_MAGISTER_KEY</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
@@ -2061,15 +2148,15 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
 <span class="w">    </span><span class="s2">"body"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="s2">"format"</span><span class="o">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"orderId"</span><span class="o">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"cartHash"</span><span class="o">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"party"</span><span class="o">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"at"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"by"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">      </span><span class="s2">"says"</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">      </span><span class="s2">"by"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">      </span><span class="s2">"at"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">    </span><span class="s2">"verificationMethod"</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"signature"</span><span class="o">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">  </span><span class="p">}),</span>
 <span class="p">});</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">text</span><span class="p">()</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
@@ -2082,7 +2169,7 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_98243ff8ffd2fd5d8abb/parts"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts"</span><span class="p">,</span>
     <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_MAGISTER_KEY'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"Idempotency-Key"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span>
@@ -2090,15 +2177,15 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
     <span class="n">json</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+            <span class="s2">"orderId"</span><span class="p">:</span> <span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
             <span class="s2">"cartHash"</span><span class="p">:</span> <span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
             <span class="s2">"party"</span><span class="p">:</span> <span class="s2">"shopper"</span><span class="p">,</span>
-            <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
-            <span class="s2">"says"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span>
             <span class="s2">"by"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
+            <span class="s2">"says"</span><span class="p">:</span> <span class="s2">"approved"</span><span class="p">,</span>
+            <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"2026-12-24T02:03:59.793Z"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span><span class="p">,</span>
+        <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+        <span class="s2">"signature"</span><span class="p">:</span> <span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
@@ -2111,12 +2198,12 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <p class="api-answer">Answer <code>200</code></p>
 
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accepted_by_store"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"cart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"merchant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:store:pantry-plus"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -2140,51 +2227,51 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"magister"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.060Z"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.788Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ask"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decided"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister"</span>
 <span class="w">          </span><span class="p">},</span>
 <span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g9eOuaHSRt2gM7MiI9/R284Aw5KXHPnDZIcef/SFiAc1v1+xTXIIff3qTlw7ismL/7KKv+mAuShBv4MsGVBrDQ=="</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wmNRDL3uq0fHpLr2y6rtHrTfePIbIyt8t0NQY5OP1QtNhIa40VXp/9W1wNxGxeS9lOOctMG3C4tf5gPQWY1fCg=="</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0000000000000000000000000000000000000000000000000000000000000000"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-part/1"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"party"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shopper"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.065Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"says"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
+<span class="w">            </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.793Z"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VCZht4e96fm5QnKLIUWUSH+YkPv2l00EFOaKkU0dJk6YyVnPTtW1SIiy+Ip03WQp6wZY1tZY3VavCg1cq2tHDQ=="</span>
+<span class="w">          </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#guide-1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9eb3278a14bdd8db3ad52a3d2268dc9cd4f1df3e3cb5fd241605ffbb3a0462fd"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span>
+<span class="w">        </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82440da77a6a4f310949be672dc4e9b51771f9171f01d1290f54bbf2caebc04d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"seal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foyu-order-file/1"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_98243ff8ffd2fd5d8abb"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ord_59cec1b32fa9bbfa4771"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"cartHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c1b71ea632ef9a83e5892b1dfc96a7bf579a2da65f21b0d2578d5029f928821e"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-23T09:49:49.068Z"</span>
+<span class="w">        </span><span class="nt">"head"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7ed4aaf25d6153db68c2915a060ecfffa94d29737ae60d663ba7490bedeabb5d"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.796Z"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:svc:magister#policy-1"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4ospl/nFNBLEVtM16GNSx3oitQFDU2lwSkLuzW6KoeAFEL6Tn5WNUzDlJBbIdYdD+QB/dCHXqRbqx6qCfAY6Cw=="</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lpkwed6/wAuLl61PdqlwFSs+xt4faZE6WIGXDgQy7DTCRdt4ylegzmVzpMXatSHR/ohvTeDAuF5OfdgkLTOEBQ=="</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOYU Pay signs the receipt once the order is captured, refunded or voided; this order is not complete yet"</span><span class="p">,</span>
@@ -2196,14 +2283,14 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <span class="w">      </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"store"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"partner"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_1bd1cb0e05b0e600c23e"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pd_40715dc676c25afdae36"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"paidMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"refundedMinor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQJ7Za1CU3GAioHtC4EQYQavaCzqBtobaxM+O/XAJxmU=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#passkey-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaHwmYEaEIoFZlCJZTypuborRtd6CGiAzE9jHr+Ez790=\n-----END PUBLIC KEY-----\n"</span>
+<span class="w">    </span><span class="nt">"did:foyu:svc:magister#policy-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABnEHW4bmsn7ZYLyEENns35ljApsh1339DHdL0HQcc80=\n-----END PUBLIC KEY-----\n"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"did:foyu:shopper:ana#guide-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU/6gX7cLGKVElV9F1a5US+Dfreos0PBs6fdN+Djd5t0=\n-----END PUBLIC KEY-----\n"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>

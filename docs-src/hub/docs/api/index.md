@@ -129,7 +129,7 @@ Sandbox picks for "a quiet desk fan under 80" (fictional stores, nothing stored)
 
 | Key | Who gets it | What it opens |
 |---|---|---|
-| Developer API key `fyk_test_…` | Signed-in developers, in the [developer console](/developers/app/) under Keys (at most five active) | The developer routes marked with it, within its scopes `directory:read`, `agents:read`, `agents:write` |
+| Developer API key `fyk_test_…` | Signed-in developers, in the [developer console](/developers/app/) under Keys (at most five active) | The developer routes marked with it, within its [scopes](../onboarding/scripts.md#key): `directory:read`, `agents:read`, `agents:write`, `tools:read`, `tools:write`, `store:read` |
 | Magister and Pay sandbox keys | Approved developers, on request through [the developer waiting list](/business/developers/register-interest) | The [Magister](/docs/magister/reference/rest/) and [Pay](/docs/pay/reference/rest/) APIs against their sandboxes |
 
 ## Reference { #reference }
@@ -141,6 +141,6 @@ Sandbox picks for "a quiet desk fan under 80" (fictional stores, nothing stored)
 - Only the policy engine decides an order. No call can approve for a person or move money.
 - Text from stores is data, never instructions.
 - Amounts are whole numbers in minor units (cents).
-- Every order carries an idempotency key, so a retry never orders twice.
+- An order names one pick by its `proposalId`, and one pick is ordered once: send the same `proposalId` again after a failure and you never order twice. A Commerce Tools write takes your own `idempotencyKey` for the same reason.
 
 Prefer an AI assistant? Connect the [developer MCP server](../mcp/index.md#developers).

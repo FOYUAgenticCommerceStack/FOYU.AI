@@ -14,11 +14,14 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - Developers: https://foyu.ai/developers/mcp (docs, API reference, sandbox, Commerce Tools, Agent Store, DP-17 safety check, earnings)
 - Docs without an account: https://foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest
 - [Connect your assistant](https://foyu.ai/docs/mcp/): set-up steps, every tool and what it may do
+- Claude Code plugin for developers: `/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin`, then `/plugin install foyu@foyu` ([what it adds](https://foyu.ai/docs/mcp/#plugin))
 
 ## API
 
 - [API quickstart](https://foyu.ai/docs/api/)
-- [OpenAPI 3.1 reference](https://foyu.ai/api/v1/openapi.json)
+- [OpenAPI 3.1 file](https://foyu.ai/api/v1/openapi.json): every public route, with recorded answers
+
+Accounts and the product repositories open by invitation. The onboarding pages below say where to ask, and each ends with a first call that works. Every docs page is also plain Markdown: add `index.md` to its address.
 
 ## Pages
 
@@ -32,6 +35,161 @@ Each MCP server uses OAuth 2.1; the person signs in with a passkey. Server cards
 - [Agentic commerce for banks and wallets](https://foyu.ai/business/guides/banks-and-wallets)
 - [Agentic commerce for telcos and super-apps](https://foyu.ai/business/guides/telecommunications)
 - [Contact sales](https://foyu.ai/business/contact-sales)
+
+<!-- docs pages: written by docs-src/build.py -->
+
+## Docs: start here
+
+- [Overview](https://foyu.ai/docs/index.md): Guides, MCP servers for the AI assistants you already use, an OpenAPI 3.1 API with a sandbox, and the docs for Magister, Pay, Bridge and Trust.
+- [Onboarding: Merchants](https://foyu.ai/docs/onboarding/merchants/index.md): From an invitation to a store that shopping agents can read and buy from, with your first call from an assistant or your own code.
+- [Onboarding: Partners](https://foyu.ai/docs/onboarding/partners/index.md): From an invitation to a Mini-Program inside your app or site, with your customers' sign-in connected and your first call.
+- [Onboarding: Scripts and CI](https://foyu.ai/docs/onboarding/scripts/index.md): Run the docs and sandbox tools with no account, then use a developer API key from a script or a CI job, with no person at the keyboard.
+- [Onboarding: Outside assistants](https://foyu.ai/docs/onboarding/assistants/index.md): Connect your own assistant or agent with its own key, find products, price a cart, and order inside the limits a person signs.
+- [Onboarding: Store agents](https://foyu.ai/docs/onboarding/store-agents/index.md): Run your own store agent, pass the seven checks and register it, starting from one file that already passes.
+- [MCP servers](https://foyu.ai/docs/mcp/index.md): Connect Claude, Claude Code or any MCP client to the four remote MCP servers, one each for shoppers, merchants, partners and developers.
+- [Platform API: Quickstart](https://foyu.ai/docs/api/index.md): The same actions the apps and the MCP servers use, for your own code. Try the sandbox, sign in, make a call and read the answer.
+- [Platform API: Reference](https://foyu.ai/docs/api/reference/index.md)
+- [Foundry](https://foyu.ai/docs/foundry/index.md): Foundry finds work the agents cannot do yet, and designs, builds and tests a new agent for it. A person says yes at three gates.
+
+## Docs: FOYU Magister
+
+The orchestrator and policy engine. It decides every order: allow, ask or deny.
+
+- [Overview](https://foyu.ai/docs/magister/index.md): The multi-agent commerce orchestrator. It turns a shopper's intent into ranked proposals from store agents and decides every order with a deterministic policy engine.
+- [The four sides](https://foyu.ai/docs/magister/four-sides/index.md): Magister serves four kinds of caller, and each one needs something different from the same engine.
+- [Policy language](https://foyu.ai/docs/magister/policy-language/index.md): FPL is a small declarative format for what a shopper, a business or a store lets an agent do.
+- [State machines](https://foyu.ai/docs/magister/state-machines/index.md)
+- [Place an order within a shopper's limits](https://foyu.ai/docs/magister/guides/place-an-order/index.md): An agent buys for a shopper only inside a mandate the shopper signed.
+- [Check a decision](https://foyu.ai/docs/magister/guides/check-a-decision/index.md): Every order carries its evidence
+- [Listen for order events](https://foyu.ai/docs/magister/guides/webhooks/index.md): Magister posts an event to your https endpoint when an order changes, so your system does not have to poll.
+- [Run it locally](https://foyu.ai/docs/magister/demo/index.md): What this shows: a merchant, a shopper, a partner and a developer each complete their own journey through Magister's public API, and money moves only on a signed policy decision …
+- [Deploy on Render](https://foyu.ai/docs/magister/deploy/render/index.md): Wave 1 of the FOYU stack loop puts Magister online in Render's Singapore region.
+- [Procurement and pools](https://foyu.ai/docs/magister/procurement/index.md): Dimension 1 (parametric procurement) and dimension 7 (demand pooling).
+- [Connect Bridge and Pay](https://foyu.ai/docs/magister/protocols/index.md): Magister speaks five wire protocols and signs for a sixth.
+- [Using the API](https://foyu.ai/docs/magister/api/index.md): The full reference is openapi/magister.v1.yaml (OpenAPI 3.1).
+- [REST API](https://foyu.ai/docs/magister/reference/rest/index.md)
+- [TypeScript SDK](https://foyu.ai/docs/magister/reference/typescript/index.md): @foyuagenticcommercestack/magister-client is a small client for the REST API.
+- [Python SDK](https://foyu.ai/docs/magister/reference/python/index.md): foyu-magister-client is a small client for the REST API with no dependencies.
+- [Operability](https://foyu.ai/docs/magister/operability/index.md): What an operator gets
+- [Injection spike](https://foyu.ai/docs/magister/runbooks/injection-spike/index.md): Alert: InjectionSpike
+- [Ledger break](https://foyu.ai/docs/magister/runbooks/ledger-break/index.md): Alerts: EventLogChainBroken (page), EventLogNotVerified (ticket).
+- [Model outage](https://foyu.ai/docs/magister/runbooks/model-outage/index.md): Alerts: ModelServingBudgetBurnFast, ModelFallbackCarryingTraffic.
+- [Partner outage](https://foyu.ai/docs/magister/runbooks/partner-outage/index.md): Alerts: PaymentsPartnerDown, KernelInstructionsBudgetBurnFast, OrderPathBudgetBurnFast, OrderPathBudgetBurnSlow.
+- [Restore drill](https://foyu.ai/docs/magister/runbooks/restore-drill-render/index.md): Two drills. The first checks that a copy of the database can be made and read back.
+- [Threat model](https://foyu.ai/docs/magister/threat-model/index.md)
+- [Security policy](https://foyu.ai/docs/magister/security/index.md): FOYU Magister is proprietary.
+- [Trust and security: Overview](https://foyu.ai/docs/magister/adr/index.md): One file per decision, numbered in the order decided.
+- [ADR 0003 Durable workflow engine](https://foyu.ai/docs/magister/adr/0003-durable-workflow-engine/index.md): The order saga is: check the kill switch, send the authorisation instruction, check the kill switch again, place the order with the store, and compensate in reverse if a step …
+- [Changelog](https://foyu.ai/docs/magister/changelog/index.md): All notable changes to FOYU Magister.
+
+## Docs: FOYU Pay
+
+The fintech kernel. It sends payment instructions to a licensed partner and keeps the ledger.
+
+- [Overview](https://foyu.ai/docs/pay/index.md): The fintech kernel. It sends payment instructions to a licensed partner and keeps the books. It never holds funds and never stores card data.
+- [Architecture](https://foyu.ai/docs/pay/architecture/index.md): FOYU Pay is FOYU's Fintech Kernel.
+- [Payment lifecycles](https://foyu.ai/docs/pay/lifecycle/index.md): These diagrams are generated from the transition tables in src/lifecycle.ts, which the kernel consults before every status change.
+- [Payment gateways](https://foyu.ai/docs/pay/providers/index.md): FOYU Pay can now route a payment to any of five gateways.
+- [Returns and exchanges](https://foyu.ai/docs/pay/returns/index.md): FOYU Pay instructs the licensed partner to refund; it never holds the money (G1).
+- [Family payments](https://foyu.ai/docs/pay/family-payments/index.md): A family mandate is an IntentMandate with a family block (@foyu/schemas, 26 Nov 2026; FOYU Magister PR #20, PoC #40).
+- [Accept a payment](https://foyu.ai/docs/pay/guides/accept-a-payment/index.md): An agent's order becomes a payment in four steps
+- [Refunds, returns and exchanges](https://foyu.ai/docs/pay/guides/refunds-and-returns/index.md): Money goes back to the shopper through the same partner and the same mandate that paid.
+- [Handle disputes](https://foyu.ai/docs/pay/guides/disputes/index.md): When a shopper disputes a charge with their bank, the partner tells Pay, and Pay builds the evidence for you
+- [Listen for events with webhooks](https://foyu.ai/docs/pay/guides/webhooks/index.md): Pay posts an event to your https endpoint when a charge or a dispute changes.
+- [Retries and errors](https://foyu.ai/docs/pay/guides/retries-and-errors/index.md): Networks fail in the middle of a payment.
+- [Verify a receipt](https://foyu.ai/docs/pay/guides/verify-a-receipt/index.md): Every completed order has a receipt signed by FOYU Pay
+- [Run it locally](https://foyu.ai/docs/pay/runbooks/local-stack/index.md): Run pnpm install && pnpm build && scripts/local-stack.sh.
+- [Deploy on Render](https://foyu.ai/docs/pay/deploy/render/index.md): Wave 1 of the FOYU stack loop puts FOYU Pay online in Render's Singapore region.
+- [Using the API](https://foyu.ai/docs/pay/api/index.md): The contract is openapi/pay-v1.json (OpenAPI 3.1), generated from src/api/spec.ts.
+- [REST API](https://foyu.ai/docs/pay/reference/rest/index.md)
+- [TypeScript SDK](https://foyu.ai/docs/pay/reference/typescript/index.md): @foyuagenticcommercestack/pay-sdk is a small client for the REST API, with no dependencies.
+- [Python SDK](https://foyu.ai/docs/pay/reference/python/index.md): foyu_pay is a client for the REST API that uses only the standard library (Python 3.9 or later).
+- [Ledger anchors and breaks](https://foyu.ai/docs/pay/runbooks/ledger/index.md): All commands are for the local stack or the staging deployment, which holds no real money.
+- [Backups and restore](https://foyu.ai/docs/pay/runbooks/backup-restore/index.md): Pay's records are in the Render database foyu-pay-db (Postgres 16, Singapore).
+- [Load test](https://foyu.ai/docs/pay/runbooks/load-test/index.md): The load test drives a running stack with real HTTP and a real Postgres, then checks the books.
+- [Threat model](https://foyu.ai/docs/pay/security/stride/index.md): Scope: the Pay API, its workers, the Postgres store, the partner adapters (Stripe Connect and Adyen for Platforms, sandbox hosts), and incoming and outgoing webhooks.
+- [Security policy](https://foyu.ai/docs/pay/security/index.md): FOYU Pay is FOYU's payment instruction and ledger service.
+- [Trust and security: Overview](https://foyu.ai/docs/pay/adr/index.md): Each record states one decision as the code already implements it, why, and which files and tests hold it.
+- [ADR 0001 Double-entry ledger](https://foyu.ai/docs/pay/adr/0001-double-entry-ledger/index.md)
+- [ADR 0002 Idempotency](https://foyu.ai/docs/pay/adr/0002-idempotency-and-exactly-once/index.md)
+- [ADR 0003 Instruct only](https://foyu.ai/docs/pay/adr/0003-instruct-only-and-gateway-adapters/index.md)
+- [ADR 0004 No live-mode switch](https://foyu.ai/docs/pay/adr/0004-live-mode-switch-and-readiness-gates/index.md)
+- [ADR 0005 Sub-minor usage](https://foyu.ai/docs/pay/adr/0005-sub-minor-usage-and-rounding/index.md): Separately, the property tests found that two existing rounding helpers worked in floating point (Math.round(a * b / c))
+- [ADR 0006 Signed receipts](https://foyu.ai/docs/pay/adr/0006-verifiable-order-receipts/index.md)
+- [DR 0001 Direct charges](https://foyu.ai/docs/pay/decisions/0001-direct-charges-zero-custody/index.md)
+- [DR 0002 Pay-on-Proof](https://foyu.ai/docs/pay/decisions/0002-pay-on-proof/index.md)
+- [DR 0006 x402 off](https://foyu.ai/docs/pay/decisions/0006-x402-disabled/index.md)
+- [DR 0007 Bank rails](https://foyu.ai/docs/pay/decisions/0007-bank-rails-settle-at-partner/index.md)
+- [DR 0008 Ledger at scale](https://foyu.ai/docs/pay/decisions/0008-ledger-at-scale/index.md)
+- [Changelog](https://foyu.ai/docs/pay/changelog/index.md): Every notable change to FOYU Pay, newest first.
+
+## Docs: FOYU Bridge
+
+FOYU's reach into every assistant: one adapter per agent protocol.
+
+- [Overview](https://foyu.ai/docs/bridge/index.md): One canonical commerce model and one adapter per agent protocol. Traffic from any assistant becomes an order that passes FOYU Magister's policy engine and is paid through FOYU Pay.
+- [Quickstart](https://foyu.ai/docs/bridge/quickstart/index.md): FOYU's three back-end services on one machine, with one command
+- [Examples](https://foyu.ai/docs/bridge/examples/index.md): Three assistants buy through FOYU Bridge, each over its own protocol.
+- [Your first hour in the code](https://foyu.ai/docs/bridge/onboarding/index.md): For a new engineer, starting from a laptop with Node 22 and Docker.
+- [Every assistant, one FOYU](https://foyu.ai/docs/bridge/every-assistant/index.md)
+- [Canonical model](https://foyu.ai/docs/bridge/canonical/model/index.md): Bridge is FOYU's reach into every assistant.
+- [Mapping matrix](https://foyu.ai/docs/bridge/canonical/mapping-matrix/index.md)
+- [The order path](https://foyu.ai/docs/bridge/protocols/order-path/index.md)
+- [Connect an assistant](https://foyu.ai/docs/bridge/connected-assistants/index.md)
+- [Onboard a store](https://foyu.ai/docs/bridge/merchants/index.md): FOYU Bridge is FOYU's reach into every assistant.
+- [Host a store agent](https://foyu.ai/docs/bridge/store-agents/index.md): Some stores run their own agent.
+- [Prove who your agent is](https://foyu.ai/docs/bridge/outside-agents/index.md): An agent that FOYU did not build can prove which domain it belongs to, without a secret shared with FOYU and without waiting for FOYU to type in its keys.
+- [Sign your part of an order](https://foyu.ai/docs/bridge/order-file/index.md): Every paid order that carried a shopper's mandate has one order file.
+- [Check an agent's Trust Profile](https://foyu.ai/docs/bridge/trust-profile/index.md)
+- [Take returns and exchanges](https://foyu.ai/docs/bridge/protocols/returns/index.md): FOYU Bridge is FOYU's reach into every assistant
+- [Protocols: Overview](https://foyu.ai/docs/bridge/protocols/index.md): One page per protocol.
+- [MCP](https://foyu.ai/docs/bridge/protocols/mcp/index.md)
+- [A2A](https://foyu.ai/docs/bridge/protocols/a2a/index.md)
+- [UCP](https://foyu.ai/docs/bridge/protocols/ucp/index.md)
+- [AP2](https://foyu.ai/docs/bridge/protocols/ap2/index.md)
+- [ACP](https://foyu.ai/docs/bridge/protocols/acp/index.md)
+- [Payment protocols](https://foyu.ai/docs/bridge/protocols/payments/index.md): Bridge never decides and never moves money.
+- [MPP and Visa TAP doors](https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/index.md): Both doors are for agents that buy on the web with a signed HTTP request.
+- [MPP FOYU method](https://foyu.ai/docs/bridge/protocols/mpp-foyu-method/index.md): foyu is FOYU's own payment method for MPP (HTTP Payment authentication, tempoxyz/mpp-specs commit aeaeb83).
+- [FOYU Pay as a UCP payment handler](https://foyu.ai/docs/bridge/protocols/foyu-pay-ucp-handler/index.md): Every merchant's UCP profile (/m/{merchant}/.well-known/ucp) offers the handler foyu_pay_test.
+- [Payment status callback](https://foyu.ai/docs/bridge/protocols/pay-callback/index.md): FOYU Bridge is FOYU's reach into every assistant
+- [Pinned versions](https://foyu.ai/docs/bridge/protocols/versions/index.md)
+- [Conformance suites](https://foyu.ai/docs/bridge/conformance/index.md): Bridge is FOYU's reach into every assistant, so every adapter must speak its protocol exactly as the protocol's owner wrote it.
+- [Exactly-once ordering](https://foyu.ai/docs/bridge/proof/exactly-once/index.md): FOYU Bridge is FOYU's reach into every assistant
+- [Six front doors](https://foyu.ai/docs/bridge/proof/six-doors/index.md): One shopper's cart (Harbour Grocer, mandate mdt_demo_1) sent through all six order doors, one after the other.
+- [Observability](https://foyu.ai/docs/bridge/observability/index.md): Bridge is FOYU's reach into every assistant, so the questions an operator asks are
+- [Deploy on Render](https://foyu.ai/docs/bridge/hosting/render/index.md): FOYU Bridge runs on Render next to FOYU Magister and FOYU Pay, in the same Singapore region.
+- [Operations: Overview](https://foyu.ai/docs/bridge/runbooks/index.md): One page per alert in infra/observability/alerts.yml.
+- [Bridge down](https://foyu.ai/docs/bridge/runbooks/bridge-down/index.md): Means: Prometheus could not scrape one of bridge-edge, mcp-server or conformance-service for a minute.
+- [Downstream errors](https://foyu.ai/docs/bridge/runbooks/downstream-errors/index.md): Means: calls from the order path to FOYU Magister (target="magister") or FOYU Pay (target="pay") fail, or their p99 is over 2 s.
+- [Event sink backlog](https://foyu.ai/docs/bridge/runbooks/event-sink-backlog/index.md): Means: event rows are queued in memory because writes to bridge.event_log fail or are slow.
+- [High error rate](https://foyu.ai/docs/bridge/runbooks/high-error-rate/index.md): Means: more than 1% of requests on one app ended with a 5xx for five minutes.
+- [No placed orders](https://foyu.ai/docs/bridge/runbooks/no-placed-orders/index.md): Means: for 30 minutes orders came in but every one ended waiting for the shopper or cancelled.
+- [Policy deny spike](https://foyu.ai/docs/bridge/runbooks/policy-deny-spike/index.md): Means: more than half of Magister's decisions in 15 minutes were deny.
+- [Signature failures](https://foyu.ai/docs/bridge/runbooks/signature-failures/index.md): Means: more than one request a second on a route gets 401 (bad or missing credential) or 429 (rate limit).
+- [Slow requests](https://foyu.ai/docs/bridge/runbooks/slow-requests/index.md): Means: p99 request time on one app has been over 500 ms for ten minutes.
+- [Threat model](https://foyu.ai/docs/bridge/security/threat-model/index.md): FOYU Bridge is FOYU's reach into every assistant
+- [Security policy](https://foyu.ai/docs/bridge/security/index.md): FOYU Bridge is FOYU's reach into every assistant
+- [Trust and security: Overview](https://foyu.ai/docs/bridge/adr/index.md): One file per decision, numbered in order.
+- [ADR 0001 TypeScript](https://foyu.ai/docs/bridge/adr/0001-typescript/index.md)
+- [ADR 0002 Canonical model](https://foyu.ai/docs/bridge/adr/0002-canonical-model/index.md)
+- [ADR 0003 x402 off](https://foyu.ai/docs/bridge/adr/0003-x402-off/index.md)
+- [Changelog](https://foyu.ai/docs/bridge/changelog/index.md): Every notable change to FOYU Bridge, newest first.
+
+## Docs: FOYU Trust
+
+The Agent Spec and the guard that holds an agent to its owner's limits.
+
+- [Overview](https://foyu.ai/docs/trust/index.md): The FOYU Agent Spec and the engine that runs it. The model does the agent's work; deterministic code decides what it may do.
+- [From first run to Live](https://foyu.ai/docs/trust/guide/index.md): This guide walks one agent from first run to Live, and shows at each step which rule applies, where the code is and how you can check it yourself.
+- [Examples](https://foyu.ai/docs/trust/examples/index.md): The examples use this repo's build.
+- [Agent Spec](https://foyu.ai/docs/trust/spec/index.md): What this is. FOYU's own definition of a commerce agent
+- [Formal model of the guard](https://foyu.ai/docs/trust/formal-model/index.md): Small Quint models of the safety rules the agent guard is built on.
+- [Threat model](https://foyu.ai/docs/trust/threat-model/index.md): Scope: this repo only, the engine library and its spec, as it is on claude/wave-c-deep-tech.
+- [Security policy](https://foyu.ai/docs/trust/security/index.md): FOYU Trust is proprietary and runs in test mode only
+- [Changelog](https://foyu.ai/docs/trust/changelog/index.md): Every notable change to FOYU Trust, newest first.
+
+<!-- /docs pages -->
 
 ## Join
 
@@ -54,3 +212,4 @@ People join from each page (Join Now). The apps are at https://foyu.ai/app, /mer
 - [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas): data contracts (mandates, offers, manifests, canonical commerce model)
 - [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec): rules for FOYU agents and a verifier for their signed run records
 - [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples): MCP setup and code samples
+- [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin): the Claude Code plugin for developers

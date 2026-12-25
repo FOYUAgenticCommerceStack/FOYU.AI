@@ -12,7 +12,8 @@ What it does, in order:
 2. Builds the hub (docs-src/hub) and each product site with `mkdocs build --strict`.
 3. Fails if a published page still carries a book citation or a milestone code.
 4. Merges the search indexes, so a search on any page finds every product's pages.
-5. Replaces docs/ with the result. docs/assets/brand stays where other pages and the build scripts expect it.
+5. Puts a Markdown copy next to every page (docs-src/shared/markdown_copy.py) and lists every page in llms.txt.
+6. Replaces docs/ with the result. docs/assets/brand stays where other pages and the build scripts expect it.
 """
 
 from __future__ import annotations
@@ -112,6 +113,35 @@ def merge_search(sites: dict[str, Path]) -> None:
         (path / "search" / "search_index.json").write_text(json.dumps(merged, ensure_ascii=False), encoding="utf-8")
 
 
+DOCS_START, DOCS_END = "<!-- docs pages: written by docs-src/build.py -->", "<!-- /docs pages -->"
+ABOUT = {
+    "hub": ("Docs: start here", ""),
+    "magister": ("Docs: FOYU Magister", "The orchestrator and policy engine. It decides every order: allow, ask or deny."),
+    "pay": ("Docs: FOYU Pay", "The fintech kernel. It sends payment instructions to a licensed partner and keeps the ledger."),
+    "bridge": ("Docs: FOYU Bridge", "FOYU's reach into every assistant: one adapter per agent protocol."),
+    "trust": ("Docs: FOYU Trust", "The Agent Spec and the guard that holds an agent to its owner's limits."),
+}
+
+
+def docs_list(sites: dict[str, Path]) -> str:
+    """Every published docs page, by product, for llms.txt. Links go to the Markdown copies."""
+    out = [DOCS_START, ""]
+    for name, path in sites.items():
+        listing = path / "docs-pages.json"
+        pages = json.loads(listing.read_text(encoding="utf-8"))
+        listing.unlink()
+        title, about = ABOUT[name]
+        out += [f"## {title}", ""] + ([about, ""] if about else [])
+        for p in pages:
+            if not (path / p["url"].split(f"/docs/{'' if name == 'hub' else name + '/'}", 1)[1] / "index.md").exists():
+                raise SystemExit(f"no Markdown copy for {p['url']}")
+            # A short menu title ("Merchants", "Overview") needs its menu group to make sense outside the menu.
+            name_ = f"{p['section']}: {p['title']}" if p["section"] in ("Onboarding", "Platform API") or (p["section"] and p["title"] == "Overview") else p["title"]
+            out.append(f"- [{name_}]({p['url']}index.md)" + (f": {p['description']}" if p["description"] else ""))
+        out.append("")
+    return "\n".join([*out, DOCS_END])
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     if "--refresh-platform" in argv:
@@ -152,6 +182,13 @@ def main(argv: list[str]) -> int:
         return 1
 
     merge_search(sites)
+    pages = docs_list(sites)
+    llms = SITE / "llms.txt"
+    text = llms.read_text(encoding="utf-8")
+    if DOCS_START not in text or DOCS_END not in text:
+        print("llms.txt has lost its docs pages markers")
+        return 1
+    new = text[:text.index(DOCS_START)] + pages + text[text.index(DOCS_END) + len(DOCS_END):]
     for gz in OUT.rglob("sitemap.xml.gz"):
         gz.unlink()
     print(f"built {len(list((OUT / 'hub').rglob('*.html')))} pages into {OUT / 'hub'}")
@@ -168,7 +205,8 @@ def main(argv: list[str]) -> int:
             shutil.copytree(child, dest, dirs_exist_ok=True)
         else:
             shutil.copy2(child, dest)
-    print(f"docs/ updated. Next: node scripts/check-site.mjs")
+    llms.write_text(new, encoding="utf-8")
+    print(f"docs/ and llms.txt updated. Next: node scripts/check-site.mjs")
     return 0
 
 

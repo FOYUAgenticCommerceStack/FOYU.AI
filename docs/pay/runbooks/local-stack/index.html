@@ -61,6 +61,9 @@
 
     
     
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
   </head>
   
   
@@ -1844,11 +1847,13 @@
 <li>Run <code>docker compose up --build</code>.</li>
 <li>Open the consoles at http://localhost:3000. There is one each for merchant, partner, developer and shopper.</li>
 <li>In the shopper console, press <strong>See fees</strong>, then <strong>Approve and pay (test)</strong>.</li>
-<li>Then open the merchant console to capture or refund the charge.</li>
+<li>Then open the merchant console to see the charge. It is held until a signed delivery proof arrives (<code>node examples/guides/accept-a-payment.mjs</code> sends one); after that it can be refunded there.</li>
 <li>Check everything works: <code>python3 scripts/smoke.py</code> should end with every step passed (26 of 26 at v1.0).</li>
 <li>Stop the stack with <code>docker compose down</code>. Add <code>-v</code> to delete the database as well.</li>
 </ol>
 <h2 id="without-docker">Without Docker<a class="headerlink" href="#without-docker" title="Permanent link">&para;</a></h2>
+<p><code>pnpm build &amp;&amp; node scripts/sandbox.mjs</code> starts the API, the simulators and the webhook worker in memory: enough for every
+guide. For the consoles as well:</p>
 <p>Run <code>pnpm install &amp;&amp; pnpm build &amp;&amp; scripts/local-stack.sh</code>. This runs the same services with an in-memory store.</p>
 <h2 id="using-the-real-stripe-and-adyen-test-sandboxes-instead-of-the-simulator">Using the real Stripe and Adyen test sandboxes instead of the simulator<a class="headerlink" href="#using-the-real-stripe-and-adyen-test-sandboxes-instead-of-the-simulator" title="Permanent link">&para;</a></h2>
 <p>You (the owner) put these in <code>.env</code>. Never commit them.

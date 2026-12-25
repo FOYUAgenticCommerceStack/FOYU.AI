@@ -42,6 +42,7 @@ extra:
 
 hooks:
   - hooks.py
+  - ../shared/markdown_copy.py
 
 markdown_extensions:
   - admonition
@@ -60,6 +61,12 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Onboarding:
+      - Merchants: onboarding/merchants.md
+      - Partners: onboarding/partners.md
+      - Scripts and CI: onboarding/scripts.md
+      - Outside assistants: onboarding/assistants.md
+      - Store agents: onboarding/store-agents.md
   - MCP servers: mcp/index.md
   - Platform API:
       - Quickstart: api/index.md

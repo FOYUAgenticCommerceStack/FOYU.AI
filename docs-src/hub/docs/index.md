@@ -11,11 +11,11 @@ Explore guides and examples to integrate agentic commerce and sell to, through a
 
 <div class="grid cards" markdown>
 
--   **[Sell to AI agents](mcp/index.md#merchants)**
+-   **[Sell to AI agents](onboarding/merchants.md)**
 
     Publish a catalog agents can read, set your terms and receive agent orders.
 
--   **[Launch a Mini-Program](mcp/index.md#partners)**
+-   **[Launch a Mini-Program](onboarding/partners.md)**
 
     Give your customers a branded shopping agent, embedded or hosted.
 
@@ -28,6 +28,18 @@ Explore guides and examples to integrate agentic commerce and sell to, through a
     Try the sandbox, sign in, call an endpoint and read the answer.
 
 </div>
+
+## Onboarding { #onboarding }
+
+One page each, from an invitation to a first call that works.
+
+| You are bringing | Start with |
+|---|---|
+| A store | [Onboard a merchant](onboarding/merchants.md) |
+| A bank, telco, marketplace or other platform | [Onboard a partner](onboarding/partners.md) |
+| A script or a CI job | [Onboard a script or CI job](onboarding/scripts.md) |
+| Your own assistant or shopping agent | [Onboard an outside assistant](onboarding/assistants.md) |
+| Your own store agent | [Onboard a store agent](onboarding/store-agents.md) |
 
 ## Browse by product { #products }
 
@@ -74,7 +86,9 @@ Explore guides and examples to integrate agentic commerce and sell to, through a
 
 Bring the docs into your AI coding tools.
 
-- [llms.txt](/llms.txt) and [llms-full.txt](https://foyu.ai/llms-full.txt)
+- [Claude Code plugin](mcp/index.md#plugin): the developer tools and four build skills, in two commands
+- [llms.txt](/llms.txt), a list of every docs page, and [llms-full.txt](https://foyu.ai/llms-full.txt)
+- Any docs page as Markdown: add `index.md` to its address, for example [foyu.ai/docs/api/index.md](https://foyu.ai/docs/api/index.md)
 - [Docs search over MCP, no account needed](mcp/index.md#no-account)
 - [OpenAPI 3.1 file for the Platform API](/api/v1/openapi.json)
 
