@@ -1,8 +1,8 @@
 # Handle disputes
 
 When a shopper disputes a charge with their bank, the partner tells Pay, and Pay builds the evidence for you: the
-shopper's signed mandates, Magister's decision, the delivery proof and the ledger entries for that order. Scope:
-`disputes:read`.
+shopper's signed mandates, Magister's decision, the delivery proof and the ledger entries for that order. Scopes:
+`disputes:read` to follow a dispute, `disputes:write` to submit evidence.
 
 ## Run the whole guide
 

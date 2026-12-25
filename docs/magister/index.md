@@ -64,7 +64,7 @@ cd foyu-magister
 corepack enable
 pnpm install
 pnpm verify          # lint, API lint, typecheck, build, tests and the evaluation gate
-docker compose up    # Magister and Postgres on http://localhost:8080, three fictional demo stores
+docker compose up -d --build --wait   # Magister and Postgres on http://localhost:8080, three fictional demo stores
 ./scripts/smoke.sh   # health, signed agent card, authentication, listing orders
 ```
 
