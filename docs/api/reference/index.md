@@ -290,6 +290,46 @@ POST `/v1/auth/start`
 
 **Sign-in:** none.
 
+The answer also comes with these statuses:
+
+**signed_in**
+
+```json
+{
+  "ok": true,
+  "status": "signed_in",
+  "token": "…",
+  "hasPasskey": false
+}
+```
+
+**waitlist**
+
+```json
+{
+  "ok": true,
+  "status": "waitlist",
+  "signupToken": "…"
+}
+```
+
+**passkey_required**
+
+```json
+{
+  "ok": true,
+  "status": "passkey_required",
+  "providers": {
+    "passkey": true,
+    "email": true,
+    "apple": false,
+    "google": false,
+    "phone": false
+  },
+  "message": "Sign in with Face ID or your passkey, or continue with Apple or Google. Email sign-in needs a code, and codes are off right now."
+}
+```
+
 Request body
 
 An object with these fields:
@@ -302,7 +342,7 @@ Responses
 
 | Status | Meaning | Body |
 |---|---|---|
-| 200 | signed_in (with token), code_sent (an invited email gets a 6-digit code first; send it back as code), or waitlist (with a 30-minute signupToken that can only add a Face ID passkey) | object |
+| 200 | signed_in (with token), code_sent (an invited email gets a 6-digit code first; send it back as code), waitlist (with a 30-minute signupToken that can only add a Face ID passkey), or passkey_required (email codes are off here: sign in with the passkey in the app) | object |
 | 400 | consent_required | [Error](#schema-error) |
 | 401 | code_expired, code_invalid | [Error](#schema-error) |
 | 403 | test_key_required | [Error](#schema-error) |
@@ -354,15 +394,7 @@ Answer `200`
 ```json
 {
   "ok": true,
-  "status": "passkey_required",
-  "providers": {
-    "passkey": true,
-    "email": true,
-    "apple": false,
-    "google": false,
-    "phone": false
-  },
-  "message": "Sign in with Face ID or your passkey, or continue with Apple or Google. Email sign-in needs a code, and codes are off right now."
+  "status": "code_sent"
 }
 ```
 
@@ -1243,6 +1275,120 @@ Step 2 of an order. Send the same `intent` with the `proposalId` you chose.
 
 `order.policyDecisionId` is the signed decision behind the answer.
 
+The answer also comes with these statuses:
+
+**needs_approval**
+
+```json
+{
+  "ok": true,
+  "order": {
+    "id": "ord_c5119771231289e6ef906bda",
+    "status": "needs_approval",
+    "outcome": "ask",
+    "reasons": [
+      "at or above the auto-approve limit of SGD 50.00"
+    ],
+    "policyDecisionId": "pd_2ffb42215196c19955f3",
+    "proposal": {
+      "id": "prop_62c5f871664693d279f7",
+      "sku": "of_fan_bc",
+      "real": false,
+      "title": "Black metal desk fan",
+      "total": {
+        "currency": "SGD",
+        "amountMinor": 5900
+      },
+      "intent": "quiet desk fan under $70",
+      "reasons": [
+        "fastest delivery"
+      ],
+      "category": "home",
+      "merchant": "brightcart",
+      "mandateId": "im_1unwHRJtCOgRcq4r"
+    },
+    "title": "Black metal desk fan",
+    "partnerMode": "test",
+    "real": false,
+    "createdAt": "2026-12-24T01:42:24.221Z"
+  }
+}
+```
+
+**processing**
+
+```json
+{
+  "ok": true,
+  "order": {
+    "id": "ord_06a875b5b71dfadd689563a2",
+    "status": "processing",
+    "outcome": "ask",
+    "reasons": [
+      "new store for you"
+    ],
+    "policyDecisionId": "dec_1",
+    "proposal": {
+      "id": "prop_k1",
+      "sku": "KOPI-1",
+      "real": true,
+      "title": "Kopi beans 500 g",
+      "total": {
+        "currency": "SGD",
+        "amountMinor": 2490
+      },
+      "intent": "kopi beans",
+      "reasons": [
+        "only store with it"
+      ],
+      "category": "coffee",
+      "merchant": "Kopi Corner",
+      "mandateId": "im_qqmgsuznYVZ8x6L",
+      "magisterMerchant": "did:foyu:store:kopi"
+    },
+    "title": "Kopi beans 500 g",
+    "partnerMode": "test",
+    "real": true,
+    "createdAt": "2026-12-24T01:46:30.613Z",
+    "magisterOrderId": "ord_m1",
+    "orderState": "approved"
+  }
+}
+```
+
+**with_store**
+
+```json
+{
+  "ok": true,
+  "order": {
+    "id": "sa_23e415a818dffff05b733986",
+    "status": "with_store",
+    "outcome": "ask",
+    "reasons": [
+      "The order is above the store's limit of 1.00 SGD."
+    ],
+    "policyDecisionId": "",
+    "proposal": {
+      "id": "prop_44cd982aba8063122b61",
+      "mandateId": "im_tnGYJU2wf8i1gf00",
+      "merchant": "brightcart",
+      "total": {
+        "amountMinor": 5900,
+        "currency": "SGD"
+      },
+      "reasons": [
+        "fastest delivery"
+      ]
+    },
+    "title": "Black metal desk fan",
+    "partnerMode": "test",
+    "createdAt": "2026-12-24T01:42:51.798Z",
+    "store": "brightcart"
+  }
+}
+```
+
 Request body
 
 An object with these fields:
@@ -1313,9 +1459,42 @@ res.raise_for_status()
 print(res.json())
 ```
 
-Answer
+Answer `200`
 
-No example answer for this route. The Responses table lists each status.
+```json
+{
+  "ok": true,
+  "order": {
+    "id": "ord_5aaecf617845a3b9e026f92d",
+    "status": "instructed",
+    "outcome": "allow",
+    "reasons": [],
+    "policyDecisionId": "pd_ec822472e511bc90067e",
+    "proposal": {
+      "id": "prop_c7dae06e43dffa2430b0",
+      "sku": "of_fan_bc",
+      "real": false,
+      "title": "Black metal desk fan",
+      "total": {
+        "currency": "SGD",
+        "amountMinor": 5900
+      },
+      "intent": "quiet desk fan under $70",
+      "reasons": [
+        "fastest delivery"
+      ],
+      "category": "home",
+      "merchant": "brightcart",
+      "mandateId": "im_nXFc8iUzyrXNxwL"
+    },
+    "title": "Black metal desk fan",
+    "partnerMode": "test",
+    "real": false,
+    "createdAt": "2026-12-24T01:47:04.271Z",
+    "instructionId": "pi_f3c5caf7ddf7559cb4bb"
+  }
+}
+```
 
 ### Recent orders, newest first, with decisions and reasons
 

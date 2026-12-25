@@ -91,6 +91,7 @@ def public_platform_spec() -> dict:
                 ok = op.setdefault("responses", {}).setdefault(str(rec["status"]), {"description": "OK"})
                 ok.setdefault("content", {}).setdefault("application/json", {})["example"] = rec["response"]
             else:
+                others = _one_answer(op)
                 answered = next((c for c, r in op.get("responses", {}).items() if c.startswith("2")
                                  and "example" in ((r.get("content") or {}).get("application/json") or {})), None)
                 op["x-example"] = {"path": path, "status": answered} if answered else {"path": path, "built_from_schema": True}
@@ -98,6 +99,8 @@ def public_platform_spec() -> dict:
                 if media and "example" not in media:
                     media["example"] = _example_from_schema(media.get("schema"), comps)
             op["description"] = f"{_who(op)}\n\n{op.get('description', '')}".strip()
+            if not rec and others:
+                op["description"] += others
             kept[method] = op
         if kept:
             paths[path] = kept
@@ -123,6 +126,22 @@ def reference_markdown() -> str:
     md = foyu_docs.rest_reference(spec, title="Platform API reference", intro=intro, env_url="", env_key="FOYU_TOKEN",
                                   base_url="https://foyu.ai/api")
     return foyu_docs.public_text(md)
+
+
+def _one_answer(op: dict) -> str:
+    """A route whose answer changes with its status records one example of each. The first stands beside the request;
+    the rest are returned as tabs, for the route's text."""
+    for code, r in op.get("responses", {}).items():
+        media = (r.get("content") or {}).get("application/json") or {}
+        if code.startswith("2") and media.get("examples"):
+            (_, first), *rest = media.pop("examples").items()
+            media["example"] = first["value"]
+            tabs = []
+            for name, e in rest:
+                body = json.dumps(e["value"], indent=2, ensure_ascii=False).replace("\n", "\n    ")
+                tabs.append(f'=== "{name}"\n\n    ```json\n    {body}\n    ```')
+            return "\n\nThe answer also comes with these statuses:\n\n" + "\n\n".join(tabs) if tabs else ""
+    return ""
 
 
 _FILE = re.compile(r"<!--\s*file:\s*(examples/[\w.-]+)\s*-->")

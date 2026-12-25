@@ -1637,7 +1637,7 @@ to a hash-chained event log, so any order can be replayed.</p>
 corepack<span class="w"> </span><span class="nb">enable</span>
 pnpm<span class="w"> </span>install
 pnpm<span class="w"> </span>verify<span class="w">          </span><span class="c1"># lint, API lint, typecheck, build, tests and the evaluation gate</span>
-docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w">    </span><span class="c1"># Magister and Postgres on http://localhost:8080, three fictional demo stores</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build<span class="w"> </span>--wait<span class="w">   </span><span class="c1"># Magister and Postgres on http://localhost:8080, three fictional demo stores</span>
 ./scripts/smoke.sh<span class="w">   </span><span class="c1"># health, signed agent card, authentication, listing orders</span>
 </code></pre></div>
 <p>Then place a first order with <code>node examples/guides/place-an-order.mjs</code>

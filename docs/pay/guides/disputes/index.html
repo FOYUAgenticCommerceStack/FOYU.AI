@@ -1863,8 +1863,8 @@
 
 <h1 id="handle-disputes">Handle disputes<a class="headerlink" href="#handle-disputes" title="Permanent link">&para;</a></h1>
 <p>When a shopper disputes a charge with their bank, the partner tells Pay, and Pay builds the evidence for you: the
-shopper's signed mandates, Magister's decision, the delivery proof and the ledger entries for that order. Scope:
-<code>disputes:read</code>.</p>
+shopper's signed mandates, Magister's decision, the delivery proof and the ledger entries for that order. Scopes:
+<code>disputes:read</code> to follow a dispute, <code>disputes:write</code> to submit evidence.</p>
 <h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>

@@ -1936,7 +1936,7 @@
 <li><strong>Amounts</strong> are integers in minor units (<code>{ "amountMinor": 15900, "currency": "SGD" }</code> is S$159.00).</li>
 <li><strong>Authentication:</strong> <code>Authorization: Bearer &lt;api key&gt;</code>. A key belongs to one tenant and carries scopes
   (<code>charges:write</code>, <code>charges:read</code>, <code>refunds:write</code>, <code>ledger:read</code>, <code>receipts:read</code>, <code>disputes:read</code>,
-  <code>webhooks:read</code>, <code>webhooks:write</code>). A merchant key also sees every charge made at that merchant.</li>
+  <code>disputes:write</code>, <code>webhooks:read</code>, <code>webhooks:write</code>). A merchant key also sees every charge made at that merchant.</li>
 <li><strong>Idempotency-Key on every POST.</strong> Partner webhooks are the exception: the partner signs them and de-duplicates them by event id.</li>
 <li>The same key with the same body returns the stored answer, with <code>Idempotent-Replayed: true</code>.</li>
 <li>The same key with a different body gets <code>422</code>.</li>

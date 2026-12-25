@@ -776,7 +776,7 @@
         },
         "responses": {
           "200": {
-            "description": "signed_in (with token), code_sent (an invited email gets a 6-digit code first; send it back as code), or waitlist (with a 30-minute signupToken that can only add a Face ID passkey)",
+            "description": "signed_in (with token), code_sent (an invited email gets a 6-digit code first; send it back as code), waitlist (with a 30-minute signupToken that can only add a Face ID passkey), or passkey_required (email codes are off here: sign in with the passkey in the app)",
             "content": {
               "application/json": {
                 "schema": {
@@ -826,7 +826,8 @@
                       "enum": [
                         "signed_in",
                         "code_sent",
-                        "waitlist"
+                        "waitlist",
+                        "passkey_required"
                       ]
                     },
                     "test": {
@@ -841,17 +842,42 @@
                     "status"
                   ]
                 },
-                "example": {
-                  "ok": true,
-                  "status": "passkey_required",
-                  "providers": {
-                    "passkey": true,
-                    "email": true,
-                    "apple": false,
-                    "google": false,
-                    "phone": false
+                "examples": {
+                  "code_sent": {
+                    "value": {
+                      "ok": true,
+                      "status": "code_sent"
+                    }
                   },
-                  "message": "Sign in with Face ID or your passkey, or continue with Apple or Google. Email sign-in needs a code, and codes are off right now."
+                  "signed_in": {
+                    "value": {
+                      "ok": true,
+                      "status": "signed_in",
+                      "token": "\u2026",
+                      "hasPasskey": false
+                    }
+                  },
+                  "waitlist": {
+                    "value": {
+                      "ok": true,
+                      "status": "waitlist",
+                      "signupToken": "\u2026"
+                    }
+                  },
+                  "passkey_required": {
+                    "value": {
+                      "ok": true,
+                      "status": "passkey_required",
+                      "providers": {
+                        "passkey": true,
+                        "email": true,
+                        "apple": false,
+                        "google": false,
+                        "phone": false
+                      },
+                      "message": "Sign in with Face ID or your passkey, or continue with Apple or Google. Email sign-in needs a code, and codes are off right now."
+                    }
+                  }
                 }
               }
             }

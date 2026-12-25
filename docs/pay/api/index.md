@@ -8,7 +8,7 @@ The contract is `openapi/pay-v1.json` (OpenAPI 3.1), generated from
 - **Amounts** are integers in minor units (`{ "amountMinor": 15900, "currency": "SGD" }` is S$159.00).
 - **Authentication:** `Authorization: Bearer <api key>`. A key belongs to one tenant and carries scopes
   (`charges:write`, `charges:read`, `refunds:write`, `ledger:read`, `receipts:read`, `disputes:read`,
-  `webhooks:read`, `webhooks:write`). A merchant key also sees every charge made at that merchant.
+  `disputes:write`, `webhooks:read`, `webhooks:write`). A merchant key also sees every charge made at that merchant.
 - **Idempotency-Key on every POST.** Partner webhooks are the exception: the partner signs them and de-duplicates them by event id.
   - The same key with the same body returns the stored answer, with `Idempotent-Replayed: true`.
   - The same key with a different body gets `422`.
