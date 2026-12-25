@@ -1881,6 +1881,9 @@ learn our endpoint or which binding we speak. <code>capabilities.extendedAgentCa
 </ul>
 <p>An absent or empty <code>A2A-Version</code> means version 0.3, which this adapter refuses rather than treat as 1.0.</p>
 <h3 id="mcp-srcprotocolsmcpts">MCP — <code>src/protocols/mcp.ts</code><a class="headerlink" href="#mcp-srcprotocolsmcpts" title="Permanent link">&para;</a></h3>
+<p>This is Magister's own small reference server, at MCP <code>2025-06-18</code>. The servers assistants connect to are
+FOYU's at foyu.ai and FOYU Bridge, with newer versions:
+<a href="https://foyu.ai/docs/mcp/#versions">which server speaks which version</a>.</p>
 <p><code>POST /magister/v1/mcp</code> speaks JSON-RPC 2.0: <code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>. A
 notification gets 202 and no body. Six tools: <code>find_products</code>, <code>place_order</code>, <code>get_order</code>, <code>list_orders</code>,
 <code>get_my_limits</code>, <code>pause_all_orders</code>.</p>
@@ -1926,6 +1929,9 @@ order placed that way could not be explained to the shopper or reconstructed in 
 signed authority — the owner's decision, with a partner contract and counsel's sign-off behind it.
 <code>MAGISTER_ENABLE_PAYMENT_PROTOCOLS</code> exists so that decision is recorded in configuration rather than in a
 code change; setting it does not conjure an adapter, and a test proves the default is off.</p>
+<p>FOYU Bridge does have an <a href="https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/">MPP door</a>, and it does not go
+around this rule. It turns the request into an ordinary order under the shopper's mandate, Magister decides it, and
+FOYU Pay charges only what was allowed or approved. Bridge keeps x402 off too.</p>
 <h2 id="a-cart-that-arrives-from-outside">A cart that arrives from outside<a class="headerlink" href="#a-cart-that-arrives-from-outside" title="Permanent link">&para;</a></h2>
 <p><code>POST /magister/v1/carts/decide</code> is the single entry point for a cart that came in over any of these wires
 rather than from a FOYU proposal. Agreed with the FOYU Bridge thread, and deliberately narrow:</p>

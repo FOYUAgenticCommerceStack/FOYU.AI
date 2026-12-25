@@ -4,8 +4,7 @@ An agent's order becomes a payment in four steps: preview the fees, send the cha
 evidence, finish 3-D Secure if the partner asks for it, and capture when the goods ship. The money moves only at the
 licensed partner, from the shopper to the merchant's own account. FOYU Pay sends instructions and keeps the ledger.
 
-Every request below runs against your sandbox: set `FOYU_PAY_URL` to its address and `FOYU_PAY_KEY` to a key with
-the scopes each step names. Every answer shown is the one the API gave in its test suite. Its signed evidence belongs
+Every request below runs against your sandbox, with a key that has the scopes each step names ([Keys](#keys)). Every answer shown is the one the API gave in its test suite. Its signed evidence belongs
 to that run and a decision expires after 60 seconds, so a printed request cannot be sent again: get new evidence for
 your own order, as the script below does.
 
@@ -86,6 +85,25 @@ const voided = await pay("POST", `/pay/v1/charges/${held.id}/void`, { as: "merch
 console.log(`charge ${held.id}: ${voided.status}`);
 ```
 
+Is a port already in use? `SANDBOX_PORT=8180 SANDBOX_EVIDENCE_PORT=8190 node scripts/sandbox.mjs` moves the API and the
+evidence stand-in. Then set `FOYU_PAY_URL` and `FOYU_PAY_EVIDENCE_URL` to the new addresses for the scripts.
+
+## Keys
+
+The sandbox and `docker compose up` come with these keys. They open nothing else:
+
+| Key | Who it stands for | Use it to |
+|---|---|---|
+| `local_demo_shopper_key` | The shopping app | Send charges and proofs, refund its own charges, read receipts, set up webhooks |
+| `local_demo_merchant_key` | The store `demo-shoes` | Capture, void and refund its charges, answer disputes, read receipts, set up webhooks |
+
+Set these once, and every request on these pages runs in the same terminal:
+
+```bash
+export FOYU_PAY_URL=http://localhost:8080
+export FOYU_PAY_KEY=local_demo_shopper_key
+```
+
 ## Before you start
 
 A charge is refused unless it carries three signed things, all made before Pay is called:
@@ -120,7 +138,7 @@ POST `/pay/v1/fee-quotes` · [reference](https://foyu.ai/docs/pay/reference/rest
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/fee-quotes" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"merchant":"demo-shoes","total":{"amountMinor":15900,"currency":"SGD"},"shopperCurrency":"USD"}'
 ```
@@ -230,7 +248,7 @@ POST `/pay/v1/charges` · [reference](https://foyu.ai/docs/pay/reference/rest/#c
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"im_9efb16c7-bce","policyDecisionId":"pd_dc63cb43a3a55463e278","proposalId":"prop_ebe7976b-410","merchant":"demo-shoes","total":{"amountMinor":15900,"currency":"SGD"},"orderId":"ord_6ba6f875-874","cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","shopperApprovedAt":"2026-12-20T06:17:45.212Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_dc63cb43a3a55463e278","proposalId":"prop_ebe7976b-410","mandateId":"im_9efb16c7-bce","merchant":"demo-shoes","amount":{"amountMinor":15900,"currency":"SGD"},"cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:17:45.212Z","expiresAt":"2026-12-20T06:18:45.212Z"},"verificationMethod":"did:foyu:policy#k1","signature":"Gy7R6K62gDh2/k4GL2nxkWbSqjmOWkWZuzzxJJ/kD6hJGE5QEmLgqb/fA8n8ipUDbz6OsVju6eJhf4VE4QPmCw=="},"cart":{"orderId":"ord_6ba6f875-874","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":15900}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_9efb16c7-bce","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:17:45.212Z","validTo":"2027-12-20T06:17:45.212Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"uLfvMsZjjX/Nt+J8uuOuALMhu/r9TSGHuI9nua2hJ9qEERKfxx+qq2Df/Sa0/hvGfbA2RyhyFECy3NQgxrp0Cw=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_5686180e-f0e","intentMandateId":"im_9efb16c7-bce","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_ebe7976b-410","total":{"amountMinor":15900,"currency":"SGD"},"cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","nonce":"f1fe3c00-0963-472c-bdb0-8a163d3d6c2b","approvedAt":"2026-12-20T06:17:45.212Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:32:45.212Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"GB4Mhuxpuaha3TuCpdT7M5U+JBJ1vsoNSg6WtqgR3MlLmXoJsd2E+tFK5b95HeATc+WvM0jQtbIZwNe0F7HMBw=="}}}'
 ```
@@ -560,7 +578,7 @@ POST `/pay/v1/charges/{id}/confirm` · [reference](https://foyu.ai/docs/pay/refe
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_d090f0d6d99494832a53/confirm" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -649,7 +667,7 @@ POST `/pay/v1/proofs` · [reference](https://foyu.ai/docs/pay/reference/rest/#su
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/proofs" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"id":"dp_087b3c93-496","orderId":"ord_6ba6f875-874","cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","outcome":"shipped","issuer":"foyu-promise","source":"carrier","evidence":{"carrier":"DEMO-POST","trackingRef":"TRKA2D422A7","reference":"TRKA2D422A7","observedAt":"2026-12-20T06:17:45.263Z"},"issuedAt":"2026-12-20T06:17:45.263Z"},"verificationMethod":"did:foyu:promise#k1","signature":"74JMr3RVzdSHADN2Mn4T6A7qvAmcY2ylUyjerPYlbQRWW7eZEbaGSLtbQ/+LHfluXNpPeWP7U4/qAP42DDbaAQ=="}'
 ```
@@ -785,7 +803,7 @@ POST `/pay/v1/charges/{id}/capture` · [reference](https://foyu.ai/docs/pay/refe
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_abb6694a6c26cba37a71/capture" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -868,7 +886,7 @@ POST `/pay/v1/charges/{id}/void` · [reference](https://foyu.ai/docs/pay/referen
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_916db4e4a19a72952a90/void" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**

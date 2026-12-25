@@ -1676,7 +1676,8 @@ was allowed or approved.</p>
 <p>Every request below runs against your sandbox: set <code>FOYU_MAGISTER_URL</code> to its address and <code>FOYU_MAGISTER_KEY</code> to a
 shopper key. For a sandbox on your machine that is <code>http://localhost:8080</code> and <code>test_shopper_ana</code>. Every answer
 shown is one the API gave in its test suite, for one and the same order. The signatures and ids belong to that run,
-so make your own: the script below does.</p>
+so sent again as they are they answer <code>404</code>. Make your own: the scripts below do, and each step says where its ids
+come from.</p>
 <h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
 <p>One script does every step below, with its own key, mandate and ids. Start Magister, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pnpm<span class="w"> </span>serve<span class="w">        </span><span class="c1"># http://localhost:8080, three fictional demo stores, kept in memory</span>
@@ -1760,6 +1761,75 @@ node<span class="w"> </span>examples/guides/place-an-order.mjs<span class="w">  
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`order </span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">order</span><span class="p">.</span><span class="nx">state</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 </code></pre></div>
 </details>
+<p>The same with curl, for a terminal with <code>jq</code> and OpenSSL 3 (on a Mac, <code>brew install jq openssl@3</code>). It places one order
+that is allowed, one that asks and one that is denied, and passes each id on to the next call:</p>
+<div class="highlight"><pre><span></span><code>./examples/guides/place-an-order.sh
+</code></pre></div>
+<details class="example">
+<summary>The whole script: examples/guides/place-an-order.sh</summary>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="c1"># The guide "Place an order" with curl: one order that is allowed, one that asks, one that is denied.</span>
+<span class="c1">#   ./examples/guides/place-an-order.sh</span>
+<span class="c1"># Needs a running Magister, curl, jq and OpenSSL 3. FOYU_MAGISTER_URL and FOYU_MAGISTER_KEY default to the local sandbox.</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+<span class="nv">BASE</span><span class="o">=</span><span class="si">${</span><span class="nv">FOYU_MAGISTER_URL</span><span class="k">:-</span><span class="nv">http</span><span class="p">://localhost:</span><span class="nv">8080</span><span class="si">}</span>/magister/v1
+<span class="nv">KEY</span><span class="o">=</span><span class="si">${</span><span class="nv">FOYU_MAGISTER_KEY</span><span class="k">:-</span><span class="nv">test_shopper_ana</span><span class="si">}</span>
+<span class="nv">TMP</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
+
+<span class="c1"># post PATH BODY: one POST with its own Idempotency-Key. Prints the answer, also when it is a refusal.</span>
+post<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE$1</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">16</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="c1"># Step 1. The shopper's key, new on every run. An Ed25519 key stands in for the passkey.</span>
+openssl<span class="w"> </span>genpkey<span class="w"> </span>-algorithm<span class="w"> </span>ed25519<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/shopper.pem"</span>
+<span class="nv">SHOPPER</span><span class="o">=</span>did:foyu:shopper:ana
+<span class="nv">VM</span><span class="o">=</span><span class="s2">"</span><span class="nv">$SHOPPER</span><span class="s2">#guide-</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">4</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">X</span><span class="o">=</span><span class="k">$(</span>openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/shopper.pem"</span><span class="w"> </span>-pubout<span class="w"> </span>-outform<span class="w"> </span>DER<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-c<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'+/'</span><span class="w"> </span><span class="s1">'-_'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">'=\n'</span><span class="k">)</span>
+post<span class="w"> </span>/keys<span class="w"> </span><span class="s1">'{"verificationMethod":"'</span><span class="s2">"</span><span class="nv">$VM</span><span class="s2">"</span><span class="s1">'","publicKeyJwk":{"kty":"OKP","crv":"Ed25519","x":"'</span><span class="s2">"</span><span class="nv">$X</span><span class="s2">"</span><span class="s1">'"}}'</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+
+<span class="c1"># signed BODY: the body with the shopper's signature over its canonical JSON (keys sorted, no spaces).</span>
+signed<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>jq<span class="w"> </span>-cjS<span class="w"> </span>.<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/body"</span>
+<span class="w">  </span>jq<span class="w"> </span>-c<span class="w"> </span>--arg<span class="w"> </span>vm<span class="w"> </span><span class="s2">"</span><span class="nv">$VM</span><span class="s2">"</span><span class="w"> </span>--arg<span class="w"> </span>s<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>pkeyutl<span class="w"> </span>-sign<span class="w"> </span>-rawin<span class="w"> </span>-inkey<span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/shopper.pem"</span><span class="w"> </span>-in<span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/body"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">'\n'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s1">'{body: ., verificationMethod: $vm, signature: $s}'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">/body"</span>
+<span class="o">}</span>
+
+<span class="c1"># Step 2. mandate LIMITS: a mandate the shopper signs. Prints its id.</span>
+mandate<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="nb">local</span><span class="w"> </span>id<span class="p">;</span><span class="w"> </span><span class="nv">id</span><span class="o">=</span><span class="s2">"mnd_</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">4</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span>post<span class="w"> </span>/mandates<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>signed<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "id": "'</span><span class="s2">"</span><span class="nv">$id</span><span class="s2">"</span><span class="s1">'", "principal": "'</span><span class="s2">"</span><span class="nv">$SHOPPER</span><span class="s2">"</span><span class="s1">'", "agent": "did:foyu:agent:ana-assistant",</span>
+<span class="s1">    "scope": { "categories": ["footwear"] }, "limits": '</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="s1">',</span>
+<span class="s1">    "validFrom": "2026-01-01T00:00:00.000Z", "validTo": "2030-12-31T00:00:00.000Z"</span>
+<span class="s1">  }'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span>.id
+<span class="o">}</span>
+
+<span class="c1"># Step 3. propose MANDATE_ID: the best offer for the shopper's words. Prints the proposal's id.</span>
+propose<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>post<span class="w"> </span>/intents<span class="w"> </span><span class="s1">'{"mandateId":"'</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="s1">'","intent":"running shoes size 43"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'.proposals[0].id'</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="c1"># Allow: the order is under the amount that needs no tap.</span>
+<span class="nv">MANDATE_ID</span><span class="o">=</span><span class="k">$(</span>mandate<span class="w"> </span><span class="s1">'[{"kind":"auto_approve_below","max":{"amountMinor":50000,"currency":"SGD"}}]'</span><span class="k">)</span>
+<span class="nv">PROPOSAL_ID</span><span class="o">=</span><span class="k">$(</span>propose<span class="w"> </span><span class="s2">"</span><span class="nv">$MANDATE_ID</span><span class="s2">"</span><span class="k">)</span>
+<span class="nv">ORDER</span><span class="o">=</span><span class="k">$(</span>post<span class="w"> </span>/orders<span class="w"> </span><span class="s1">'{"proposalId":"'</span><span class="s2">"</span><span class="nv">$PROPOSAL_ID</span><span class="s2">"</span><span class="s1">'"}'</span><span class="k">)</span>
+jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'"\(.decision.outcome): order \(.id) is \(.state)"'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER</span><span class="s2">"</span>
+
+<span class="c1"># Ask: this mandate has no such amount, so the shopper approves this exact cart.</span>
+<span class="nv">MANDATE_ID</span><span class="o">=</span><span class="k">$(</span>mandate<span class="w"> </span><span class="s1">'[{"kind":"per_order","max":{"amountMinor":50000,"currency":"SGD"}}]'</span><span class="k">)</span>
+<span class="nv">PROPOSAL_ID</span><span class="o">=</span><span class="k">$(</span>propose<span class="w"> </span><span class="s2">"</span><span class="nv">$MANDATE_ID</span><span class="s2">"</span><span class="k">)</span>
+<span class="nv">ORDER</span><span class="o">=</span><span class="k">$(</span>post<span class="w"> </span>/orders<span class="w"> </span><span class="s1">'{"proposalId":"'</span><span class="s2">"</span><span class="nv">$PROPOSAL_ID</span><span class="s2">"</span><span class="s1">'"}'</span><span class="k">)</span>
+<span class="nv">ORDER_ID</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-er<span class="w"> </span>.id<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER</span><span class="s2">"</span><span class="k">)</span>
+jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'"\(.decision.outcome): order \(.id) waits, because \(.decision.reasons | join("; "))"'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER</span><span class="s2">"</span>
+<span class="nv">APPROVAL</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'{orderId: .id, cartHash: .decisionToken.body.cartHash, approvedAt: (now | todate)}'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER</span><span class="s2">"</span><span class="k">)</span>
+post<span class="w"> </span><span class="s2">"/orders/</span><span class="nv">$ORDER_ID</span><span class="s2">/approve"</span><span class="w"> </span><span class="s1">'{"signed":'</span><span class="s2">"</span><span class="k">$(</span>signed<span class="w"> </span><span class="s2">"</span><span class="nv">$APPROVAL</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="s1">'}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'"approved: order \(.id) is \(.state)"'</span>
+
+<span class="c1"># Deny: the shopper takes the mandate back, and the next order is refused.</span>
+<span class="nv">PROPOSAL_ID</span><span class="o">=</span><span class="k">$(</span>propose<span class="w"> </span><span class="s2">"</span><span class="nv">$MANDATE_ID</span><span class="s2">"</span><span class="k">)</span>
+post<span class="w"> </span><span class="s2">"/mandates/</span><span class="nv">$MANDATE_ID</span><span class="s2">/revoke"</span><span class="w"> </span><span class="s1">'{}'</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+post<span class="w"> </span>/orders<span class="w"> </span><span class="s1">'{"proposalId":"'</span><span class="s2">"</span><span class="nv">$PROPOSAL_ID</span><span class="s2">"</span><span class="s1">'"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'"deny: \(.status) \(.type | split("/") | last), \(.detail)"'</span>
+</code></pre></div>
+</details>
 <h2 id="1-register-the-shoppers-public-key">1. Register the shopper's public key<a class="headerlink" href="#1-register-the-shoppers-public-key" title="Permanent link">&para;</a></h2>
 <p>The shopper signs with a passkey in the FOYU app. In a sandbox, any Ed25519 key stands in for it. Make one and
 register its public half under the shopper's id.</p>
@@ -1796,7 +1866,7 @@ register its public half under the shopper's id.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/keys"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"verificationMethod":"did:foyu:shopper:ana#guide-1","publicKeyJwk":{"kty":"OKP","crv":"Ed25519","x":"U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0"}}'</span>
 </code></pre></div>
@@ -1859,13 +1929,71 @@ register its public half under the shopper's id.</p>
 <h2 id="2-store-the-mandate-the-shopper-signed">2. Store the mandate the shopper signed<a class="headerlink" href="#2-store-the-mandate-the-shopper-signed" title="Permanent link">&para;</a></h2>
 <p>The mandate names the agent, what it may buy and the limits. <code>auto_approve_below</code> is the amount under which an
 order goes through without a tap; leave it out and every order asks.</p>
+<p>A mandate says which stores and categories are open in <code>scope</code>, and everything else in <code>limits</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>per_order</code></td>
+<td>An order over <code>max</code> asks</td>
+</tr>
+<tr>
+<td><code>per_period</code></td>
+<td>An order that takes the day, week or month over <code>max</code> asks</td>
+</tr>
+<tr>
+<td><code>share_of_income</code></td>
+<td>An order that takes the period's spending over <code>ratio</code> of <code>incomePerPeriod</code> asks</td>
+</tr>
+<tr>
+<td><code>auto_approve_below</code></td>
+<td>An order under <code>max</code> goes through without a tap</td>
+</tr>
+<tr>
+<td><code>ask_categories</code></td>
+<td>An order in one of <code>categories</code> always asks</td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td>An order at one of <code>merchants</code> (store ids) is refused</td>
+</tr>
+<tr>
+<td><code>require</code></td>
+<td>Every one of <code>checks</code> must pass: authenticity, delivery promise, days to return, no item already owned</td>
+</tr>
+</tbody>
+</table>
+<p>Magister refuses a mandate it does not fully understand. A misspelled limit, or a field in the wrong place, is a
+<code>400</code> that names it, and nothing is stored. To block a store, for example, use the <code>exclude</code> limit; <code>scope.exclude</code>
+does not exist:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/problems/invalid-body"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Request body does not match the schema"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/body/scope: unknown field \"exclude\"; the fields here are categories, merchants. Where the agent may buy. To block a store, add the limit { \"kind\": \"exclude\", \"merchants\": [...] }."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"errors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/body/scope"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unknown field \"exclude\"; the fields here are categories, merchants. Where the agent may buy. To block a store, add the limit { \"kind\": \"exclude\", \"merchants\": [...] }."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"additionalProperty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exclude"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/mandates</code> · <a href="../../reference/rest/#createmandate">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/mandates"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"id":"mnd_guide_1","principal":"did:foyu:shopper:ana","agent":"did:foyu:agent:ana-assistant","scope":{"categories":["footwear"]},"limits":[{"kind":"per_order","max":{"amountMinor":50000,"currency":"SGD"}}],"validFrom":"2026-01-01T00:00:00.000Z","validTo":"2030-12-31T00:00:00.000Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw=="}'</span>
 </code></pre></div>
@@ -1988,7 +2116,7 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/intents"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mandateId":"mnd_guide_1","intent":"running shoes size 43"}'</span>
 </code></pre></div>
@@ -2084,14 +2212,15 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="4-see-what-the-policy-engine-would-decide">4. See what the policy engine would decide<a class="headerlink" href="#4-see-what-the-policy-engine-would-decide" title="Permanent link">&para;</a></h2>
-<p>Optional: the decision for a proposal, signed, before you order. The token is valid for 60 seconds.</p>
+<p>Optional: the decision for a proposal, signed, before you order. The token is valid for 60 seconds. In the address, put
+the <code>id</code> of one of your <code>proposals</code> from step 3.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/proposals/{proposalId}/decide</code> · <a href="../../reference/rest/#decide">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">curl</label><label for="__tabbed_5_2">Node</label><label for="__tabbed_5_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/proposals/prop_58ab81a02c64086004ed/decide"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{}'</span>
 </code></pre></div>
@@ -2166,7 +2295,8 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="5-place-the-order">5. Place the order<a class="headerlink" href="#5-place-the-order" title="Permanent link">&para;</a></h2>
-<p>Magister decides again at the moment of ordering. The answer says what happened:</p>
+<p>Magister decides again at the moment of ordering. <code>proposalId</code> is the <code>id</code> of one of your <code>proposals</code> from step 3. The
+answer says what happened:</p>
 <table>
 <thead>
 <tr>
@@ -2188,8 +2318,8 @@ arrival and trust (never by payment), and returns the proposals.</p>
 </tr>
 <tr>
 <td><code>deny</code></td>
-<td>Is refused, and never reaches FOYU Pay</td>
-<td>Read <code>reasons</code></td>
+<td>Is refused with <code>403 policy-denied</code>, and never reaches FOYU Pay</td>
+<td>Read <code>detail</code></td>
 </tr>
 </tbody>
 </table>
@@ -2199,7 +2329,7 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"proposalId":"prop_58ab81a02c64086004ed"}'</span>
 </code></pre></div>
@@ -2314,7 +2444,7 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <h2 id="6-the-shopper-approves-an-order-that-asks">6. The shopper approves an order that asks<a class="headerlink" href="#6-the-shopper-approves-an-order-that-asks" title="Permanent link">&para;</a></h2>
 <p>The shopper taps to approve in the FOYU app. In a sandbox, sign the approval with the key from step 1:
 <code>signBody({ orderId, cartHash, approvedAt }, verificationMethod, privateKey)</code>, where <code>cartHash</code> is the order's
-<code>decisionToken.body.cartHash</code>. The cart hash binds the approval to that exact cart, so a changed cart needs a new
+<code>decisionToken.body.cartHash</code>. In the address and in the body, <code>orderId</code> is the <code>id</code> from step 5. The cart hash binds the approval to that exact cart, so a changed cart needs a new
 approval.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/approve</code> · <a href="../../reference/rest/#approveorder">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">curl</label><label for="__tabbed_7_2">Node</label><label for="__tabbed_7_3">Python</label></div>
@@ -2322,7 +2452,7 @@ approval.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"signed":{"body":{"orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","approvedAt":"2026-12-24T02:03:59.785Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA=="}}'</span>
 </code></pre></div>
@@ -2509,6 +2639,8 @@ approval.</p>
 </table>
 <p><code>deny</code> is different: a revoked or expired mandate, a category or merchant outside the mandate, an excluded
 merchant, a failed authenticity check, or a pause the shopper pulled.</p>
+<p>To see one, revoke the mandate (<code>POST /magister/v1/mandates/{mandateId}/revoke</code>) and order again, as the curl script
+does. A store or category outside the mandate shows up earlier: step 3 leaves its offers out, so <code>proposals</code> is empty.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../check-a-decision/">Check a decision</a>: the signed evidence behind any order</li>

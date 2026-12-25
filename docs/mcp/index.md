@@ -17,6 +17,18 @@ Each audience has its own remote MCP server over Streamable HTTP. Your assistant
 |---|---|
 | Streamable HTTP | OAuth 2.1 with your passkey |
 
+## Protocol versions
+
+MCP versions are dates. Your client and the server agree on one when they connect, so most clients need no setting. This is the one list; every other page points here.
+
+| Server | Address | MCP versions | How a client starts |
+|---|---|---|---|
+| The four servers on this page | `foyu.ai/mcp`, `/merchants/mcp`, `/partners/mcp`, `/developers/mcp` | 2025-11-25 (newest), 2025-06-18, 2025-03-26 | `initialize` |
+| [Bridge](https://foyu.ai/docs/bridge/protocols/mcp/), for an assistant that serves many shoppers | `foyu-bridge.onrender.com/mcp` | 2026-07-28 and 2025-11-25 | `server/discover` for 2026-07-28, `initialize` for 2025-11-25 |
+| [Magister's reference server](https://foyu.ai/docs/magister/protocols/), for people who run Magister themselves | `/magister/v1/mcp` on your own Magister | 2025-06-18 | `initialize` |
+
+A client that asks these four servers for a version they do not have gets 2025-11-25, their newest.
+
 ## Get access
 
 Accounts are by invitation. Already invited? Your assistant asks you to approve with your passkey the first time it connects. Not invited yet? Join the waiting list for your audience: [shoppers](https://foyu.ai/join), [merchants](https://foyu.ai/business/merchants/join), [partners](https://foyu.ai/business/partners/contact) or [developers](https://foyu.ai/business/developers/register-interest).
@@ -251,7 +263,11 @@ For developers building agents and apps. The sandbox uses fictional stores. Addr
 
 **What your assistant can and can't do**
 
-Your assistant can't place orders for anyone, sign a connection, switch an agent on or make API keys: those need your passkey in the app. It never sees other people's data.
+Your assistant can't place orders for anyone, sign a connection or switch an agent on: those need your passkey in the app. It can't make API keys either: you make them in the [developer console](https://foyu.ai/developers/app/), signed in. It never sees other people's data.
+
+## Who can give a refund
+
+No assistant can give a real refund over MCP. A refund of a real order is given by a person at the store, in the merchant app. The Commerce Tools action `refund.create` works only in the sandbox, on a made-up payment, so you can test the flow. If you run Pay yourself, [Pay's own rule](https://foyu.ai/docs/pay/guides/refunds-and-returns/#who-can-refund) says which key may refund which charge.
 
 ## Docs without an account
 

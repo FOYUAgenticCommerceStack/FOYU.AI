@@ -37,7 +37,8 @@ protocol version is one adapter's change.
 
 ## Protocols
 
-Each adapter is pinned to a released version read from the protocol owner's official source.
+Each adapter is pinned to a released version read from the protocol owner's official source, or to a dated
+revision where the owner publishes no releases.
 [Pinned versions](https://foyu.ai/docs/bridge/protocols/versions/) lists them, with anything that could not be verified.
 
 | Protocol | What it carries | Page |
@@ -54,8 +55,8 @@ x402 and every crypto rail stay off. [ADR 0003](https://foyu.ai/docs/bridge/adr/
 ## Run it from source
 
 The Bridge repository is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest) and we send you one. To connect an assistant or an
-agent without it, see [MCP servers](https://foyu.ai/docs/mcp/) and
+[join the waiting list](https://foyu.ai/business/developers/register-interest) and we email you when it is your turn. To
+connect an assistant or an agent without it, see [MCP servers](https://foyu.ai/docs/mcp/) and
 [Prove who your agent is](https://foyu.ai/docs/bridge/outside-agents/).
 
 With access, you need Node 22, pnpm 10 and Docker:

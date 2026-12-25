@@ -126,7 +126,7 @@ POST `/magister/v1/webhooks` · [reference](https://foyu.ai/docs/magister/refere
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/webhooks" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://hooks.example.com/foyu","events":["order.created"]}'
 ```

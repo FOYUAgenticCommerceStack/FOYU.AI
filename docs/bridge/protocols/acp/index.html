@@ -1115,6 +1115,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2259,6 +2270,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2335,6 +2357,51 @@
 </tr>
 </tbody>
 </table>
+<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<p>Open a session with items and quantities:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST /acp/m_demo_grocer/checkout_sessions</span>
+<span class="err">Authorization: Bearer &lt;access token&gt;</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{ "line_items": [{ "item": { "id": "sku-oat-1l" }, "quantity": 2 }], "currency": "usd" }</span>
+</code></pre></div>
+<p>The answer holds the session's <code>id</code>, the priced lines and the totals. Complete it with a payment token:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST /acp/m_demo_grocer/checkout_sessions/&lt;id&gt;/complete</span>
+<span class="err">Authorization: Bearer &lt;access token&gt;</span>
+<span class="err">Content-Type: application/json</span>
+<span class="err">Idempotency-Key: order-1042</span>
+<span class="err">FOYU-End-User: shopper-77</span>
+
+<span class="err">{</span>
+<span class="err">  "payment_data": {</span>
+<span class="err">    "handler_id": "foyu_pay_spt",</span>
+<span class="err">    "instrument": { "type": "card", "credential": { "type": "spt", "token": "spt_1TestOnlyAbCdEf123456" } }</span>
+<span class="err">  }</span>
+<span class="err">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>Always on complete. One key names one order</td>
+</tr>
+<tr>
+<td><code>FOYU-End-User</code></td>
+<td>Your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant. Not an email or a real name</td>
+</tr>
+<tr>
+<td><code>FOYU-Mandate-Id</code></td>
+<td>Only when you hold a mandate that is not from a link, such as <code>mdt_demo_1</code> on a local Bridge</td>
+</tr>
+</tbody>
+</table>
+<p><code>own-assistant.mjs</code> in <a href="../../examples/">the examples</a> sends these requests.</p>
 <h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
 <p><code>metadata</code> is refused on create, update and complete. It is free text and could reach policy (G6).
 - Payment is a Stripe SPT (<code>spt_…</code>) or a partner vault token. A card number is refused (G2).

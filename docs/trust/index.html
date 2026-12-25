@@ -792,7 +792,7 @@
 
 <h1 id="trust">Trust<a class="headerlink" href="#trust" title="Permanent link">&para;</a></h1>
 <p><strong>The FOYU Agent Spec and the engine that runs it.</strong> Every FOYU agent, whether it works for a shopper, a store, a
-partner programme or a developer, obeys the same rules: one manifest, the owner's mandate and limits, deterministic
+partner programme or a developer, obeys the same rules: one setup, the owner's mandate and limits, deterministic
 approvals, staged rollout, proof records and kill switches. The model does the agent's work. Deterministic code
 decides what it may do.</p>
 <h2 id="why-trust">Why Trust<a class="headerlink" href="#why-trust" title="Permanent link">&para;</a></h2>
@@ -821,7 +821,7 @@ not of a prompt.</p>
 </li>
 <li>
 <p><strong><a href="spec/">Agent Spec</a></strong></p>
-<p>The manifest, mandate and limits, approval rules, staged rollout, proof records and what an engine must pass.</p>
+<p>The setup, mandate and limits, approval rules, staged rollout, proof records and what an engine must pass.</p>
 </li>
 <li>
 <p><strong><a href="examples/">Examples</a></strong></p>
@@ -835,8 +835,10 @@ not of a prompt.</p>
 </div>
 <h2 id="run-it-from-source">Run it from source<a class="headerlink" href="#run-it-from-source" title="Permanent link">&para;</a></h2>
 <p>The Trust repository is open by invitation:
-<a href="https://foyu.ai/business/developers/register-interest">ask for access</a> and we send you one. The agent spec, its
-schema and a proof checker are public: <a href="https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec">foyu-agent-spec</a>.</p>
+<a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a> and we email you when it is your turn.
+The engine runs v0.3 of the agent spec, the version <a href="https://foyu.ai/docs/trust/spec/">these pages show</a>. Version 0.2, the setup schema and a proof
+checker are public: <a href="https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec">foyu-agent-spec</a>. The setup and proof
+formats are the same in both.</p>
 <p>With access, you need Node 22 and pnpm 10:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-trust.git
 <span class="nb">cd</span><span class="w"> </span>foyu-trust

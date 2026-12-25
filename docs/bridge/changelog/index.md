@@ -6,13 +6,16 @@ Early work landed as direct commits; those entries have no pull request link.
 
 ## Unreleased
 
+- One version number: `BRIDGE_VERSION`, the discovery document, the agent card and `/metrics` say the released version, 0.3.0 (they said 0.8.0). A test holds it to `package.json`.
+- New example `examples/own-assistant.mjs`: your own key signs in to your own Bridge over HTTP, then orders over ACP and A2A. The ACP, UCP and A2A pages show each request with its body and headers.
+`docker compose up` takes other ports when 8080 and the rest are in use (`BRIDGE_PORT_HOST`, `MCP_PORT_HOST`, `CONFORMANCE_PORT_HOST` and the dashboards' own).
 - Docs: every page is also plain Markdown, at the page's address plus `index.md`, for AI tools.
 `node stack/quickstart.mjs --no-start` works after a start: the test assistant's key is kept in this machine's temporary folder instead of being made again.
 - Docs say how to ask for access to the repository, and the clone address is the organisation's current one.
 
 ## 0.3.0 (23 Dec 2026)
 
-- Outside agents prove who they are. An agent gives its domain (`POST /bridge/v1/outside-agents`); Bridge reads its Web Bot Auth key directory and accepts only keys that signed the answer. A proven agent may look at products; it may bring orders only after FOYU's owner sets it `live`, and each order still goes to FOYU Magister. Proofs are renewed every day (docs).
+- Outside agents prove who they are. An agent gives its domain (`POST /bridge/v1/outside-agents`); Bridge reads its Web Bot Auth key directory and accepts only keys that signed the answer. A proven agent may look at products; it may bring orders only after FOYU's owner sets it `live`, and each order still goes to FOYU Magister. Proofs are renewed every day ([docs](https://foyu.ai/docs/bridge/outside-agents/)).
 - The signed order file covers orders an outside assistant brings: `GET /bridge/v1/orders/{id}/file` and `POST /bridge/v1/orders/{id}/parts`. The assistant signs its own part with its own key, listed at `/.well-known/foyu-assistant-keys.json`; Bridge carries FOYU Pay's signed part to FOYU Magister. Contracts resynced with FOYU-POC.
 - MPP door: two new payment methods next to `card`. `stripe` (draft-stripe-charge-00) takes a Stripe Shared Payment Token and hands it to FOYU Pay as `stripe_spt`, offered only with a `profile_test_` Stripe profile (`BRIDGE_MPP_STRIPE_PROFILE`). `foyu` is FOYU's own method for FOYU agents: no payment data, only the owner's passkey-signed mandate; Magister decides and FOYU Pay charges the method on file (`docs/protocols/mpp-foyu-method.md`).
 - Releases ship an image: `release.yml` builds, smoke-tests and pushes `ghcr.io/foyuagenticcommercestack/foyu-bridge:<version>` with signed build provenance; the SBOM job no longer fails on a release; Scorecard reads a private repository.

@@ -7,7 +7,7 @@ match the API fails to compile. It runs on Node 20 or later.
 ## Install
 
 The client comes with the Pay repository, which is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest). It is already built, with its types:
+[join the waiting list](https://foyu.ai/business/developers/register-interest). It is already built, with its types:
 
 ```bash
 git clone https://github.com/FOYUAgenticCommerceStack/foyu-pay.git
@@ -20,15 +20,19 @@ npm install ./foyu-pay/sdk-public/typescript
 import { FoyuPayClient, FoyuPayError } from "@foyuagenticcommercestack/pay-sdk";
 
 const pay = new FoyuPayClient({
-  baseUrl: "http://localhost:8080",
-  apiKey: process.env.FOYU_PAY_KEY,
+  baseUrl: process.env.FOYU_PAY_URL ?? "http://localhost:8080",
+  apiKey: process.env.FOYU_PAY_KEY ?? "local_demo_shopper_key",
 });
 
 const { feeQuote } = await pay.createFeeQuote({
   merchant: "demo-shoes",
   total: { amountMinor: 15900, currency: "SGD" },
 });
+console.log(feeQuote.lines);
 ```
+
+This runs as it stands against the sandbox: `pnpm build && node scripts/sandbox.mjs` in the Pay repository starts it with
+[its two keys](https://foyu.ai/docs/pay/guides/accept-a-payment/#keys).
 
 | Option | What it does | Default |
 |---|---|---|
@@ -40,6 +44,24 @@ const { feeQuote } = await pay.createFeeQuote({
 Every method that sends a `POST` also takes an optional `idempotencyKey` as its last argument. Send the same key
 again and Pay returns the first answer instead of doing the work twice.
 
+## Take a first payment
+
+A charge needs signed evidence. On your machine a stand-in signs it; in FOYU's own flows FOYU ID and FOYU Magister do.
+
+```ts
+const evidence = process.env.FOYU_PAY_EVIDENCE_URL ?? "http://localhost:8090";
+const order = await fetch(`${evidence}/sim/v1/orders`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ merchant: "demo-shoes", amountMinor: 15900, currency: "SGD", approval: "passkey_tap" }),
+}).then((r) => r.json());
+
+const { instruction, charge } = await pay.createCharge(order.charge);
+console.log(instruction.id, charge?.status); // authorised: held until the goods ship
+```
+
+[Accept a payment](https://foyu.ai/docs/pay/guides/accept-a-payment/) goes on from here to the delivery proof and the capture.
+
 ## Errors
 
 Any answer that is not 2xx or 202 throws a `FoyuPayError`. `status` is the HTTP status and `problem` is the
@@ -47,10 +69,10 @@ RFC 9457 body, with `type`, `title`, `status` and `detail`.
 
 ```ts
 try {
-  await pay.captureCharge(chargeId);
+  await pay.captureCharge(instruction.id);
 } catch (e) {
   if (e instanceof FoyuPayError && e.status === 409) {
-    // Held for shipment: Pay captures when a signed delivery proof arrives.
+    console.log("held: Pay captures when a signed delivery proof arrives");
   } else {
     throw e;
   }
@@ -65,7 +87,12 @@ five minutes is refused.
 ```ts
 import { verifyFoyuWebhook } from "@foyuagenticcommercestack/pay-sdk";
 
-const ok = await verifyFoyuWebhook(secret, rawBody, request.headers.get("FOYU-Signature") ?? "");
+// secret: the answer when you registered the endpoint. Read the raw body before any JSON parsing.
+export async function receive(request: Request, secret: string): Promise<Response> {
+  const rawBody = await request.text();
+  const ok = await verifyFoyuWebhook(secret, rawBody, request.headers.get("FOYU-Signature") ?? "");
+  return new Response(null, { status: ok ? 200 : 400 });
+}
 ```
 
 ## Methods

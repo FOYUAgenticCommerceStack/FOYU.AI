@@ -2348,19 +2348,22 @@ takes and what you should see. Everything runs in test mode with fictional store
 protocol. Traffic from ChatGPT, Gemini, Claude, Copilot, bank and telco assistants and developer agents becomes
 FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.</p>
 <h2 id="0-10-min-install-and-check">0-10 min: install and check<a class="headerlink" href="#0-10-min-install-and-check" title="Permanent link">&para;</a></h2>
-<p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">ask for access</a>.</p>
+<p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>foyu-bridge
 corepack<span class="w"> </span><span class="nb">enable</span>
 pnpm<span class="w"> </span>install
 pnpm<span class="w"> </span>verify
 </code></pre></div>
-You should see every step pass: build, type check, lint, about 150 tests, canonical check, layout, secret scan.</p>
+You should see every step pass: build, type check, lint, all tests, canonical check, layout, secret scan.</p>
 <h2 id="10-20-min-start-the-stack">10-20 min: start the stack<a class="headerlink" href="#10-20-min-start-the-stack" title="Permanent link">&para;</a></h2>
 <p><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8080/healthz
 curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8080/bridge/v1/info
 </code></pre></div>
-<code>/bridge/v1/info</code> says <code>"storage":"postgres"</code> and names the test doubles in use (<code>test-double:magister</code>,
+Port 8080 already in use, for example by FOYU Magister or FOYU Pay? Choose another one:
+<code>BRIDGE_PORT_HOST=8180 docker compose up -d --wait</code> (<code>MCP_PORT_HOST</code> and <code>CONFORMANCE_PORT_HOST</code> move 8090 and 8095),
+and use that port in the commands below.</p>
+<p><code>/bridge/v1/info</code> says <code>"storage":"postgres"</code> and names the test doubles in use (<code>test-double:magister</code>,
 <code>test-double:pay</code>) unless you set the <code>MAGISTER_*</code> and <code>PAY_*</code> variables (<code>.env.example</code>).
 Want dashboards too? <code>docker compose --profile observability up -d</code> adds Prometheus (9090), Grafana (3000) and Jaeger (16686); see <code>observability.md</code>.</p>
 <h2 id="20-30-min-one-cart-six-doors">20-30 min: one cart, six doors<a class="headerlink" href="#20-30-min-one-cart-six-doors" title="Permanent link">&para;</a></h2>

@@ -350,7 +350,7 @@ POST `/pay/v1/disputes/{id}/evidence` · [reference](https://foyu.ai/docs/pay/re
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/disputes/dp_sim_1/evidence" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**

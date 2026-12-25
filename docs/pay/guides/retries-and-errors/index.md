@@ -101,7 +101,7 @@ Partner webhooks are the one exception: the partner signs them and Pay de-duplic
 
 ```bash
 CHARGE_ID=pi_...          # a captured charge of yours
-KEY=$(uuidgen)
+KEY=refund-$(date +%s)-$RANDOM
 # The first try times out on your side...
 curl -X POST "$FOYU_PAY_URL/pay/v1/refunds" -H "Authorization: Bearer $FOYU_PAY_KEY" \
   -H "Idempotency-Key: $KEY" -H "Content-Type: application/json" -d '{"chargeId":"'$CHARGE_ID'"}'

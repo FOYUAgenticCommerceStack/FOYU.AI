@@ -1950,7 +1950,7 @@ node<span class="w"> </span>examples/guides/retries-and-errors.mjs<span class="w
 </table>
 <p>Partner webhooks are the one exception: the partner signs them and Pay de-duplicates them by the partner's event id.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">CHARGE_ID</span><span class="o">=</span>pi_...<span class="w">          </span><span class="c1"># a captured charge of yours</span>
-<span class="nv">KEY</span><span class="o">=</span><span class="k">$(</span>uuidgen<span class="k">)</span>
+<span class="nv">KEY</span><span class="o">=</span>refund-<span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>-<span class="nv">$RANDOM</span>
 <span class="c1"># The first try times out on your side...</span>
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/refunds"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"chargeId":"'</span><span class="nv">$CHARGE_ID</span><span class="s1">'"}'</span>

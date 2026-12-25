@@ -13,6 +13,9 @@ FOYU's MCP server is how assistants that speak MCP reach FOYU merchants. It is t
 | 2026-07-28 | `server/discover` (no session) | Every request carries `_meta` with `io.modelcontextprotocol/protocolVersion`, `clientCapabilities` and `clientInfo`, and the `MCP-Protocol-Version` header. A mismatch is error -32020; an unknown version -32022. `ping` is gone. |
 | 2025-11-25 | `initialize` | `ping` works; results have no `resultType`. |
 
+These are Bridge's versions. FOYU's own MCP servers at foyu.ai speak others:
+[which server speaks which version](https://foyu.ai/docs/mcp/#versions).
+
 ## Identity (G4)
 Agents get a five-minute bearer token from `POST /oauth/token` (client credentials with a signed client assertion, RFC 7523). `server/discover`, `initialize` and `tools/list` are public; tools need the token. Bridge records the caller as an agent, never as a person.
 

@@ -908,7 +908,7 @@ its limits.</p>
 </tr>
 <tr>
 <td>The agent's limits (<code>perOrderMinor</code>, <code>monthlyMinor</code>, <code>autoBuy</code>, <code>maxActions</code>, optional categories, stores, expiry, cost caps)</td>
-<td>The owner, in the manifest</td>
+<td>The owner, in the agent's setup</td>
 <td>The guard, before Magister is asked</td>
 </tr>
 </tbody>
@@ -954,7 +954,7 @@ owner or a model sees it (<code>scrub</code> in <code>src/skills.ts</code>, test
 </tr>
 </tbody>
 </table>
-<p>Any change to the manifest or to the agent's capability sends it back to Sandbox. Promotion is one stage at a
+<p>Any change to the setup or to the agent's capability sends it back to Sandbox. Promotion is one stage at a
 time and records what it reviewed. Spec section 8; conformance rules 1, 2, 10, 11 and 16.</p>
 <h2 id="5-stopping">5. Stopping<a class="headerlink" href="#5-stopping" title="Permanent link">&para;</a></h2>
 <p>Kill switches at five levels (agent, owner, store or programme, group, everything) are checked before every run

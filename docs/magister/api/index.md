@@ -29,18 +29,18 @@ Sandbox API keys are in `compose.yaml` (`MAGISTER_API_KEYS`). Replace them for a
 ```bash
 B=http://localhost:8080/magister/v1
 K="authorization: Bearer test_shopper_ana"
-I="idempotency-key: $(uuidgen)"
+I="idempotency-key: $(date +%s)-$RANDOM"
 
 # 1. Register the shopper's public key, then store the mandate they signed with it.
 curl -s "$B/keys" -H "$K" -H "$I" -H 'content-type: application/json' \
   -d '{"verificationMethod":"did:foyu:shopper:ana#passkey-1","publicKeyJwk":{"kty":"OKP","crv":"Ed25519","x":"..."}}'
 
 # 2. Ask for proposals.
-curl -s "$B/intents" -H "$K" -H "idempotency-key: $(uuidgen)" -H 'content-type: application/json' \
+curl -s "$B/intents" -H "$K" -H "idempotency-key: $(date +%s)-$RANDOM" -H 'content-type: application/json' \
   -d '{"mandateId":"<your mandate>","intent":"running shoes size 43"}'
 
 # 3. Place one. The answer says whether it went through or needs a tap.
-curl -s "$B/orders" -H "$K" -H "idempotency-key: $(uuidgen)" -H 'content-type: application/json' \
+curl -s "$B/orders" -H "$K" -H "idempotency-key: $(date +%s)-$RANDOM" -H 'content-type: application/json' \
   -d '{"proposalId":"prop_..."}'
 ```
 

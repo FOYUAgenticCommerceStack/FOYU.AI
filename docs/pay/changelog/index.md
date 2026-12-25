@@ -4,6 +4,10 @@ Every notable change to FOYU Pay, newest first. Entries come from merged pull re
 
 ## Unreleased
 
+- Both client pages hold a complete first payment that runs as pasted, and CI runs it (`node scripts/guides.mjs`). The guides name the sandbox's two keys, say who can refund what, and show how to get an exchange's evidence.
+`docker compose up` takes other ports when 8080 and the rest are in use (`PAY_PORT`, `EVIDENCE_PORT`, `CONSOLES_PORT` and more, listed in `docker-compose.yml`). `scripts/smoke.py` reads `FOYU_PAY_URL` and `FOYU_PAY_EVIDENCE_URL`, like the guides.
+- Python clients: `verify_webhook` takes the raw body as bytes or text. A genuine delivery passed as bytes, which is what web frameworks hand over, was refused before.
+- Docs: submitting dispute evidence needs `disputes:write`.
 - Docs: every page is also plain Markdown, at the page's address plus `index.md`, for AI tools.
 - Every guide has one runnable script (`examples/guides`), shown whole on its page: it makes new orders and new signed evidence on every run. CI runs them all (`node scripts/guides.mjs`). `node scripts/sandbox.mjs` starts Pay, the simulators and the webhook worker on one machine without Docker.
 - The TypeScript clients are kept built with their types, so `npm install ./foyu-pay/sdk-public/typescript` works with no build step. CI installs it outside the repository, imports it and type-checks it.

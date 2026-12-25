@@ -6291,23 +6291,317 @@ components:
           minLength: 1
           maxLength: 200
     Limit:
+      description: One limit the shopper sets. Every limit must hold. A kind or field
+        that is not listed here is refused, so a limit is never saved that Magister
+        would not apply.
+      oneOf:
+      - $ref: '#/components/schemas/LimitPerOrder'
+      - $ref: '#/components/schemas/LimitPerPeriod'
+      - $ref: '#/components/schemas/LimitShareOfIncome'
+      - $ref: '#/components/schemas/LimitAutoApproveBelow'
+      - $ref: '#/components/schemas/LimitRequire'
+      - $ref: '#/components/schemas/LimitExclude'
+      - $ref: '#/components/schemas/LimitAskCategories'
+      discriminator:
+        propertyName: kind
+        mapping:
+          per_order: '#/components/schemas/LimitPerOrder'
+          per_period: '#/components/schemas/LimitPerPeriod'
+          share_of_income: '#/components/schemas/LimitShareOfIncome'
+          auto_approve_below: '#/components/schemas/LimitAutoApproveBelow'
+          require: '#/components/schemas/LimitRequire'
+          exclude: '#/components/schemas/LimitExclude'
+          ask_categories: '#/components/schemas/LimitAskCategories'
+    LimitPerOrder:
       type: object
+      description: An order over `max` waits for the shopper.
       required:
       - kind
+      - max
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: per_order
+        max:
+          $ref: '#/components/schemas/Money'
+    LimitPerPeriod:
+      type: object
+      description: An order that takes the period's spending over `max` waits for
+        the shopper.
+      required:
+      - kind
+      - max
+      - period
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: per_period
+        max:
+          $ref: '#/components/schemas/Money'
+        period:
+          type: string
+          enum:
+          - day
+          - week
+          - month
+    LimitShareOfIncome:
+      type: object
+      description: An order that takes the period's spending over `ratio` of the income
+        waits for the shopper.
+      required:
+      - kind
+      - ratio
+      - incomePerPeriod
+      - period
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: share_of_income
+        ratio:
+          type: number
+          minimum: 0
+          maximum: 1
+        incomePerPeriod:
+          $ref: '#/components/schemas/Money'
+        period:
+          type: string
+          enum:
+          - day
+          - week
+          - month
+    LimitAutoApproveBelow:
+      type: object
+      description: Orders below `max` that pass every other limit go through without
+        asking. Without this limit every order asks.
+      required:
+      - kind
+      - max
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: auto_approve_below
+        max:
+          $ref: '#/components/schemas/Money'
+    LimitRequire:
+      type: object
+      description: Checks an offer must pass.
+      required:
+      - kind
+      - checks
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: require
+        checks:
+          type: array
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/LimitCheck'
+    LimitCheck:
+      oneOf:
+      - $ref: '#/components/schemas/CheckAuthenticity'
+      - $ref: '#/components/schemas/CheckPromise'
+      - $ref: '#/components/schemas/CheckReturnsDays'
+      - $ref: '#/components/schemas/CheckOwnedItems'
+      discriminator:
+        propertyName: kind
+        mapping:
+          authenticity: '#/components/schemas/CheckAuthenticity'
+          promise_lb: '#/components/schemas/CheckPromise'
+          returns_days: '#/components/schemas/CheckReturnsDays'
+          owned_items: '#/components/schemas/CheckOwnedItems'
+    CheckAuthenticity:
+      type: object
+      description: The item is attested as authentic.
+      required:
+      - kind
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: authenticity
+    CheckPromise:
+      type: object
+      description: The delivery promise holds with at least this probability.
+      required:
+      - kind
+      - ratio
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: promise_lb
+        ratio:
+          type: number
+          minimum: 0
+          maximum: 1
+    CheckReturnsDays:
+      type: object
+      description: The store takes returns for at least `n` days.
+      required:
+      - kind
+      - n
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: returns_days
+        n:
+          type: integer
+          minimum: 0
+          maximum: 3650
+    CheckOwnedItems:
+      type: object
+      description: Ask when the shopper already owns the item.
+      required:
+      - kind
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: owned_items
+    LimitExclude:
+      type: object
+      description: The agent never buys from these stores.
+      required:
+      - kind
+      - merchants
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: exclude
+        merchants:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+            minLength: 1
+          description: Store ids.
+    LimitAskCategories:
+      type: object
+      description: The shopper approves these categories personally, whatever the
+        amount.
+      required:
+      - kind
+      - categories
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          const: ask_categories
+        categories:
+          type: array
+          maxItems: 1000
+          items:
+            type: string
+            minLength: 1
+    MandateScope:
+      type: object
+      description: 'Where the agent may buy. To block a store, add the limit { "kind":
+        "exclude", "merchants": [...] }.'
+      additionalProperties: false
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+          description: The only categories allowed. Left out or empty means any category.
+        merchants:
+          description: The only stores allowed, or any certified store.
+          oneOf:
+          - type: array
+            items:
+              type: string
+          - type: string
+            const: any_certified
+    FamilyScope:
+      type: object
+      description: A smaller mandate the payer signs for one family member, inside
+        the payer's own mandate.
+      required:
+      - kind
+      - member
+      - payerMandate
+      additionalProperties: false
       properties:
         kind:
           type: string
           enum:
-          - per_order
-          - per_period
-          - share_of_income
-          - auto_approve_below
-          - require
-          - exclude
-          - ask_categories
-      additionalProperties: true
+          - allowance
+          - care
+        member:
+          type: object
+          required:
+          - name
+          - relation
+          additionalProperties: false
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 200
+            relation:
+              type: string
+              minLength: 1
+              maxLength: 100
+            ageGroup:
+              type: string
+              enum:
+              - under_13
+              - 13_to_17
+              - adult
+              - senior
+        payerMandate:
+          type: string
+          minLength: 1
+          maxLength: 200
+        budgets:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required:
+            - category
+            - max
+            - period
+            additionalProperties: false
+            properties:
+              category:
+                type: string
+                minLength: 1
+              max:
+                $ref: '#/components/schemas/Money'
+              period:
+                type: string
+                enum:
+                - week
+                - month
+        restock:
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            required:
+            - sku
+            - everyDays
+            additionalProperties: false
+            properties:
+              sku:
+                type: string
+                minLength: 1
+              everyDays:
+                type: number
+                exclusiveMinimum: 0
     Mandate:
       type: object
+      description: What the shopper signs. Limits go in `limits`, stores and categories
+        in `scope`. A field that is not listed here is refused.
       required:
       - id
       - principal
@@ -6316,6 +6610,7 @@ components:
       - limits
       - validFrom
       - validTo
+      additionalProperties: false
       properties:
         id:
           type: string
@@ -6330,19 +6625,7 @@ components:
           minLength: 1
           maxLength: 200
         scope:
-          type: object
-          properties:
-            categories:
-              type: array
-              items:
-                type: string
-            merchants:
-              oneOf:
-              - type: array
-                items:
-                  type: string
-              - type: string
-                const: any_certified
+          $ref: '#/components/schemas/MandateScope'
         limits:
           type: array
           maxItems: 50
@@ -6357,15 +6640,30 @@ components:
         revokedAt:
           type: string
           format: date-time
+        family:
+          $ref: '#/components/schemas/FamilyScope'
         tools:
           $ref: '#/components/schemas/ToolScope'
     SignedMandate:
-      allOf:
-      - $ref: '#/components/schemas/Signed'
-      - type: object
-        properties:
-          body:
-            $ref: '#/components/schemas/Mandate'
+      type: object
+      description: The mandate and the shopper's signature over it. Nothing beside
+        these three fields is signed, so nothing else is accepted.
+      required:
+      - body
+      - verificationMethod
+      - signature
+      additionalProperties: false
+      properties:
+        body:
+          $ref: '#/components/schemas/Mandate'
+        verificationMethod:
+          type: string
+          minLength: 3
+          maxLength: 300
+        signature:
+          type: string
+          minLength: 1
+          maxLength: 200
     MandateCreated:
       type: object
       required:
@@ -8228,6 +8526,9 @@ components:
             type: string
     Manifest:
       type: object
+      description: 'How an agent registers with Magister: its id, address, skills
+        and the personal fields it asks for. This is not the agent manifest a developer
+        submits to be listed; that is AgentManifest in the public foyu-schemas repository.'
       required:
       - agentId
       - displayName
@@ -9373,6 +9674,7 @@ components:
       - writes
       - perWrite
       - perDay
+      additionalProperties: false
       properties:
         connection:
           type: string

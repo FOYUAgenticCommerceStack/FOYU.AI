@@ -18,6 +18,42 @@ ACP traffic becomes FOYU orders that pass FOYU Magister's policy engine and are 
 | `POST …/{id}/cancel` | Cancel |
 | `POST /acp/{m}/agentic_commerce/delegate_payment` | Always refused: card data goes to FOYU Pay's payment partner, never to Bridge (G2) |
 
+## The requests
+Open a session with items and quantities:
+
+```http
+POST /acp/m_demo_grocer/checkout_sessions
+Authorization: Bearer <access token>
+Content-Type: application/json
+
+{ "line_items": [{ "item": { "id": "sku-oat-1l" }, "quantity": 2 }], "currency": "usd" }
+```
+
+The answer holds the session's `id`, the priced lines and the totals. Complete it with a payment token:
+
+```http
+POST /acp/m_demo_grocer/checkout_sessions/<id>/complete
+Authorization: Bearer <access token>
+Content-Type: application/json
+Idempotency-Key: order-1042
+FOYU-End-User: shopper-77
+
+{
+  "payment_data": {
+    "handler_id": "foyu_pay_spt",
+    "instrument": { "type": "card", "credential": { "type": "spt", "token": "spt_1TestOnlyAbCdEf123456" } }
+  }
+}
+```
+
+| Header | When |
+|---|---|
+| `Idempotency-Key` | Always on complete. One key names one order |
+| `FOYU-End-User` | Your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant. Not an email or a real name |
+| `FOYU-Mandate-Id` | Only when you hold a mandate that is not from a link, such as `mdt_demo_1` on a local Bridge |
+
+`own-assistant.mjs` in [the examples](https://foyu.ai/docs/bridge/examples/) sends these requests.
+
 ## Rules
 `metadata` is refused on create, update and complete. It is free text and could reach policy (G6).
 - Payment is a Stripe SPT (`spt_…`) or a partner vault token. A card number is refused (G2).

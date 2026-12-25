@@ -9,6 +9,10 @@
          <lastmod>2026-12-25</lastmod>
     </url>
     <url>
+         <loc>https://foyu.ai/docs/api/versions/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
          <loc>https://foyu.ai/docs/foundry/</loc>
          <lastmod>2026-12-25</lastmod>
     </url>
@@ -38,6 +42,10 @@
     </url>
     <url>
          <loc>https://foyu.ai/docs/api/reference/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://foyu.ai/docs/api/errors/</loc>
          <lastmod>2026-12-25</lastmod>
     </url>
 </urlset>

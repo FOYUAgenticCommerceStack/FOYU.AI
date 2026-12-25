@@ -1042,6 +1042,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#task-states" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2270,6 +2281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#task-states" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2335,6 +2357,36 @@
 </tbody>
 </table>
 <p>Mandate id and idempotency key travel in the message metadata under the FOYU extension <code>https://foyu.ai/a2a/ext/commerce/v1</code> as <code>mandateId</code> and <code>idempotencyKey</code>.</p>
+<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<p>Search with text:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST /a2a</span>
+<span class="err">Authorization: Bearer &lt;access token&gt;</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{</span>
+<span class="err">  "jsonrpc": "2.0", "id": 1, "method": "SendMessage",</span>
+<span class="err">  "params": { "message": { "messageId": "msg-1", "role": "ROLE_USER", "parts": [{ "text": "oat milk" }] } }</span>
+<span class="err">}</span>
+</code></pre></div>
+<p>Place an order with a cart. The cart is the whole object that <code>create_cart</code> returned over <a href="../mcp/">MCP</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST /a2a</span>
+<span class="err">Authorization: Bearer &lt;access token&gt;</span>
+<span class="err">Content-Type: application/json</span>
+<span class="err">FOYU-End-User: shopper-77</span>
+
+<span class="err">{</span>
+<span class="err">  "jsonrpc": "2.0", "id": 2, "method": "SendMessage",</span>
+<span class="err">  "params": { "message": {</span>
+<span class="err">    "messageId": "msg-2",</span>
+<span class="err">    "role": "ROLE_USER",</span>
+<span class="err">    "parts": [{ "mediaType": "application/vnd.foyu.cart+json", "data": { "...": "the cart" } }],</span>
+<span class="err">    "metadata": { "https://foyu.ai/a2a/ext/commerce/v1": { "idempotencyKey": "order-1042" } }</span>
+<span class="err">  } }</span>
+<span class="err">}</span>
+</code></pre></div>
+<p><code>FOYU-End-User</code> is your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant.
+<code>mandateId</code> in the metadata is only for a mandate that is not from a link, such as <code>mdt_demo_1</code> on a local Bridge.
+<code>own-assistant.mjs</code> in <a href="../../examples/">the examples</a> sends the order.</p>
 <h2 id="task-states">Task states<a class="headerlink" href="#task-states" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

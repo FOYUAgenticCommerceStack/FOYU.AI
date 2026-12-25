@@ -709,6 +709,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/reference/" class="md-nav__link">
         
   
@@ -907,6 +963,7 @@
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_agent_manifest","arguments":{"manifest":{"name":"price-watcher","actions":["watch_price"],"result":{"type":"alert"}}}}}'</span>
 </code></pre></div>
 <p>It worked when the answer holds <code>"valid":true</code>. If not, <code>problems</code> says what to change.</p>
+<p>There is one manifest format, and this check, the submit route and the Agent Store all use it: the <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/json/agent-manifest.schema.json"><code>AgentManifest</code> schema</a>, with an <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/examples/agent-manifest.json">example</a>. A field the format does not know is refused, not ignored.</p>
 <h2 id="key">2. Get a key<a class="headerlink" href="#key" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Ask for an invitation: <a href="/business/developers/register-interest">register your interest</a>.</li>
@@ -1033,6 +1090,10 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 <tr>
 <td><code>route_not_for_keys</code></td>
 <td>That route needs a signed-in person. See the <a href="../../api/reference/">reference</a>.</td>
+</tr>
+<tr>
+<td>Any other code</td>
+<td><a href="../../api/errors/">Every error code and what to do next</a></td>
 </tr>
 </tbody>
 </table>

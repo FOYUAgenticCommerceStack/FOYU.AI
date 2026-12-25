@@ -8,7 +8,7 @@ FOYU's three back-end services on one machine, with one command:
 | FOYU Magister | its released package file, `vendor/foyuagenticcommercestack-magister-1.0.0-rc.2.tgz` | 7101 |
 | FOYU Pay | its released package file, `vendor/foyuagenticcommercestack-pay-1.0.2.tgz` | 7102 |
 
-The repository is open by invitation: [ask for access](https://foyu.ai/business/developers/register-interest).
+The repository is open by invitation: [join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 You need Docker and Node 22. No registry token and no provider key: the package files are in `vendor/`, packed
 from the release tags (`v1.0.0-rc.2` in FOYU Magister, `v1.0.2` in FOYU Pay), and the Docker build checks each one
@@ -21,6 +21,9 @@ node stack/quickstart.mjs                 # build, start, run the checks; the st
 node stack/quickstart.mjs --no-start      # run the checks again
 docker compose -f stack/compose.yaml down # stop it
 ```
+
+The stack uses ports 7100 to 7102, so it runs next to anything on 8080. All three must be free: the services know
+each other and themselves by these addresses.
 
 ## What the checks prove
 

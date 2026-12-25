@@ -61,10 +61,11 @@ flowchart LR
 
 More: [Handle disputes](https://foyu.ai/docs/pay/guides/disputes/) · [Retries and errors](https://foyu.ai/docs/pay/guides/retries-and-errors/)
 
-## Quickstart in five minutes
+## Quickstart
 
 The FOYU Pay repository is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest) and we send you one. The tools at
+[join the waiting list](https://foyu.ai/business/developers/register-interest) and we email you when it is your
+turn. The tools at
 [MCP servers](https://foyu.ai/docs/mcp/) and the [Platform API](https://foyu.ai/docs/api/) need no repository.
 
 With access, you need Node 22, pnpm 10 and Docker:
@@ -75,9 +76,13 @@ cd foyu-pay
 cp .env.example .env          # local simulators, so no keys are needed
 pnpm install
 pnpm verify                   # lint, typecheck, build, tests and generated-file checks
-docker compose up --build     # API on http://localhost:8080, consoles on http://localhost:3000
+docker compose up --build -d --wait   # API on http://localhost:8080, consoles on http://localhost:3000
 python3 scripts/smoke.py      # every step should pass
 ```
+
+The first build takes a few minutes. No Docker? `pnpm build && node scripts/sandbox.mjs` runs the API on its own, in
+memory. Port already in use, for example by FOYU Magister? `PAY_PORT=8180 CONSOLES_PORT=3100 docker compose up --build -d --wait`,
+then `FOYU_PAY_URL=http://localhost:8180 python3 scripts/smoke.py`.
 
 In the shopper console, press **See fees**, then approve and pay. Open the merchant console to see the charge. It is
 held until the goods ship, so the merchant cannot capture it: a signed delivery proof does. To see that happen, run

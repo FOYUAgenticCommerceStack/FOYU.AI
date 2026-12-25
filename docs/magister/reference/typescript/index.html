@@ -847,10 +847,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-a-client" class="md-nav__link">
+  <a href="#a-first-order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a client
+        A first order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client options
       
     </span>
   </a>
@@ -1510,10 +1521,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-a-client" class="md-nav__link">
+  <a href="#a-first-order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a client
+        A first order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client options
       
     </span>
   </a>
@@ -1565,22 +1587,62 @@ generated from the OpenAPI file (<code>pnpm sdk</code>), so a request or answer 
 compile. It has no dependencies and runs on Node 20 or later.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>The client comes with the Magister repository, which is open by invitation:
-<a href="https://foyu.ai/business/developers/register-interest">ask for access</a>. It is already built, with its types:</p>
+<a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>. It is already built, with its types:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 npm<span class="w"> </span>install<span class="w"> </span>./foyu-magister/sdk-public/typescript
 </code></pre></div>
-<h2 id="create-a-client">Create a client<a class="headerlink" href="#create-a-client" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MagisterClient</span><span class="p">,</span><span class="w"> </span><span class="nx">MagisterError</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@foyuagenticcommercestack/magister-client"</span><span class="p">;</span>
+<h2 id="a-first-order">A first order<a class="headerlink" href="#a-first-order" title="Permanent link">&para;</a></h2>
+<p>This runs as it is against a sandbox on your machine (<code>pnpm serve</code> in the Magister repository). An Ed25519 key made
+on the spot stands in for the shopper's passkey.</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">generateKeyPairSync</span><span class="p">,</span><span class="w"> </span><span class="nx">randomUUID</span><span class="p">,</span><span class="w"> </span><span class="nx">sign</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:crypto"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MagisterClient</span><span class="p">,</span><span class="w"> </span><span class="nx">MagisterError</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@foyuagenticcommercestack/magister-client"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">magister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MagisterClient</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">baseUrl</span><span class="o">:</span><span class="w"> </span><span class="s2">"http://localhost:8080"</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="s2">"test_shopper_ana"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">baseUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.FOYU_MAGISTER_URL</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"http://localhost:8080"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.FOYU_MAGISTER_KEY</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"test_shopper_ana"</span><span class="p">,</span>
 <span class="p">});</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">mandateId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mnd_..."</span><span class="p">;</span><span class="w"> </span><span class="c1">// the mandate your shopper signed: see the guide "Place an order"</span>
+<span class="c1">// The shopper's key, and a signature over the canonical JSON of a body (keys sorted at every level, no spaces).</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">shopper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">shopper</span><span class="si">}</span><span class="sb">#sdk-</span><span class="si">${</span><span class="nx">randomUUID</span><span class="p">().</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">publicKey</span><span class="p">,</span><span class="w"> </span><span class="nx">privateKey</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">generateKeyPairSync</span><span class="p">(</span><span class="s2">"ed25519"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">unknown</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">sorted</span><span class="p">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"object"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">fromEntries</span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">v</span><span class="p">).</span><span class="nx">sort</span><span class="p">(([</span><span class="nx">a</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="nx">b</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">-</span><span class="nx">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">)).</span><span class="nx">map</span><span class="p">(([</span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">sorted</span><span class="p">(</span><span class="nx">x</span><span class="p">)]))</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nx">v</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">signBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">  </span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="p">,</span><span class="w"> </span><span class="nx">signature</span><span class="o">:</span><span class="w"> </span><span class="kt">sign</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">Buffer</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">sorted</span><span class="p">(</span><span class="nx">body</span><span class="p">))),</span><span class="w"> </span><span class="nx">privateKey</span><span class="p">).</span><span class="nx">toString</span><span class="p">(</span><span class="s2">"base64"</span><span class="p">),</span>
+<span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">registerKey</span><span class="p">({</span><span class="w"> </span><span class="nx">verificationMethod</span><span class="p">,</span><span class="w"> </span><span class="nx">publicKeyJwk</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kty</span><span class="o">:</span><span class="w"> </span><span class="s2">"OKP"</span><span class="p">,</span><span class="w"> </span><span class="nx">crv</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ed25519"</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">publicKey.export</span><span class="p">({</span><span class="w"> </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s2">"jwk"</span><span class="w"> </span><span class="p">}).</span><span class="nx">x</span><span class="o">!</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+
+<span class="c1">// What the shopper's agent may do: running shoes, SGD 500 an order at most, no tap under SGD 200.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">mandateId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`mnd_</span><span class="si">${</span><span class="nx">randomUUID</span><span class="p">().</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createMandate</span><span class="p">(</span><span class="nx">signBody</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">mandateId</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">principal</span><span class="o">:</span><span class="w"> </span><span class="kt">shopper</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">agent</span><span class="o">:</span><span class="w"> </span><span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scope</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">categories</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"footwear"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">limits</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"per_order"</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="kt">50_000</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto_approve_below"</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="kt">20_000</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">validFrom</span><span class="o">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00.000Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">validTo</span><span class="o">:</span><span class="w"> </span><span class="s2">"2030-12-31T00:00:00.000Z"</span><span class="p">,</span>
+<span class="p">}));</span>
+
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposals</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createIntent</span><span class="p">({</span><span class="w"> </span><span class="nx">mandateId</span><span class="p">,</span><span class="w"> </span><span class="nx">intent</span><span class="o">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span><span class="w"> </span><span class="p">});</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createOrder</span><span class="p">({</span><span class="w"> </span><span class="nx">proposalId</span><span class="o">:</span><span class="w"> </span><span class="kt">proposals</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">id</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createOrder</span><span class="p">({</span><span class="w"> </span><span class="nx">proposalId</span><span class="o">:</span><span class="w"> </span><span class="kt">proposals</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">!</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">decision</span><span class="p">.</span><span class="nx">outcome</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">state</span><span class="p">);</span>
 </code></pre></div>
+<p>An order that asks waits for the shopper. Their approval is a signature over that exact cart:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">awaitingApproval</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cartHash</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">decisionToken</span><span class="o">!</span><span class="p">.</span><span class="nx">body</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">approveOrder</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">signed</span><span class="o">:</span><span class="w"> </span><span class="kt">signBody</span><span class="p">({</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">order.id</span><span class="p">,</span><span class="w"> </span><span class="nx">cartHash</span><span class="p">,</span><span class="w"> </span><span class="nx">approvedAt</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">().</span><span class="nx">toISOString</span><span class="p">()</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="client-options">Client options<a class="headerlink" href="#client-options" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1622,15 +1684,19 @@ npm<span class="w"> </span>install<span class="w"> </span>./foyu-magister/sdk-pu
 </tr>
 </tbody>
 </table>
-<p>Every method that sends a <code>POST</code> also takes an optional <code>key</code> as its last argument. Pass the same key again and
-Magister returns the first answer instead of doing the work twice.</p>
+<p>Every method that sends a <code>POST</code> also takes an optional <code>key</code>. Pass the same key again and Magister returns the first
+answer instead of doing the work twice. <code>key</code> is the last argument, except in two methods that have one more after it:
+<code>revokeMandate(mandateId, key, body)</code> and <code>refundOrder(orderId, amount, key, refundRequestId)</code>. Pass <code>undefined</code> for an
+argument you don't need.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Any answer that is not 2xx throws a <code>MagisterError</code>. <code>status</code> is the HTTP status, <code>problem</code> is the RFC 9457
 body, and <code>kind</code> is the last part of the problem type, for example <code>policy-denied</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">approveOrder</span><span class="p">(</span><span class="nx">orderId</span><span class="p">,</span><span class="w"> </span><span class="nx">approval</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createIntent</span><span class="p">({</span><span class="w"> </span><span class="nx">mandateId</span><span class="p">,</span><span class="w"> </span><span class="nx">intent</span><span class="o">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">revokeMandate</span><span class="p">(</span><span class="nx">mandateId</span><span class="p">);</span><span class="w"> </span><span class="c1">// the shopper takes the mandate back</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createOrder</span><span class="p">({</span><span class="w"> </span><span class="nx">proposalId</span><span class="o">:</span><span class="w"> </span><span class="kt">later.proposals</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">!</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="p">});</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">MagisterError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"policy-denied"</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">problem</span><span class="p">.</span><span class="nx">detail</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">MagisterError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"policy-denied"</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">problem</span><span class="p">.</span><span class="nx">detail</span><span class="p">);</span><span class="w"> </span><span class="c1">// mandate revoked</span>
 <span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="nx">e</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>

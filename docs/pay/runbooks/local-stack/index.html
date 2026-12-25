@@ -1851,6 +1851,10 @@
 <li>Check everything works: <code>python3 scripts/smoke.py</code> should end with every step passed (26 of 26 at v1.0).</li>
 <li>Stop the stack with <code>docker compose down</code>. Add <code>-v</code> to delete the database as well.</li>
 </ol>
+<p>A port already in use? Set another one in front of the command: <code>PAY_PORT</code> (8080), <code>EVIDENCE_PORT</code> (8090),
+<code>CONSOLES_PORT</code> (3000), <code>POSTGRES_PORT</code> (5432), <code>SIM_CONTROL_PORT</code> (12111), <code>SIM_STRIPE_HOST_PORT</code> (12112),
+<code>SIM_ADYEN_HOST_PORT</code> (12113) or <code>OTLP_PORT</code> (4318). For example <code>PAY_PORT=8180 docker compose up --build</code>. The smoke test
+and the guides read <code>FOYU_PAY_URL</code> and <code>FOYU_PAY_EVIDENCE_URL</code>.</p>
 <h2 id="without-docker">Without Docker<a class="headerlink" href="#without-docker" title="Permanent link">&para;</a></h2>
 <p><code>pnpm build &amp;&amp; node scripts/sandbox.mjs</code> starts the API, the simulators and the webhook worker in memory: enough for every
 guide. For the consoles as well:</p>
@@ -1892,6 +1896,10 @@ guide. For the consoles as well:</p>
 <tr>
 <td>pay-worker-holds</td>
 <td>voids expired holds, flags re-authorisation</td>
+</tr>
+<tr>
+<td>pay-worker-payouts</td>
+<td>prepares the periodic statements</td>
 </tr>
 <tr>
 <td>partner-sim</td>

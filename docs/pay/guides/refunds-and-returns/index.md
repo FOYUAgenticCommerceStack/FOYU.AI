@@ -1,7 +1,8 @@
 # Refunds, returns and exchanges
 
 Money goes back to the shopper through the same partner and the same mandate that paid. Pay books every refund in
-the ledger and adds it to the order's signed receipt. Scope: `refunds:write`.
+the ledger and adds it to the order's signed receipt. Scope: `refunds:write`. The sandbox's keys are in
+[Keys](https://foyu.ai/docs/pay/guides/accept-a-payment/#keys).
 
 ## Run the whole guide
 
@@ -90,6 +91,20 @@ const history = await pay("GET", `/pay/v1/charges/${b.id}/returns`);
 console.log(`returns on ${b.id}: ${history.data.map((r) => r.reason).join(", ")}`);
 ```
 
+## Who can refund
+
+Pay looks at the key, never at a person. A key with `refunds:write` can refund a charge it can see:
+
+| Key | Charges it can refund |
+|---|---|
+| The app that created the charge (in the sandbox, `local_demo_shopper_key`) | Its own charges |
+| The merchant (in the sandbox, `local_demo_merchant_key`) | Every charge made at that merchant |
+| Any other key | None: the charge answers `404` |
+
+The shopper key belongs to the shopping app, not to a shopper. A shopper never holds a Pay key: they ask the store, and
+a person at the store gives the refund. An assistant cannot give one
+([Who can give a refund](https://foyu.ai/docs/mcp/#refunds)).
+
 ## Refund all or part of a charge
 
 Leave out `amountMinor` to refund the whole captured amount. A charge can be refunded in parts until its captured
@@ -102,7 +117,7 @@ POST `/pay/v1/refunds` · [reference](https://foyu.ai/docs/pay/reference/rest/#c
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/refunds" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"chargeId":"pi_66a832ce964b458fbd0c"}'
 ```
@@ -206,7 +221,7 @@ POST `/pay/v1/charges/{id}/returns` · [reference](https://foyu.ai/docs/pay/refe
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_2514a50931b506ea0c5f/returns" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"changed_mind"}'
 ```
@@ -353,7 +368,13 @@ Answer `201`
 An exchange charges the replacement under the same mandate, with its own decision from Magister, then refunds the
 lines that came back. It needs `refunds:write` and `charges:write`. `replacement` is a charge body like any other, with
 two rules: it uses the same `mandateId` as the first order, and it carries its own `idempotencyKey`, different from this
-request's `Idempotency-Key` header.
+request's `Idempotency-Key` header. On your machine the stand-in signs it: ask for a new order with the first order's
+`mandateId`, and send the answer's `charge` as `replacement`.
+
+```bash
+curl -s -X POST http://localhost:8090/sim/v1/orders -H "Content-Type: application/json" \
+  -d '{"merchant":"demo-shoes","amountMinor":2000,"currency":"SGD","approval":"passkey_tap","mandateId":"<the first order's mandateId>"}'
+```
 
 POST `/pay/v1/charges/{id}/exchanges` · [reference](https://foyu.ai/docs/pay/reference/rest/#createexchange)
 
@@ -362,7 +383,7 @@ POST `/pay/v1/charges/{id}/exchanges` · [reference](https://foyu.ai/docs/pay/re
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"wrong_size","replacement":{"mandateId":"im_96637896-d80","policyDecisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","merchant":"demo-shoes","total":{"amountMinor":2000,"currency":"SGD"},"orderId":"ord_4f42b21c-057","cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","shopperApprovedAt":"2026-12-20T06:18:30.442Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","mandateId":"im_96637896-d80","merchant":"demo-shoes","amount":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:18:30.442Z","expiresAt":"2026-12-20T06:19:30.442Z"},"verificationMethod":"did:foyu:policy#k1","signature":"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="},"cart":{"orderId":"ord_4f42b21c-057","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":2000}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:18:30.394Z","validTo":"2027-12-20T06:18:30.394Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_4754ee30-086","intentMandateId":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_0feda211-537","total":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","nonce":"cf6851c3-ff53-46e7-a14d-094c3de7bbd4","approvedAt":"2026-12-20T06:18:30.442Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:33:30.442Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="}},"idempotencyKey":"replacement-1"}}'
 ```

@@ -70,6 +70,8 @@ nav:
   - MCP servers: mcp/index.md
   - Platform API:
       - Quickstart: api/index.md
+      - Errors: api/errors.md
+      - Versions: api/versions.md
       - Reference: api/reference.md
   - Foundry: foundry/index.md
 

@@ -2275,8 +2275,8 @@ Bridge never trusts the SDK: it runs the seven profile checks itself.</p>
 <h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Bridge calls only public https addresses: no private, loopback, link-local or carrier-grade NAT addresses, no
-  redirects, an 8 second limit and 256 KB per answer. <code>BRIDGE_STORE_AGENTS_ALLOW_LOCAL=true</code> is for local runs and
-  tests only, and Bridge refuses to start with it on an https <code>BRIDGE_PUBLIC_URL</code>.</li>
+  redirects, an 8 second limit and 256 KB per answer. <code>BRIDGE_STORE_AGENTS_ALLOW_LOCAL=true</code> also allows
+  <code>http://localhost</code> and private https addresses. It is for local runs and tests only, and Bridge refuses to start with it on an https <code>BRIDGE_PUBLIC_URL</code>.</li>
 <li>A store agent never decides and never moves money. Prices for an order come from the merchant's catalogue in Bridge
   (Trust Profile TP-5), never from a store agent's answer.</li>
 <li>Every registration, review and ask writes an event with an idempotency key. Records are kept in Postgres

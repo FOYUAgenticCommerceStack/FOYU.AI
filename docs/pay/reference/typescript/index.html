@@ -942,6 +942,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#first-payment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Take a first payment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1812,6 +1823,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#first-payment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Take a first payment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1867,7 +1889,7 @@ generated from the OpenAPI file (<code>pnpm gen</code>), and CI fails if it is o
 match the API fails to compile. It runs on Node 20 or later.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>The client comes with the Pay repository, which is open by invitation:
-<a href="https://foyu.ai/business/developers/register-interest">ask for access</a>. It is already built, with its types:</p>
+<a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>. It is already built, with its types:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-pay.git
 npm<span class="w"> </span>install<span class="w"> </span>./foyu-pay/sdk-public/typescript
 </code></pre></div>
@@ -1875,15 +1897,18 @@ npm<span class="w"> </span>install<span class="w"> </span>./foyu-pay/sdk-public/
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">FoyuPayClient</span><span class="p">,</span><span class="w"> </span><span class="nx">FoyuPayError</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@foyuagenticcommercestack/pay-sdk"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">pay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FoyuPayClient</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">baseUrl</span><span class="o">:</span><span class="w"> </span><span class="s2">"http://localhost:8080"</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.FOYU_PAY_KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">baseUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.FOYU_PAY_URL</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"http://localhost:8080"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.FOYU_PAY_KEY</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"local_demo_shopper_key"</span><span class="p">,</span>
 <span class="p">});</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">feeQuote</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">.</span><span class="nx">createFeeQuote</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">merchant</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="kt">15900</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="w"> </span><span class="p">},</span>
 <span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">feeQuote</span><span class="p">.</span><span class="nx">lines</span><span class="p">);</span>
 </code></pre></div>
+<p>This runs as it stands against the sandbox: <code>pnpm build &amp;&amp; node scripts/sandbox.mjs</code> in the Pay repository starts it with
+<a href="../../guides/accept-a-payment/#keys">its two keys</a>.</p>
 <table>
 <thead>
 <tr>
@@ -1917,14 +1942,27 @@ npm<span class="w"> </span>install<span class="w"> </span>./foyu-pay/sdk-public/
 </table>
 <p>Every method that sends a <code>POST</code> also takes an optional <code>idempotencyKey</code> as its last argument. Send the same key
 again and Pay returns the first answer instead of doing the work twice.</p>
+<h2 id="first-payment">Take a first payment<a class="headerlink" href="#first-payment" title="Permanent link">&para;</a></h2>
+<p>A charge needs signed evidence. On your machine a stand-in signs it; in FOYU's own flows FOYU ID and FOYU Magister do.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">evidence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_PAY_EVIDENCE_URL</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"http://localhost:8090"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">evidence</span><span class="si">}</span><span class="sb">/sim/v1/orders`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">merchant</span><span class="o">:</span><span class="w"> </span><span class="s2">"demo-shoes"</span><span class="p">,</span><span class="w"> </span><span class="nx">amountMinor</span><span class="o">:</span><span class="w"> </span><span class="kt">15900</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"SGD"</span><span class="p">,</span><span class="w"> </span><span class="nx">approval</span><span class="o">:</span><span class="w"> </span><span class="s2">"passkey_tap"</span><span class="w"> </span><span class="p">}),</span>
+<span class="p">}).</span><span class="nx">then</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">instruction</span><span class="p">,</span><span class="w"> </span><span class="nx">charge</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">.</span><span class="nx">createCharge</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">charge</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">instruction</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">charge</span><span class="o">?</span><span class="p">.</span><span class="nx">status</span><span class="p">);</span><span class="w"> </span><span class="c1">// authorised: held until the goods ship</span>
+</code></pre></div>
+<p><a href="../../guides/accept-a-payment/">Accept a payment</a> goes on from here to the delivery proof and the capture.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Any answer that is not 2xx or 202 throws a <code>FoyuPayError</code>. <code>status</code> is the HTTP status and <code>problem</code> is the
 RFC 9457 body, with <code>type</code>, <code>title</code>, <code>status</code> and <code>detail</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">.</span><span class="nx">captureCharge</span><span class="p">(</span><span class="nx">chargeId</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">pay</span><span class="p">.</span><span class="nx">captureCharge</span><span class="p">(</span><span class="nx">instruction</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">FoyuPayError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">409</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">// Held for shipment: Pay captures when a signed delivery proof arrives.</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"held: Pay captures when a signed delivery proof arrives"</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">e</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
@@ -1935,7 +1973,12 @@ RFC 9457 body, with <code>type</code>, <code>title</code>, <code>status</code> a
 five minutes is refused.</p>
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">verifyFoyuWebhook</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@foyuagenticcommercestack/pay-sdk"</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">verifyFoyuWebhook</span><span class="p">(</span><span class="nx">secret</span><span class="p">,</span><span class="w"> </span><span class="nx">rawBody</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">headers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"FOYU-Signature"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">);</span>
+<span class="c1">// secret: the answer when you registered the endpoint. Read the raw body before any JSON parsing.</span>
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">receive</span><span class="p">(</span><span class="nx">request</span><span class="o">:</span><span class="w"> </span><span class="kt">Request</span><span class="p">,</span><span class="w"> </span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Response</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">rawBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">text</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">verifyFoyuWebhook</span><span class="p">(</span><span class="nx">secret</span><span class="p">,</span><span class="w"> </span><span class="nx">rawBody</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">headers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"FOYU-Signature"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Response</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">200</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">400</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
 </code></pre></div>
 <h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
 <table>

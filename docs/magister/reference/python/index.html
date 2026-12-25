@@ -875,10 +875,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-a-client" class="md-nav__link">
+  <a href="#a-first-order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a client
+        A first order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client options
       
     </span>
   </a>
@@ -1510,10 +1521,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-a-client" class="md-nav__link">
+  <a href="#a-first-order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a client
+        A first order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client options
       
     </span>
   </a>
@@ -1564,19 +1586,70 @@
 3.11 or later. A test fails if the API gains a route this client does not cover, so the two cannot drift.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>The client comes with the Magister repository, which is open by invitation:
-<a href="https://foyu.ai/business/developers/register-interest">ask for access</a>.</p>
+<a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 pip<span class="w"> </span>install<span class="w"> </span>./foyu-magister/sdk-public/python
 </code></pre></div>
-<h2 id="create-a-client">Create a client<a class="headerlink" href="#create-a-client" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">magister_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">MagisterClient</span><span class="p">,</span> <span class="n">MagisterError</span>
+<h2 id="a-first-order">A first order<a class="headerlink" href="#a-first-order" title="Permanent link">&para;</a></h2>
+<p>This runs as it is against a sandbox on your machine (<code>pnpm serve</code> in the Magister repository). An Ed25519 key made
+on the spot stands in for the shopper's passkey; signing with it needs <code>pip install cryptography</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
 
-<span class="n">client</span> <span class="o">=</span> <span class="n">MagisterClient</span><span class="p">(</span><span class="s2">"http://localhost:8080"</span><span class="p">,</span> <span class="s2">"test_shopper_ana"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.hazmat.primitives.asymmetric.ed25519</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ed25519PrivateKey</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">magister_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">MagisterClient</span><span class="p">,</span> <span class="n">MagisterError</span>
 
-<span class="n">mandate_id</span> <span class="o">=</span> <span class="s2">"mnd_..."</span>  <span class="c1"># the mandate your shopper signed: see the guide "Place an order"</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_intent</span><span class="p">({</span><span class="s2">"mandateId"</span><span class="p">:</span> <span class="n">mandate_id</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"running shoes size 43"</span><span class="p">})</span>
-<span class="n">order</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_order</span><span class="p">({</span><span class="s2">"proposalId"</span><span class="p">:</span> <span class="n">result</span><span class="p">[</span><span class="s2">"proposals"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]})</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">MagisterClient</span><span class="p">(</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FOYU_MAGISTER_URL"</span><span class="p">,</span> <span class="s2">"http://localhost:8080"</span><span class="p">),</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FOYU_MAGISTER_KEY"</span><span class="p">,</span> <span class="s2">"test_shopper_ana"</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># The shopper's key, and a signature over the canonical JSON of a body (keys sorted at every level, no spaces).</span>
+<span class="n">shopper</span> <span class="o">=</span> <span class="s2">"did:foyu:shopper:ana"</span>
+<span class="n">verification_method</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">shopper</span><span class="si">}</span><span class="s2">#sdk-</span><span class="si">{</span><span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="n">private_key</span> <span class="o">=</span> <span class="n">Ed25519PrivateKey</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sign_body</span><span class="p">(</span><span class="n">body</span><span class="p">):</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">signature</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">private_key</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">()))</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"body"</span><span class="p">:</span> <span class="n">body</span><span class="p">,</span> <span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="n">verification_method</span><span class="p">,</span> <span class="s2">"signature"</span><span class="p">:</span> <span class="n">signature</span><span class="p">}</span>
+
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="n">private_key</span><span class="o">.</span><span class="n">public_key</span><span class="p">()</span><span class="o">.</span><span class="n">public_bytes_raw</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
+<span class="n">client</span><span class="o">.</span><span class="n">register_key</span><span class="p">({</span><span class="s2">"verificationMethod"</span><span class="p">:</span> <span class="n">verification_method</span><span class="p">,</span> <span class="s2">"publicKeyJwk"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"kty"</span><span class="p">:</span> <span class="s2">"OKP"</span><span class="p">,</span> <span class="s2">"crv"</span><span class="p">:</span> <span class="s2">"Ed25519"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">}})</span>
+
+<span class="c1"># What the shopper's agent may do: running shoes, SGD 500 an order at most, no tap under SGD 200.</span>
+<span class="n">mandate_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"mnd_</span><span class="si">{</span><span class="n">secrets</span><span class="o">.</span><span class="n">token_hex</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span class="n">client</span><span class="o">.</span><span class="n">create_mandate</span><span class="p">(</span><span class="n">sign_body</span><span class="p">({</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="n">mandate_id</span><span class="p">,</span>
+    <span class="s2">"principal"</span><span class="p">:</span> <span class="n">shopper</span><span class="p">,</span>
+    <span class="s2">"agent"</span><span class="p">:</span> <span class="s2">"did:foyu:agent:ana-assistant"</span><span class="p">,</span>
+    <span class="s2">"scope"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"categories"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"footwear"</span><span class="p">]},</span>
+    <span class="s2">"limits"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"per_order"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">50_000</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">}},</span>
+        <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"auto_approve_below"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"amountMinor"</span><span class="p">:</span> <span class="mi">20_000</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"SGD"</span><span class="p">}},</span>
+    <span class="p">],</span>
+    <span class="s2">"validFrom"</span><span class="p">:</span> <span class="s2">"2026-01-01T00:00:00.000Z"</span><span class="p">,</span>
+    <span class="s2">"validTo"</span><span class="p">:</span> <span class="s2">"2030-12-31T00:00:00.000Z"</span><span class="p">,</span>
+<span class="p">}))</span>
+
+<span class="n">proposals</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_intent</span><span class="p">({</span><span class="s2">"mandateId"</span><span class="p">:</span> <span class="n">mandate_id</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"running shoes size 43"</span><span class="p">})[</span><span class="s2">"proposals"</span><span class="p">]</span>
+<span class="n">order</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_order</span><span class="p">({</span><span class="s2">"proposalId"</span><span class="p">:</span> <span class="n">proposals</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">order</span><span class="p">[</span><span class="s2">"decision"</span><span class="p">][</span><span class="s2">"outcome"</span><span class="p">],</span> <span class="n">order</span><span class="p">[</span><span class="s2">"state"</span><span class="p">])</span>
 </code></pre></div>
+<p>An order that asks waits for the shopper. Their approval is a signature over that exact cart:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">order</span><span class="p">[</span><span class="s2">"awaitingApproval"</span><span class="p">]:</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">approve_order</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"signed"</span><span class="p">:</span> <span class="n">sign_body</span><span class="p">({</span>
+        <span class="s2">"orderId"</span><span class="p">:</span> <span class="n">order</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+        <span class="s2">"cartHash"</span><span class="p">:</span> <span class="n">order</span><span class="p">[</span><span class="s2">"decisionToken"</span><span class="p">][</span><span class="s2">"body"</span><span class="p">][</span><span class="s2">"cartHash"</span><span class="p">],</span>
+        <span class="s2">"approvedAt"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"milliseconds"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"+00:00"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">),</span>
+    <span class="p">})})</span>
+</code></pre></div>
+<h2 id="client-options">Client options<a class="headerlink" href="#client-options" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1613,11 +1686,13 @@ again and Magister returns the first answer instead of doing the work twice.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Any answer that is not 2xx raises <code>MagisterError</code>. <code>status</code> is the HTTP status, <code>problem</code> is the RFC 9457 body,
 and <code>kind</code> is the last part of the problem type, for example <code>policy-denied</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
-    <span class="n">client</span><span class="o">.</span><span class="n">approve_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span> <span class="n">approval</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">later</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_intent</span><span class="p">({</span><span class="s2">"mandateId"</span><span class="p">:</span> <span class="n">mandate_id</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"running shoes size 43"</span><span class="p">})</span>
+<span class="n">client</span><span class="o">.</span><span class="n">revoke_mandate</span><span class="p">(</span><span class="n">mandate_id</span><span class="p">)</span>  <span class="c1"># the shopper takes the mandate back</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">create_order</span><span class="p">({</span><span class="s2">"proposalId"</span><span class="p">:</span> <span class="n">later</span><span class="p">[</span><span class="s2">"proposals"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]})</span>
 <span class="k">except</span> <span class="n">MagisterError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"policy-denied"</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"detail"</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">problem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"detail"</span><span class="p">))</span>  <span class="c1"># mandate revoked</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span>
 </code></pre></div>

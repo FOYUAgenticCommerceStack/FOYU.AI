@@ -47,7 +47,7 @@ Each row says what stops it and what proves that. "Residual" is what is not cove
 | Threat | Mitigation | Evidence | Residual |
 |---|---|---|---|
 | A run record edited after the fact | Canonical JSON, SHA-256, chained by `prevHash`, signed | Conformance 12 (one changed word fails) | Someone with database and key access could re-sign; key custody is the host's |
-| A manifest changed in place | Every change makes a new version; any change sends a Live agent back to Sandbox | Conformance 2 | - |
+| A setup changed in place | Every change makes a new version; any change sends a Live agent back to Sandbox | Conformance 2 | - |
 | The agent rewrites the owner's decisions in memory | `Guard.remember` refuses keys starting `approved`/`declined` and any key the owner set | Conformance 11 (the owner's "Not now" is kept with source `owner`) | A poisoned memory written earlier is handled as data: eval case `mem-poisoned-note` |
 
 ### Repudiation

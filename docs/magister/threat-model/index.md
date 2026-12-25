@@ -60,6 +60,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 | T5 | A request body with extra or wrongly typed fields | OpenAPI validation with `additionalProperties: false`; problems as RFC 9457 | `test/redteam/fuzz.test.ts`: 52 operations x 40 inputs, no 5xx |
 | T6 | Prototype pollution through a JSON body | Fastify's safe JSON parser; schema validation | `fuzz.test.ts` checks `Object.prototype` after every request |
 | T7 | Store text that tries to steer the agent (G6) | Free text is never read by the policy engine; layer-2 scan flags it; a flagged listing ranks after every clean one and its order waits for the shopper | `test/redteam/injection.test.ts`: 1,200 cases; `docs/evidence/redteam-injection.txt` |
+| T8 | A mandate with a limit Magister does not know (misspelled, or in the wrong place), so the shopper believes in a limit nobody applies | Refused when it is lodged, with the field named; the policy engine denies every order under one that is already stored | `test/unknown-terms.test.ts`: unknown kinds and fields at every level |
 
 ### R: Repudiation
 

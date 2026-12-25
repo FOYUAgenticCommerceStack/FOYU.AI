@@ -1,7 +1,7 @@
 # Trust
 
 **The FOYU Agent Spec and the engine that runs it.** Every FOYU agent, whether it works for a shopper, a store, a
-partner programme or a developer, obeys the same rules: one manifest, the owner's mandate and limits, deterministic
+partner programme or a developer, obeys the same rules: one setup, the owner's mandate and limits, deterministic
 approvals, staged rollout, proof records and kill switches. The model does the agent's work. Deterministic code
 decides what it may do.
 
@@ -31,7 +31,7 @@ not of a prompt.
 
 -   **[Agent Spec](https://foyu.ai/docs/trust/spec/)**
 
-    The manifest, mandate and limits, approval rules, staged rollout, proof records and what an engine must pass.
+    The setup, mandate and limits, approval rules, staged rollout, proof records and what an engine must pass.
 
 -   **[Examples](https://foyu.ai/docs/trust/examples/)**
 
@@ -44,8 +44,10 @@ not of a prompt.
 ## Run it from source
 
 The Trust repository is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest) and we send you one. The agent spec, its
-schema and a proof checker are public: [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec).
+[join the waiting list](https://foyu.ai/business/developers/register-interest) and we email you when it is your turn.
+The engine runs v0.3 of the agent spec, the version [these pages show](https://foyu.ai/docs/trust/spec/). Version 0.2, the setup schema and a proof
+checker are public: [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec). The setup and proof
+formats are the same in both.
 
 With access, you need Node 22 and pnpm 10:
 

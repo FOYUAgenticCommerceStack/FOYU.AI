@@ -1,0 +1,2283 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the Platform API says no, which calls are safe to repeat, and every error code with what to do next.">
+      
+      
+      
+        <link rel="canonical" href="https://foyu.ai/docs/api/errors/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../versions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/logo-512.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Platform API errors - Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Instrument+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Instrument Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/foyu/foyu-docs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="index.md">
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#platform-api-errors" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-header__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../../assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Platform API errors
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/api/" class="md-tabs__link" aria-current="page">Platform API</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/magister/" class="md-tabs__link">Magister</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/pay/" class="md-tabs__link">Pay</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/bridge/" class="md-tabs__link">Bridge</a>
+        </li>
+        <li class="md-tabs__item">
+          <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+    </ul>
+  </div>
+</nav>
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://foyu.ai/docs/" title="Docs" class="md-nav__button md-logo" aria-label="Docs" data-md-component="logo">
+      
+  <img src="../../assets/brand/wordmark-gradient.png" alt="logo">
+
+    </a>
+    Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Onboarding
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Onboarding
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/merchants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merchants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/partners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts and CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/assistants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outside assistants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/store-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an error looks like
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to try again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A code you don't know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Every code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#any-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Any route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-and-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign-in and accounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shopping-and-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shopping and orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#developer-keys-and-commerce-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer keys and Commerce Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-you-publish-or-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents you publish or run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stores-and-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stores and products
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#programmes-and-partners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programmes and partners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organisations-households-and-chats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisations, households and chats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an error looks like
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to try again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A code you don't know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Every code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#any-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Any route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-and-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign-in and accounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shopping-and-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shopping and orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#developer-keys-and-commerce-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer keys and Commerce Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-you-publish-or-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents you publish or run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stores-and-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stores and products
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#programmes-and-partners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programmes and partners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#organisations-households-and-chats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisations, households and chats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="platform-api-errors">Platform API errors<a class="headerlink" href="#platform-api-errors" title="Permanent link">&para;</a></h1>
+<p>A refused call answers with a 4xx or 5xx status and a short, stable code. Test the code. The words beside it are for people and can change.</p>
+<h2 id="shape">What an error looks like<a class="headerlink" href="#shape" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposal_gone"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>When</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td>Always</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Always</td>
+<td>The code. Every one is <a href="#codes">listed below</a></td>
+</tr>
+<tr>
+<td><code>message</code>, <code>hint</code></td>
+<td>Sometimes</td>
+<td>One sentence for a person</td>
+</tr>
+<tr>
+<td><code>problems</code></td>
+<td>Sometimes</td>
+<td>A list, when more than one thing is wrong</td>
+</tr>
+</tbody>
+</table>
+<p>A few codes bring a field of their own, such as <code>website</code> with <code>store_orders_on_site</code>. The table names it.</p>
+<p>An order that the policy engine refuses is not an error. It answers 200 with <code>order.status</code> <code>denied</code> and the reasons.</p>
+<h2 id="retries">When to try again<a class="headerlink" href="#retries" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You get</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>429 <code>slow_down</code></td>
+<td>Wait the seconds in the <code>Retry-After</code> header, then send the same call again</td>
+</tr>
+<tr>
+<td>409 <code>busy</code></td>
+<td>Wait a few seconds, then send the same call again</td>
+</tr>
+<tr>
+<td>500, 502, 503 or 504</td>
+<td>Send the same call again after 1, 2, 4 and 8 seconds, then stop</td>
+</tr>
+<tr>
+<td>No answer at all</td>
+<td>The same, if the call is safe to repeat</td>
+</tr>
+<tr>
+<td>Any other 4xx</td>
+<td>Change something first. The same call fails again</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Which calls are safe to repeat.</strong> Every <code>GET</code>. <code>shop/order</code>, because the <code>proposalId</code> always gives the same order. <code>developer/tools/call</code>, because of your <code>idempotencyKey</code>. After any other <code>POST</code> that got no answer, read the state first, then decide.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Node</label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">pause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">done</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">done</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="p">));</span>
+
+<span class="cm">/** One call that is safe to repeat. Returns the answer, or throws an error with its code. */</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nx">attempt</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`https://foyu.ai/api/v1/</span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"POST"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">FOYU_TOKEN</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">body</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}).</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">undefined</span><span class="p">);</span><span class="w"> </span><span class="c1">// no answer at all</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="o">?</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">undefined</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">res</span><span class="o">?</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">answer</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">again</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nx">res</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">500</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[</span><span class="s2">"slow_down"</span><span class="p">,</span><span class="w"> </span><span class="s2">"busy"</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">answer</span><span class="o">?</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">again</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">attempt</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">4</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">assign</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="nx">answer</span><span class="o">?</span><span class="p">.</span><span class="nx">error</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"no_answer"</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="nx">res</span><span class="o">?</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">pause</span><span class="p">(</span><span class="nb">Number</span><span class="p">(</span><span class="nx">res</span><span class="o">?</span><span class="p">.</span><span class="nx">headers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"retry-after"</span><span class="p">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="nx">attempt</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One call that is safe to repeat. Returns the answer, or raises an error with its code."""</span>
+    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
+                <span class="s2">"POST"</span> <span class="k">if</span> <span class="n">body</span> <span class="k">else</span> <span class="s2">"GET"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"https://foyu.ai/api/v1/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'FOYU_TOKEN'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+                <span class="n">json</span><span class="o">=</span><span class="n">body</span><span class="p">,</span>
+                <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">RequestException</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># no answer at all</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">answer</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">answer</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">res</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">answer</span>
+        <span class="n">again</span> <span class="o">=</span> <span class="n">res</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">res</span><span class="o">.</span><span class="n">status_code</span> <span class="o">&gt;=</span> <span class="mi">500</span> <span class="ow">or</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"slow_down"</span><span class="p">,</span> <span class="s2">"busy"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">again</span> <span class="ow">or</span> <span class="n">attempt</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="s2">"no_answer"</span><span class="p">))</span>
+        <span class="n">wait</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Retry-After"</span><span class="p">)</span> <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">wait</span> <span class="ow">or</span> <span class="mi">2</span><span class="o">**</span><span class="n">attempt</span><span class="p">))</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="unknown">A code you don't know<a class="headerlink" href="#unknown" title="Permanent link">&para;</a></h2>
+<p>New codes can be added at any time, so give your program a default. The status is enough: 400 means the request, 401 the sign-in, 403 a permission, 404 a missing thing, 409 the state it is in, 410 something that ended, 413 or 415 the file, 423 a pause, 429 too many calls, and 5xx our side. The endings help too: <code>…_invalid</code> is a wrong value, <code>…_missing</code> and <code>…_required</code> a field you left out, <code>…_not_found</code> an id you can't see.</p>
+<h2 id="codes">Every code<a class="headerlink" href="#codes" title="Permanent link">&para;</a></h2>
+<p>The same list is in the <a href="/api/v1/openapi.json">OpenAPI file</a> as <code>x-error-codes</code>, for a program to read. "One step earlier" means a fresh search, code or token first.</p>
+<style>.md-typeset td:first-child code { white-space: nowrap }</style>
+
+<h3 id="any-route">Any route<a class="headerlink" href="#any-route" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="sign_in_required"><code>sign_in_required</code></td>
+<td><code>401</code></td>
+<td>No token, or the token has ended. Sign in again and send the new token as <code>Authorization: Bearer &lt;token&gt;</code>.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="slow_down"><code>slow_down</code></td>
+<td><code>429</code></td>
+<td>Too many calls. Wait the seconds in the <code>Retry-After</code> header, then send the same call again.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="invalid_json"><code>invalid_json</code></td>
+<td><code>400</code></td>
+<td>The body is not a JSON object. Send a JSON object with <code>Content-Type: application/json</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="too_large"><code>too_large</code></td>
+<td><code>413</code></td>
+<td>The body is over this route's size limit. Send less at a time.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="method_not_allowed"><code>method_not_allowed</code></td>
+<td><code>405</code></td>
+<td>The route does not take this HTTP method. Use the method the reference shows.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="not_found"><code>not_found</code></td>
+<td><code>404</code></td>
+<td>There is no such route, or nothing with that id that you may see. Check the path and the id.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="not_invited"><code>not_invited</code></td>
+<td><code>403</code></td>
+<td>The account is on the waiting list, or is not invited to this part. <a href="/business/developers/register-interest">Register your interest</a>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="role_not_allowed"><code>role_not_allowed</code></td>
+<td><code>403</code></td>
+<td>Your role in the organisation does not include this. Ask an owner to do it or to change your role.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="admin_only"><code>admin_only</code></td>
+<td><code>403</code></td>
+<td>Only the owner can do this. Ask the owner.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="bridge_unreachable"><code>bridge_unreachable</code></td>
+<td><code>503</code></td>
+<td>The door for outside assistants did not answer. Send the same call again in a minute.</td>
+<td>Yes, after a pause</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sign-in-and-accounts">Sign-in and accounts<a class="headerlink" href="#sign-in-and-accounts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="email_invalid"><code>email_invalid</code></td>
+<td><code>400</code></td>
+<td>That is not an email address. Check the address.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="consent_required"><code>consent_required</code></td>
+<td><code>400</code></td>
+<td>The person has not agreed to the terms this step needs. Show them the terms, then send the consent field the route takes.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="code_invalid"><code>code_invalid</code></td>
+<td><code>401</code></td>
+<td>The 6-digit code is wrong, already used, or was never sent. Check it. After 5 wrong tries the code is locked.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="code_expired"><code>code_expired</code></td>
+<td><code>401</code></td>
+<td>The code is more than 10 minutes old. Call <code>auth/start</code> without <code>code</code> for a new one.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="code_locked"><code>code_locked</code></td>
+<td><code>429</code></td>
+<td>Five wrong tries on one code. Call <code>auth/start</code> without <code>code</code> for a new one. The old code stays locked.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="code_unavailable"><code>code_unavailable</code></td>
+<td><code>503</code></td>
+<td>The email with the code could not be sent. Try again in a minute, or sign in with the passkey in the app.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="signup_expired"><code>signup_expired</code></td>
+<td><code>401</code></td>
+<td>The sign-up token is over 30 minutes old. Call <code>auth/start</code> again for a new one.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="token_invalid"><code>token_invalid</code></td>
+<td><code>401</code></td>
+<td>Apple's or Google's ID token, or a store's page token, is wrong or has ended. Get a fresh token and send that.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="email_unverified"><code>email_unverified</code></td>
+<td><code>401</code></td>
+<td>Apple or Google has not verified that email. Use an account with a verified email.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="provider_off"><code>provider_off</code></td>
+<td><code>404</code></td>
+<td>That way of signing in is off here. <code>GET /v1/auth/providers</code> lists the ones that are on.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="test_key_required"><code>test_key_required</code></td>
+<td><code>403</code></td>
+<td>The address belongs to a test account. Test accounts need their own key. Use your own email.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="passkey_required"><code>passkey_required</code></td>
+<td><code>409</code></td>
+<td>This step is signed with a passkey and the account has none. Add Face ID or a passkey in the app first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="directory_credential_required"><code>directory_credential_required</code></td>
+<td><code>401</code></td>
+<td>The whole key list needs a credential. Ask for one key with <code>?kid=</code>, which needs none.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="target_invalid"><code>target_invalid</code></td>
+<td><code>400</code></td>
+<td><code>target</code> is not one the route knows. Send <code>seller</code> or <code>partner</code>.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shopping-and-orders">Shopping and orders<a class="headerlink" href="#shopping-and-orders" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="no_limits"><code>no_limits</code></td>
+<td><code>409</code></td>
+<td>The shopper has not signed limits yet. Send them to <a href="/app/">the app</a> to sign their limits. No call can do it for them.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="proposal_gone"><code>proposal_gone</code></td>
+<td><code>404</code></td>
+<td>The pick is out of date, or its store is no longer open to this shopper. Call <code>shop/propose</code> again and use the new <code>proposalId</code>.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="busy"><code>busy</code></td>
+<td><code>409</code></td>
+<td>Another order of the same shopper is still going through. Wait a few seconds, then send the same call again. It never orders twice.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="stopped"><code>stopped</code></td>
+<td><code>423</code></td>
+<td>The shopper paused every agent. Stop. Only the shopper can start agents again, in the app.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="approval_required"><code>approval_required</code></td>
+<td><code>400</code></td>
+<td>A member price from a partner's programme always needs the shopper's own yes. Send the shopper to the app to order it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="approval_invalid"><code>approval_invalid</code></td>
+<td><code>401</code></td>
+<td>The passkey signature does not match this exact pick. Ask the shopper to approve again in the app.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="store_orders_on_site"><code>store_orders_on_site</code></td>
+<td><code>409</code></td>
+<td>This store sells only on its own site. Send the shopper to the <code>website</code> in the answer.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="store_reviews_orders"><code>store_reviews_orders</code></td>
+<td><code>409</code></td>
+<td>The store looks at each order first, and a member price can't wait for that. Nothing was ordered. Order it without the member price, or choose another store.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="offer_not_found"><code>offer_not_found</code></td>
+<td><code>404</code></td>
+<td>The member offer has ended or never existed. Call <code>shop/propose</code> again.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="join_first"><code>join_first</code></td>
+<td><code>403</code></td>
+<td>The offer is for members of a programme the shopper has not joined. The shopper joins the programme in the app first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="offer_not_for_holdout"><code>offer_not_for_holdout</code></td>
+<td><code>403</code></td>
+<td>The shopper is in the group that sees ordinary prices while a programme is measured. Order at the ordinary price.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="order_not_found"><code>order_not_found</code></td>
+<td><code>404</code></td>
+<td>No order with that id for this person. Take the id from <code>GET /v1/orders</code>.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="developer-keys-and-commerce-tools">Developer keys and Commerce Tools<a class="headerlink" href="#developer-keys-and-commerce-tools" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="key_invalid"><code>key_invalid</code></td>
+<td><code>401</code></td>
+<td>The key is wrong, was revoked, or belongs to an account that is no longer active. Make a new key in the <a href="/developers/app/#home/keys">developer console</a>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="scope_missing"><code>scope_missing</code></td>
+<td><code>403</code></td>
+<td>The key lacks the scope this route needs. Make a key with that scope. The route's page names it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="route_not_for_keys"><code>route_not_for_keys</code></td>
+<td><code>403</code></td>
+<td>A key can't open this route. Sign in as a person for it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="scopes_invalid"><code>scopes_invalid</code></td>
+<td><code>400</code></td>
+<td>A scope in the list does not exist, or the list is empty. Use the names in <a href="../../onboarding/scripts/#key">the scope table</a>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="too_many_keys"><code>too_many_keys</code></td>
+<td><code>409</code></td>
+<td>You already have five active keys. Revoke one first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="key_not_found"><code>key_not_found</code></td>
+<td><code>404</code></td>
+<td>No key with that id. List your keys, or check the <code>kid</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="connection_not_found"><code>connection_not_found</code></td>
+<td><code>404</code></td>
+<td>No connection with that id for this developer. <code>GET /v1/developer/tools</code> lists yours.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="connection_revoked"><code>connection_revoked</code></td>
+<td><code>403</code></td>
+<td>The connection was switched off. Sign a new one in the console.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="connection_expired"><code>connection_expired</code></td>
+<td><code>403</code></td>
+<td>The connection's end date has passed. Sign a new one in the console.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="action_not_in_scope"><code>action_not_in_scope</code></td>
+<td><code>403</code></td>
+<td>The connection was not signed for this action. <code>reads</code> and <code>writes</code> in the answer list what it may do. Use one of those, or sign a connection that includes it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="idempotency_key_required"><code>idempotency_key_required</code></td>
+<td><code>400</code></td>
+<td>A write needs your own <code>idempotencyKey</code>. Add one, and keep it when you retry.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="policy_denied"><code>policy_denied</code></td>
+<td><code>403</code></td>
+<td>The policy engine refused the write. <code>decision.reasons</code> says why. Change the request. The same one is refused again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="owner_must_approve"><code>owner_must_approve</code></td>
+<td><code>202</code></td>
+<td>The write waits for the connection's owner. Nothing was written yet. The owner says yes or no in the console.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="magister_unavailable"><code>magister_unavailable</code></td>
+<td><code>502</code></td>
+<td>The policy engine did not answer, so nothing was written. Send the same call again, with the same <code>idempotencyKey</code>.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="test_accounts_use_sandbox"><code>test_accounts_use_sandbox</code></td>
+<td><code>403</code></td>
+<td>A test account connects to the sandbox only. Leave <code>target</code> as <code>sandbox</code>.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agents-you-publish-or-run">Agents you publish or run<a class="headerlink" href="#agents-you-publish-or-run" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="manifest_invalid"><code>manifest_invalid</code></td>
+<td><code>400</code></td>
+<td>The agent manifest breaks a rule. <code>problems</code> lists each one. Fix them and submit again. The <code>check_agent_manifest</code> tool runs the same rules.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="manifest_too_large"><code>manifest_too_large</code></td>
+<td><code>413</code></td>
+<td>The manifest is over 16,000 characters. Shorten it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="name_taken"><code>name_taken</code></td>
+<td><code>409</code></td>
+<td>Someone else already uses that name. Choose another name.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="own_agents_not_open"><code>own_agents_not_open</code></td>
+<td><code>403</code></td>
+<td>Bringing an agent of your own is not open yet. Use one of the published skills, or <a href="/business/developers/register-interest">register your interest</a>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="agent_not_found"><code>agent_not_found</code></td>
+<td><code>404</code></td>
+<td>No agent with that id that you may see. Check the id.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="card_url_invalid"><code>card_url_invalid</code></td>
+<td><code>400</code></td>
+<td>The agent card's address is not a public https address. Send the full <code>https://</code> address, at most 512 characters.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="three_tests_a_day"><code>three_tests_a_day</code></td>
+<td><code>429</code></td>
+<td>This agent had its three tests for today. Try again tomorrow.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="skill_unknown"><code>skill_unknown</code></td>
+<td><code>400</code></td>
+<td>No such skill, or it is not open to you. Preview with no skill to see the list.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="param_intent_required"><code>param_intent_required</code></td>
+<td><code>400</code></td>
+<td>The agent needs to know what to look for. Send <code>params.intent</code> in plain words.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="on_is_true_or_false"><code>on_is_true_or_false</code></td>
+<td><code>400</code></td>
+<td><code>on</code> must be <code>true</code> or <code>false</code>. Send one of them.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="decision_invalid"><code>decision_invalid</code></td>
+<td><code>400</code></td>
+<td>The decision is not one the route knows. Use a value the reference lists.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="not_waiting"><code>not_waiting</code></td>
+<td><code>409</code></td>
+<td>The agent is not waiting for a review. Read its status first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="test_not_passed"><code>test_not_passed</code></td>
+<td><code>409</code></td>
+<td>The agent has not passed its test, so it can't be listed. Run the test, fix what failed and submit again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="sandbox_run_first"><code>sandbox_run_first</code></td>
+<td><code>409</code></td>
+<td>The agent needs more clean sandbox runs before it goes live. <code>neededRuns</code> says how many. Run it in the sandbox.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="owner_run_first"><code>owner_run_first</code></td>
+<td><code>409</code></td>
+<td>The agent needs more clean runs that its owner approves. <code>neededRuns</code> says how many. Run it and answer what it asks.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="owner_stage_first"><code>owner_stage_first</code></td>
+<td><code>409</code></td>
+<td>An agent for a store or a programme works with its owner's approval before it goes live. Move it to <code>owner</code> first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="exam_first"><code>exam_first</code></td>
+<td><code>409</code></td>
+<td>This kind of agent has not passed its exam yet. Use it in the sandbox until it has.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="suggest_only"><code>suggest_only</code></td>
+<td><code>409</code></td>
+<td>This kind of agent may only suggest. Keep it at the stage it has.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="agent_closed"><code>agent_closed</code></td>
+<td><code>409</code></td>
+<td>This kind of agent is not open to anyone now. Choose another skill.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="agent_off"><code>agent_off</code></td>
+<td><code>503</code></td>
+<td>The store's assistant can't answer right now. Try again in a minute, or do the step by hand.</td>
+<td>Yes, after a pause</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stores-and-products">Stores and products<a class="headerlink" href="#stores-and-products" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="store_invalid"><code>store_invalid</code></td>
+<td><code>400</code></td>
+<td>The store needs a name and an https website. Send both.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="store_not_found"><code>store_not_found</code></td>
+<td><code>404</code></td>
+<td>No store with that id that you may open. <code>GET /v1/business/stores</code> lists yours.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="site_not_verified"><code>site_not_verified</code></td>
+<td><code>400</code></td>
+<td>The store's website is not proved yet. Add the file or the meta tag, then check again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="business_not_verified"><code>business_not_verified</code></td>
+<td><code>400</code></td>
+<td>The business is not proved yet. Finish the business check in the console.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="no_products"><code>no_products</code></td>
+<td><code>400</code></td>
+<td>The store has no products yet. Add at least one.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="page_not_on_your_site"><code>page_not_on_your_site</code></td>
+<td><code>400</code></td>
+<td>That page is not on the store's own website. Use a page on the store's address.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="job_not_found"><code>job_not_found</code></td>
+<td><code>404</code></td>
+<td>No reading job with that id. Start a new one.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="product_not_found"><code>product_not_found</code></td>
+<td><code>404</code></td>
+<td>No product with that id in this store. List the products first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="product_invalid"><code>product_invalid</code></td>
+<td><code>400</code></td>
+<td>The product breaks a rule. <code>hint</code> or <code>problems</code> says which. Fix it and send it again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="version_not_found"><code>version_not_found</code></td>
+<td><code>404</code></td>
+<td>No such version of this product or programme. Read the versions first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="versions_missing"><code>versions_missing</code></td>
+<td><code>400</code></td>
+<td>The product has no version with a price. Add at least one.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="title_missing"><code>title_missing</code></td>
+<td><code>400</code></td>
+<td>The product has no name. Send <code>title</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="price_missing"><code>price_missing</code></td>
+<td><code>400</code></td>
+<td>No price was sent. Send the price you sell it for, in minor units.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="price_invalid"><code>price_invalid</code></td>
+<td><code>400</code></td>
+<td>The price is not a whole number of minor units above 0. S$12.90 is <code>1290</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="floor_invalid"><code>floor_invalid</code></td>
+<td><code>400</code></td>
+<td>The lowest price is 0, or above the price. Send a number between the two.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="quantity_invalid"><code>quantity_invalid</code></td>
+<td><code>400</code></td>
+<td>Stock is not a whole number of 0 or more. Send one.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="sku_twice"><code>sku_twice</code></td>
+<td><code>400</code></td>
+<td>Two versions share one SKU. Give each version its own.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="counts_missing"><code>counts_missing</code></td>
+<td><code>400</code></td>
+<td>No stock counts were sent. Send at least one count, or <code>confirm: true</code> when nothing changed.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="value_invalid"><code>value_invalid</code></td>
+<td><code>400</code></td>
+<td>The answer does not fit the question. <code>hint</code> says what fits, for example a two-letter country code.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="notes_missing"><code>notes_missing</code></td>
+<td><code>400</code></td>
+<td>The text is too short to draft from. Send what the store sells, with prices.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="said_missing"><code>said_missing</code></td>
+<td><code>400</code></td>
+<td>The text is too short to act on. Say in a sentence what the business sells.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="file_too_large"><code>file_too_large</code></td>
+<td><code>413</code></td>
+<td>The file is over the size limit. Send a smaller file, or split it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="file_type"><code>file_type</code></td>
+<td><code>400</code></td>
+<td>That kind of document can't be read. Send a PDF, a JPEG or a PNG.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="price_column_missing"><code>price_column_missing</code></td>
+<td><code>400</code></td>
+<td>No column in the file looks like a price. Send <code>mapping</code> with the column that holds it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="sheet_not_shared"><code>sheet_not_shared</code></td>
+<td><code>400</code></td>
+<td>The Google Sheet can't be opened. Share it as “Anyone with the link can view”.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="photo_missing"><code>photo_missing</code></td>
+<td><code>400</code></td>
+<td>No photo was sent. Send one.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="photo_unreadable"><code>photo_unreadable</code></td>
+<td><code>400</code></td>
+<td>The photo can't be read. Send a JPEG, PNG or WebP.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="photo_invalid"><code>photo_invalid</code></td>
+<td><code>400</code></td>
+<td>The photo's address is not https. Send an <code>https://</code> address.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="video_type"><code>video_type</code></td>
+<td><code>400</code></td>
+<td>That kind of video can't be used. Send an MP4, WebM or MOV.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="video_too_large"><code>video_too_large</code></td>
+<td><code>413</code></td>
+<td>The video is over 50 MB. Trim it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="video_store_off"><code>video_store_off</code></td>
+<td><code>503</code></td>
+<td>Video upload is off here. Send a link to the video instead.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="terms_invalid"><code>terms_invalid</code></td>
+<td><code>400</code></td>
+<td>The store's terms are not complete or not in range. Send every field the reference shows.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="kind_invalid"><code>kind_invalid</code></td>
+<td><code>400</code></td>
+<td><code>kind</code> is not one the route knows. Use a value the reference lists.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="expiry_invalid"><code>expiry_invalid</code></td>
+<td><code>400</code></td>
+<td>The end date is in the past or not a date. Send a later day as <code>YYYY-MM-DD</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="keys_invalid"><code>keys_invalid</code></td>
+<td><code>400</code></td>
+<td>The shop's keys do not have the right form, or can do more than read. Make read-only keys in the shop and send those.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="state_invalid"><code>state_invalid</code></td>
+<td><code>400</code></td>
+<td>The connection was started somewhere else, or too long ago. Start connecting the shop again.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="already_decided"><code>already_decided</code></td>
+<td><code>409</code></td>
+<td>Someone already answered this request. Read the request again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="note_required"><code>note_required</code></td>
+<td><code>400</code></td>
+<td>Saying no needs a reason. Send <code>note</code>.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="programmes-and-partners">Programmes and partners<a class="headerlink" href="#programmes-and-partners" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="programme_not_found"><code>programme_not_found</code></td>
+<td><code>404</code></td>
+<td>No programme with that id that you may open. List your programmes first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="programme_invalid"><code>programme_invalid</code></td>
+<td><code>400</code></td>
+<td>The programme breaks a rule. Check each field against the reference.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="programme_paused"><code>programme_paused</code></td>
+<td><code>423</code></td>
+<td>The programme is not live now. Wait until its owner starts it again.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="programme_in_review"><code>programme_in_review</code></td>
+<td><code>423</code></td>
+<td>The programme is still being reviewed. Only its team can open it until then.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="slug_taken"><code>slug_taken</code></td>
+<td><code>409</code></td>
+<td>Another programme uses that address. Choose another <code>slug</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="stage_invalid"><code>stage_invalid</code></td>
+<td><code>400</code></td>
+<td>No such stage. Use a value the reference lists.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="stage_skip"><code>stage_skip</code></td>
+<td><code>400</code></td>
+<td>Stages open one at a time. Move to the next one only.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="readout_pending"><code>readout_pending</code></td>
+<td><code>400</code></td>
+<td>The stage has not run for its 42 days yet. Wait until it has.</td>
+<td>Yes, after a pause</td>
+</tr>
+<tr>
+<td id="store_not_in_programme"><code>store_not_in_programme</code></td>
+<td><code>404</code></td>
+<td>The store is not part of this programme. Choose a store that is.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="store_not_linked"><code>store_not_linked</code></td>
+<td><code>400</code></td>
+<td>The store has not joined the programme, or left it. Choose an active store.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="usecase_off"><code>usecase_off</code></td>
+<td><code>409</code></td>
+<td>This part of the programme is switched off. Switch it on first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="over_perk_cap"><code>over_perk_cap</code></td>
+<td><code>400</code></td>
+<td>The offer's budget goes over the programme's cap. <code>committedMinor</code> says what is taken. Lower the budget.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="card_offers_off"><code>card_offers_off</code></td>
+<td><code>404</code></td>
+<td>Card offers are off in this programme. Nothing to do on this route.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="not_enrolled"><code>not_enrolled</code></td>
+<td><code>404</code></td>
+<td>The member has not joined card offers. They join first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="partner_sign_in_required"><code>partner_sign_in_required</code></td>
+<td><code>401</code></td>
+<td>The member has not signed in through the partner. Exchange the partner's token first.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="sso_not_configured"><code>sso_not_configured</code></td>
+<td><code>403</code></td>
+<td>Partner sign-in is not set up for this programme. Save its settings and switch it on.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="issuer_invalid"><code>issuer_invalid</code></td>
+<td><code>400</code></td>
+<td>The issuer is not an https address. Send the issuer exactly as the partner's tokens carry it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="jwks_invalid"><code>jwks_invalid</code></td>
+<td><code>400</code></td>
+<td>The key set is not a valid JWKS. Send the partner's public keys only.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="keys_required"><code>keys_required</code></td>
+<td><code>400</code></td>
+<td>No keys to check the partner's tokens with. Send the JWKS or its address.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="cert_invalid"><code>cert_invalid</code></td>
+<td><code>400</code></td>
+<td>The SAML certificate can't be read. Send the signing certificate as PEM.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="unsupported_grant_type"><code>unsupported_grant_type</code></td>
+<td><code>400</code></td>
+<td>The token exchange takes one grant type only. <code>error_description</code> names it.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="invalid_request"><code>invalid_request</code></td>
+<td><code>400</code></td>
+<td>The token request is missing a part or has the wrong token type. <code>error_description</code> says which.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="invalid_grant"><code>invalid_grant</code></td>
+<td><code>400</code> <code>502</code></td>
+<td>The partner's token was refused: ended, already used, or signed by a key that does not match. Get a fresh token from the partner.</td>
+<td>One step earlier</td>
+</tr>
+</tbody>
+</table>
+<h3 id="organisations-households-and-chats">Organisations, households and chats<a class="headerlink" href="#organisations-households-and-chats" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What it means and what to do</th>
+<th>Try again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="org_exists"><code>org_exists</code></td>
+<td><code>409</code></td>
+<td>You already own an organisation of this kind. Use that one.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="confirm_mismatch"><code>confirm_mismatch</code></td>
+<td><code>400</code></td>
+<td>The name you typed does not match. Send <code>confirm</code> with the exact name.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="has_stores"><code>has_stores</code></td>
+<td><code>409</code></td>
+<td>The organisation still has stores. Remove them first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="last_owner"><code>last_owner</code></td>
+<td><code>400</code></td>
+<td>An organisation needs at least one owner. Make someone else an owner first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="role_invalid"><code>role_invalid</code></td>
+<td><code>400</code></td>
+<td>No such role. Use a value the reference lists.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="member_not_found"><code>member_not_found</code></td>
+<td><code>404</code></td>
+<td>That person is not a member. List the members first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="no_household"><code>no_household</code></td>
+<td><code>404</code></td>
+<td>The person is not in a household. Create one first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="chat_not_found"><code>chat_not_found</code></td>
+<td><code>404</code></td>
+<td>No such chat, or you are not in it. List your chats first.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="members_invalid"><code>members_invalid</code></td>
+<td><code>400</code></td>
+<td>A chat with a person needs exactly one other person, and a group at least one. Check <code>members</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="name_required"><code>name_required</code></td>
+<td><code>400</code></td>
+<td>A group needs a name. Send <code>name</code>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="not_your_message"><code>not_your_message</code></td>
+<td><code>403</code></td>
+<td>Only the person who wrote a message can delete it. Nothing to do.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="reaction_invalid"><code>reaction_invalid</code></td>
+<td><code>400</code></td>
+<td>That reaction is not one of the set. Use one the app shows.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="file_not_found"><code>file_not_found</code></td>
+<td><code>404</code></td>
+<td>No such file, or the link is not valid. Read the chat again for a fresh link.</td>
+<td>One step earlier</td>
+</tr>
+<tr>
+<td id="file_type_not_allowed"><code>file_type_not_allowed</code></td>
+<td><code>415</code></td>
+<td>That kind of file can't be sent in a chat. Send a photo, a voice note or a document.</td>
+<td>No</td>
+</tr>
+<tr>
+<td id="link_expired"><code>link_expired</code></td>
+<td><code>410</code></td>
+<td>The file's link has ended. Read the chat again for a fresh link.</td>
+<td>One step earlier</td>
+</tr>
+</tbody>
+</table>
+<p>Magister and Pay have an error format of their own: see <a href="/docs/magister/api/">Magister's API</a> and <a href="/docs/pay/guides/retries-and-errors/">Pay's retries and errors</a>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Quickstart
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../versions/" class="md-footer__link md-footer__link--next" aria-label="Next: Versions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Versions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 FOYU
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

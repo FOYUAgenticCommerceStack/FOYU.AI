@@ -23,8 +23,8 @@ Bridge never trusts the SDK: it runs the seven profile checks itself.
 ## Safety
 
 - Bridge calls only public https addresses: no private, loopback, link-local or carrier-grade NAT addresses, no
-  redirects, an 8 second limit and 256 KB per answer. `BRIDGE_STORE_AGENTS_ALLOW_LOCAL=true` is for local runs and
-  tests only, and Bridge refuses to start with it on an https `BRIDGE_PUBLIC_URL`.
+  redirects, an 8 second limit and 256 KB per answer. `BRIDGE_STORE_AGENTS_ALLOW_LOCAL=true` also allows
+  `http://localhost` and private https addresses. It is for local runs and tests only, and Bridge refuses to start with it on an https `BRIDGE_PUBLIC_URL`.
 - A store agent never decides and never moves money. Prices for an order come from the merchant's catalogue in Bridge
   (Trust Profile TP-5), never from a store agent's answer.
 - Every registration, review and ask writes an event with an idempotency key. Records are kept in Postgres

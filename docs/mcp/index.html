@@ -536,6 +536,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#get-access" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -654,6 +665,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refunds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can give a refund
+      
+    </span>
+  </a>
   
 </li>
       
@@ -820,6 +842,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/reference/" class="md-nav__link">
         
   
@@ -908,6 +986,17 @@
     <span class="md-ellipsis">
       
         Your server address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol versions
       
     </span>
   </a>
@@ -1033,6 +1122,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refunds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can give a refund
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1168,6 +1268,39 @@
 </tr>
 </tbody>
 </table>
+<h2 id="versions">Protocol versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<p>MCP versions are dates. Your client and the server agree on one when they connect, so most clients need no setting. This is the one list; every other page points here.</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Address</th>
+<th>MCP versions</th>
+<th>How a client starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The four servers on this page</td>
+<td><code>foyu.ai/mcp</code>, <code>/merchants/mcp</code>, <code>/partners/mcp</code>, <code>/developers/mcp</code></td>
+<td>2025-11-25 (newest), 2025-06-18, 2025-03-26</td>
+<td><code>initialize</code></td>
+</tr>
+<tr>
+<td><a href="https://foyu.ai/docs/bridge/protocols/mcp/">Bridge</a>, for an assistant that serves many shoppers</td>
+<td><code>foyu-bridge.onrender.com/mcp</code></td>
+<td>2026-07-28 and 2025-11-25</td>
+<td><code>server/discover</code> for 2026-07-28, <code>initialize</code> for 2025-11-25</td>
+</tr>
+<tr>
+<td><a href="https://foyu.ai/docs/magister/protocols/">Magister's reference server</a>, for people who run Magister themselves</td>
+<td><code>/magister/v1/mcp</code> on your own Magister</td>
+<td>2025-06-18</td>
+<td><code>initialize</code></td>
+</tr>
+</tbody>
+</table>
+<p>A client that asks these four servers for a version they do not have gets 2025-11-25, their newest.</p>
 <h2 id="get-access">Get access<a class="headerlink" href="#get-access" title="Permanent link">&para;</a></h2>
 <p>Accounts are by invitation. Already invited? Your assistant asks you to approve with your passkey the first time it connects. Not invited yet? Join the waiting list for your audience: <a href="/join">shoppers</a>, <a href="/business/merchants/join">merchants</a>, <a href="/business/partners/contact">partners</a> or <a href="/business/developers/register-interest">developers</a>.</p>
 <h2 id="claude">Claude<a class="headerlink" href="#claude" title="Permanent link">&para;</a></h2>
@@ -1573,8 +1706,10 @@
 <p><strong>Try asking:</strong> "How is an order decided?" · "Help me build an agent that restocks coffee" · "Search the Agent Store for restock agents" · "List my Commerce Tools connections"</p>
 <div class="admonition note">
 <p class="admonition-title">What your assistant can and can't do</p>
-<p>Your assistant can't place orders for anyone, sign a connection, switch an agent on or make API keys: those need your passkey in the app. It never sees other people's data.</p>
+<p>Your assistant can't place orders for anyone, sign a connection or switch an agent on: those need your passkey in the app. It can't make API keys either: you make them in the <a href="/developers/app/">developer console</a>, signed in. It never sees other people's data.</p>
 </div>
+<h2 id="refunds">Who can give a refund<a class="headerlink" href="#refunds" title="Permanent link">&para;</a></h2>
+<p>No assistant can give a real refund over MCP. A refund of a real order is given by a person at the store, in the merchant app. The Commerce Tools action <code>refund.create</code> works only in the sandbox, on a made-up payment, so you can test the flow. If you run Pay yourself, <a href="https://foyu.ai/docs/pay/guides/refunds-and-returns/#who-can-refund">Pay's own rule</a> says which key may refund which charge.</p>
 <h2 id="no-account">Docs without an account<a class="headerlink" href="#no-account" title="Permanent link">&para;</a></h2>
 <p>The docs and sandbox tools of the developer server also answer without an account. Use this address; nothing personal is shown and nothing is stored.</p>
 <div class="highlight"><pre><span></span><code>https://foyu.ai/developers/mcp?tools=search_docs,get_api_reference,sandbox_search,check_agent_manifest
