@@ -10,6 +10,11 @@
 7. Check everything works: `python3 scripts/smoke.py` should end with every step passed (26 of 26 at v1.0).
 8. Stop the stack with `docker compose down`. Add `-v` to delete the database as well.
 
+A port already in use? Set another one in front of the command: `PAY_PORT` (8080), `EVIDENCE_PORT` (8090),
+`CONSOLES_PORT` (3000), `POSTGRES_PORT` (5432), `SIM_CONTROL_PORT` (12111), `SIM_STRIPE_HOST_PORT` (12112),
+`SIM_ADYEN_HOST_PORT` (12113) or `OTLP_PORT` (4318). For example `PAY_PORT=8180 docker compose up --build`. The smoke test
+and the guides read `FOYU_PAY_URL` and `FOYU_PAY_EVIDENCE_URL`.
+
 ## Without Docker
 `pnpm build && node scripts/sandbox.mjs` starts the API, the simulators and the webhook worker in memory: enough for every
 guide. For the consoles as well:
@@ -34,6 +39,7 @@ You (the owner) put these in `.env`. Never commit them.
 | pay-worker-webhooks | delivers signed webhooks with retries |
 | pay-worker-reconciliation | matches FOYU's records against the partner report every minute |
 | pay-worker-holds | voids expired holds, flags re-authorisation |
+| pay-worker-payouts | prepares the periodic statements |
 | partner-sim | local stand-in for Stripe's and Adyen's test APIs |
 | trust-sim | local stand-in for FOYU ID and FOYU Magister (signs mandates and decision tokens) |
 | otel-collector | receives traces (OTLP/HTTP:4318) |

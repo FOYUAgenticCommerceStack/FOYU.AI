@@ -1676,6 +1676,8 @@ node<span class="w"> </span>examples/guides/check-a-decision.mjs<span class="w">
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">part</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">entries</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">party</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">says</span><span class="si">}</span><span class="sb"> (</span><span class="si">${</span><span class="nx">part</span><span class="p">.</span><span class="nx">verificationMethod</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
 </code></pre></div>
 </details>
+<p>The requests below are for one order from the API's test suite. Put your own order's <code>id</code> in the address: the scripts in
+<a href="../place-an-order/">Place an order</a> print it, and <code>GET /magister/v1/orders</code> lists it.</p>
 <h2 id="the-evidence-for-one-order">The evidence for one order<a class="headerlink" href="#the-evidence-for-one-order" title="Permanent link">&para;</a></h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/evidence</code> · <a href="../../reference/rest/#getevidence">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">curl</label><label for="__tabbed_1_2">Node</label><label for="__tabbed_1_3">Python</label></div>
@@ -1884,7 +1886,8 @@ signed the decision.</p>
 </code></pre></div>
 <h2 id="the-orders-receipt-from-foyu-pay">The order's receipt from FOYU Pay<a class="headerlink" href="#the-orders-receipt-from-foyu-pay" title="Permanent link">&para;</a></h2>
 <p>Once the order is complete, FOYU Pay signs a receipt of what was asked, decided, charged and refunded. Magister
-serves it with the keys that verify it. <a href="https://foyu.ai/docs/pay/guides/verify-a-receipt/">Verify a receipt</a> shows the check.</p>
+serves it with the keys that verify it. FOYU Pay's stand-in in the local sandbox gives none: there <code>receipt</code> is <code>null</code> and
+<code>pending</code> says why. <a href="https://foyu.ai/docs/pay/guides/verify-a-receipt/">Verify a receipt</a> shows the check.</p>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/receipt</code> · <a href="../../reference/rest/#getorderreceipt">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
 <div class="tabbed-content">
@@ -1988,7 +1991,8 @@ serves it with the keys that verify it. <a href="https://foyu.ai/docs/pay/guides
 <p>The order's file holds one signed part for each party: the assistant that asked, the shopper who said yes, the store
 that accepted, the partner that brought the order, Magister's decision and what FOYU Pay took and gave back. Each party
 signs only its own part. Magister seals the list, so a missing or changed part shows. <code>check</code> says what the file proves,
-and <code>keys</code> lets you run the same check yourself with <code>verifyOrderFile</code> from the Magister package.</p>
+and <code>keys</code> lets you run the same check yourself, with <code>verifyOrderFile</code> in the Magister repository's own package
+(<code>src/order-file.ts</code>; the client libraries do not include it).</p>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/file</code> · <a href="../../reference/rest/#getorderfile">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
 <div class="tabbed-content">
@@ -2132,7 +2136,7 @@ and <code>keys</code> lets you run the same check yourself with <code>verifyOrde
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_MAGISTER_URL</span><span class="s2">/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_MAGISTER_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":{"format":"foyu-order-part/1","orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","by":"did:foyu:shopper:ana","says":"approved","at":"2026-12-24T02:03:59.793Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="}'</span>
 </code></pre></div>

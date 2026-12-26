@@ -2303,7 +2303,7 @@
 </tr>
 </tbody>
 </table>
-<p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">ask for access</a>.</p>
+<p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <p>You need Docker and Node 22. No registry token and no provider key: the package files are in <code>vendor/</code>, packed
 from the release tags (<code>v1.0.0-rc.2</code> in FOYU Magister, <code>v1.0.2</code> in FOYU Pay), and the Docker build checks each one
 against <code>vendor/SHA256SUMS</code>. Fictional demo stores, in-memory storage and FOYU Pay's sandbox partner: no real money
@@ -2313,6 +2313,8 @@ node<span class="w"> </span>stack/quickstart.mjs<span class="w">                
 node<span class="w"> </span>stack/quickstart.mjs<span class="w"> </span>--no-start<span class="w">      </span><span class="c1"># run the checks again</span>
 docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>stack/compose.yaml<span class="w"> </span>down<span class="w"> </span><span class="c1"># stop it</span>
 </code></pre></div>
+<p>The stack uses ports 7100 to 7102, so it runs next to anything on 8080. All three must be free: the services know
+each other and themselves by these addresses.</p>
 <h2 id="what-the-checks-prove">What the checks prove<a class="headerlink" href="#what-the-checks-prove" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Wired, not stubbed.</strong> All three answer <code>/healthz</code>. Bridge's <code>/bridge/v1/info</code> reports <code>magister:http</code> and

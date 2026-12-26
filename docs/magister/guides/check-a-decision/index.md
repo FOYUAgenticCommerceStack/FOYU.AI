@@ -100,6 +100,9 @@ const { file } = await call("GET", `/magister/v1/orders/${order.id}/file`);
 for (const { part } of file.entries) console.log(`${part.body.party} ${part.body.says} (${part.verificationMethod})`);
 ```
 
+The requests below are for one order from the API's test suite. Put your own order's `id` in the address: the scripts in
+[Place an order](https://foyu.ai/docs/magister/guides/place-an-order/) print it, and `GET /magister/v1/orders` lists it.
+
 ## The evidence for one order
 
 GET `/magister/v1/orders/{orderId}/evidence` · [reference](https://foyu.ai/docs/magister/reference/rest/#getevidence)
@@ -323,7 +326,8 @@ Answer `200`
 ## The order's receipt from FOYU Pay
 
 Once the order is complete, FOYU Pay signs a receipt of what was asked, decided, charged and refunded. Magister
-serves it with the keys that verify it. [Verify a receipt](https://foyu.ai/docs/pay/guides/verify-a-receipt/) shows the check.
+serves it with the keys that verify it. FOYU Pay's stand-in in the local sandbox gives none: there `receipt` is `null` and
+`pending` says why. [Verify a receipt](https://foyu.ai/docs/pay/guides/verify-a-receipt/) shows the check.
 
 GET `/magister/v1/orders/{orderId}/receipt` · [reference](https://foyu.ai/docs/magister/reference/rest/#getorderreceipt)
 
@@ -434,7 +438,8 @@ Answer `200`
 The order's file holds one signed part for each party: the assistant that asked, the shopper who said yes, the store
 that accepted, the partner that brought the order, Magister's decision and what FOYU Pay took and gave back. Each party
 signs only its own part. Magister seals the list, so a missing or changed part shows. `check` says what the file proves,
-and `keys` lets you run the same check yourself with `verifyOrderFile` from the Magister package.
+and `keys` lets you run the same check yourself, with `verifyOrderFile` in the Magister repository's own package
+(`src/order-file.ts`; the client libraries do not include it).
 
 GET `/magister/v1/orders/{orderId}/file` · [reference](https://foyu.ai/docs/magister/reference/rest/#getorderfile)
 
@@ -586,7 +591,7 @@ POST `/magister/v1/orders/{orderId}/parts` · [reference](https://foyu.ai/docs/m
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"format":"foyu-order-part/1","orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","by":"did:foyu:shopper:ana","says":"approved","at":"2026-12-24T02:03:59.793Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="}'
 ```

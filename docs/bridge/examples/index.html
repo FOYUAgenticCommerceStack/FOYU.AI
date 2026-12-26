@@ -353,6 +353,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -369,6 +387,60 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-assistant-on-your-own-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own assistant on your own Bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-one-proves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each one proves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2147,6 +2219,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-assistant-on-your-own-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own assistant on your own Bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-one-proves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each one proves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -2163,15 +2276,54 @@
 
 
 <h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
-<p>Three assistants buy through FOYU Bridge, each over its own protocol. Each example starts one Bridge in the same
-process, with built-in stand-ins for FOYU Magister and FOYU Pay, and prints <code>ok</code> or <code>FAIL</code> for what it proves.
+<p>Assistants buy through FOYU Bridge, each over its own protocol. Each example starts its own Bridge, with built-in stand-ins for FOYU Magister and FOYU Pay, and prints <code>ok</code> or <code>FAIL</code> for what it proves.
 Fictional demo stores; no real money moves. To run Bridge with the real Magister and Pay, see
-<code>stack/README.md</code>.</p>
+<a href="../quickstart/"><code>stack/README.md</code></a>.</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pnpm<span class="w"> </span>build
 pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/mcp-client.ts<span class="w">   </span><span class="c1"># MCP: create_cart, place_order, retry with the same key</span>
 pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/a2a-client.ts<span class="w">   </span><span class="c1"># A2A: SendMessage with a cart and FOYU's extension</span>
 pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/acp-client.ts<span class="w">   </span><span class="c1"># ACP: checkout session, then complete with a payment token</span>
+node<span class="w"> </span>examples/own-assistant.mjs<span class="w">   </span><span class="c1"># your own key, over real HTTP: sign in, then order over ACP and A2A</span>
 </code></pre></div>
+<h2 id="your-own-assistant-on-your-own-bridge">Your own assistant on your own Bridge<a class="headerlink" href="#your-own-assistant-on-your-own-bridge" title="Permanent link">&para;</a></h2>
+<p><code>own-assistant.mjs</code> is the one to copy from: plain Node, no imports from this repository, and every request, header and
+body written out. It starts a Bridge on port 7110 (<code>BRIDGE_PORT</code> changes it) and registers its own key there with
+<code>BRIDGE_TEST_AGENTS</code>, a JSON list:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[{</span>
+<span class="w">  </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_my_assistant"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"assistant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mine"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My assistant"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"operator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My company"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"commerce.read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"commerce.order"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"publicKeyX"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;your Ed25519 public key, the JWK's x&gt;"</span>
+<span class="p">}]</span>
+</code></pre></div>
+<p>An id starts with <code>test_</code>, and Bridge refuses an entry that holds a private key.</p>
+<table>
+<thead>
+<tr>
+<th>On this Bridge</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Store</td>
+<td><code>m_demo_grocer</code></td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>sku-oat-1l</code>, <code>sku-coffee-250</code></td>
+</tr>
+<tr>
+<td>Demo mandate</td>
+<td><code>mdt_demo_1</code>: up to 100.00 USD an order</td>
+</tr>
+</tbody>
+</table>
+<p>The demo mandate belongs to the stand-in, so no shopper has to link anything. With the real FOYU Magister a person links
+your assistant first and signs the limits: <a href="../connected-assistants/">Connect an assistant</a>.</p>
+<h2 id="what-each-one-proves">What each one proves<a class="headerlink" href="#what-each-one-proves" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2193,12 +2345,17 @@ pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/acp-client.ts<sp
 <td>The checkout session completes with an order; a retried complete returns the same order; one payment.</td>
 </tr>
 <tr>
+<td><code>own-assistant.mjs</code></td>
+<td>Your own key signs in over HTTP; one order over ACP and one over A2A are placed; a retried complete returns the same order.</td>
+</tr>
+<tr>
 <td><code>edge.ts</code></td>
 <td>Shared set-up: the in-process Bridge, the demo agent that signs as itself, the <code>ok</code>/<code>FAIL</code> printer.</td>
 </tr>
 </tbody>
 </table>
-<p>CI runs all three on every pull request (<code>.github/workflows/examples.yml</code>).</p>
+<h2 id="checks">Checks<a class="headerlink" href="#checks" title="Permanent link">&para;</a></h2>
+<p>CI runs all four on every pull request (<code>.github/workflows/examples.yml</code>).</p>
 
 
 

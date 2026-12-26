@@ -4,7 +4,13 @@ All notable changes to FOYU Magister. Versions follow [Semantic Versioning](http
 
 ## Unreleased
 
+- **Magister refuses a mandate with a limit it does not know.** A misspelled limit or a field in the wrong place (`scope.exclude`) used to be stored and ignored. It is now a `400` that names the field, and the policy engine denies every order and tool write under such a mandate if one is already stored. The seven limits, their fields and the scope are spelled out in `openapi/magister.v1.yaml`, so both clients type them.
+- A request Magister refuses says why in `detail`, not only in `errors`.
+- Quickstart: `docker compose up -d --build --wait`, so the next line of the same block runs.
 - Docs: every page is also plain Markdown, at the page's address plus `index.md`, for AI tools.
+- Both client pages hold a complete first order that runs as pasted, and there is a script with `curl` and OpenSSL alone (`examples/guides/place-an-order.sh`). CI runs all of them.
+- The TypeScript clients type an open object as `Record<string, unknown>`, so a signed mandate fits without a cast.
+`docker compose up` takes other ports when 8080, 9090 or 3000 is in use (`MAGISTER_PORT`, `PROMETHEUS_PORT`, `GRAFANA_PORT`). `node scripts/demo.mjs` runs twice on the same server.
 - Every guide has one runnable script (`examples/guides`), shown whole on its page: it makes its own key, mandate and ids. CI runs them all (`node scripts/guides.mjs`), and the requests and answers on a guide page now belong to one order.
 - The public TypeScript client is kept built with its types in `sdk-public/typescript`, so `npm install ./foyu-magister/sdk-public/typescript` works with no build step. CI installs it outside the repository, imports it and type-checks it.
 - Install steps for both clients, and how to ask for access to the repository.

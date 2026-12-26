@@ -8,7 +8,7 @@ protocol. Traffic from ChatGPT, Gemini, Claude, Copilot, bank and telco assistan
 FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.
 
 ## 0-10 min: install and check
-The repository is open by invitation: [ask for access](https://foyu.ai/business/developers/register-interest).
+The repository is open by invitation: [join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 ```bash
 git clone https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git && cd foyu-bridge
@@ -16,7 +16,7 @@ corepack enable
 pnpm install
 pnpm verify
 ```
-You should see every step pass: build, type check, lint, about 150 tests, canonical check, layout, secret scan.
+You should see every step pass: build, type check, lint, all tests, canonical check, layout, secret scan.
 
 ## 10-20 min: start the stack
 ```bash
@@ -24,6 +24,10 @@ docker compose up -d --wait
 curl -s http://localhost:8080/healthz
 curl -s http://localhost:8080/bridge/v1/info
 ```
+Port 8080 already in use, for example by FOYU Magister or FOYU Pay? Choose another one:
+`BRIDGE_PORT_HOST=8180 docker compose up -d --wait` (`MCP_PORT_HOST` and `CONFORMANCE_PORT_HOST` move 8090 and 8095),
+and use that port in the commands below.
+
 `/bridge/v1/info` says `"storage":"postgres"` and names the test doubles in use (`test-double:magister`,
 `test-double:pay`) unless you set the `MAGISTER_*` and `PAY_*` variables (`.env.example`).
 Want dashboards too? `docker compose --profile observability up -d` adds Prometheus (9090), Grafana (3000) and Jaeger (16686); see `observability.md`.

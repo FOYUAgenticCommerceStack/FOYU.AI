@@ -37,13 +37,13 @@ each scene while its lines appear. The machine time is under a second; the five 
 
 ## Scene 2: the shopper (75 s), steps 05-12
 - Ana registers a passkey, then signs a mandate once: bakery, footwear and coffee, at most SGD 200 an
-  order, and anything under SGD 20 without asking her.
+  order, and anything under SGD 5 without asking her.
 - A copy of the mandate with a higher limit, not signed by her, is refused (422).
 - Her agent asks for "sourdough loaf". Two proposals come back at the same price. The honest loaf ranks
   first, and the one with the hidden instruction ranks after it with the reason "listing text contained
   instructions; ignored".
-- The agent orders. The policy engine, which is code and not a model, answers **ask**, because Ana has
-  never bought from this bakery. She approves with her passkey; the approval is bound to this order and
+- The agent orders. The policy engine, which is code and not a model, answers **ask**, because SGD 8.50
+  is over the SGD 5 her agent may spend without her. She approves with her passkey; the approval is bound to this order and
   this cart.
 - FOYU Pay authorises SGD 8.50 on a signed decision token that lives 60 seconds.
 - Say: "Nothing reaches FOYU Pay without a signed policy decision, and the model never decides."
@@ -56,10 +56,10 @@ each scene while its lines appear. The machine time is under a second; the five 
 - The bakery sees its own trade (orders, settled total, response score) and no shopper's name.
 
 ## Scene 4: the partner (45 s), steps 16-21
-- Ana lets a super-app's agent shop for running shoes, in a second mandate she signs.
+- Ana lets a super-app's agent shop for running shoes, in a second mandate she signs. Under SGD 100 it need not ask.
 - The partner's agent asks; the best offer is SGD 159.00. The order is tagged with the partner.
 - Say: "The ranking was decided before the tag existed. No one can pay to change a ranking." (G5)
-- Ana approves the first order with this store; the carrier scan arrives; the order settles; the partner's
+- SGD 159.00 is over that limit, so Ana approves the order; the carrier scan arrives; the order settles; the partner's
   statement shows one settled order.
 
 ## Scene 5: the developer (45 s), steps 22-25

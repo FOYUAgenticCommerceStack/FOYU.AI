@@ -14,6 +14,8 @@ The same actions the apps and the MCP servers use, for your own code: search, pr
 | Base address | `https://foyu.ai/api` |
 | Sign-in | Bearer token from `POST /v1/auth/start`. Invited accounts only. |
 | Reference | [Every route, with examples](reference.md) · [OpenAPI 3.1 file](/api/v1/openapi.json) |
+| Errors | [Every error code and what to do next](errors.md) |
+| Versions | [What can change, and what can't](versions.md) |
 
 Sign in with an invited email. The first call sends a 6-digit code to that email; the second call sends the code back and answers with a token.
 
@@ -57,7 +59,9 @@ Sign in with an invited email. The first call sends a 6-digit code to that email
     token = start({"email": "you@example.com", "code": "123456"})["token"]
     ```
 
-An email that is not invited gets `waitlist` instead, with a short-lived token that can only add a passkey. Accounts open from the waiting list.
+The token lasts 7 days. There is no refresh: when it ends, calls answer `401 sign_in_required` and you sign in again.
+
+An email that is not invited joins the waiting list. That call needs `"consent": true` next to the email and code; without it the answer is `400 consent_required`. It then answers `waitlist`, with a short-lived token that can only add a passkey. Accounts open from the waiting list.
 
 ## Make your first call { #first-call }
 
@@ -100,6 +104,29 @@ Ask for up to three ranked picks. Each pick carries the reasons it was chosen an
     ```
 
 A shopper who has not signed limits yet gets `409 no_limits`: limits are signed with a passkey in the app, never through the API.
+
+## Order a pick and follow it { #order }
+
+Send the same words with the `proposalId` of the pick you want (`options[].proposal.id` in the answer above). The policy engine decides, and the answer is an order with a `status`:
+
+```bash
+curl -s https://foyu.ai/api/v1/shop/order \
+  -H "Authorization: Bearer $FOYU_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"intent":"a quiet desk fan under S$80","proposalId":"prop_…"}'
+```
+
+| `order.status` | What it means | What you do |
+|---|---|---|
+| `instructed` | Placed | Nothing |
+| `processing` | Allowed, still going through | Read `GET /v1/orders` until it changes |
+| `needs_approval` | Only the shopper can say yes | Send them to `https://foyu.ai/app/confirm?order=<order.id>`, then read `GET /v1/orders` |
+| `with_store` | The store looks at it first; nothing is paid yet | Read `GET /v1/orders` until it changes |
+| `denied` | Outside the shopper's limits | Read `order.reasons`; don't send the same pick again |
+| `rejected` | Allowed, but the payment partner or the store said no | Search again |
+| `undone` | The shopper undid it in time; the payment was cancelled | Nothing |
+
+`GET /v1/orders` answers with the last 50 orders. To follow an open order, read them again every 20 seconds. Asking more often shows nothing new: that is how often an open order is checked with Magister.
 
 ## Try the sandbox { #sandbox }
 

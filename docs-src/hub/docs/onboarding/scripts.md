@@ -20,6 +20,8 @@ curl -s "https://foyu.ai/developers/mcp?tools=check_agent_manifest" \
 
 It worked when the answer holds `"valid":true`. If not, `problems` says what to change.
 
+There is one manifest format, and this check, the submit route and the Agent Store all use it: the [`AgentManifest` schema](https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/json/agent-manifest.schema.json), with an [example](https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/examples/agent-manifest.json). A field the format does not know is refused, not ignored.
+
 ## 2. Get a key { #key }
 
 1. Ask for an invitation: [register your interest](/business/developers/register-interest).
@@ -111,6 +113,7 @@ The answer's `decision.outcome` is `allow`, `ask` or `deny`. `ask` waits for you
 | `key_invalid` | The key is wrong or was revoked. Make a new one. |
 | `scope_missing` | The key lacks the scope that route needs. Make a key with it. |
 | `route_not_for_keys` | That route needs a signed-in person. See the [reference](../api/reference.md). |
+| Any other code | [Every error code and what to do next](../api/errors.md) |
 
 ## Next { #next }
 

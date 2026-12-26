@@ -618,6 +618,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-can-refund" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can refund
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#refund-all-or-part-of-a-charge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1801,6 +1812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-can-refund" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can refund
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#refund-all-or-part-of-a-charge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1863,7 +1885,8 @@
 
 <h1 id="refunds-returns-and-exchanges">Refunds, returns and exchanges<a class="headerlink" href="#refunds-returns-and-exchanges" title="Permanent link">&para;</a></h1>
 <p>Money goes back to the shopper through the same partner and the same mandate that paid. Pay books every refund in
-the ledger and adds it to the order's signed receipt. Scope: <code>refunds:write</code>.</p>
+the ledger and adds it to the order's signed receipt. Scope: <code>refunds:write</code>. The sandbox's keys are in
+<a href="../accept-a-payment/#keys">Keys</a>.</p>
 <h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>
@@ -1946,6 +1969,33 @@ node<span class="w"> </span>examples/guides/refunds-and-returns.mjs<span class="
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`returns on </span><span class="si">${</span><span class="nx">b</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">history</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">reason</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 </code></pre></div>
 </details>
+<h2 id="who-can-refund">Who can refund<a class="headerlink" href="#who-can-refund" title="Permanent link">&para;</a></h2>
+<p>Pay looks at the key, never at a person. A key with <code>refunds:write</code> can refund a charge it can see:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Charges it can refund</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The app that created the charge (in the sandbox, <code>local_demo_shopper_key</code>)</td>
+<td>Its own charges</td>
+</tr>
+<tr>
+<td>The merchant (in the sandbox, <code>local_demo_merchant_key</code>)</td>
+<td>Every charge made at that merchant</td>
+</tr>
+<tr>
+<td>Any other key</td>
+<td>None: the charge answers <code>404</code></td>
+</tr>
+</tbody>
+</table>
+<p>The shopper key belongs to the shopping app, not to a shopper. A shopper never holds a Pay key: they ask the store, and
+a person at the store gives the refund. An assistant cannot give one
+(<a href="https://foyu.ai/docs/mcp/#refunds">Who can give a refund</a>).</p>
 <h2 id="refund-all-or-part-of-a-charge">Refund all or part of a charge<a class="headerlink" href="#refund-all-or-part-of-a-charge" title="Permanent link">&para;</a></h2>
 <p>Leave out <code>amountMinor</code> to refund the whole captured amount. A charge can be refunded in parts until its captured
 amount is used up.</p>
@@ -1955,7 +2005,7 @@ amount is used up.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/refunds"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"chargeId":"pi_66a832ce964b458fbd0c"}'</span>
 </code></pre></div>
@@ -2052,7 +2102,7 @@ merchant's restocking fee when their terms have one, and refunds the rest.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_2514a50931b506ea0c5f/returns"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"changed_mind"}'</span>
 </code></pre></div>
@@ -2194,14 +2244,18 @@ merchant's restocking fee when their terms have one, and refunds the rest.</p>
 <p>An exchange charges the replacement under the same mandate, with its own decision from Magister, then refunds the
 lines that came back. It needs <code>refunds:write</code> and <code>charges:write</code>. <code>replacement</code> is a charge body like any other, with
 two rules: it uses the same <code>mandateId</code> as the first order, and it carries its own <code>idempotencyKey</code>, different from this
-request's <code>Idempotency-Key</code> header.</p>
+request's <code>Idempotency-Key</code> header. On your machine the stand-in signs it: ask for a new order with the first order's
+<code>mandateId</code>, and send the answer's <code>charge</code> as <code>replacement</code>.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8090/sim/v1/orders<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"merchant":"demo-shoes","amountMinor":2000,"currency":"SGD","approval":"passkey_tap","mandateId":"&lt;the first order'</span>s<span class="w"> </span>mandateId&gt;<span class="s2">"}'</span>
+</code></pre></div>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/exchanges</code> · <a href="../../reference/rest/#createexchange">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">-</span><span class="nv">$RANDOM</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"wrong_size","replacement":{"mandateId":"im_96637896-d80","policyDecisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","merchant":"demo-shoes","total":{"amountMinor":2000,"currency":"SGD"},"orderId":"ord_4f42b21c-057","cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","shopperApprovedAt":"2026-12-20T06:18:30.442Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","mandateId":"im_96637896-d80","merchant":"demo-shoes","amount":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:18:30.442Z","expiresAt":"2026-12-20T06:19:30.442Z"},"verificationMethod":"did:foyu:policy#k1","signature":"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="},"cart":{"orderId":"ord_4f42b21c-057","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":2000}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:18:30.394Z","validTo":"2027-12-20T06:18:30.394Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_4754ee30-086","intentMandateId":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_0feda211-537","total":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","nonce":"cf6851c3-ff53-46e7-a14d-094c3de7bbd4","approvedAt":"2026-12-20T06:18:30.442Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:33:30.442Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="}},"idempotencyKey":"replacement-1"}}'</span>
 </code></pre></div>

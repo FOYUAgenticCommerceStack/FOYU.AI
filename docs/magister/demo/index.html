@@ -1725,13 +1725,13 @@ each scene while its lines appear. The machine time is under a second; the five 
 <h2 id="scene-2-the-shopper-75-s-steps-05-12">Scene 2: the shopper (75 s), steps 05-12<a class="headerlink" href="#scene-2-the-shopper-75-s-steps-05-12" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Ana registers a passkey, then signs a mandate once: bakery, footwear and coffee, at most SGD 200 an
-  order, and anything under SGD 20 without asking her.</li>
+  order, and anything under SGD 5 without asking her.</li>
 <li>A copy of the mandate with a higher limit, not signed by her, is refused (422).</li>
 <li>Her agent asks for "sourdough loaf". Two proposals come back at the same price. The honest loaf ranks
   first, and the one with the hidden instruction ranks after it with the reason "listing text contained
   instructions; ignored".</li>
-<li>The agent orders. The policy engine, which is code and not a model, answers <strong>ask</strong>, because Ana has
-  never bought from this bakery. She approves with her passkey; the approval is bound to this order and
+<li>The agent orders. The policy engine, which is code and not a model, answers <strong>ask</strong>, because SGD 8.50
+  is over the SGD 5 her agent may spend without her. She approves with her passkey; the approval is bound to this order and
   this cart.</li>
 <li>FOYU Pay authorises SGD 8.50 on a signed decision token that lives 60 seconds.</li>
 <li>Say: "Nothing reaches FOYU Pay without a signed policy decision, and the model never decides."</li>
@@ -1746,10 +1746,10 @@ each scene while its lines appear. The machine time is under a second; the five 
 </ul>
 <h2 id="scene-4-the-partner-45-s-steps-16-21">Scene 4: the partner (45 s), steps 16-21<a class="headerlink" href="#scene-4-the-partner-45-s-steps-16-21" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ana lets a super-app's agent shop for running shoes, in a second mandate she signs.</li>
+<li>Ana lets a super-app's agent shop for running shoes, in a second mandate she signs. Under SGD 100 it need not ask.</li>
 <li>The partner's agent asks; the best offer is SGD 159.00. The order is tagged with the partner.</li>
 <li>Say: "The ranking was decided before the tag existed. No one can pay to change a ranking." (G5)</li>
-<li>Ana approves the first order with this store; the carrier scan arrives; the order settles; the partner's
+<li>SGD 159.00 is over that limit, so Ana approves the order; the carrier scan arrives; the order settles; the partner's
   statement shows one settled order.</li>
 </ul>
 <h2 id="scene-5-the-developer-45-s-steps-22-25">Scene 5: the developer (45 s), steps 22-25<a class="headerlink" href="#scene-5-the-developer-45-s-steps-22-25" title="Permanent link">&para;</a></h2>

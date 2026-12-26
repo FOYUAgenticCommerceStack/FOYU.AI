@@ -1070,6 +1070,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#status-map" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2270,6 +2281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#status-map" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2334,6 +2356,26 @@
 </tr>
 </tbody>
 </table>
+<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<p>Create a checkout with items and quantities:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST /ucp/m_demo_grocer/checkout-sessions</span>
+<span class="err">UCP-Agent: profile="https://agent.example/.well-known/ucp"</span>
+<span class="err">Content-Type: application/json</span>
+<span class="err">Content-Digest: sha-256=:&lt;digest of the body&gt;:</span>
+<span class="err">Signature-Input: sig1=("@method" "@authority" "@path" "ucp-agent" "content-digest");keyid="agent-key-1";alg="ed25519";created=&lt;now&gt;;nonce="&lt;new each time&gt;"</span>
+<span class="err">Signature: sig1=:&lt;signature&gt;:</span>
+
+<span class="err">{ "line_items": [{ "item": { "id": "sku-oat-1l" }, "quantity": 2 }] }</span>
+</code></pre></div>
+<p>Complete it with the same signing headers and an <code>Idempotency-Key</code>. The body holds a payment token, the shopper's AP2
+checkout mandate, or both:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"payment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"instruments"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"credential"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spt_1TestOnlyAbCdEf123456"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"ap2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"checkout_mandate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;SD-JWT presentation&gt;"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Without a mandate, send <code>FOYU-End-User</code> (your own id for the shopper), so Bridge finds the limits that shopper signed for
+your assistant. <code>pnpm demo:six-doors</code> signs and sends these requests; the code is in <code>demo/six-doors.ts</code>.</p>
 <h2 id="status-map">Status map<a class="headerlink" href="#status-map" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -2079,7 +2079,13 @@
 <p>All notable changes to FOYU Magister. Versions follow <a href="https://semver.org">Semantic Versioning</a>.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>Magister refuses a mandate with a limit it does not know.</strong> A misspelled limit or a field in the wrong place (<code>scope.exclude</code>) used to be stored and ignored. It is now a <code>400</code> that names the field, and the policy engine denies every order and tool write under such a mandate if one is already stored. The seven limits, their fields and the scope are spelled out in <code>openapi/magister.v1.yaml</code>, so both clients type them.</li>
+<li>A request Magister refuses says why in <code>detail</code>, not only in <code>errors</code>.</li>
+<li>Quickstart: <code>docker compose up -d --build --wait</code>, so the next line of the same block runs.</li>
 <li>Docs: every page is also plain Markdown, at the page's address plus <code>index.md</code>, for AI tools.</li>
+<li>Both client pages hold a complete first order that runs as pasted, and there is a script with <code>curl</code> and OpenSSL alone (<code>examples/guides/place-an-order.sh</code>). CI runs all of them.</li>
+<li>The TypeScript clients type an open object as <code>Record&lt;string, unknown&gt;</code>, so a signed mandate fits without a cast.
+<code>docker compose up</code> takes other ports when 8080, 9090 or 3000 is in use (<code>MAGISTER_PORT</code>, <code>PROMETHEUS_PORT</code>, <code>GRAFANA_PORT</code>). <code>node scripts/demo.mjs</code> runs twice on the same server.</li>
 <li>Every guide has one runnable script (<code>examples/guides</code>), shown whole on its page: it makes its own key, mandate and ids. CI runs them all (<code>node scripts/guides.mjs</code>), and the requests and answers on a guide page now belong to one order.</li>
 <li>The public TypeScript client is kept built with its types in <code>sdk-public/typescript</code>, so <code>npm install ./foyu-magister/sdk-public/typescript</code> works with no build step. CI installs it outside the repository, imports it and type-checks it.</li>
 <li>Install steps for both clients, and how to ask for access to the repository.</li>

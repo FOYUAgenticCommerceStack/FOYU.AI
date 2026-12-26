@@ -332,7 +332,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/fee-quotes" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"merchant":"demo-shoes","total":{"amountMinor":15900,"currency":"SGD"},"shopperCurrency":"USD"}'
 ```
@@ -606,7 +606,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"im_9efb16c7-bce","policyDecisionId":"pd_dc63cb43a3a55463e278","proposalId":"prop_ebe7976b-410","merchant":"demo-shoes","total":{"amountMinor":15900,"currency":"SGD"},"orderId":"ord_6ba6f875-874","cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","shopperApprovedAt":"2026-12-20T06:17:45.212Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_dc63cb43a3a55463e278","proposalId":"prop_ebe7976b-410","mandateId":"im_9efb16c7-bce","merchant":"demo-shoes","amount":{"amountMinor":15900,"currency":"SGD"},"cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:17:45.212Z","expiresAt":"2026-12-20T06:18:45.212Z"},"verificationMethod":"did:foyu:policy#k1","signature":"Gy7R6K62gDh2/k4GL2nxkWbSqjmOWkWZuzzxJJ/kD6hJGE5QEmLgqb/fA8n8ipUDbz6OsVju6eJhf4VE4QPmCw=="},"cart":{"orderId":"ord_6ba6f875-874","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":15900}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_9efb16c7-bce","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:17:45.212Z","validTo":"2027-12-20T06:17:45.212Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"uLfvMsZjjX/Nt+J8uuOuALMhu/r9TSGHuI9nua2hJ9qEERKfxx+qq2Df/Sa0/hvGfbA2RyhyFECy3NQgxrp0Cw=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_5686180e-f0e","intentMandateId":"im_9efb16c7-bce","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_ebe7976b-410","total":{"amountMinor":15900,"currency":"SGD"},"cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","nonce":"f1fe3c00-0963-472c-bdb0-8a163d3d6c2b","approvedAt":"2026-12-20T06:17:45.212Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:32:45.212Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"GB4Mhuxpuaha3TuCpdT7M5U+JBJ1vsoNSg6WtqgR3MlLmXoJsd2E+tFK5b95HeATc+WvM0jQtbIZwNe0F7HMBw=="}}}'
 ```
@@ -1033,7 +1033,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_d090f0d6d99494832a53/confirm" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -1137,7 +1137,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_abb6694a6c26cba37a71/capture" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -1236,7 +1236,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_916db4e4a19a72952a90/void" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -1346,7 +1346,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/refunds" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"chargeId":"pi_66a832ce964b458fbd0c"}'
 ```
@@ -1567,7 +1567,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_2514a50931b506ea0c5f/returns" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"changed_mind"}'
 ```
@@ -1742,7 +1742,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_576a9125e2dea789b3d0/exchanges" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"lines":[{"lineId":"socks","quantity":1}],"orderLines":[{"lineId":"shoe","quantity":1,"unitMinor":11900,"sku":"RUN-43"},{"lineId":"socks","quantity":2,"unitMinor":2000}],"reason":"wrong_size","replacement":{"mandateId":"im_96637896-d80","policyDecisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","merchant":"demo-shoes","total":{"amountMinor":2000,"currency":"SGD"},"orderId":"ord_4f42b21c-057","cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","shopperApprovedAt":"2026-12-20T06:18:30.442Z","evidence":{"decisionToken":{"body":{"decisionId":"pd_4ecae3b7ad7c3fa19219","proposalId":"prop_0feda211-537","mandateId":"im_96637896-d80","merchant":"demo-shoes","amount":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","outcome":"ask","reasonsHash":"64fc02a57267d5c9ea30aad791987fae49743f9f5d5ef063e156b61ed6671cde","issuedAt":"2026-12-20T06:18:30.442Z","expiresAt":"2026-12-20T06:19:30.442Z"},"verificationMethod":"did:foyu:policy#k1","signature":"LmKhZcp0byksmfL9E2FISIrtdSuV5DLe0u57jmE5EvpdGlQiC7ApjLxagD7Qo0VZ+kaNyPUCbhjjjSLA7hzXCQ=="},"cart":{"orderId":"ord_4f42b21c-057","merchant":"demo-shoes","lines":[{"sku":"DEMO-1","qty":1,"totalMinor":2000}],"currency":"SGD"},"intentMandate":{"body":{"id":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","scope":{"merchants":["demo-shoes","demo-grocer","demo-books"]},"limits":[{"kind":"per_order","max":{"amountMinor":5000000,"currency":"SGD"}},{"kind":"auto_approve_below","max":{"amountMinor":20000,"currency":"SGD"}}],"validFrom":"2026-12-19T06:18:30.394Z","validTo":"2027-12-20T06:18:30.394Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"drYQMGxHlfhrX4Bi2tVvj3up2YvROugzCOIDCNkEQWeoQLu7Z5pLIIKh090sfknCynetQneGnOVMiHpvXLKxAg=="},"cartMandate":{"body":{"type":"CartMandate","id":"cm_4754ee30-086","intentMandateId":"im_96637896-d80","principal":"did:foyu:shopper:demo","agent":"did:foyu:agent:demo","merchant":"demo-shoes","proposalId":"prop_0feda211-537","total":{"amountMinor":2000,"currency":"SGD"},"cartHash":"815d02847629a6b503c7d40be0747346583cb633bf3baa8be6f26a8ef6b98cc7","nonce":"cf6851c3-ff53-46e7-a14d-094c3de7bbd4","approvedAt":"2026-12-20T06:18:30.442Z","approvalMethod":"passkey_tap","expiresAt":"2026-12-20T06:33:30.442Z"},"verificationMethod":"did:foyu:shopper:demo#passkey-1","signature":"CheRidlrXWLF1L993XfNPfZn59nAaS6DmWWV8Hq/NEYalw1UpOTysF/X1w9/+pzARtJjLA0R2rEo7AwaedBPBQ=="}},"idempotencyKey":"replacement-1"}}'
 ```
@@ -2453,7 +2453,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/disputes/dp_sim_1/evidence" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -3182,7 +3182,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/webhook-endpoints" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://hooks.test/foyu","events":["charge.captured"]}'
 ```
@@ -3455,7 +3455,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/proofs" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"id":"dp_087b3c93-496","orderId":"ord_6ba6f875-874","cartHash":"e2a6bdebf0893562fda4f73ce878599e458c33962ed06fb17de36d18780fef37","outcome":"shipped","issuer":"foyu-promise","source":"carrier","evidence":{"carrier":"DEMO-POST","trackingRef":"TRKA2D422A7","reference":"TRKA2D422A7","observedAt":"2026-12-20T06:17:45.263Z"},"issuedAt":"2026-12-20T06:17:45.263Z"},"verificationMethod":"did:foyu:promise#k1","signature":"74JMr3RVzdSHADN2Mn4T6A7qvAmcY2ylUyjerPYlbQRWW7eZEbaGSLtbQ/+LHfluXNpPeWP7U4/qAP42DDbaAQ=="}'
 ```
@@ -3608,7 +3608,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/charges/pi_b4d4b2ac9a42fca6f76c/reauthorise" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"reason":"parcel delayed"}'
 ```
@@ -3790,7 +3790,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/pools" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"merchant":"demo-shoes","currency":"SGD","targetMembers":2,"expiresAt":"2026-12-22T06:17:58.917Z","title":"Trail shoes group buy"}'
 ```
@@ -3967,7 +3967,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/pools/pool_8fcbcf26fe15d23ad248/members" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"chargeId":"pi_4a5c572df62dfe693c52"}'
 ```
@@ -4346,7 +4346,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/price-observations" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"id":"po_8500_s","merchant":"demo-shoes","sku":"SHOE-42","currency":"SGD","unitPriceMinor":8500,"observedAt":"2026-12-20T06:18:00.093Z"},"verificationMethod":"did:foyu:magister#k1","signature":"z6XIO81EIll7XFvG5VknR156aSiYe175IlJeW1sgfrUSjnSHXTGG5x3nzZ8yJUoA9k7Nmn5cnl3o6DN4QzIOAg=="}'
 ```
@@ -5243,7 +5243,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/referrals" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"referee":"demo-books"}'
 ```

@@ -6,7 +6,7 @@ is generated from the OpenAPI file (`pnpm gen`), and CI fails if it is out of da
 ## Install
 
 The client comes with the Pay repository, which is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest).
+[join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 ```bash
 git clone https://github.com/FOYUAgenticCommerceStack/foyu-pay.git
@@ -19,13 +19,20 @@ pip install ./foyu-pay/sdk-public/python
 import os
 from foyu_pay import FoyuPayClient, FoyuPayError
 
-pay = FoyuPayClient("http://localhost:8080", api_key=os.environ["FOYU_PAY_KEY"])
+pay = FoyuPayClient(
+    os.environ.get("FOYU_PAY_URL", "http://localhost:8080"),
+    api_key=os.environ.get("FOYU_PAY_KEY", "local_demo_shopper_key"),
+)
 
 quote = pay.create_fee_quote({
     "merchant": "demo-shoes",
     "total": {"amountMinor": 15900, "currency": "SGD"},
 })
+print(quote["feeQuote"]["lines"])
 ```
+
+This runs as it stands against the sandbox: `pnpm build && node scripts/sandbox.mjs` in the Pay repository starts it with
+[its two keys](https://foyu.ai/docs/pay/guides/accept-a-payment/#keys).
 
 | Argument | What it does | Default |
 |---|---|---|
@@ -36,6 +43,31 @@ quote = pay.create_fee_quote({
 Every method that sends a `POST` sends an `Idempotency-Key` (a new UUID unless you pass `idempotency_key=`). Send
 the same key again and Pay returns the first answer instead of doing the work twice.
 
+## Take a first payment
+
+A charge needs signed evidence. On your machine a stand-in signs it; in FOYU's own flows FOYU ID and FOYU Magister do.
+
+```python
+import json
+import urllib.request
+
+evidence = os.environ.get("FOYU_PAY_EVIDENCE_URL", "http://localhost:8090")
+wanted = {"merchant": "demo-shoes", "amountMinor": 15900, "currency": "SGD", "approval": "passkey_tap"}
+request = urllib.request.Request(
+    f"{evidence}/sim/v1/orders",
+    data=json.dumps(wanted).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urllib.request.urlopen(request) as answer:
+    order = json.load(answer)
+
+created = pay.create_charge(order["charge"])
+charge_id = created["instruction"]["id"]
+print(charge_id, created["charge"]["status"])  # authorised: held until the goods ship
+```
+
+[Accept a payment](https://foyu.ai/docs/pay/guides/accept-a-payment/) goes on from here to the delivery proof and the capture.
+
 ## Errors
 
 Any HTTP error raises `FoyuPayError`. `status` is the HTTP status and `problem` is the RFC 9457 body.
@@ -45,7 +77,7 @@ try:
     pay.capture_charge(charge_id)
 except FoyuPayError as e:
     if e.status == 409:
-        pass  # held for shipment: Pay captures when a signed delivery proof arrives
+        print("held: Pay captures when a signed delivery proof arrives")
     else:
         raise
 ```
@@ -55,7 +87,9 @@ except FoyuPayError as e:
 ```python
 from foyu_pay import verify_webhook
 
-ok = verify_webhook(secret, raw_body, headers["FOYU-Signature"])
+def receive(secret: str, raw_body: bytes, headers: dict) -> int:
+    """The HTTP status to answer. secret: the answer when you registered the endpoint."""
+    return 200 if verify_webhook(secret, raw_body, headers.get("FOYU-Signature", "")) else 400
 ```
 
 Anything older than five minutes (`tolerance=300`) is refused.

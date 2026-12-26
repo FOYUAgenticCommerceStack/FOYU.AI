@@ -28,7 +28,7 @@ The rules stay the same. Bridge never decides and never moves money. Magister de
 | Bank and telco assistants | A2A, MCP, checkout permission | needs partner |
 | Developer agents | MCP, A2A, UCP, ACP, checkout permission | built |
 
-"Built" means anyone can connect today with a credential they make themselves, in test mode. "Needs partner" means Bridge serves the connectors in test mode, but the platform needs its own client, profile or listing first. Neither means the platform lists FOYU.
+"Built" means a developer can connect today without a platform partnership: they make their own key pair, and we register its public half and send back a client id ([how to connect an assistant](https://foyu.ai/docs/onboarding/assistants/)). On your own Bridge you register it yourself with `BRIDGE_TEST_AGENTS`. "Needs partner" means Bridge serves the connectors in test mode, but the platform needs its own client, profile or listing first. Neither means the platform lists FOYU.
 
 Each row also has `connection`, worked out when it is asked (2 Dec 2026, G8): `connected` when Bridge holds a real client for that platform (`BRIDGE_ASSISTANT_CLIENTS`, added when a platform signs), `test_client` when it holds only a test assistant (`BRIDGE_TEST_AGENTS`), and `not_connected` otherwise. Today the live Bridge has one test assistant and no real client, so ChatGPT, Claude and Gemini all show `not_connected`. Sources are given in each row (`apps/bridge-edge/src/platforms.ts`).
 

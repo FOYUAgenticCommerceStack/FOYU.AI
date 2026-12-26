@@ -19,6 +19,43 @@
 
 Mandate id and idempotency key travel in the message metadata under the FOYU extension `https://foyu.ai/a2a/ext/commerce/v1` as `mandateId` and `idempotencyKey`.
 
+## The requests
+Search with text:
+
+```http
+POST /a2a
+Authorization: Bearer <access token>
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0", "id": 1, "method": "SendMessage",
+  "params": { "message": { "messageId": "msg-1", "role": "ROLE_USER", "parts": [{ "text": "oat milk" }] } }
+}
+```
+
+Place an order with a cart. The cart is the whole object that `create_cart` returned over [MCP](https://foyu.ai/docs/bridge/protocols/mcp/):
+
+```http
+POST /a2a
+Authorization: Bearer <access token>
+Content-Type: application/json
+FOYU-End-User: shopper-77
+
+{
+  "jsonrpc": "2.0", "id": 2, "method": "SendMessage",
+  "params": { "message": {
+    "messageId": "msg-2",
+    "role": "ROLE_USER",
+    "parts": [{ "mediaType": "application/vnd.foyu.cart+json", "data": { "...": "the cart" } }],
+    "metadata": { "https://foyu.ai/a2a/ext/commerce/v1": { "idempotencyKey": "order-1042" } }
+  } }
+}
+```
+
+`FOYU-End-User` is your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant.
+`mandateId` in the metadata is only for a mandate that is not from a link, such as `mdt_demo_1` on a local Bridge.
+`own-assistant.mjs` in [the examples](https://foyu.ai/docs/bridge/examples/) sends the order.
+
 ## Task states
 | Order state | Task state |
 |---|---|

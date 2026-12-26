@@ -105,6 +105,10 @@ An absent or empty `A2A-Version` means version 0.3, which this adapter refuses r
 
 ### MCP — `src/protocols/mcp.ts`
 
+This is Magister's own small reference server, at MCP `2025-06-18`. The servers assistants connect to are
+FOYU's at foyu.ai and FOYU Bridge, with newer versions:
+[which server speaks which version](https://foyu.ai/docs/mcp/#versions).
+
 `POST /magister/v1/mcp` speaks JSON-RPC 2.0: `initialize`, `ping`, `tools/list`, `tools/call`. A
 notification gets 202 and no body. Six tools: `find_products`, `place_order`, `get_order`, `list_orders`,
 `get_my_limits`, `pause_all_orders`.
@@ -163,6 +167,10 @@ Turning them on is not an afternoon's wiring. It needs a decision about who hold
 signed authority — the owner's decision, with a partner contract and counsel's sign-off behind it.
 `MAGISTER_ENABLE_PAYMENT_PROTOCOLS` exists so that decision is recorded in configuration rather than in a
 code change; setting it does not conjure an adapter, and a test proves the default is off.
+
+FOYU Bridge does have an [MPP door](https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/), and it does not go
+around this rule. It turns the request into an ordinary order under the shopper's mandate, Magister decides it, and
+FOYU Pay charges only what was allowed or approved. Bridge keeps x402 off too.
 
 ## A cart that arrives from outside
 

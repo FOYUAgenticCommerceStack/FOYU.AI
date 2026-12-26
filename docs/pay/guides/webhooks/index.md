@@ -116,7 +116,7 @@ POST `/pay/v1/webhook-endpoints` · [reference](https://foyu.ai/docs/pay/referen
 ```bash
 curl -X POST "$FOYU_PAY_URL/pay/v1/webhook-endpoints" \
   -H "Authorization: Bearer $FOYU_PAY_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://hooks.test/foyu","events":["charge.captured"]}'
 ```

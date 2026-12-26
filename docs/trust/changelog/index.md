@@ -6,6 +6,7 @@ Every notable change to FOYU Trust, newest first. Entries come from merged pull 
 
 - Docs: every page is also plain Markdown, at the page's address plus `index.md`, for AI tools.
 - Docs: the first page says how to get access to the repository, and the spec calls a limit by the name the code uses (`autoBuy`).
+- The spec calls what one owner's copy of an agent runs with its **setup**, so it is no longer confused with the agent manifest a developer publishes (one format everywhere: `AgentManifest` in `@foyu/schemas`). Only the word changed: the same fields, the same hash, and records keep the field `manifestHash`.
 
 ## 0.5.0 (23 Dec 2026)
 

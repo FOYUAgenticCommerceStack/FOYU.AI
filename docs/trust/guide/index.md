@@ -19,7 +19,7 @@ its limits.
 | Layer | Set by | Checked by |
 |---|---|---|
 | The owner's mandate: limits signed with a passkey, or a store's published terms | The owner | FOYU Magister's policy engine, on every order |
-| The agent's limits (`perOrderMinor`, `monthlyMinor`, `autoBuy`, `maxActions`, optional categories, stores, expiry, cost caps) | The owner, in the manifest | The guard, before Magister is asked |
+| The agent's limits (`perOrderMinor`, `monthlyMinor`, `autoBuy`, `maxActions`, optional categories, stores, expiry, cost caps) | The owner, in the agent's setup | The guard, before Magister is asked |
 
 The agent's limits only narrow the mandate. Over an agent limit, the guard asks the owner and does not call
 Magister. Magister's answer is never widened: its "ask" stays an ask, its "deny" stays a deny. A money action
@@ -46,7 +46,7 @@ owner or a model sees it (`scrub` in `src/skills.ts`, tested in `test/text-safet
 | Owner | Acts for real on the owner only; every action is a card | The same proof again, and a yes from someone allowed to promote |
 | Live | Acts within limits and approvals | - |
 
-Any change to the manifest or to the agent's capability sends it back to Sandbox. Promotion is one stage at a
+Any change to the setup or to the agent's capability sends it back to Sandbox. Promotion is one stage at a
 time and records what it reviewed. Spec section 8; conformance rules 1, 2, 10, 11 and 16.
 
 ## 5. Stopping

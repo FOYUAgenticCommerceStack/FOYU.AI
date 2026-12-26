@@ -4,8 +4,9 @@
    https://foyu.ai/api/v1/openapi.json that `python docs-src/build.py --refresh-platform` updates. Admin and review
    routes are left out. Each answer is the one the spec carries, recorded by the platform's own tests; answers read
    live from the open routes (platform-examples.json, written by the same command) are shown as they came back.
-2. Show a script from docs-src/hub/examples in full where a page says <!-- file: examples/x.mjs -->.
-3. Use the shared helpers in docs-src/shared/foyu_docs.py, the same ones every product site uses.
+2. Generate the error list (api/errors.md) from the same spec: its x-error-codes, with each code's statuses and routes.
+3. Show a script from docs-src/hub/examples in full where a page says <!-- file: examples/x.mjs -->.
+4. Use the shared helpers in docs-src/shared/foyu_docs.py, the same ones every product site uses.
 """
 
 from __future__ import annotations
@@ -118,7 +119,8 @@ def reference_markdown() -> str:
         "",
         "Every route is under `https://foyu.ai/api`. Routes that need sign-in take the token from "
         "[`auth/start`](index.md#basics) as `Authorization: Bearer <token>`; developer routes also take a developer "
-        "API key. Amounts are integers in minor units. Admin and review routes are not listed.",
+        "API key. Amounts are integers in minor units. Admin and review routes are not listed. "
+        "[Every error code](errors.md) has its own page, and [Versions](versions.md) says what can change.",
         "",
         "Each route shows the same request in curl, Node and Python, and an answer recorded when the API was tested. "
         "`…` stands for a secret or a long value.",
@@ -126,6 +128,49 @@ def reference_markdown() -> str:
     md = foyu_docs.rest_reference(spec, title="Platform API reference", intro=intro, env_url="", env_key="FOYU_TOKEN",
                                   base_url="https://foyu.ai/api")
     return foyu_docs.public_text(md)
+
+
+RETRY = {"no": "No", "wait": "Yes, after a pause", "new_call": "One step earlier"}
+_CODE = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)*\b")
+
+
+def _statuses(spec: dict) -> dict[str, set[str]]:
+    """Which HTTP statuses each error code comes with, read from the routes' answers."""
+    known, seen = spec["x-error-codes"], {}
+    for item in spec["paths"].values():
+        for op in item.values():
+            for status, r in (op.get("responses", {}) if isinstance(op, dict) else {}).items():
+                if not status.startswith(("4", "5")):
+                    continue
+                # "code_a or code_b: words", "code_a (words), code_b" and "text. Also: code_a, code_b" all name codes.
+                for word in _CODE.findall(r.get("description", "")):
+                    if word in known and ("_" in word or word in ("busy", "stopped")):
+                        seen.setdefault(word, set()).add(status)
+    return seen
+
+
+# Codes any route can give before it looks at the request, so no single route lists them.
+_EVERYWHERE = {"invalid_json": "400", "too_large": "413", "method_not_allowed": "405", "not_found": "404", "bridge_unreachable": "503",
+               "email_invalid": "400", "manifest_too_large": "413", "name_taken": "409", "connection_expired": "403",
+               "owner_must_approve": "202", "magister_unavailable": "502"}
+
+
+def errors_markdown() -> str:
+    """api/errors.md: the words come from examples/errors.md, the tables from the spec."""
+    spec = public_platform_spec()
+    codes, statuses = spec["x-error-codes"], _statuses(spec)
+    groups: dict[str, list[str]] = {}
+    for code, e in codes.items():
+        status = " ".join(f"`{s}`" for s in sorted(statuses.get(code) or {_EVERYWHERE.get(code)} - {None}))
+        if not status:  # only an admin or review route gives it, and those are not in the public reference
+            continue
+        groups.setdefault(e["group"], []).append(
+            f"| `{code}` {{ #{code} }} | {status} | {foyu_docs._cell(e['means'])} {foyu_docs._cell(e['do'])} | {RETRY[e['retry']]} |")
+    out = []
+    for name, rows in groups.items():
+        out += [f"### {name}", "", "| Code | Status | What it means and what to do | Try again? |", "|---|---|---|---|", *rows, ""]
+    page = (HERE / "examples" / "errors.md").read_text(encoding="utf-8")
+    return foyu_docs.public_text(page.replace("<!-- error tables -->", "\n".join(out)))
 
 
 def _one_answer(op: dict) -> str:
@@ -156,10 +201,10 @@ def on_page_markdown(markdown, page, config, files):
 
 
 def on_files(files, config):
-    uri = "api/reference.md"
-    old = files.get_file_from_path(uri)
-    if old:
-        files.remove(old)
-    files.append(File.generated(config, uri, content=reference_markdown()))
+    for uri, content in (("api/reference.md", reference_markdown()), ("api/errors.md", errors_markdown())):
+        old = files.get_file_from_path(uri)
+        if old:
+            files.remove(old)
+        files.append(File.generated(config, uri, content=content))
     return files
 

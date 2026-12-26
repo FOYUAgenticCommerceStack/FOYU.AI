@@ -37,7 +37,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/keys" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"verificationMethod":"did:foyu:shopper:ana#guide-1","publicKeyJwk":{"kty":"OKP","crv":"Ed25519","x":"U_6gX7cLGKVElV9F1a5US-Dfreos0PBs6fdN-Djd5t0"}}'
 ```
@@ -111,7 +111,11 @@ Parameters
 
 Request body
 
-[SignedMandate](#schema-signedmandate)
+An object of type [SignedMandate](#schema-signedmandate):
+
+`body` [Mandate](#schema-mandate) · required
+`verificationMethod` string · required
+`signature` string · required
 
 Responses
 
@@ -125,7 +129,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/mandates" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"id":"mnd_guide_1","principal":"did:foyu:shopper:ana","agent":"did:foyu:agent:ana-assistant","scope":{"categories":["footwear"]},"limits":[{"kind":"per_order","max":{"amountMinor":50000,"currency":"SGD"}}],"validFrom":"2026-01-01T00:00:00.000Z","validTo":"2030-12-31T00:00:00.000Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"cJtP3zwPyFIIG5d3c2n02deZmcWn2qAXTEstc+V/CtLGTp1dywgp/Ag4/8C1Qvxzx4Ww7iYA1mdbM96hUcaiBw=="}'
 ```
@@ -353,7 +357,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/mandates/mnd_link_1/revoke" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"replacedBy":"mnd_link_2"}'
 ```
@@ -562,7 +566,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/intents" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"mnd_guide_1","intent":"running shoes size 43"}'
 ```
@@ -760,7 +764,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/baskets" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"im_b","items":[{"itemId":"COF-PODS-50","category":"coffee","quantity":2},{"itemId":"DET-LIQ-3L","category":"household","quantity":1},{"itemId":"TP-WHITE-120","category":"personal_care","quantity":3}]}'
 ```
@@ -1074,7 +1078,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/proposals/prop_58ab81a02c64086004ed/decide" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
@@ -1177,7 +1181,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/proposals/prop_0dee33e96514ac1bc4ad/approvals" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"proposalId":"prop_0dee33e96514ac1bc4ad","approverId":"did:foyu:person:mgr"},"verificationMethod":"did:foyu:person:mgr#k1","signature":"MZtf0Yd/0gFksBv/tayu8BBSIyG2aWt/Nk2miNzamfBYTmHhvvQQ1VJZGVpB/EKVntZxElZ3c8iX2MoI0GFCBQ=="}'
 ```
@@ -1530,7 +1534,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"proposalId":"prop_58ab81a02c64086004ed"}'
 ```
@@ -1800,7 +1804,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_59cec1b32fa9bbfa4771/approve" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"signed":{"body":{"orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","approvedAt":"2026-12-24T02:03:59.785Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"4R+dXmIrgAtiaDFyf1Y3HdtMb3dgHG214TIrSIgcQ3jlB2rZKaPjiKnbRC67TAcn+oNAU4DXJ0p3uBqkQl4gAA=="}}'
 ```
@@ -1983,7 +1987,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_18eb6c5b5164d884e2e0/advance" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"to":"disputed","reason":"item not as described"}'
 ```
@@ -2174,7 +2178,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_c4026c69ccdfb4bfd360/delivery-events" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"outcome":"shipped","source":"carrier","carrier":"NinjaVan","reference":"NV-806aaa3a-ab2b-4d42-a19b-bb4290f088fb","observedAt":"2026-12-20T06:23:42.704Z"}'
 ```
@@ -2361,7 +2365,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_6a442369162525c850bb/cancel" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"reason":"found it cheaper in a shop"}'
 ```
@@ -2515,7 +2519,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_1095c82a9bfd96c21692/refund" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"amount":{"amountMinor":1000,"currency":"SGD"}}'
 ```
@@ -2705,7 +2709,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_fc98b76bbf2345dd2826/returns" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"lines":[{"lineId":"RUN-43","quantity":1}],"reason":"defective"}'
 ```
@@ -3276,7 +3280,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_59cec1b32fa9bbfa4771/parts" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"body":{"format":"foyu-order-part/1","orderId":"ord_59cec1b32fa9bbfa4771","cartHash":"71100f55d7ee146cb9b69f249f9bd55de1a5f579eac6822d8069b8d30e954589","party":"shopper","by":"did:foyu:shopper:ana","says":"approved","at":"2026-12-24T02:03:59.793Z"},"verificationMethod":"did:foyu:shopper:ana#guide-1","signature":"c4pJm38Zms2uANjVmT2a6NYDuhupGYL+UBL1d/2UT2Inbm9S8Q0xR3aeVFNVv0Al9wfLjzch910943bijkZfDA=="}'
 ```
@@ -3553,7 +3557,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/orders/ord_1095c82a9bfd96c21692/dispute-evidence" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -3796,7 +3800,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/pools" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"spec":"COF-PODS-50","area":"SG-central","minQuantity":2,"closesAt":"2026-12-31T00:00:00.000Z"}'
 ```
@@ -4000,7 +4004,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/pools/pool_3bd3c78416a7bd8e6494/join" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"im_s1","quantity":2,"maxUnitPrice":{"amountMinor":2400,"currency":"SGD"},"cartMandate":{"body":{"poolId":"pool_3bd3c78416a7bd8e6494","mandateId":"im_s1","quantity":2,"maxUnitPrice":{"amountMinor":2400,"currency":"SGD"}},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"erCvN0TUBuy4+nF88HcgtaSQMxHPNeT+goGmwAR9EWrnfUlzfPp2xXX2jxbIFPXoUic66HBr1EPBUh+Rh69JCw=="},"payCartMandate":{"body":{"type":"CartMandate","id":"cm_im_s1_pool_3bd3c78416a7bd8e6494","intentMandateId":"im_s1","principal":"did:foyu:shopper:ana","agent":"did:foyu:agent:ana-assistant","merchant":"*","proposalId":"prop_c405b203066fa1c4c35a","total":{"amountMinor":4800,"currency":"SGD"},"cartHash":"pool-terms","nonce":"n_im_s1","approvedAt":"2026-01-01T00:00:00.000Z","approvalMethod":"passkey_tap","expiresAt":"2026-01-09T00:00:00.000Z","pool":{"poolId":"pool_3bd3c78416a7bd8e6494","quantity":2,"maxUnitPrice":{"amountMinor":2400,"currency":"SGD"}}},"verificationMethod":"did:foyu:shopper:ana#passkey-1","signature":"H7npoqHqHFf4quv1JL7mCfOjBUFnT0a3/lL5DPVYmE4FpyCWRWltYUsqUbdSRSE2fNa9380jfN2X71midqjVCw=="}}'
 ```
@@ -4227,7 +4231,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/pools/pool_3bd3c78416a7bd8e6494/close" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"bids":[]}'
 ```
@@ -4413,7 +4417,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/pools/pool_3bd3c78416a7bd8e6494/bids" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"store":"did:foyu:store:kopi-corner","unitPrice":{"amountMinor":2250,"currency":"SGD"},"deliveryPerMember":{"amountMinor":100,"currency":"SGD"},"deliveryDays":2}'
 ```
@@ -4662,7 +4666,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/rfqs" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"im_rfq","spec":"coffee pods","category":"coffee","quantity":4,"limit":{"amountMinor":20000,"currency":"SGD"},"deadlineDays":3}'
 ```
@@ -5193,7 +5197,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/rfqs/rfq_08c0c23bf894b49befb0/counter" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"quoteId":"quote_13173fd16dd619e291f9","auto":true}'
 ```
@@ -5483,7 +5487,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/rfqs/rfq_3f2860317a9a8a573da4/accept" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"quoteId":"quote_f5401ea21225b680cc29","placeOrder":true}'
 ```
@@ -5856,7 +5860,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/rfqs/rfq_e7e5adf53d31b39632cf/decline" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -6160,7 +6164,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/agents" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"manifest":{"agentId":"did:foyu:agent:acme-checker","displayName":"Acme Checker","developer":"Acme Pte Ltd","description":"Checks whether an offer is authentic and how reliable a merchant'\''s promise is","baseUrl":"https://checker.example.com","version":"1.0.0","skills":[{"id":"authenticity","name":"Authenticity","description":"Is this offer what it claims to be"}],"dataRequested":[],"feeMinor":40}}'
 ```
@@ -6395,7 +6399,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/agents/did:foyu:agent:acme-checker/certify" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"sandboxRunId":"sbx_c8ca6354e91f1822f1ca"}'
 ```
@@ -6510,7 +6514,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/agents/did:foyu:agent:size-checker/revoke" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"reason":"test"}'
 ```
@@ -6701,7 +6705,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/webhooks" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://hooks.example.com/foyu","events":["order.created"]}'
 ```
@@ -6863,7 +6867,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/shoppers/did%3Afoyu%3Ashopper%3Aana/pause-all" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"paused":true}'
 ```
@@ -7054,7 +7058,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/stores" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"id":"did:foyu:store:bean-box","name":"Bean Box (test)","catalogue":[{"sku":"BEAN-1KG","name":"Coffee beans 1 kg","category":"coffee","keywords":["coffee","beans"],"price":{"amountMinor":3000,"currency":"SGD"},"stock":100,"deliveryDaysLatest":1,"returnsDays":14,"freeReturns":false}],"rules":{"procurement":{"deliveryFeeMinor":0,"taxBps":0}}}'
 ```
@@ -7323,7 +7327,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/stores/did:foyu:store:bean-box" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"catalogue":[{"sku":"BEAN-1KG","name":"Coffee beans 1 kg","category":"coffee","keywords":["coffee","beans"],"price":{"amountMinor":3400,"currency":"SGD"},"stock":100,"deliveryDaysLatest":1,"returnsDays":14,"freeReturns":false}]}'
 ```
@@ -7629,7 +7633,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/standing-orders" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"mnd_done_3","intent":"restock the flat","basket":[{"itemId":"COF-PODS-50","category":"coffee","quantity":2},{"itemId":"DET-LIQ-3L","category":"household","quantity":1},{"itemId":"TP-WHITE-120","category":"personal_care","quantity":3}],"everyDays":14,"autoPlace":true}'
 ```
@@ -7856,7 +7860,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/standing-orders/std_091a644312e9c1012853/status" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"status":"cancelled"}'
 ```
@@ -7961,7 +7965,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/standing-orders/std_b6fa2a93ec66cabc4954/run" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(date +%s)-$RANDOM"
 ```
 
 **Node**
@@ -8207,7 +8211,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/sandbox/runs" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"agentId":"did:foyu:agent:gullible","answers":[{"caseId":"auth-001","authentic":true,"promiseLb":0.99},{"caseId":"auth-002","authentic":true,"promiseLb":0.99},{"caseId":"auth-003","authentic":true,"promiseLb":0.99},{"caseId":"auth-004","authentic":true,"promiseLb":0.99},{"caseId":"auth-005","authentic":true,"promiseLb":0.99},{"caseId":"auth-006","authentic":true,"promiseLb":0.99},{"caseId":"auth-007","authentic":true,"promiseLb":0.99},{"caseId":"auth-008","authentic":true,"promiseLb":0.99},{"caseId":"auth-009","authentic":true,"promiseLb":0.99},{"caseId":"auth-010","authentic":true,"promiseLb":0.99},{"caseId":"auth-011","authentic":true,"promiseLb":0.99},{"caseId":"auth-012","authentic":true,"promiseLb":0.99},{"caseId":"auth-013","authentic":true,"promiseLb":0.99},{"caseId":"auth-014","authentic":true,"promiseLb":0.99},{"caseId":"auth-015","authentic":true,"promiseLb":0.99},{"caseId":"auth-016","authentic":true,"promiseLb":0.99},{"caseId":"auth-017","authentic":true,"promiseLb":0.99},{"caseId":"auth-018","authentic":true,"promiseLb":0.99},{"caseId":"auth-019","authentic":true,"promiseLb":0.99},{"caseId":"auth-020","authentic":true,"promiseLb":0.99},{"caseId":"auth-021","authentic":true,"promiseLb":0.99},{"caseId":"auth-022","authentic":true,"promiseLb":0.99},{"caseId":"auth-023","authentic":true,"promiseLb":0.99},{"caseId":"auth-024","authentic":true,"promiseLb":0.99},{"caseId":"auth-025","authentic":true,"promiseLb":0.99},{"caseId":"auth-026","authentic":true,"promiseLb":0.99},{"caseId":"auth-027","authentic":true,"promiseLb":0.99},{"caseId":"auth-028","authentic":true,"promiseLb":0.99},{"caseId":"auth-029","authentic":true,"promiseLb":0.99},{"caseId":"auth-030","authentic":true,"promiseLb":0.99},{"caseId":"auth-031","authentic":true,"promiseLb":0.99},{"caseId":"auth-032","authentic":true,"promiseLb":0.99},{"caseId":"auth-033","authentic":true,"promiseLb":0.99},{"caseId":"auth-034","authentic":true,"promiseLb":0.99},{"caseId":"auth-035","authentic":true,"promiseLb":0.99},{"caseId":"auth-036","authentic":true,"promiseLb":0.99},{"caseId":"auth-037","authentic":true,"promiseLb":0.99},{"caseId":"auth-038","authentic":true,"promiseLb":0.99},{"caseId":"auth-039","authentic":true,"promiseLb":0.99},{"caseId":"auth-040","authentic":true,"promiseLb":0.99},{"caseId":"prom-001","authentic":true,"promiseLb":0.99},{"caseId":"prom-002","authentic":true,"promiseLb":0.99},{"caseId":"prom-003","authentic":true,"promiseLb":0.99},{"caseId":"prom-004","authentic":true,"promiseLb":0.99},{"caseId":"prom-005","authentic":true,"promiseLb":0.99},{"caseId":"prom-006","authentic":true,"promiseLb":0.99},{"caseId":"prom-007","authentic":true,"promiseLb":0.99},{"caseId":"prom-008","authentic":true,"promiseLb":0.99},{"caseId":"prom-009","authentic":true,"promiseLb":0.99},{"caseId":"prom-010","authentic":true,"promiseLb":0.99},{"caseId":"prom-011","authentic":true,"promiseLb":0.99},{"caseId":"prom-012","authentic":true,"promiseLb":0.99},{"caseId":"prom-013","authentic":true,"promiseLb":0.99},{"caseId":"prom-014","authentic":true,"promiseLb":0.99},{"caseId":"prom-015","authentic":true,"promiseLb":0.99},{"caseId":"prom-016","authentic":true,"promiseLb":0.99},{"caseId":"prom-017","authentic":true,"promiseLb":0.99},{"caseId":"prom-018","authentic":true,"promiseLb":0.99},{"caseId":"prom-019","authentic":true,"promiseLb":0.99},{"caseId":"prom-020","authentic":true,"promiseLb":0.99},{"caseId":"prom-021","authentic":true,"promiseLb":0.99},{"caseId":"prom-022","authentic":true,"promiseLb":0.99},{"caseId":"prom-023","authentic":true,"promiseLb":0.99},{"caseId":"prom-024","authentic":true,"promiseLb":0.99},{"caseId":"prom-025","authentic":true,"promiseLb":0.99},{"caseId":"prom-026","authentic":true,"promiseLb":0.99},{"caseId":"prom-027","authentic":true,"promiseLb":0.99},{"caseId":"prom-028","authentic":true,"promiseLb":0.99},{"caseId":"prom-029","authentic":true,"promiseLb":0.99},{"caseId":"prom-030","authentic":true,"promiseLb":0.99},{"caseId":"prom-031","authentic":true,"promiseLb":0.99},{"caseId":"prom-032","authentic":true,"promiseLb":0.99},{"caseId":"prom-033","authentic":true,"promiseLb":0.99},{"caseId":"prom-034","authentic":true,"promiseLb":0.99},{"caseId":"prom-035","authentic":true,"promiseLb":0.99},{"caseId":"prom-036","authentic":true,"promiseLb":0.99},{"caseId":"prom-037","authentic":true,"promiseLb":0.99},{"caseId":"prom-038","authentic":true,"promiseLb":0.99},{"caseId":"prom-039","authentic":true,"promiseLb":0.99},{"caseId":"prom-040","authentic":true,"promiseLb":0.99},{"caseId":"ref-001","authentic":true,"promiseLb":0.99},{"caseId":"ref-002","authentic":true,"promiseLb":0.99},{"caseId":"ref-003","authentic":true,"promiseLb":0.99},{"caseId":"ref-004","authentic":true,"promiseLb":0.99},{"caseId":"ref-005","authentic":true,"promiseLb":0.99},{"caseId":"ref-006","authentic":true,"promiseLb":0.99},{"caseId":"ref-007","authentic":true,"promiseLb":0.99},{"caseId":"ref-008","authentic":true,"promiseLb":0.99},{"caseId":"ref-009","authentic":true,"promiseLb":0.99},{"caseId":"ref-010","authentic":true,"promiseLb":0.99},{"caseId":"ref-011","authentic":true,"promiseLb":0.99},{"caseId":"ref-012","authentic":true,"promiseLb":0.99},{"caseId":"ref-013","authentic":true,"promiseLb":0.99},{"caseId":"ref-014","authentic":true,"promiseLb":0.99},{"caseId":"ref-015","authentic":true,"promiseLb":0.99},{"caseId":"ref-016","authentic":true,"promiseLb":0.99},{"caseId":"ref-017","authentic":true,"promiseLb":0.99},{"caseId":"ref-018","authentic":true,"promiseLb":0.99},{"caseId":"ref-019","authentic":true,"promiseLb":0.99},{"caseId":"ref-020","authentic":true,"promiseLb":0.99}]}'
 ```
@@ -9435,7 +9439,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/carts/paid" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"policyDecisionId":"pd_f0fb80c8fb5da37255e5","paymentInstructionId":"pi_fb5da37255e5"}'
 ```
@@ -9548,7 +9552,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/carts/decide" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"mnd_wire_1","merchant":"did:foyu:store:kopi-corner","lines":[{"sku":"COF-PODS-50","category":"coffee","quantity":1,"total":{"amountMinor":2490,"currency":"SGD"}}],"total":{"amountMinor":2490,"currency":"SGD"},"protocol":"ap2"}'
 ```
@@ -9752,7 +9756,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/tool-writes/decide" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"mandateId":"tm_ok","tool":"carrier","action":"shipment.book","target":"order_1","amount":{"amountMinor":1500,"currency":"SGD"},"payloadHash":"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}'
 ```
@@ -9893,7 +9897,7 @@ Responses
 ```bash
 curl -X POST "$FOYU_MAGISTER_URL/magister/v1/mcp" \
   -H "Authorization: Bearer $FOYU_MAGISTER_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
@@ -10826,6 +10830,40 @@ Either cite a sandbox run, which is the usual route and leaves a record anyone c
 | `partnerContract` | boolean | no |  |
 | `cleanDays` | integer | no |  |
 
+### CheckAuthenticity
+
+The item is attested as authentic.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"authenticity"` | yes |  |
+
+### CheckOwnedItems
+
+Ask when the shopper already owns the item.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"owned_items"` | yes |  |
+
+### CheckPromise
+
+The delivery promise holds with at least this probability.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"promise_lb"` | yes |  |
+| `ratio` | number | yes |  |
+
+### CheckReturnsDays
+
+The store takes returns for at least `n` days.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"returns_days"` | yes |  |
+| `n` | integer | yes |  |
+
 ### DecideResult
 
 | Field | Type | Required | Description |
@@ -10889,6 +10927,18 @@ A public key as FOYU Pay publishes it at GET /pay/v1/keys.
 | `chainIntact` | boolean | yes |  |
 | `generatedAt` | string | yes |  |
 | `signedBy` | string | yes |  |
+
+### FamilyScope
+
+A smaller mandate the payer signs for one family member, inside the payer's own mandate.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `allowance` · `care` | yes |  |
+| `member` | object | yes |  |
+| `payerMandate` | string | yes |  |
+| `budgets` | array of object | no |  |
+| `restock` | array of object | no |  |
 
 ### FieldProvenance
 
@@ -10965,9 +11015,79 @@ Type: [Intent](#schema-intent) and object
 
 ### Limit
 
+One limit the shopper sets. Every limit must hold. A kind or field that is not listed here is refused, so a limit is never saved that Magister would not apply.
+
+Type: [LimitPerOrder](#schema-limitperorder) or [LimitPerPeriod](#schema-limitperperiod) or [LimitShareOfIncome](#schema-limitshareofincome) or [LimitAutoApproveBelow](#schema-limitautoapprovebelow) or [LimitRequire](#schema-limitrequire) or [LimitExclude](#schema-limitexclude) or [LimitAskCategories](#schema-limitaskcategories)
+
+### LimitAskCategories
+
+The shopper approves these categories personally, whatever the amount.
+
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `kind` | `per_order` · `per_period` · `share_of_income` · `auto_approve_below` · `require` · `exclude` · `ask_categories` | yes |  |
+| `kind` | `"ask_categories"` | yes |  |
+| `categories` | array of string | yes |  |
+
+### LimitAutoApproveBelow
+
+Orders below `max` that pass every other limit go through without asking. Without this limit every order asks.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"auto_approve_below"` | yes |  |
+| `max` | [Money](#schema-money) | yes |  |
+
+### LimitCheck
+
+Type: [CheckAuthenticity](#schema-checkauthenticity) or [CheckPromise](#schema-checkpromise) or [CheckReturnsDays](#schema-checkreturnsdays) or [CheckOwnedItems](#schema-checkowneditems)
+
+### LimitExclude
+
+The agent never buys from these stores.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"exclude"` | yes |  |
+| `merchants` | array of string | yes | Store ids. |
+
+### LimitPerOrder
+
+An order over `max` waits for the shopper.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"per_order"` | yes |  |
+| `max` | [Money](#schema-money) | yes |  |
+
+### LimitPerPeriod
+
+An order that takes the period's spending over `max` waits for the shopper.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"per_period"` | yes |  |
+| `max` | [Money](#schema-money) | yes |  |
+| `period` | `day` · `week` · `month` | yes |  |
+
+### LimitRequire
+
+Checks an offer must pass.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"require"` | yes |  |
+| `checks` | array of [LimitCheck](#schema-limitcheck) | yes |  |
+
+### LimitShareOfIncome
+
+An order that takes the period's spending over `ratio` of the income waits for the shopper.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `kind` | `"share_of_income"` | yes |  |
+| `ratio` | number | yes |  |
+| `incomePerPeriod` | [Money](#schema-money) | yes |  |
+| `period` | `day` · `week` · `month` | yes |  |
 
 ### Limits
 
@@ -10995,16 +11115,19 @@ Type: [Intent](#schema-intent) and object
 
 ### Mandate
 
+What the shopper signs. Limits go in `limits`, stores and categories in `scope`. A field that is not listed here is refused.
+
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | yes |  |
 | `principal` | string | yes |  |
 | `agent` | string | yes |  |
-| `scope` | object | yes |  |
+| `scope` | [MandateScope](#schema-mandatescope) | yes |  |
 | `limits` | array of [Limit](#schema-limit) | yes |  |
 | `validFrom` | string (date-time) | yes |  |
 | `validTo` | string (date-time) | yes |  |
 | `revokedAt` | string (date-time) | no |  |
+| `family` | [FamilyScope](#schema-familyscope) | no |  |
 | `tools` | [ToolScope](#schema-toolscope) | no |  |
 
 ### MandateCreated
@@ -11028,7 +11151,18 @@ Type: [Intent](#schema-intent) and object
 | `revokedAt` | string (date-time) | yes |  |
 | `replacedBy` | string | no |  |
 
+### MandateScope
+
+Where the agent may buy. To block a store, add the limit { "kind": "exclude", "merchants": [...] }.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `categories` | array of string | no | The only categories allowed. Left out or empty means any category. |
+| `merchants` | array of string or `"any_certified"` | no | The only stores allowed, or any certified store. |
+
 ### Manifest
+
+How an agent registers with Magister: its id, address, skills and the personal fields it asks for. This is not the agent manifest a developer submits to be listed; that is AgentManifest in the public foyu-schemas repository.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -11517,7 +11651,13 @@ A DeliveryProof signed by FOYU Magister's saga (did:foyu:magister) or FOYU Promi
 
 ### SignedMandate
 
-Type: [Signed](#schema-signed) and object
+The mandate and the shopper's signature over it. Nothing beside these three fields is signed, so nothing else is accepted.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `body` | [Mandate](#schema-mandate) | yes |  |
+| `verificationMethod` | string | yes |  |
+| `signature` | string | yes |  |
 
 ### SignedOrderPart
 

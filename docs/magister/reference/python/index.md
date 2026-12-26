@@ -6,24 +6,78 @@
 ## Install
 
 The client comes with the Magister repository, which is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest).
+[join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 ```bash
 git clone https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 pip install ./foyu-magister/sdk-public/python
 ```
 
-## Create a client
+## A first order
+
+This runs as it is against a sandbox on your machine (`pnpm serve` in the Magister repository). An Ed25519 key made
+on the spot stands in for the shopper's passkey; signing with it needs `pip install cryptography`.
 
 ```python
+import base64
+import json
+import os
+import secrets
+from datetime import datetime, timezone
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from magister_client import MagisterClient, MagisterError
 
-client = MagisterClient("http://localhost:8080", "test_shopper_ana")
+client = MagisterClient(
+    os.environ.get("FOYU_MAGISTER_URL", "http://localhost:8080"),
+    os.environ.get("FOYU_MAGISTER_KEY", "test_shopper_ana"),
+)
 
-mandate_id = "mnd_..."  # the mandate your shopper signed: see the guide "Place an order"
-result = client.create_intent({"mandateId": mandate_id, "intent": "running shoes size 43"})
-order = client.create_order({"proposalId": result["proposals"][0]["id"]})
+# The shopper's key, and a signature over the canonical JSON of a body (keys sorted at every level, no spaces).
+shopper = "did:foyu:shopper:ana"
+verification_method = f"{shopper}#sdk-{secrets.token_hex(4)}"
+private_key = Ed25519PrivateKey.generate()
+
+def sign_body(body):
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    signature = base64.b64encode(private_key.sign(text.encode())).decode()
+    return {"body": body, "verificationMethod": verification_method, "signature": signature}
+
+x = base64.urlsafe_b64encode(private_key.public_key().public_bytes_raw()).decode().rstrip("=")
+client.register_key({"verificationMethod": verification_method, "publicKeyJwk": {"kty": "OKP", "crv": "Ed25519", "x": x}})
+
+# What the shopper's agent may do: running shoes, SGD 500 an order at most, no tap under SGD 200.
+mandate_id = f"mnd_{secrets.token_hex(4)}"
+client.create_mandate(sign_body({
+    "id": mandate_id,
+    "principal": shopper,
+    "agent": "did:foyu:agent:ana-assistant",
+    "scope": {"categories": ["footwear"]},
+    "limits": [
+        {"kind": "per_order", "max": {"amountMinor": 50_000, "currency": "SGD"}},
+        {"kind": "auto_approve_below", "max": {"amountMinor": 20_000, "currency": "SGD"}},
+    ],
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "validTo": "2030-12-31T00:00:00.000Z",
+}))
+
+proposals = client.create_intent({"mandateId": mandate_id, "intent": "running shoes size 43"})["proposals"]
+order = client.create_order({"proposalId": proposals[0]["id"]})
+print(order["id"], order["decision"]["outcome"], order["state"])
 ```
+
+An order that asks waits for the shopper. Their approval is a signature over that exact cart:
+
+```python
+if order["awaitingApproval"]:
+    order = client.approve_order(order["id"], {"signed": sign_body({
+        "orderId": order["id"],
+        "cartHash": order["decisionToken"]["body"]["cartHash"],
+        "approvedAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+    })})
+```
+
+## Client options
 
 | Argument | What it does | Default |
 |---|---|---|
@@ -41,11 +95,13 @@ Any answer that is not 2xx raises `MagisterError`. `status` is the HTTP status, 
 and `kind` is the last part of the problem type, for example `policy-denied`.
 
 ```python
+later = client.create_intent({"mandateId": mandate_id, "intent": "running shoes size 43"})
+client.revoke_mandate(mandate_id)  # the shopper takes the mandate back
 try:
-    client.approve_order(order_id, approval)
+    client.create_order({"proposalId": later["proposals"][0]["id"]})
 except MagisterError as e:
     if e.kind == "policy-denied":
-        print(e.problem.get("detail"))
+        print(e.problem.get("detail"))  # mandate revoked
     else:
         raise
 ```

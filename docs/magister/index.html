@@ -331,7 +331,7 @@
   <a href="#quickstart-in-five-minutes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quickstart in five minutes
+        Quickstart
       
     </span>
   </a>
@@ -1544,7 +1544,7 @@
   <a href="#quickstart-in-five-minutes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quickstart in five minutes
+        Quickstart
       
     </span>
   </a>
@@ -1627,22 +1627,26 @@ to a hash-chained event log, so any order can be replayed.</p>
 </li>
 </ul>
 </div>
-<h2 id="quickstart-in-five-minutes">Quickstart in five minutes<a class="headerlink" href="#quickstart-in-five-minutes" title="Permanent link">&para;</a></h2>
+<h2 id="quickstart-in-five-minutes">Quickstart<a class="headerlink" href="#quickstart-in-five-minutes" title="Permanent link">&para;</a></h2>
 <p>The Magister repository is open by invitation:
-<a href="https://foyu.ai/business/developers/register-interest">ask for access</a> and we send you one. The tools at
-<a href="https://foyu.ai/docs/mcp/">MCP servers</a> and the <a href="https://foyu.ai/docs/api/">Platform API</a> need no repository.</p>
+<a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a> and we email you when it is your
+turn. The tools at <a href="https://foyu.ai/docs/mcp/">MCP servers</a> and the <a href="https://foyu.ai/docs/api/">Platform API</a> need no repository.</p>
 <p>With access, you need Node 22, pnpm 10 and Docker:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 <span class="nb">cd</span><span class="w"> </span>foyu-magister
-corepack<span class="w"> </span><span class="nb">enable</span>
-pnpm<span class="w"> </span>install
-pnpm<span class="w"> </span>verify<span class="w">          </span><span class="c1"># lint, API lint, typecheck, build, tests and the evaluation gate</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build<span class="w"> </span>--wait<span class="w">   </span><span class="c1"># Magister and Postgres on http://localhost:8080, three fictional demo stores</span>
 ./scripts/smoke.sh<span class="w">   </span><span class="c1"># health, signed agent card, authentication, listing orders</span>
 </code></pre></div>
 <p>Then place a first order with <code>node examples/guides/place-an-order.mjs</code>
 (<a href="guides/place-an-order/">the guide</a>), or walk all four sides (merchant, shopper,
-partner, developer) with <code>node scripts/demo.mjs</code> (<a href="demo/">Run it locally</a>).</p>
+partner, developer) with <code>docker compose exec -T magister node scripts/demo.mjs</code> (<a href="demo/">Run it locally</a>).</p>
+<p>To change the code, install it and run every check. It takes about seven minutes, most of it tests:</p>
+<div class="highlight"><pre><span></span><code>corepack<span class="w"> </span><span class="nb">enable</span>
+pnpm<span class="w"> </span>install
+pnpm<span class="w"> </span>verify<span class="w">          </span><span class="c1"># lint, API lint, typecheck, build, tests and the evaluation gate</span>
+</code></pre></div>
+<p>Magister, Pay and Bridge all use port 8080. To run two at once, give this one another port:
+<code>MAGISTER_PORT=18080 docker compose up -d --build --wait</code>, then <code>export FOYU_MAGISTER_URL=http://localhost:18080</code>.</p>
 <h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

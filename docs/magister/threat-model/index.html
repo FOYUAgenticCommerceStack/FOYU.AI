@@ -1928,6 +1928,12 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 <td>Free text is never read by the policy engine; layer-2 scan flags it; a flagged listing ranks after every clean one and its order waits for the shopper</td>
 <td><code>test/redteam/injection.test.ts</code>: 1,200 cases; <code>docs/evidence/redteam-injection.txt</code></td>
 </tr>
+<tr>
+<td>T8</td>
+<td>A mandate with a limit Magister does not know (misspelled, or in the wrong place), so the shopper believes in a limit nobody applies</td>
+<td>Refused when it is lodged, with the field named; the policy engine denies every order under one that is already stored</td>
+<td><code>test/unknown-terms.test.ts</code>: unknown kinds and fields at every level</td>
+</tr>
 </tbody>
 </table>
 <h3 id="r-repudiation">R: Repudiation<a class="headerlink" href="#r-repudiation" title="Permanent link">&para;</a></h3>

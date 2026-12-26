@@ -211,7 +211,7 @@ def code_samples(method: str, path: str, example: dict, body, env_url: str, env_
     if needs_key:
         curl.append(f"  -H \"Authorization: Bearer ${env_key}\"")
     if idem:
-        curl.append("  -H \"Idempotency-Key: $(uuidgen)\"")
+        curl.append("  -H \"Idempotency-Key: $(date +%s)-$RANDOM\"")  # uuidgen is missing on many machines
     if has_body:
         curl.append("  -H \"Content-Type: application/json\"")
         curl.append("  -d '" + body_compact.replace("'", "'\\''") + "'")

@@ -10,7 +10,7 @@
 
 ## 1. The idea in one paragraph
 
-The agent format is FOYU's; the connections are open. Inside, every FOYU agent is described by one manifest and obeys the same mandate, limits, approval, rollout, proof and kill-switch rules, whether it works for a shopper, a store, a partner programme, a developer or a programme member. That shared core is where FOYU's edge lives, so it stays proprietary. At the edges, FOYU agents speak the standards assistants and stores already use (MCP, A2A and the agent payment protocols, through FOYU Bridge), so anyone can plug in without learning a FOYU protocol.
+The agent format is FOYU's; the connections are open. Inside, every FOYU agent is described by one setup and obeys the same mandate, limits, approval, rollout, proof and kill-switch rules, whether it works for a shopper, a store, a partner programme, a developer or a programme member. That shared core is where FOYU's edge lives, so it stays proprietary. At the edges, FOYU agents speak the standards assistants and stores already use (MCP, A2A and the agent payment protocols, through FOYU Bridge), so anyone can plug in without learning a FOYU protocol.
 
 ## 2. Rules every agent obeys
 
@@ -25,9 +25,11 @@ The agent format is FOYU's; the connections are open. Inside, every FOYU agent i
 | R7 | FOYU never holds funds; money moves only through the licensed partner, instructed by FOYU Pay. |
 | R8 | Every action writes an append-only event with a mandate id (when there is one) and an idempotency key. A retry never acts twice. |
 
-## 3. What a commerce agent is: the manifest
+## 3. What a commerce agent is: the setup
 
-An agent is one **manifest** plus its history. The manifest is canonical JSON; its SHA-256 is the **manifest hash**, recorded on every version and every run.
+An agent is one **setup** plus its history. The setup is canonical JSON; its SHA-256 is the **setup hash**, recorded on every version and every run in the field `manifestHash` (the field keeps its first name, so old records still verify).
+
+**Two documents, one job each.** What a developer publishes about an agent is its **agent manifest**: name, actions, skills, result and price. It has one format everywhere, the `AgentManifest` schema in [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/json/agent-manifest.schema.json), which the `check_agent_manifest` tool and the submit route run. What one owner's copy of an agent runs with is its **setup**, defined here. A setup is not a manifest: the manifest check refuses it.
 
 | Field | Meaning | Required |
 |---|---|---|
@@ -48,13 +50,13 @@ An agent is one **manifest** plus its history. The manifest is canonical JSON; i
 | `capability` | What a run may reach (section 8, "Sandboxed runs"): `tools`, only ever a subset of the skill's own ports, and `hosts`, outside hosts it may call (none by default, never one marked live). Missing = the skill's ports, no hosts | SHOULD |
 | `publisher` | For developer agents: the developer, listing id and review status | MUST for developer agents |
 
-**Built today (FOYU Trust v0.5.0):** the manifest holds `skill`, `params`, `everyHours`, `limits`, `notify`, `writer`, `brain` and `pings`; `id`, `identity`, `owner` and the stage sit on the agent record next to it, and the hash covers the manifest. The edges an agent opens are served by `agents/edges` (section 11). `approvals` and `publisher` come next.
+**Built today (FOYU Trust v0.5.0):** the setup holds `skill`, `params`, `everyHours`, `limits`, `notify`, `writer`, `brain` and `pings`; `id`, `identity`, `owner` and the stage sit on the agent record next to it, and the hash covers the setup. The edges an agent opens are served by `agents/edges` (section 11). `approvals` and `publisher` come next.
 
-Any change to a manifest makes a new **version** (append-only, never edited in place). Roll back by publishing an old version as the next version.
+Any change to a setup makes a new **version** (append-only, never edited in place). Roll back by publishing an old version as the next version.
 
 ## 4. One backbone, six groups
 
-Every group uses the same manifest and the same rules. What differs is the skill set and who may promote an agent.
+Every group uses the same setup and the same rules. What differs is the skill set and who may promote an agent.
 
 | Group | Who the agent works for | Starter skills (built today) | Next skills (planned) | Who may promote to Live |
 |---|---|---|---|---|
@@ -86,7 +88,7 @@ A skill MUST behave the same in every stage, except that in Sandbox it reports w
 - A write says what the owner would see on the card, which of its fields people will read, and any check of its own. The engine runs it only through the guard: input against its schema, words, the tool's own check, kill switch, action budget, then the stage. An owner's yes re-runs all of it.
 - There is no money tool. Only the engine's `place_order` can lead to an order, through Magister and FOYU Pay (R2).
 
-The skill's tools are its default capability (section 8); a manifest only narrows it. The skill's fixed code gets the same tools through the same guard as the model.
+The skill's tools are its default capability (section 8); a setup only narrows it. The skill's fixed code gets the same tools through the same guard as the model.
 
 **Outside minds.** A host skill MAY name a `mind`: a developer's own agent that thinks on its own computer. The host reaches it and proves who answered; the engine treats what it says as a model's proposals. It sees only what its tools return, gets no tool the contract does not name, and is never silently replaced by FOYU's own model (rule 28).
 
@@ -97,7 +99,7 @@ The skill's tools are its default capability (section 8); a manifest only narrow
 Two layers, always both:
 
 1. **The owner's mandate.** For a shopper: the limits they signed with their passkey (per order, per month, auto-approve below, categories, merchants). For a store or programme: its published terms (discount cap, quote floor, perk cap). FOYU Magister checks this on every order.
-2. **The agent's limits** (in the manifest): `perOrderMinor`, `monthlyMinor`, `maxActions`, `autoBuy` (may it act without asking), optional `categories`, `merchants`, `expiresAt`. The engine checks these before it even asks Magister.
+2. **The agent's limits** (in the setup): `perOrderMinor`, `monthlyMinor`, `maxActions`, `autoBuy` (may it act without asking), optional `categories`, `merchants`, `expiresAt`. The engine checks these before it even asks Magister.
 3. **The run's cost cap** (optional `maxCostUsd` in the limits, US$0.001 to US$5; default set by the engine, US$0.10 in FOYU Trust). A cap on what one run may spend on model calls at list prices, set by the owner. It is never a wallet and moves no money. A run that reaches it ends: no second model, no further tool rounds where the host supports it, an `agent_run_cost_cap` event, and a note asking the owner whether to raise the cap. Every attempt in a run is priced at its own model's list price; a model missing from the price table is counted at the highest list price, never at zero.
 4. **The agent's daily compute cap** (optional `maxCostUsdPerDay`, US$0.001 to US$100, per UTC day). Also a cost cap set by the owner, never a wallet. Each run's cap is narrowed to what is left of the day. Once the day's cap is reached, runs do not start: the run is recorded as blocked, an `agent_period_cost_cap` event is written (one idempotency key per agent per day) and the owner is asked, through the outbox.
 
@@ -129,9 +131,9 @@ By effect: `read` never asks. `notify` never asks, but every ping goes through t
 
 **A proven run** is one that did not fail, was not blocked, and worked on something: it looked at one thing or more, or acted. A run that found nothing to do is clean but proves nothing, so it does not count (`looked` and `proven` are in the signed run record).
 
-In the Owner stage every action becomes an approval card (section 7): the agent works for real, the owner says yes to each step. Rules: any change to a manifest sends the agent back to Sandbox. Promotion is one stage at a time. Demotion and pause are always allowed, by anyone who may operate the agent. For a shopper's own agent, Owner and Live touch the same person, so the engine MAY merge them into one step.
+In the Owner stage every action becomes an approval card (section 7): the agent works for real, the owner says yes to each step. Rules: any change to a setup sends the agent back to Sandbox. Promotion is one stage at a time. Demotion and pause are always allowed, by anyone who may operate the agent. For a shopper's own agent, Owner and Live touch the same person, so the engine MAY merge them into one step.
 
-**Sandboxed runs.** Every run gets an explicit capability: the host ports it may call (the skill's own, narrowed by the manifest's `capability.tools`), the outside hosts it may reach (`capability.hosts`), and its own data scope (its store, programme or shopper). Nothing else is handed to the run: no database handle, no signing key, no other setting. A port outside the capability, a port that changes something in a run that is not live, and any key or URL marked live are refused, and each refusal writes an `agent_capability_refused` event. In Sandbox a refusal trips the breaker; in Owner or Live it is an incident (section 9). Promotion records the manifest hash and the capability hash it reviewed; any change to either sends the agent back to Sandbox. Agent code someone else wrote runs in a worker with an empty environment, a memory limit and a wall-clock limit, inside a context that sees only the checked API. What this does and does not stop is in `docs/threat-model.md`.
+**Sandboxed runs.** Every run gets an explicit capability: the host ports it may call (the skill's own, narrowed by the setup's `capability.tools`), the outside hosts it may reach (`capability.hosts`), and its own data scope (its store, programme or shopper). Nothing else is handed to the run: no database handle, no signing key, no other setting. A port outside the capability, a port that changes something in a run that is not live, and any key or URL marked live are refused, and each refusal writes an `agent_capability_refused` event. In Sandbox a refusal trips the breaker; in Owner or Live it is an incident (section 9). Promotion records the manifest hash and the capability hash it reviewed; any change to either sends the agent back to Sandbox. Agent code someone else wrote runs in a worker with an empty environment, a memory limit and a wall-clock limit, inside a context that sees only the checked API. What this does and does not stop is in `docs/threat-model.md`.
 
 **Waking on an event.** An agent runs on its schedule, when someone presses Run, or when an event its skill waits for happens. The slot is `event:<event>:<key>`, so one event wakes one agent once, however often it is sent.
 
@@ -179,19 +181,19 @@ A shopper's own pause on their FOYU agent stops their agents too. A kill switch 
 
 ## 11. Open edges
 
-The spec is closed; the doors are standard. Each manifest's `edges` says which doors an agent opens. All outside traffic comes through FOYU Bridge and still passes Magister's policy engine and FOYU Pay.
+The spec is closed; the doors are standard. Each setup's `edges` says which doors an agent opens. All outside traffic comes through FOYU Bridge and still passes Magister's policy engine and FOYU Pay.
 
 | Door | Standard | What it exposes | Status |
 |---|---|---|---|
 | Tools for assistants | MCP (2026-07-28, as pinned by Bridge) | Five tools an owner's own assistant may call: list agents, show runs, show waiting cards, run an agent, stop an agent. **No tool approves**, changes limits or promotes: an owner's yes comes only from the owner in the FOYU app. The stop tool only ever stops | Built in the engine (`MCP_TOOLS`, `mcpCall`); served on the persona MCP addresses when the PoC adopts v0.2 |
-| Agent to agent | A2A v1.0 (Bridge pins v1.0.1) | An agent card made from the manifest: name ending "(a FOYU agent)", skill, and a FOYU extension with the agent's identity, stage, limits and where its signed records are checked. Bridge adds security schemes and signs the card | Built (`agents/edges`); not yet served by Bridge |
+| Agent to agent | A2A v1.0 (Bridge pins v1.0.1) | An agent card made from the setup: name ending "(a FOYU agent)", skill, and a FOYU extension with the agent's identity, stage, limits and where its signed records are checked. Bridge adds security schemes and signs the card | Built (`agents/edges`); not yet served by Bridge |
 | Payments | AP2 v0.2.0 and the other payment adapters, through FOYU Bridge | The agent's limits as an unsigned **intent mandate** in the canonical `Mandate` shape. It only narrows the shopper's own signed mandate; Magister still decides and FOYU Pay still needs a policy decision id | Built (`agents/edges`); Bridge carries it, no real order yet. x402 and crypto rails stay off |
 
 Nothing in this spec is live with any outside assistant until partners sign (skill `foyu-claim-guard`).
 
 ## 12. What an engine must pass (conformance)
 
-An engine conforms to v0.2 when its tests prove:
+An engine conforms to v0.3 when its tests prove:
 
 1. A new agent starts in Sandbox and changes nothing there.
 2. Live is refused without proven runs (rule 21); any change sends a Live agent back to Sandbox.

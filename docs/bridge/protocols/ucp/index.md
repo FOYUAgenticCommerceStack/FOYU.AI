@@ -17,6 +17,33 @@ Every request is signed with RFC 9421 HTTP Message Signatures and names the agen
 | `POST …/{id}/complete` | Needs `Idempotency-Key`. Optional `ap2.checkout_mandate` |
 | `POST …/{id}/cancel` | Cancel |
 
+## The requests
+Create a checkout with items and quantities:
+
+```http
+POST /ucp/m_demo_grocer/checkout-sessions
+UCP-Agent: profile="https://agent.example/.well-known/ucp"
+Content-Type: application/json
+Content-Digest: sha-256=:<digest of the body>:
+Signature-Input: sig1=("@method" "@authority" "@path" "ucp-agent" "content-digest");keyid="agent-key-1";alg="ed25519";created=<now>;nonce="<new each time>"
+Signature: sig1=:<signature>:
+
+{ "line_items": [{ "item": { "id": "sku-oat-1l" }, "quantity": 2 }] }
+```
+
+Complete it with the same signing headers and an `Idempotency-Key`. The body holds a payment token, the shopper's AP2
+checkout mandate, or both:
+
+```json
+{
+  "payment": { "instruments": [{ "credential": { "token": "spt_1TestOnlyAbCdEf123456" } }] },
+  "ap2": { "checkout_mandate": "<SD-JWT presentation>" }
+}
+```
+
+Without a mandate, send `FOYU-End-User` (your own id for the shopper), so Bridge finds the limits that shopper signed for
+your assistant. `pnpm demo:six-doors` signs and sends these requests; the code is in `demo/six-doors.ts`.
+
 ## Status map
 | UCP | Canonical order state |
 |---|---|

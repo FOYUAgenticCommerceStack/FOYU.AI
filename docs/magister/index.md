@@ -50,27 +50,35 @@ flowchart LR
 
     Register an endpoint and check every delivery's signature.
 
-## Quickstart in five minutes
+## Quickstart
 
 The Magister repository is open by invitation:
-[ask for access](https://foyu.ai/business/developers/register-interest) and we send you one. The tools at
-[MCP servers](https://foyu.ai/docs/mcp/) and the [Platform API](https://foyu.ai/docs/api/) need no repository.
+[join the waiting list](https://foyu.ai/business/developers/register-interest) and we email you when it is your
+turn. The tools at [MCP servers](https://foyu.ai/docs/mcp/) and the [Platform API](https://foyu.ai/docs/api/) need no repository.
 
 With access, you need Node 22, pnpm 10 and Docker:
 
 ```bash
 git clone https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 cd foyu-magister
-corepack enable
-pnpm install
-pnpm verify          # lint, API lint, typecheck, build, tests and the evaluation gate
 docker compose up -d --build --wait   # Magister and Postgres on http://localhost:8080, three fictional demo stores
 ./scripts/smoke.sh   # health, signed agent card, authentication, listing orders
 ```
 
 Then place a first order with `node examples/guides/place-an-order.mjs`
 ([the guide](https://foyu.ai/docs/magister/guides/place-an-order/)), or walk all four sides (merchant, shopper,
-partner, developer) with `node scripts/demo.mjs` ([Run it locally](https://foyu.ai/docs/magister/demo/)).
+partner, developer) with `docker compose exec -T magister node scripts/demo.mjs` ([Run it locally](https://foyu.ai/docs/magister/demo/)).
+
+To change the code, install it and run every check. It takes about seven minutes, most of it tests:
+
+```bash
+corepack enable
+pnpm install
+pnpm verify          # lint, API lint, typecheck, build, tests and the evaluation gate
+```
+
+Magister, Pay and Bridge all use port 8080. To run two at once, give this one another port:
+`MAGISTER_PORT=18080 docker compose up -d --build --wait`, then `export FOYU_MAGISTER_URL=http://localhost:18080`.
 
 ## Where to go next
 

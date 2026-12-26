@@ -48,6 +48,8 @@ Accounts and the product repositories open by invitation. The onboarding pages b
 - [Onboarding: Store agents](https://foyu.ai/docs/onboarding/store-agents/index.md): Run your own store agent, pass the seven checks and register it, starting from one file that already passes.
 - [MCP servers](https://foyu.ai/docs/mcp/index.md): Connect Claude, Claude Code or any MCP client to the four remote MCP servers, one each for shoppers, merchants, partners and developers.
 - [Platform API: Quickstart](https://foyu.ai/docs/api/index.md): The same actions the apps and the MCP servers use, for your own code. Try the sandbox, sign in, make a call and read the answer.
+- [Platform API: Errors](https://foyu.ai/docs/api/errors/index.md): How the Platform API says no, which calls are safe to repeat, and every error code with what to do next.
+- [Platform API: Versions](https://foyu.ai/docs/api/versions/index.md): What can change in the Platform API without notice, how a breaking change is announced, and every change so far.
 - [Platform API: Reference](https://foyu.ai/docs/api/reference/index.md)
 - [Foundry](https://foyu.ai/docs/foundry/index.md): Foundry finds work the agents cannot do yet, and designs, builds and tests a new agent for it. A person says yes at three gates.
 
@@ -98,7 +100,7 @@ The fintech kernel. It sends payment instructions to a licensed partner and keep
 - [Listen for events with webhooks](https://foyu.ai/docs/pay/guides/webhooks/index.md): Pay posts an event to your https endpoint when a charge or a dispute changes.
 - [Retries and errors](https://foyu.ai/docs/pay/guides/retries-and-errors/index.md): Networks fail in the middle of a payment.
 - [Verify a receipt](https://foyu.ai/docs/pay/guides/verify-a-receipt/index.md): Every completed order has a receipt signed by FOYU Pay
-- [Run it locally](https://foyu.ai/docs/pay/runbooks/local-stack/index.md): Run pnpm install && pnpm build && scripts/local-stack.sh.
+- [Run it locally](https://foyu.ai/docs/pay/runbooks/local-stack/index.md): A port already in use? Set another one in front of the command
 - [Deploy on Render](https://foyu.ai/docs/pay/deploy/render/index.md): Wave 1 of the FOYU stack loop puts FOYU Pay online in Render's Singapore region.
 - [Using the API](https://foyu.ai/docs/pay/api/index.md): The contract is openapi/pay-v1.json (OpenAPI 3.1), generated from src/api/spec.ts.
 - [REST API](https://foyu.ai/docs/pay/reference/rest/index.md)
@@ -129,7 +131,7 @@ FOYU's reach into every assistant: one adapter per agent protocol.
 
 - [Overview](https://foyu.ai/docs/bridge/index.md): One canonical commerce model and one adapter per agent protocol. Traffic from any assistant becomes an order that passes FOYU Magister's policy engine and is paid through FOYU Pay.
 - [Quickstart](https://foyu.ai/docs/bridge/quickstart/index.md): FOYU's three back-end services on one machine, with one command
-- [Examples](https://foyu.ai/docs/bridge/examples/index.md): Three assistants buy through FOYU Bridge, each over its own protocol.
+- [Examples](https://foyu.ai/docs/bridge/examples/index.md): Assistants buy through FOYU Bridge, each over its own protocol.
 - [Your first hour in the code](https://foyu.ai/docs/bridge/onboarding/index.md): For a new engineer, starting from a laptop with Node 22 and Docker.
 - [Every assistant, one FOYU](https://foyu.ai/docs/bridge/every-assistant/index.md)
 - [Canonical model](https://foyu.ai/docs/bridge/canonical/model/index.md): Bridge is FOYU's reach into every assistant.
