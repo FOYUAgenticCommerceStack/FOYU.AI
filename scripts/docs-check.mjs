@@ -83,8 +83,8 @@ for (const f of pages) {
   const strict = under(f, cfg.strict);
   for (const [i, line] of read(f).split("\n").entries()) {
     if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; diagram = ""; continue; }
-    // In these diagrams a semicolon ends the line, and GitHub shows an error box instead of the drawing.
-    if (fenced && /^\s*(sequenceDiagram|C4\w+)\b/.test(line)) diagram = "breaks";
+    // In a sequence diagram a semicolon ends the line, and GitHub shows an error box instead of the drawing.
+    if (fenced && /^\s*sequenceDiagram\b/.test(line)) diagram = "breaks";
     else if (diagram && /;/.test(line.replace(/[&#]\w+;/g, ""))) say(f, i + 1, "has a semicolon inside a diagram: the diagram would not be drawn");
     if (strict) for (const m of line.replace(/https?:\/\/\S+/g, "").replace(/\]\([^)]*\)/g, "]").matchAll(NAMED)) {
       if (!somewhere(m[1]) && !under(m[1], cfg.generated) && !under(m[1], cfg.otherRepos)) say(f, i + 1, `names ${m[1]}, which is not there`);
