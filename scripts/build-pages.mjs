@@ -5,7 +5,7 @@
 //     description, canonical link, social card and structured data (schema.org JSON-LD, FAQPage included),
 //     and the page's text pre-drawn from prerender/snapshots.json (the page script redraws it on load).
 //  2. The big inline script and styles move to /site/*.<hash>.js|css so every page shares one cached copy.
-// Authors keep editing index.html as before; CI refreshes the snapshots (.github/workflows/prerender.yml).
+// Authors keep editing index.html as before; run scripts/prerender.mjs after a change; CI checks the snapshots (.github/workflows/prerender.yml).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";

@@ -5,13 +5,13 @@ FOYU's three back-end services on one machine, with one command:
 | Service | Comes from | Port |
 |---|---|---|
 | FOYU Bridge (`bridge-edge`) | this repo, built from source | 7100 |
-| FOYU Magister | its released package file, `vendor/foyuagenticcommercestack-magister-1.0.0-rc.2.tgz` | 7101 |
-| FOYU Pay | its released package file, `vendor/foyuagenticcommercestack-pay-1.0.2.tgz` | 7102 |
+| FOYU Magister | its released package file, `vendor/foyuagenticcommercestack-magister-1.0.0-rc.4.tgz` | 7101 |
+| FOYU Pay | its released package file, `vendor/foyuagenticcommercestack-pay-1.1.0.tgz` | 7102 |
 
 The repository is open by invitation: [join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 You need Docker and Node 22. No registry token and no provider key: the package files are in `vendor/`, packed
-from the release tags (`v1.0.0-rc.2` in FOYU Magister, `v1.0.2` in FOYU Pay), and the Docker build checks each one
+from the release tags (`v1.0.0-rc.4` in FOYU Magister, `v1.1.0` in FOYU Pay), and the Docker build checks each one
 against `vendor/SHA256SUMS`. Fictional demo stores, in-memory storage and FOYU Pay's sandbox partner: no real money
 moves.
 
@@ -48,7 +48,7 @@ stops an order without it.
 |---|---|
 | `compose.yaml` | The three services and how they reach each other. Every key in it is a fixed local value that works only inside this stack. |
 | `service.Dockerfile` | Installs one package file from `vendor/` after checking its SHA-256. |
-| `pay-seed.json` | FOYU Pay's demo merchants, from Pay's `config/seed.json` at `v1.0.2` (it is not inside the package). |
+| `pay-seed.json` | FOYU Pay's demo merchants, from Pay's `config/seed.json` at `v1.1.0` (it is not inside the package). |
 | `magister-order.mjs` | The shopper's order on Magister; runs inside the Magister container. |
 | `quickstart.mjs` | Starts the stack and runs the checks. CI runs it on every pull request (`.github/workflows/quickstart.yml`). |
 

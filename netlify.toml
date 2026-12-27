@@ -96,7 +96,7 @@
     Content-Type = "application/json"
     Cache-Control = "public, max-age=3600"
 
-# PoC surfaces and APIs run on Vercel (repo FOYU_POC_Q4_2026, surfaces/web) and are served under foyu.ai.
+# PoC surfaces and APIs run on Vercel (repo FOYU-POC, surfaces/web) and are served under foyu.ai.
 # These proxies come first so they win over the persona rules below. Status 200 keeps foyu.ai in the address bar.
 # FOYU for assistants (MCP): the four MCP servers (foyu.ai/mcp, /merchants/mcp, /partners/mcp, /developers/mcp)
 # and the OAuth metadata assistants read before connecting. Served by the PoC on Vercel, like /api/*.

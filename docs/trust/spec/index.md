@@ -228,7 +228,7 @@ FOYU Trust v0.5.0 passes all twenty-eight in `test/conformance.test.ts`, and the
 
 ## 13. Versions of this spec
 
-`foyu-agent/0.3` now (0.2 and 0.1: 28 Nov 2026). Breaking changes raise the minor version until 1.0. Each engine release says which spec version it runs. The spec lives in the FOYU_TRUST repo (`spec/`); the PoC and the other repos read it from there, never from a copy.
+`foyu-agent/0.3` now (0.2 and 0.1: 28 Nov 2026). Breaking changes raise the minor version until 1.0. Each engine release says which spec version it runs. The spec lives in the FOYU-TRUST repo (`spec/`); the PoC and the other repos read it from there, never from a copy.
 
 ---
 Source: https://foyu.ai/docs/trust/spec/

@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-site.mjs
+      - name: Repository pages name files and repositories that exist
+        run: node scripts/docs-check.mjs
       - name: Business pages carry the current menus
         run: node scripts/build-biz.mjs --check
       # The same build Netlify runs: audience pages, shared /site/ files, llms-full.txt.

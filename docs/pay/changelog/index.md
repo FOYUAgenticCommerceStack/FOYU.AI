@@ -80,6 +80,9 @@ Every notable change to FOYU Pay, newest first. Entries come from merged pull re
 ## 0.3.0 (24 Nov 2026)
 
 - FOYU Pay v0.3: first real version (durable, strict, web interface, two partners) (#5)
+
+## 0.2.0 (24 Nov 2026)
+
 - FOYU Pay v0.2: mandate check, decision tokens, partial refunds, disputes, payouts, receipts, webhooks, failover (#4)
 - Build Pay core: splits, ledger partner adapters, reconciliation, kernel (#3)
 - Add proprietary licence notice (#2)

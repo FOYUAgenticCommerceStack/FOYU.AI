@@ -173,7 +173,7 @@ Answer `200`
   "packageVersion": "1.1.0",
   "apiVersion": "1.0.0",
   "contract": {
-    "source": "FOYU_POC_Q4_2026 schemas/src/contracts.ts",
+    "source": "FOYU-POC schemas/src/contracts.ts",
     "sourceCommit": "claude/project-thread-divojy",
     "bodySha256": "81a68b74e346c8ed04a9b30c8ce3e73ad62532964fd353fc1791a5e73db8f967"
   },

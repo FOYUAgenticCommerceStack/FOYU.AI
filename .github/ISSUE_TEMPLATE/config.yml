@@ -4,5 +4,5 @@ contact_links:
     url: https://foyu.ai/docs
     about: How FOYU works, the MCP servers and the API.
   - name: Report a security problem
-    url: https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/blob/main/SECURITY.md
+    url: https://github.com/FOYUAgenticCommerceStack/foyu.ai/blob/main/SECURITY.md
     about: Please report vulnerabilities privately, never in a public issue.

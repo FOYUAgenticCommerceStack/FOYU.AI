@@ -5,8 +5,8 @@ record supersedes it and says so.
 
 | ADR | Title | Status | Date | Where |
 |---|---|---|---|---|
-| 0001 | (title held in the PoC repository) | see the PoC repo | - | `FOYU_POC_Q4_2026`, `docs/adr/` |
-| 0002 | Magister is called only through `checkout()` in `services/integration` | see the PoC repo | - | `FOYU_POC_Q4_2026`, `docs/adr/` (cited in `README.md`, "How it fits") |
+| 0001 | (title held in the PoC repository) | see the PoC repo | - | `FOYU-POC`, `docs/adr/` |
+| 0002 | Magister is called only through `checkout()` in `services/integration` | see the PoC repo | - | `FOYU-POC`, `docs/adr/` (cited in `README.md`, "How it fits") |
 | [0003](https://foyu.ai/docs/magister/adr/0003-durable-workflow-engine/) | The order saga runs on a journalled Postgres engine, not Temporal | accepted | 25 November 2026 | this repository |
 
 ADRs 0001 and 0002 live in the PoC repository, which holds the project facts (`CLAUDE.md`); they are listed
