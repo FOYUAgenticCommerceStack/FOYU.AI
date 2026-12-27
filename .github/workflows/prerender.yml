@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
       - name: Install a headless browser
-        run: npm i --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
+        run: npm i --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node scripts/prerender.mjs
       - name: Snapshots match the pages
         run: |

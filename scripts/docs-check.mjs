@@ -71,12 +71,24 @@ if (inMap.length) {
 // 2. Living pages: links, file names, versions.
 const version = cfg.version ? JSON.parse(read(cfg.version)).version : undefined;
 const tops = new Set(files.filter((f) => f.includes("/")).map((f) => f.split("/")[0]));
-const has = (p) => existsSync(join(root, p));
+const known = new Set(files);
+for (const f of files) for (let d = dirname(f); d !== "."; d = dirname(d)) known.add(d);
+const has = (p) => known.has(p.replace(/\/$/, "")) || p === ".";
+// On a strict page a path may be shortened (`commerce/store.ts`), but some file must end that way, also inside a diagram.
+const NAMED = /(?<![\w@./:-])((?:[\w@.-]+\/)+[\w@.-]+\.(?:ts|mts|js|mjs|json|ya?ml|md|sql|qnt|py|sh|html|css|toml)|[\w-][\w.-]*\.(?:ts|sql|qnt))(?![\w/-])/g;
+const somewhere = (p) => has(p) || files.some((f) => f.endsWith(`/${p}`));
 const pages = files.filter((f) => f.endsWith(".md") && !under(f, cfg.historic) && !under(f, cfg.skip));
 for (const f of pages) {
-  let fenced = false;
+  let fenced = false, versioned = false, diagram = "";
+  const strict = under(f, cfg.strict);
   for (const [i, line] of read(f).split("\n").entries()) {
-    if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; continue; }
+    if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; diagram = ""; continue; }
+    // In these diagrams a semicolon ends the line, and GitHub shows an error box instead of the drawing.
+    if (fenced && /^\s*(sequenceDiagram|C4\w+)\b/.test(line)) diagram = "breaks";
+    else if (diagram && /;/.test(line.replace(/[&#]\w+;/g, ""))) say(f, i + 1, "has a semicolon inside a diagram: the diagram would not be drawn");
+    if (strict) for (const m of line.replace(/https?:\/\/\S+/g, "").replace(/\]\([^)]*\)/g, "]").matchAll(NAMED)) {
+      if (!somewhere(m[1]) && !under(m[1], cfg.generated) && !under(m[1], cfg.otherRepos)) say(f, i + 1, `names ${m[1]}, which is not there`);
+    }
     if (fenced) continue;
     for (const m of line.replace(/`[^`]*`/g, "").matchAll(/\]\(([^)\s#]+)(?:#[^)\s]*)?(?:\s+"[^"]*")?\)/g)) {
       if (/^[a-z]+:|^\/|^</i.test(m[1])) continue;
@@ -86,15 +98,18 @@ for (const f of pages) {
     for (const m of line.matchAll(/`([\w@.-]+(?:\/[\w@.-]+)+)`/g)) {
       const p = m[1];
       // Only a path with a file ending, that starts at this repository's own folders: other repositories have their own check.
-      if (!/\.(ts|mts|js|mjs|cjs|json|ya?ml|md|sql|qnt|py|sh|html|css|toml)$/.test(p) || !tops.has(p.split("/")[0])) continue;
+      if (!/\.(ts|mts|js|mjs|cjs|json|ya?ml|md|sql|qnt|py|sh|html|css|toml)$/.test(p) || !tops.has(p.split("/")[0]) || strict) continue;
       if (!has(p) && !has(join(dirname(f), p)) && !under(p, cfg.generated) && !under(p, cfg.otherRepos)) say(f, i + 1, `names ${p}, which is not there`);
     }
     for (const v of cfg.versionLines ?? []) {
       const m = line.match(new RegExp(v));
+      if (m) versioned = true;
       if (m && m[1] !== version) say(f, i + 1, `says version ${m[1]}; ${cfg.version} says ${version}`);
     }
   }
+  if (strict && version && !versioned) say(f, 1, "does not say which version it describes");
 }
+for (const f of cfg.strict ?? []) if (!pages.includes(f)) say(f, 1, "is listed as strict in scripts/docs-check.json but is not there");
 
 // 3. Old repository names, in pages and in code.
 // Capitals matter: FOYU_PAY was a repository, foyu_pay is a database schema. The old package name of Magister stays until 1.1.
