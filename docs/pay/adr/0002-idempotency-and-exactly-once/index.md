@@ -34,7 +34,7 @@ request, and must never ask the partner to charge twice, across restarts and acr
 
 ## Where it lives
 `src/api/idempotency.ts`, `src/api/postgres-api.ts` (the Postgres store for it), `src/api/router.ts` (the key check
-and replay), `src/kernel.ts` (`instruct`, derived partner keys, nonce claims), `src/store.ts` and `src/postgres.ts`
+and replay), `src/kernel/instructions.ts` (`instruct`, derived partner keys, nonce claims), `src/store.ts` and `src/postgres.ts`
 (`claim`, `claimNonce`), `src/routing.ts` (`FailoverPartner`), `src/webhooks.ts` (`PartnerEventProcessor`).
 
 ## How it is tested

@@ -20,7 +20,7 @@ Wave 1 of the FOYU stack loop puts Magister online in Render's Singapore region.
 
 One secret is typed by the owner, not generated: `ANTHROPIC_API_KEY` (`sync: false`), the hosted model's key. See "Turn on the AI model" below. `MAGISTER_CLAUDE_MODEL` is `claude-opus-5-5`.
 
-FOYU ID's wallet keys (`MAGISTER_TRUSTED_KEY_DIRECTORIES`, https://foyu.ai/api/v1/id/keys) let the foyu.ai app server, the agent its shoppers' mandates name, lodge those mandates and the shoppers' signed approvals. It cannot register a key for anyone; the shopper's signature is always checked.
+FOYU ID's wallet keys (`MAGISTER_TRUSTED_KEY_DIRECTORIES`, https://foyu.ai/api/v1/id/keys) let the foyu.ai app server, the agent its shoppers' mandates name, lodge those mandates and the shoppers' signed approvals. It cannot register a key for anyone; the shopper's signature is always checked. `MAGISTER_TRUSTED_KEY_ROUTES` (same URL) reads one key at a time (`?kid=`), which keeps working when foyu.ai puts a credential on its whole list.
 
 The app server does not need a Magister API key in Vercel: it signs each request with its FOYU ID agent key (`did:foyu:agent:foyu-app#agent-1`, published in the same directory), and `MAGISTER_SIGNED_CALLERS` maps that key to the same partner caller as `MAGISTER_KEY_APP`. Nothing secret is copied between Render and Vercel.
 

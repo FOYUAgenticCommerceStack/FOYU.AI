@@ -20,7 +20,7 @@ Bridge is FOYU's reach into every assistant. Each assistant speaks its own proto
 3. **Unknown fields are refused**, except registered extensions.
 
 ## Where things live
-- Source: `packages/canonical/src/model.ts`
+- Source: `packages/canonical/src/model.ts`, with one file per topic in `packages/canonical/src/model/`
 - Generated JSON Schema files: `packages/canonical/schema/*.schema.json` (IDs under `https://schemas.foyu.ai/canonical/1.0/`)
 - Generated types: `packages/canonical/schema/canonical.d.ts`
 - Every protocol field and where it goes: [mapping-matrix.md](https://foyu.ai/docs/bridge/canonical/mapping-matrix/)

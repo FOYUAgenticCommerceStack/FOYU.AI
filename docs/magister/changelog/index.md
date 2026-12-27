@@ -4,6 +4,7 @@ All notable changes to FOYU Magister. Versions follow [Semantic Versioning](http
 
 ## Unreleased
 
+- **Shopper keys, one at a time.** `MAGISTER_TRUSTED_KEY_ROUTES` names a route that answers for one key (`?kid=`), so Magister asks only for the key a signature names. When a key directory or route stops answering, its last good keys count for five more minutes and then no longer: a revoked key can no longer be used for as long as an outage lasts.
 - **Magister refuses a mandate with a limit it does not know.** A misspelled limit or a field in the wrong place (`scope.exclude`) used to be stored and ignored. It is now a `400` that names the field, and the policy engine denies every order and tool write under such a mandate if one is already stored. The seven limits, their fields and the scope are spelled out in `openapi/magister.v1.yaml`, so both clients type them.
 - A request Magister refuses says why in `detail`, not only in `errors`.
 - Quickstart: `docker compose up -d --build --wait`, so the next line of the same block runs.

@@ -1898,7 +1898,7 @@ request, and must never ask the partner to charge twice, across restarts and acr
 </ul>
 <h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
 <p><code>src/api/idempotency.ts</code>, <code>src/api/postgres-api.ts</code> (the Postgres store for it), <code>src/api/router.ts</code> (the key check
-and replay), <code>src/kernel.ts</code> (<code>instruct</code>, derived partner keys, nonce claims), <code>src/store.ts</code> and <code>src/postgres.ts</code>
+and replay), <code>src/kernel/instructions.ts</code> (<code>instruct</code>, derived partner keys, nonce claims), <code>src/store.ts</code> and <code>src/postgres.ts</code>
 (<code>claim</code>, <code>claimNonce</code>), <code>src/routing.ts</code> (<code>FailoverPartner</code>), <code>src/webhooks.ts</code> (<code>PartnerEventProcessor</code>).</p>
 <h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
 <p><code>test/api.integration.test.ts</code>: every POST in the spec demands <code>Idempotency-Key</code>; "partner webhooks in: Stripe

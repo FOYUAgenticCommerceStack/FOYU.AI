@@ -56,7 +56,7 @@ Each schedule has:
 
 The harness was checked against itself: with each fix removed in turn it reports violations (write-ahead log removed: 39 of 100 seeds; resume removed: 52 of 100; resume re-running the checks: 7 of 200; a per-attempt Pay key: 100 of 100; no order-key claim: 100 of 100; cancel without the fate row: 19 of 300). For the approval path: with the old approval code, 7 of 300 seeds (I5, I6, I9); with only bug 9 fixed (one approval key per order), 2 of 600 (I9). A harness that injects nothing proves nothing, so `test/exactly-once.test.ts` also fails if the schedules inject too few crashes, timeouts, duplicates or webhooks.
 
-The code: `apps/bridge-edge/src/commerce/order-path.ts` (`waitFor`, `resume`, `recover`, `pay`, `sendToPay`, `paymentUpdate`, `cancelOrder`, `approve`, `approveSigned`, `save`) and `store.ts` (`intend`, `intentOf`, `unsettled`, forward-only `save`, table `bridge.pay_intents` with `decision_key`). The sweeper runs at start-up and every 30 s (`apps/bridge-edge/src/main.ts`).
+The code: `apps/bridge-edge/src/commerce/order-path.ts` and its parts in `order-path/` (`waitFor`, `resume`, `recover`, `pay`, `sendToPay`, `paymentUpdate`, `cancelOrder`, `approve`, `approveSigned`, `save`) and `store.ts` (`intend`, `intentOf`, `unsettled`, forward-only `save`, table `bridge.pay_intents` with `decision_key`). The sweeper runs at start-up and every 30 s (`apps/bridge-edge/src/main.ts`).
 
 ## Results
 

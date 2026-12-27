@@ -789,32 +789,32 @@ CI runs them on every pull request (<code>.github/workflows/formal-specs.yml</co
 <tr>
 <td>Sandbox changes nothing (conformance rule 1)</td>
 <td><code>sandboxChangesNothing</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 <tr>
 <td>Outside Sandbox the agent runs the version promotion reviewed, with a clean run on it (rule 2)</td>
 <td><code>promotedVersionOnly</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 <tr>
 <td>The same slot never runs twice (rule 3)</td>
 <td><code>slotRunsOnce</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 <tr>
 <td>An agent limit stops an action before Magister is called; Magister's answer is never widened (rule 4)</td>
 <td><code>limitsBeforeMagister</code>, <code>magisterNeverWidened</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 <tr>
 <td>No money action without a policy decision id (rule 5)</td>
 <td><code>moneyNeedsDecisionId</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 <tr>
 <td>In the Owner stage every change is the owner's yes, and a card acts at most once (rules 6, 11)</td>
 <td><code>ownerStageAsksEveryTime</code>, <code>cardActsOnce</code></td>
-<td><code>src/engine.ts</code>, <code>src/agent/guard.ts</code></td>
+<td><code>src/engine/</code>, <code>src/agent/guard.ts</code></td>
 </tr>
 </tbody>
 </table>

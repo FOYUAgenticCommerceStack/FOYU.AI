@@ -5,7 +5,7 @@ nothing here: every number below is computed by deterministic code, and every aw
 policy engine and the shopper's own approval.
 
 Code: `src/procurement.ts` (utility, landed cost, bargaining strategies), `src/rfq.ts` (lifecycle, record, replay),
-`src/reverse-auction.ts` (pools), `src/collusion.ts` (collusion signals), the service in `src/app/service.ts`
+`src/reverse-auction.ts` (pools), `src/collusion.ts` (collusion signals), the service in `src/app/service/rfqs.ts`
 (`createRfq`... `replayRfq`, `submitPoolBid`, `closeSealedPool`, `getPoolAward`). Proofs: `AUDIT.md` section 5, procurement rows.
 
 ## 1. Request for quotes

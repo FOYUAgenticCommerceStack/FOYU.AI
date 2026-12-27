@@ -1911,7 +1911,7 @@ and there was no tool to check one offline.</p>
 </ul>
 <h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
 <p><code>src/signed-receipt.ts</code> (<code>receiptBody</code>, <code>signReceipt</code>), <code>src/receipt-verify.ts</code> (<code>verifySignedReceipt</code>),
-<code>src/tools/receipt-verify.ts</code> (CLI), <code>src/api/router.ts</code> (<code>getSignedReceipt</code>), <code>src/keys/signer.ts</code> (key ring).</p>
+<code>src/tools/receipt-verify.ts</code> (CLI), <code>src/api/handlers/charges.ts</code> (<code>getSignedReceipt</code>), <code>src/keys/signer.ts</code> (key ring).</p>
 <h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
 <p><code>test/wc.receipts.test.ts</code>: content and verification with the ledger; determinism; every single-field tampering
 refused (57 fields on the sample order); unknown, expired, impostor, back-dated and future keys or times refused;

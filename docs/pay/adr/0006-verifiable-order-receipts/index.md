@@ -47,7 +47,7 @@ and there was no tool to check one offline.
 
 ## Where it lives
 `src/signed-receipt.ts` (`receiptBody`, `signReceipt`), `src/receipt-verify.ts` (`verifySignedReceipt`),
-`src/tools/receipt-verify.ts` (CLI), `src/api/router.ts` (`getSignedReceipt`), `src/keys/signer.ts` (key ring).
+`src/tools/receipt-verify.ts` (CLI), `src/api/handlers/charges.ts` (`getSignedReceipt`), `src/keys/signer.ts` (key ring).
 
 ## How it is tested
 `test/wc.receipts.test.ts`: content and verification with the ledger; determinism; every single-field tampering

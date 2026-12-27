@@ -30,8 +30,8 @@ No response time or bug bounty is promised at this stage.
 ## Controls in place
 | Area | Control | Where |
 |---|---|---|
-| Consent | Every charge needs a signed cart mandate and a signed policy decision under 60 s old (strict mode) | `src/mandates.ts`, `src/decision-token.ts`, `src/kernel.ts` |
-| Replay | Idempotency-Key on every POST; cart nonce, decision id and proof id each used once | `src/api/idempotency.ts`, `src/kernel.ts` |
+| Consent | Every charge needs a signed cart mandate and a signed policy decision under 60 s old (strict mode) | `src/mandates.ts`, `src/decision-token.ts`, `src/kernel/checks.ts` |
+| Replay | Idempotency-Key on every POST; cart nonce, decision id and proof id each used once | `src/api/idempotency.ts`, `src/kernel/instructions.ts` |
 | Integrity | Append-only ledger (database triggers), hash chain, daily Ed25519-signed anchors | `src/postgres.ts`, `src/ledger.ts`, `src/anchor.ts` |
 | Webhooks in | Partner signatures checked (Stripe, Adyen, Checkout.com, HitPay HMAC; PayPal's verify endpoint), secret rotation | `src/webhooks.ts`, `src/adyen.ts`, `src/providers/` |
 | Webhooks out | Signed, from an outbox, with retries | `src/api/webhooks-out.ts` |

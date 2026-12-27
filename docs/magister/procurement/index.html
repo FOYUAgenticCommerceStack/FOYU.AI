@@ -1664,7 +1664,7 @@
 nothing here: every number below is computed by deterministic code, and every award still goes through the
 policy engine and the shopper's own approval.</p>
 <p>Code: <code>src/procurement.ts</code> (utility, landed cost, bargaining strategies), <code>src/rfq.ts</code> (lifecycle, record, replay),
-<code>src/reverse-auction.ts</code> (pools), <code>src/collusion.ts</code> (collusion signals), the service in <code>src/app/service.ts</code>
+<code>src/reverse-auction.ts</code> (pools), <code>src/collusion.ts</code> (collusion signals), the service in <code>src/app/service/rfqs.ts</code>
 (<code>createRfq</code>... <code>replayRfq</code>, <code>submitPoolBid</code>, <code>closeSealedPool</code>, <code>getPoolAward</code>). Proofs: <code>AUDIT.md</code> section 5, procurement rows.</p>
 <h2 id="1-request-for-quotes">1. Request for quotes<a class="headerlink" href="#1-request-for-quotes" title="Permanent link">&para;</a></h2>
 <p><code>POST /magister/v1/rfqs</code> with the parameter card:</p>
