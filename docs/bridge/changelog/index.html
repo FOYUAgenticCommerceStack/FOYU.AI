@@ -2300,8 +2300,9 @@
 <p>Early work landed as direct commits; those entries have no pull request link.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <ul>
+<li>The one-command stack (<code>node stack/quickstart.mjs</code>) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.</li>
 <li>
-<p>The one-command stack (<code>node stack/quickstart.mjs</code>) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.</p>
+<p>A slow database no longer holds up orders. The event log is written in batches, one statement each, and an order waits only for the events before its own.</p>
 </li>
 <li>
 <p>One version number: <code>BRIDGE_VERSION</code>, the discovery document, the agent card and <code>/metrics</code> say the released version, 0.3.0 (they said 0.8.0). A test holds it to <code>package.json</code>.</p>
