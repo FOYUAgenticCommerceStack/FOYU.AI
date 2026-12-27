@@ -270,5 +270,15 @@ First release candidate of the 1.0 API. It gathers everything below this line si
 `test/done.test.ts` checks definition of done items 3 and 4 end to end.
 - Final gap analysis table (`docs/gap-analysis.md` §8) and what only the owner can do (`docs/owner-actions.md`).
 
+## 0.4.0 (24 Nov 2026)
+
+- Every kind of shopping request the plan covers runs, with baskets, negotiation and pools (#4).
+- The parts are wired into one flow, with scale tests (built as v0.3, never released on its own).
+
+## 0.2.0 (24 Nov 2026)
+
+- First release: policy engine, authority chain, planner, router, ranking, order states and saga (#2).
+- Decision tokens, Relay, the hash-chained log, the durable saga and the `ask_categories` limit (#3).
+
 ---
 Source: https://foyu.ai/docs/magister/changelog/

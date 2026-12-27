@@ -7,6 +7,7 @@ The site deploys continuously from `main`, so this log is grouped by week rather
 
 ## Week of 21 Dec 2026
 
+- Repository: the page snapshots search engines read are checked on the pull request that changes a page, instead of by a job that could never save them; CI fails when a page of the repository names a file or repository that does not exist.
 - API reference: the order route shows its recorded answers (placed, needs approval, processing, with the store), and so does sign-in.
 - Docs for agents: five onboarding pages (merchants, partners, scripts and CI, outside assistants, store agents), each ending with a first call that works; every docs page as Markdown next to the page; `llms.txt` lists them all; the Platform API reference shows recorded answers and who can call each route; the Claude Code plugin is on the MCP page.
 - Docs: a Foundry page at /docs/foundry; Magister, Pay, Bridge and Trust docs rebuilt for their December releases (order file, shared plans, proof of who an outside agent is).

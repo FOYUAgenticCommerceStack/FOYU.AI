@@ -41,7 +41,7 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | FOYU Pay | FOYU-PAY | [foyu.ai/docs/pay](https://foyu.ai/docs/pay/) |
 | FOYU Bridge | FOYU-BRIDGE | [foyu.ai/docs/bridge](https://foyu.ai/docs/bridge/) |
 | FOYU Trust | FOYU-TRUST | [foyu.ai/docs/trust](https://foyu.ai/docs/trust/) |
-| FOYU Foundry | FOYU-FOUNDRY | [foyu.ai/docs/foundry](https://foyu.ai/docs/foundry/) |
+| FOYU Foundry | [FOYU-FOUNDRY](https://github.com/FOYUAgenticCommerceStack/FOYU-FOUNDRY) | [foyu.ai/docs/foundry](https://foyu.ai/docs/foundry/) |
 | Website and developer docs | **foyu.ai** | [foyu.ai](https://foyu.ai), [foyu.ai/docs](https://foyu.ai/docs/) |
 | FOYU for Claude Code | [foyu-claude-plugin](https://github.com/FOYUAgenticCommerceStack/foyu-claude-plugin) | `/plugin marketplace add FOYUAgenticCommerceStack/foyu-claude-plugin` |
 | Open-source clients and contracts | [foyu-schemas](https://github.com/FOYUAgenticCommerceStack/foyu-schemas), [foyu-openapi](https://github.com/FOYUAgenticCommerceStack/foyu-openapi), [foyu-typescript](https://github.com/FOYUAgenticCommerceStack/foyu-typescript), [foyu-python](https://github.com/FOYUAgenticCommerceStack/foyu-python), [foyu-agent-spec](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec), [foyu-examples](https://github.com/FOYUAgenticCommerceStack/foyu-examples) | Apache-2.0 |
@@ -53,7 +53,6 @@ FOYU is one stack spread over several repositories. This one is in **bold**.
 | [`index.html`](index.html) | The site: Consumer, Merchant, Partner and Developer pages |
 | [`docs/`](docs) | Developer docs at [foyu.ai/docs](https://foyu.ai/docs/), [/docs/mcp](https://foyu.ai/docs/mcp/) and [/docs/api](https://foyu.ai/docs/api/) |
 | [`business/`](business), `privacy.html`, `terms.html`, `cookies.html` | Policies for shoppers and for businesses |
-| [`demo/`](demo) | Public demo pages, such as the demo store |
 | [`gallery.html`](gallery.html) | Review gallery of the mockups |
 | [`brand/`](brand), [`media/`](media) | Logos, favicons, icons, Pip, films, posters and product photos |
 | [`llms.txt`](llms.txt), [`.well-known/`](.well-known) | Notes for AI agents and well-known files |
@@ -108,7 +107,7 @@ The site is one page script, so crawlers that do not run JavaScript would see no
 | File | What it does |
 |---|---|
 | [`scripts/build-pages.mjs`](scripts/build-pages.mjs) | Netlify build step. Writes `/`, `/business/merchants`, `/business/partners`, `/business/developers` with their own title, description, canonical, social card, schema.org data (FAQPage included) and the page text pre-drawn; moves the big script and styles to cached `/site/` files; writes `llms-full.txt` |
-| [`prerender/snapshots.json`](prerender) | The pre-drawn text, refreshed by [`prerender.yml`](.github/workflows/prerender.yml) whenever `index.html` changes |
+| [`prerender/snapshots.json`](prerender) | The pre-drawn text, drawn by `node scripts/prerender.mjs`; [`prerender.yml`](.github/workflows/prerender.yml) fails when they are not what the pages show |
 | [`prerender/seo.json`](prerender/seo.json) | Titles and descriptions per audience |
 | [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml) | Search and AI crawlers welcome; apps and API left out |
 | [`llms.txt`](llms.txt) | Notes for AI agents: the four MCP servers, the API, policies |

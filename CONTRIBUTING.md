@@ -45,4 +45,4 @@ Never report a vulnerability in an issue or a pull request: follow [SECURITY.md]
 
 Everyone who works here follows our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Questions: see [SUPPORT.md](SUPPORT.md) or open a [discussion issue](https://github.com/FOYUAgenticCommerceStack/Landing-Page-3/issues/new/choose).
+Questions: see [SUPPORT.md](SUPPORT.md) or open a [discussion issue](https://github.com/FOYUAgenticCommerceStack/foyu.ai/issues/new/choose).

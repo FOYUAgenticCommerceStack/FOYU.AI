@@ -15,7 +15,7 @@ Node 22. Any static file server works for a local look.
 
 ## What CI runs
 
-`site-check.yml` checks the static files on pull requests and the live site on a schedule; `prerender.yml` refreshes the crawler snapshots.
+`site-check.yml` checks the static files on pull requests and the live site on a schedule; `prerender.yml` fails when the crawler snapshots are out of date (`node scripts/prerender.mjs` draws them).
 
 Every pull request must pass the required checks before it merges. `scorecard.yml` scores the repository's supply-chain practices weekly (OpenSSF Scorecard).
 

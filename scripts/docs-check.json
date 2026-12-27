@@ -1,0 +1,17 @@
+{
+  "historic": [
+    "CHANGELOG.md"
+  ],
+  "skip": [
+    "docs/",
+    "docs-src/shared/"
+  ],
+  "generated": [
+    "docs-src/hub/docs/api/reference.md",
+    "docs-src/hub/docs/api/errors.md"
+  ],
+  "otherRepos": [
+    "docs/project-knowledge.md",
+    "docs/stack-status.md"
+  ]
+}

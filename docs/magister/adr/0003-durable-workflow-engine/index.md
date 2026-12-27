@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 25 November 2026
-- Repository: FOYU Magister (`FOYU_MAGISTER`)
+- Repository: FOYU Magister (`FOYU-MAGISTER`)
 
 ## Context
 
