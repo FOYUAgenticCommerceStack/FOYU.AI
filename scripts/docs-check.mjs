@@ -36,7 +36,7 @@ function firstSentence(f) {
     if (l.endsWith("*/")) break;
   }
   // Page numbers of FOYU's papers, dates and milestone names stay in the file; the map only says what the file is for.
-  const text = out.join(" ").replace(/\|/g, "\\|").replace(/\s+/g, " ").replace(/ ?\((?=[^()]*(?:Vol I|PDF|§|\b20\d\d\b|Wave|[Mm]ilestone|ADR|stack loop|gap ))[^()]*(?:\([^()]*\)[^()]*)*\)/g, "").trim();
+  const text = out.join(" ").replace(/[\\|]/g, "\\$&").replace(/\s+/g, " ").replace(/ ?\((?=[^()]*(?:Vol I|PDF|§|\b20\d\d\b|Wave|[Mm]ilestone|ADR|stack loop|gap ))[^()]*(?:\([^()]*\)[^()]*)*\)/g, "").trim();
   // A sentence ends at a full stop followed by a capital letter; "e.g." and version numbers do not end one.
   const end = text.search(/[.](?=\s+[A-Z("`])/);
   const first = (end > 0 ? text.slice(0, end) : text.replace(/[.:]$/, "")).trim();

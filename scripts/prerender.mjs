@@ -44,6 +44,8 @@ for (const [aud, path] of Object.entries(PERSONAS)) {
       // Snapshots carry text and links only: no inline media players, no focus or open states.
       c.querySelectorAll("video,audio,iframe,canvas,script").forEach((n) => n.remove());
       c.querySelectorAll("[tabindex='-1']").forEach((n) => n.removeAttribute("tabindex"));
+      // The headline rotator measures its text in pixels, which depends on the fonts of the machine; the page measures again.
+      c.querySelectorAll(".rotv,.rotv .rt").forEach((n) => { n.style.removeProperty("width"); n.style.removeProperty("height"); if (!n.getAttribute("style")) n.removeAttribute("style"); });
       return c.innerHTML.replace(/\s+/g, " ");
     };
     const html = {};
