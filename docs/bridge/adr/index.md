@@ -8,7 +8,7 @@ One file per decision, numbered in order. A decision is changed by a new record 
 | [0002](https://foyu.ai/docs/bridge/adr/0002-canonical-model/) | One canonical model, owned by `@foyu/schemas` | 25 Nov 2026 | accepted |
 | [0003](https://foyu.ai/docs/bridge/adr/0003-x402-off/) | x402 and crypto rails stay off | 25 Nov 2026 | accepted |
 | 0004 | One order, one payment, in any crash: write the intent before the call | 2 Dec 2026 | accepted |
-| 0005 | Saved shopper keys count for five minutes, and a stop always counts | 28 Dec 2026 | accepted |
+| 0005 | Saved shopper keys count for five minutes, and a stop counts longer | 28 Dec 2026 | accepted |
 
 To add one: take the next number, follow the shape of 0001 (date and status, context, decision, why), and add a row here.
 
