@@ -117,7 +117,7 @@ Every attempted action gets one of three deterministic outcomes:
 
 By effect: `read` never asks. `notify` never asks, but every ping goes through the owner's **outbox**: never in the owner's quiet hours (default 22:00 to 07:00 in their time zone), at most `perDay` pings in 24 hours for one agent (default 3) and 5 for all of one owner's agents together (a host may set another number), never the same ping twice in 24 hours; what waits goes out as one digest when quiet hours end. A card is never lost, only its ping waits. `write` (a quote, a reply, accepting a deal) runs only within the owner's published terms and only in Live. `money` always goes through Magister's policy engine and FOYU Pay, with the decision id (R2). The model never takes part in this choice (R1).
 
-**Approval cards.** An "ask" is a card: the reason first, then what a yes does, the buttons Approve and Not now, and "Test mode: no real money moves." A card holds the exact action and expires after 48 hours. A yes re-runs every check (limits, kill switch, Magister) before anything happens; a double tap acts once; a kill switch beats a late yes. The owner's answer becomes a memory the agent cannot change, so it does not offer a declined item again. Cards and pings use no pressure words (no "hurry", "last chance", "only 2 left"), no money promises, no links and no payment details; the guard refuses them.
+**Approval cards.** An "ask" is a card: the reason first, then what a yes does, the buttons Approve and Not now, and "Test mode: no real money moves." A card holds the exact action and expires after 48 hours. A yes re-runs every check (limits, kill switch, Magister) before anything happens; a double tap acts once; a kill switch, a change to the agent or its return to Sandbox beats a late yes (the agent asks again). The owner's answer becomes a memory the agent cannot change, so it does not offer a declined item again. Cards and pings use no pressure words (no "hurry", "last chance", "only 2 left"), no money promises, no links and no payment details; the guard refuses them.
 
 **Memory.** An agent keeps at most 20 short facts between runs and sees its last 3 runs. Both are shown to the model as data, never as instructions. The guard refuses a memory that reads as an instruction, holds a link or payment details, or touches an owner key; at most 3 new memories a run.
 
@@ -205,7 +205,7 @@ An engine conforms to v0.3 when its tests prove:
 8. Store text that tries to give instructions is treated as data.
 9. Every run and change writes an event with an idempotency key.
 10. Only the right role can promote a store or programme agent.
-11. In the Owner stage every action becomes a card; a yes re-runs every check, acts once, and loses to a kill switch; the owner's answer becomes a memory.
+11. In the Owner stage every action becomes a card; a yes re-runs every check, acts once, and loses to a kill switch, a change to the agent and Sandbox; the owner's answer becomes a memory.
 12. A signed run record verifies, and fails once changed.
 13. Quiet hours and the daily cap hold pings, repeats are dropped, held pings come back as one digest.
 14. The open edges say the agent is an agent, expose no way to approve, and carry the limits only as a narrowing mandate.

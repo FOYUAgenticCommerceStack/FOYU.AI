@@ -5,7 +5,10 @@ hundred lines: it states the rule as an invariant, describes every step that cou
 a hostile model, a late tap), and Quint checks the invariant after every step of thousands of random runs.
 CI runs them on every pull request (`.github/workflows/formal-specs.yml`).
 
-A model checks the design, not the code: it mirrors the files named below. `test/conformance.test.ts` proves the same rules against the real engine.
+A model checks the design. To tie the code to it, Quint also writes down random walks through each model
+(`spec/quint/traces.mjs`), and `test/model-traces.test.ts` takes the same steps in the real code: after every step both
+must agree. 60 walks are kept in `test/model-traces/` and run with the other tests; CI adds 200 fresh ones on every pull
+request. `test/conformance.test.ts` proves the same rules against the real engine.
 
 ## What `guard.qnt` proves
 
@@ -23,8 +26,10 @@ A model checks the design, not the code: it mirrors the files named below. `test
 ## Run it
 
 ```bash
-make specs                               # or: spec/quint/check-specs.sh
-SAMPLES=20000 STEPS=25 make specs        # a longer search
+pnpm vitest run test/model-traces.test.ts #  the code against the walks kept here
+pnpm model:walks                          # new walks, after a change to a model
+make specs                                # or: spec/quint/check-specs.sh
+SAMPLES=20000 STEPS=25 make specs         # a longer search
 ```
 
 It needs Node 22 and fetches Quint 0.35.0 with npx. To see a model catch a bug, break a rule in a copy of

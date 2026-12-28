@@ -53,7 +53,8 @@ stated on the pages read, so the first sandbox call must confirm them. Each one 
   `disbursement_mode` (the page's text says DELAYED, its sample says INSTANT); where the order id sits in each webhook
   resource (the sample shows `supplementary_data.related_ids.order_id`); saved PayPal for shopper-away orders (declined
   until confirmed).
-- **HitPay:** the `Hitpay-Signature` encoding (hex assumed); the payment-request webhook body; connecting stores by
+- **HitPay:** that `refunded_amount` on a payment is in dollars like `amount`; that `Idempotency-Key` on a refund is on for
+  the account (HitPay turns it on in the sandbox first); the `Hitpay-Signature` encoding (hex assumed); the payment-request webhook body; connecting stores by
   HitPay OAuth instead of typed business keys.
 - **Adyen:** field names against the current API reference, and the refund split shape.
 

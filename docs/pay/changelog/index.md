@@ -4,6 +4,9 @@ Every notable change to FOYU Pay, newest first. Entries come from merged pull re
 
 ## Unreleased
 
+- HitPay: a refund that is tried again after a lost answer is not made twice. FOYU Pay sends HitPay's `Idempotency-Key` and compares what HitPay says went back with its own books; when they differ it stops and sends nothing.
+- In strict mode, the default, FOYU Pay does not start without `PAY_REVOCATIONS_URL`, the list of revoked mandates. It used to start and check none.
+
 - Both client pages hold a complete first payment that runs as pasted, and CI runs it (`node scripts/guides.mjs`). The guides name the sandbox's two keys, say who can refund what, and show how to get an exchange's evidence.
 `docker compose up` takes other ports when 8080 and the rest are in use (`PAY_PORT`, `EVIDENCE_PORT`, `CONSOLES_PORT` and more, listed in `docker-compose.yml`). `scripts/smoke.py` reads `FOYU_PAY_URL` and `FOYU_PAY_EVIDENCE_URL`, like the guides.
 - Python clients: `verify_webhook` takes the raw body as bytes or text. A genuine delivery passed as bytes, which is what web frameworks hand over, was refused before.

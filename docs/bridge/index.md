@@ -21,7 +21,7 @@ protocol version is one adapter's change.
 
 -   **[Quickstart](https://foyu.ai/docs/bridge/quickstart/)**
 
-    Run Bridge with the released Magister and Pay on one machine, checked end to end with one command.
+    Run Bridge with the released Magister and Pay on one machine and take one paid test order through them, with one command.
 
 -   **[Examples](https://foyu.ai/docs/bridge/examples/)**
 
@@ -67,7 +67,7 @@ cd foyu-bridge
 corepack enable
 pnpm install
 pnpm verify                  # lint, types, build, tests with coverage, layout, secret scan, conformance
-node stack/quickstart.mjs    # Bridge with the released Magister and Pay, checked end to end
+node stack/quickstart.mjs    # Bridge with the released Magister and Pay, with one paid test order
 pnpm tsx examples/mcp-client.ts
 ```
 
