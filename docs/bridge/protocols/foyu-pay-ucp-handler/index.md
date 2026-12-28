@@ -5,7 +5,7 @@ served by Bridge at `/handlers/ai.foyu.pay`, and its config schema at `/handlers
 
 The config says, in fields an agent can read before it pays:
 `mode`: `test` (no live money until a signed partner contract, counsel's sign-off and the owner's go-ahead).
-`accepts`: the credentials FOYU Pay takes (`stripe_spt` in test mode, `network_token`, `foyu_pay_token`).
+`accepts`: the credentials FOYU Pay takes (`stripe_spt`, in test mode). Any other token is refused.
 `requires`: a policy decision from FOYU Magister and an idempotency key.
 `fee`: FOYU's take rate, 500 basis points, collected as an application fee and shown before authorisation.
 

@@ -2402,12 +2402,16 @@
 <td><code>FOYU-Mandate-Id</code></td>
 <td>Only when you hold a mandate that is not from a link, such as <code>mdt_demo_1</code> on a local Bridge</td>
 </tr>
+<tr>
+<td><code>FOYU-Repeat-Of</code></td>
+<td>Only to buy the same basket again on purpose: the id of the finished order (<a href="../order-path/#buying-the-same-basket-again">the order path</a>)</td>
+</tr>
 </tbody>
 </table>
 <p><code>own-assistant.mjs</code> in <a href="../../examples/">the examples</a> sends these requests.</p>
 <h2 id="rules">Rules</h2>
 <p><code>metadata</code> is refused on create, update and complete. It is free text and could reach policy (G6).
-- Payment is a Stripe SPT (<code>spt_…</code>) or a partner vault token. A card number is refused (G2).
+- Payment is a Stripe SPT (<code>spt_…</code>). A card number is refused (G2), and so is any other token: FOYU Pay cannot charge it, and never takes the shopper's saved method in its place.
 - ACP uses lowercase currency codes and canonical uses uppercase; the adapter converts both ways.
 - Order webhooks are signed <code>Merchant-Signature: t=…,v1=&lt;hex HMAC-SHA256 of "t.body"&gt;</code>, with a five-minute window.</p>
 <h2 id="status-map">Status map</h2>

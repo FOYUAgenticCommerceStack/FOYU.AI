@@ -2170,7 +2170,7 @@
 served by Bridge at <code>/handlers/ai.foyu.pay</code>, and its config schema at <code>/handlers/ai.foyu.pay/config.schema.json</code>.</p>
 <p>The config says, in fields an agent can read before it pays:
 <code>mode</code>: <code>test</code> (no live money until a signed partner contract, counsel's sign-off and the owner's go-ahead).
-<code>accepts</code>: the credentials FOYU Pay takes (<code>stripe_spt</code> in test mode, <code>network_token</code>, <code>foyu_pay_token</code>).
+<code>accepts</code>: the credentials FOYU Pay takes (<code>stripe_spt</code>, in test mode). Any other token is refused.
 <code>requires</code>: a policy decision from FOYU Magister and an idempotency key.
 <code>fee</code>: FOYU's take rate, 500 basis points, collected as an application fee and shown before authorisation.</p>
 <p>The handler never receives a card number (G2) and FOYU Pay never holds funds (G1).</p>

@@ -6,7 +6,8 @@ are recorded as duplicates. Test mode, fictional stores, test keys. Nothing here
 
 Run it yourself: `pnpm demo:six-doors` (writes `reports/demo/six-doors.json`). The proof workflow runs it on every change to the demo.
 
-Run of 26 Nov 2026, 08:06 UTC (commit on branch `claude/bridge-m10`):
+Run of 26 Nov 2026, 08:06 UTC (commit on branch `claude/bridge-m10`). MPP was paid with its `card` method then; Bridge
+now offers `stripe` and `foyu` there:
 
 | Door | Protocol version | HTTP | Order | State | What the agent got back |
 |---|---|---|---|---|---|

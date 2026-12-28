@@ -42,7 +42,8 @@ checkout mandate, or both:
 ```
 
 Without a mandate, send `FOYU-End-User` (your own id for the shopper), so Bridge finds the limits that shopper signed for
-your assistant. `pnpm demo:six-doors` signs and sends these requests; the code is in `demo/six-doors.ts`.
+your assistant. `FOYU-Repeat-Of` buys the same basket again on purpose ([the order path](https://foyu.ai/docs/bridge/protocols/order-path/#buying-the-same-basket-again)).
+`pnpm demo:six-doors` signs and sends these requests; the code is in `demo/six-doors.ts`.
 
 ## Status map
 | UCP | Canonical order state |
@@ -54,7 +55,11 @@ your assistant. `pnpm demo:six-doors` signs and sends these requests; the code i
 | completed | placed |
 | canceled | cancelled |
 
-Payment tokens are opaque; a card number is refused (G2).
+The payment token is a Stripe shared payment token (`spt_…`). A card number is refused (G2), and so is any other token:
+FOYU Pay cannot charge it, and never takes the shopper's saved method in its place. So is a request with two tokens, or
+with a credential that has no `token`, or with the token anywhere else, such as in the request that creates the checkout. Send no credential to pay with the saved method.
+
+`order.id` is the confirmation number. `FOYU-Repeat-Of` takes it as it is.
 
 ---
 Source: https://foyu.ai/docs/bridge/protocols/ucp/

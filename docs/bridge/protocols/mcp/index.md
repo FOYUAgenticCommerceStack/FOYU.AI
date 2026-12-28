@@ -27,6 +27,9 @@ Agents get a five-minute bearer token from `POST /oauth/token` (client credentia
 | `place_order` | `Commerce.placeOrder` (Magister decides; Pay pays) |
 | `get_order` | `Commerce.getOrder` |
 
+The same cart is the same order, also under a new `idempotency_key`. To buy it once more, `place_order` takes `repeat_of`,
+the id of the finished order ([the order path](https://foyu.ai/docs/bridge/protocols/order-path/#buying-the-same-basket-again)).
+
 ## Tasks extension
 When the client declares `io.modelcontextprotocol/tasks`, an order that waits for the shopper returns `resultType: "task"`. The client polls `tasks/get` until FOYU's engine or the shopper settles it. The extension shape is unverified (see `versions.md`).
 

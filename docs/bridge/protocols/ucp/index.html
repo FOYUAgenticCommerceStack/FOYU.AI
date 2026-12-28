@@ -2378,7 +2378,8 @@ checkout mandate, or both:</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>Without a mandate, send <code>FOYU-End-User</code> (your own id for the shopper), so Bridge finds the limits that shopper signed for
-your assistant. <code>pnpm demo:six-doors</code> signs and sends these requests; the code is in <code>demo/six-doors.ts</code>.</p>
+your assistant. <code>FOYU-Repeat-Of</code> buys the same basket again on purpose (<a href="../order-path/#buying-the-same-basket-again">the order path</a>).
+<code>pnpm demo:six-doors</code> signs and sends these requests; the code is in <code>demo/six-doors.ts</code>.</p>
 <h2 id="status-map">Status map</h2>
 <table>
 <thead>
@@ -2414,7 +2415,10 @@ your assistant. <code>pnpm demo:six-doors</code> signs and sends these requests;
 </tr>
 </tbody>
 </table>
-<p>Payment tokens are opaque; a card number is refused (G2).</p>
+<p>The payment token is a Stripe shared payment token (<code>spt_…</code>). A card number is refused (G2), and so is any other token:
+FOYU Pay cannot charge it, and never takes the shopper's saved method in its place. So is a request with two tokens, or
+with a credential that has no <code>token</code>, or with the token anywhere else, such as in the request that creates the checkout. Send no credential to pay with the saved method.</p>
+<p><code>order.id</code> is the confirmation number. <code>FOYU-Repeat-Of</code> takes it as it is.</p>
 
 
 

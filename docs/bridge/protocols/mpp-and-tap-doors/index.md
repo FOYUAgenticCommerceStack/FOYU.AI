@@ -15,19 +15,20 @@ agent may look at products; an order from one that FOYU has not set `live` gets 
 The body holds only `lines` (sku and quantity) and an optional `mandate_id`. Any other field is refused, so store or
 agent text cannot reach policy (G6). Every order needs an `Idempotency-Key` header (up to 128 characters).
 
+`FOYU-Repeat-Of` buys the same basket again on purpose ([the order path](https://foyu.ai/docs/bridge/protocols/order-path/#buying-the-same-basket-again)).
+
 ## Visa TAP: `POST /m/{merchant}/checkout`
 One signed request places the order. Answers: 201 placed, 202 waiting for the shopper, 403 refused by policy.
 
 ## MPP: `POST /mpp/{merchant}/orders`
-Pinned to `tempoxyz/mpp-specs` commit `aeaeb83`. Three methods: `card` (draft-card-charge-00), `stripe`
+Pinned to `tempoxyz/mpp-specs` commit `aeaeb83`. Two methods: `stripe`
 (draft-stripe-charge-00) and FOYU's own `foyu` ([mpp-foyu-method.md](https://foyu.ai/docs/bridge/protocols/mpp-foyu-method/)).
 
 1. Without `Authorization: Payment`, Bridge prices the cart and answers **402** with one `WWW-Authenticate: Payment`
-   challenge per method, all in one header: `card`, then `stripe` (only when `BRIDGE_MPP_STRIPE_PROFILE` is set),
+   challenge per method, all in one header: `stripe` (only when `BRIDGE_MPP_STRIPE_PROFILE` is set),
    then `foyu`. Each is for the merchant's total, bound with HMAC to the cart hash and the merchant, and expires in
    five minutes.
 2. The agent picks one and sends the same request again with `Authorization: Payment <credential>`:
-`card`: an encrypted card network token (never a card number, G2);
 `stripe`: a Stripe Shared Payment Token (`payload.spt`, `spt_...`). Bridge checks the challenge named its own
      Stripe profile and passes the token to FOYU Pay as `stripe_spt`. FOYU Pay creates the Stripe PaymentIntent in
      test mode; Bridge never calls Stripe;
@@ -41,7 +42,8 @@ Pinned to `tempoxyz/mpp-specs` commit `aeaeb83`. Three methods: `card` (draft-ca
 random one (fine for one instance and for tests). `BRIDGE_MPP_STRIPE_PROFILE` is FOYU's Stripe Business Network
 Profile id; Bridge refuses to start with one that does not begin `profile_test_`. Stripe offers Shared Payment
 Tokens only to sellers in the US, Canada and some European countries. Crypto methods (Tempo, stablecoins,
-Lightning, other chains) stay off (ADR 0003).
+Lightning, other chains) stay off (ADR 0003). The method `card` (draft-card-charge-00, an encrypted network token) is read
+by the adapter but not offered: FOYU Pay cannot charge a network token yet.
 
 ---
 Source: https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/

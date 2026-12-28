@@ -52,7 +52,8 @@ each other and themselves by these addresses.
 - **A database or a crash.** Everything is in memory. For crashes and lost messages, see
   [docs/proof/exactly-once.md](https://foyu.ai/docs/bridge/proof/exactly-once/).
 - **Shopping for the same basket twice.** FOYU Bridge treats the same basket at the same price, from the same shopper
-  and store, as one order, however many assistants send it.
+  and store, as one order, however many assistants send it. To buy it again on purpose, the assistant names the first order
+  ([the order path](https://foyu.ai/docs/bridge/protocols/order-path/#buying-the-same-basket-again)).
 
 ## Files
 

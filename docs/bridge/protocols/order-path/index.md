@@ -5,7 +5,7 @@ Bridge is FOYU's reach into every assistant: whichever door an agent uses, the o
 engine and is paid through FOYU Pay with FOYU's take rate.
 
 1. **Price.** Bridge prices the cart from the merchant's catalogue. If an agent's cart has other prices or totals, it is refused (`cart_changed`).
-2. **One order.** The order key is built from the shopper (`principal:<id>` when the mandate names one, else the mandate id, else the agent), the merchant and the cart hash. The cart hash does not depend on the cart id, so the same order through two doors, or a retry, returns the first order. Concurrent duplicates wait for the first. With Postgres the key is claimed in `bridge.order_keys`, so this holds across several Bridge instances too.
+2. **One order.** The order key is built from the shopper (`principal:<id>` when the mandate names one, else the mandate id, else the agent), the merchant and the cart hash. The cart hash does not depend on the cart id, so the same order through two doors, or a retry, returns the first order. Concurrent duplicates wait for the first. With Postgres the key is claimed in `bridge.order_keys`, so this holds across several Bridge instances too. An agent that means to buy the same basket again says so: see [below](#buying-the-same-basket-again).
 3. **Decide.** Magister's policy engine gets only identifiers and numbers (`assertPolicySafe`). It returns allow, ask or deny with a signed 60-second decision token bound to mandate, merchant, amount and cart hash. Bridge checks the signature and every bound field before it goes on.
 4. **Hold unverified agents.** An agent whose identity was not verified never gets an automatic order: even an allow is held as `needs_shopper` until the shopper approves.
 5. **Pay.** Only allow (or ask plus the shopper's approval or signed cart mandate) reaches FOYU Pay. Pay re-checks every field of the token, applies FOYU's take rate (500 basis points) and posts a balanced ledger entry.
@@ -20,10 +20,36 @@ The same cart reaches one order whichever door the agent uses. `pnpm demo:six-do
 | A2A | `POST /a2a` `SendMessage` with a `application/vnd.foyu.cart+json` part | OAuth bearer token | FOYU Pay on file |
 | UCP | `POST /ucp/{m}/checkout-sessions` then `/complete` | UCP agent profile signature | FOYU Pay handler `foyu_pay_test` |
 | ACP | `POST /acp/{m}/checkout_sessions` then `/complete` | OAuth bearer token | Stripe Shared Payment Token (test) |
-| MPP | `POST /mpp/{m}/orders` | Web Bot Auth / Visa TAP signature | MPP card credential (encrypted network token) |
+| MPP | `POST /mpp/{m}/orders` | Web Bot Auth / Visa TAP signature | Stripe Shared Payment Token (test) or the owner's FOYU mandate (`foyu`) |
 | Visa TAP | `POST /m/{m}/checkout` | Visa TAP signature over method, path and body | FOYU Pay on file |
 
 The MPP and TAP doors are described in `mpp-and-tap-doors.md`.
+
+A payment token FOYU Pay cannot charge is refused at every door, before Magister is asked. Bridge never charges the
+shopper's saved method in its place: to pay with the saved method, send no token (ACP always needs one).
+
+When an order waits for the shopper's yes, Bridge keeps the token with the order, apart from the order itself and the
+log, and pays with it after the yes. If the agent sends the order again with another token while it waits, that one pays;
+another agent's token never does. It is wiped the moment the order is placed or cancelled.
+
+## Buying the same basket again
+The same basket, at the same price, from the same shopper and store is the same order, today or next month, whichever
+assistant sends it. That is what stops a retry from charging twice. When the shopper wants it once more, the agent names
+the order it repeats:
+
+| Door | How |
+|---|---|
+| UCP, ACP, MPP, Visa TAP, and MCP or A2A as well | Header `FOYU-Repeat-Of: <order id>`, or the confirmation number (`FOYU-` and ten characters) |
+| MCP | `repeat_of` in `place_order` |
+| A2A | `repeatOf` in the FOYU extension's metadata |
+
+- The order named must be finished (placed or cancelled) and belong to the same shopper, or to the same agent when no
+  shopper is known. Otherwise the answer is that no such order exists.
+- The basket and its price must be the same as in that order. If they changed, it is a new order already: send it without the name.
+- Magister decides and FOYU Pay pays afresh, under the shopper's limits as they are now.
+- Retries stay safe. Everything that names the same earlier order is one second order. A third purchase names the second order.
+- An agent that sends the same basket under a new idempotency key and names nothing gets its first order back, with a
+  notice (`duplicate_order`) that says how to buy it again.
 
 ## Idempotency keys and limits
 Every order needs an idempotency key: the `Idempotency-Key` header (UCP, ACP, MPP, Visa TAP), `idempotency_key` (MCP)

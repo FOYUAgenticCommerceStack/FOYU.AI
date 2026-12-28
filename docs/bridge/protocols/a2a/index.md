@@ -54,6 +54,8 @@ FOYU-End-User: shopper-77
 
 `FOYU-End-User` is your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant.
 `mandateId` in the metadata is only for a mandate that is not from a link, such as `mdt_demo_1` on a local Bridge.
+`repeatOf` in the metadata, or the header `FOYU-Repeat-Of`, buys the same basket again on purpose
+([the order path](https://foyu.ai/docs/bridge/protocols/order-path/#buying-the-same-basket-again)).
 `own-assistant.mjs` in [the examples](https://foyu.ai/docs/bridge/examples/) sends the order.
 
 ## Task states
