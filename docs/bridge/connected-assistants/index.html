@@ -2320,7 +2320,7 @@
 <li>The shopper sets limits and confirms with Face ID.</li>
 <li>FOYU ID signs an intent mandate that names <code>did:foyu:agent:foyu-bridge</code> as the agent, with a per-order limit and a no-ask amount. It also signs a consent <code>{type: "AssistantLink", code, mandateId, at}</code>.</li>
 <li>The app sends both to <code>POST /bridge/v1/links/{code}/complete</code>.</li>
-<li><strong>Bridge checks both signatures</strong> against FOYU ID's published shopper keys (<code>FOYU_ID_KEYS_URL</code>). It then lodges the mandate with Magister, which checks the signature again.</li>
+<li><strong>Bridge checks both signatures</strong> against FOYU ID's published shopper keys (<code>FOYU_ID_KEYS_URL</code>). When FOYU ID cannot be reached, the keys it read last count for five minutes; after that only a stop (disconnect, pause, decline) is accepted until FOYU ID answers. It then lodges the mandate with Magister, which checks the signature again.</li>
 <li><strong>The assistant orders through any door.</strong> Magister decides under the shopper's mandate. Magister lists Bridge as FOYU's own gateway (<code>MAGISTER_FIRST_PARTY_AGENTS</code>), so an order can be allowed, and every such decision says so in its reasons.</li>
 <li><strong>Below the no-ask amount:</strong> Bridge signs FOYU Pay's cart mandate as its agent (<code>did:foyu:agent:foyu-bridge#agent-1</code>, published in <code>/.well-known/jwks.json</code>). It sends the cart mandate to Pay together with the shopper's intent mandate and Magister's decision token.</li>
 <li><strong>Anything else:</strong> the order waits for the shopper. The assistant gets the link <code>https://foyu.ai/app/assistant-order?order={id}</code>.<ul>

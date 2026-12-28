@@ -11,6 +11,7 @@ They were written on 1 Dec 2026 from the code on `main` (commit `ed84b12`), so t
 | [0004](https://foyu.ai/docs/pay/adr/0004-live-mode-switch-and-readiness-gates/) | No live-mode switch in code; live readiness is a register of gates | Accepted |
 | [0005](https://foyu.ai/docs/pay/adr/0005-sub-minor-usage-and-rounding/) | Sub-minor usage summed exactly, settled once by floor with the remainder carried; exact half-up division in the money path | Accepted |
 | [0006](https://foyu.ai/docs/pay/adr/0006-verifiable-order-receipts/) | Every completed order has an Ed25519-signed receipt (asked, decided, charged, refunded, ledger hashes) checkable with public keys only | Accepted |
+| 0007 | Pay checks the shopper's mandate again on its own evidence, and refuses what it cannot check | Accepted (2 Dec 2026) |
 
 ## How these relate to `docs/decisions/`
 `docs/decisions/` holds the earlier decision records (DR 0001-0008, 25-30 Nov 2026), each written when a milestone

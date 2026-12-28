@@ -11,7 +11,7 @@ An outside assistant (ChatGPT, Gemini, Claude, a bank's assistant) is **never a 
    - The shopper sets limits and confirms with Face ID.
    - FOYU ID signs an intent mandate that names `did:foyu:agent:foyu-bridge` as the agent, with a per-order limit and a no-ask amount. It also signs a consent `{type: "AssistantLink", code, mandateId, at}`.
    - The app sends both to `POST /bridge/v1/links/{code}/complete`.
-3. **Bridge checks both signatures** against FOYU ID's published shopper keys (`FOYU_ID_KEYS_URL`). It then lodges the mandate with Magister, which checks the signature again.
+3. **Bridge checks both signatures** against FOYU ID's published shopper keys (`FOYU_ID_KEYS_URL`). When FOYU ID cannot be reached, the keys it read last count for five minutes; after that only a stop (disconnect, pause, decline) is accepted until FOYU ID answers. It then lodges the mandate with Magister, which checks the signature again.
 4. **The assistant orders through any door.** Magister decides under the shopper's mandate. Magister lists Bridge as FOYU's own gateway (`MAGISTER_FIRST_PARTY_AGENTS`), so an order can be allowed, and every such decision says so in its reasons.
    - **Below the no-ask amount:** Bridge signs FOYU Pay's cart mandate as its agent (`did:foyu:agent:foyu-bridge#agent-1`, published in `/.well-known/jwks.json`). It sends the cart mandate to Pay together with the shopper's intent mandate and Magister's decision token.
    - **Anything else:** the order waits for the shopper. The assistant gets the link `https://foyu.ai/app/assistant-order?order={id}`.
