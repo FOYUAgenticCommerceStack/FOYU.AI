@@ -7,6 +7,7 @@ Early work landed as direct commits; those entries have no pull request link.
 ## Unreleased
 
 - The one-command stack (`node stack/quickstart.mjs`) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.
+- When FOYU ID cannot be reached, Bridge trusts the shopper keys it read last for five minutes, not without end. After that it takes no new link, limit or approval until FOYU ID answers. A shopper can always stop: disconnect, pause and decline keep working.
 - A slow database no longer holds up orders. The event log is written in batches, one statement each, and an order waits only for the events before its own.
 
 - One version number: `BRIDGE_VERSION`, the discovery document, the agent card and `/metrics` say the released version, 0.3.0 (they said 0.8.0). A test holds it to `package.json`.

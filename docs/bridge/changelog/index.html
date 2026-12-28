@@ -2301,6 +2301,7 @@
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The one-command stack (<code>node stack/quickstart.mjs</code>) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.</li>
+<li>When FOYU ID cannot be reached, Bridge trusts the shopper keys it read last for five minutes, not without end. After that it takes no new link, limit or approval until FOYU ID answers. A shopper can always stop: disconnect, pause and decline keep working.</li>
 <li>
 <p>A slow database no longer holds up orders. The event log is written in batches, one statement each, and an order waits only for the events before its own.</p>
 </li>
