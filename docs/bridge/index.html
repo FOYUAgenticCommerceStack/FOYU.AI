@@ -198,6 +198,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2317,13 +2320,13 @@
 
 
 
-<h1 id="bridge">Bridge<a class="headerlink" href="#bridge" title="Permanent link">&para;</a></h1>
+<h1 id="bridge">Bridge</h1>
 <p><strong>FOYU's reach into every assistant.</strong> Every agent surface, from ChatGPT, Gemini, Claude and Copilot to bank and
 telco assistants and developer agents, speaks a different protocol. Bridge keeps one canonical commerce model and one
 adapter per protocol, so traffic from any assistant becomes an order that passes FOYU Magister's policy engine and is
 paid through FOYU Pay with FOYU's take rate. A merchant integrates once and is reachable from every assistant. A new
 protocol version is one adapter's change.</p>
-<h2 id="why-bridge">Why Bridge<a class="headerlink" href="#why-bridge" title="Permanent link">&para;</a></h2>
+<h2 id="why-bridge">Why Bridge</h2>
 <ul>
 <li><strong>Bridge never decides.</strong> Every inbound order goes to Magister's policy engine. Nothing reaches FOYU Pay or a
   checkout without a signed policy decision id.</li>
@@ -2334,7 +2337,7 @@ protocol version is one adapter's change.</p>
 <li><strong>Exactly once.</strong> Every message writes an event with an idempotency key. A retry returns the first answer and never
   creates a second order. The property is checked by tests and by a formal model.</li>
 </ul>
-<h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
+<h2 id="start-here">Start here</h2>
 <div class="grid cards">
 <ul>
 <li>
@@ -2355,7 +2358,7 @@ protocol version is one adapter's change.</p>
 </li>
 </ul>
 </div>
-<h2 id="protocols">Protocols<a class="headerlink" href="#protocols" title="Permanent link">&para;</a></h2>
+<h2 id="protocols">Protocols</h2>
 <p>Each adapter is pinned to a released version read from the protocol owner's official source, or to a dated
 revision where the owner publishes no releases.
 <a href="protocols/versions/">Pinned versions</a> lists them, with anything that could not be verified.</p>
@@ -2401,7 +2404,7 @@ revision where the owner publishes no releases.
 </tbody>
 </table>
 <p>x402 and every crypto rail stay off. <a href="adr/0003-x402-off/">ADR 0003</a> gives the reason.</p>
-<h2 id="run-it-from-source">Run it from source<a class="headerlink" href="#run-it-from-source" title="Permanent link">&para;</a></h2>
+<h2 id="run-it-from-source">Run it from source</h2>
 <p>The Bridge repository is open by invitation:
 <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a> and we email you when it is your turn. To
 connect an assistant or an agent without it, see <a href="https://foyu.ai/docs/mcp/">MCP servers</a> and
@@ -2417,7 +2420,7 @@ pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/mcp-client.ts
 </code></pre></div>
 <p>Bridge describes itself at <code>GET /bridge/v1/version</code>, readiness at <code>GET /readyz</code> and which protocols conform at
 <code>GET /bridge/v1/conformance</code>. <a href="onboarding/">Your first hour in the code</a> walks through the repository.</p>
-<h2 id="what-works-today">What works today<a class="headerlink" href="#what-works-today" title="Permanent link">&para;</a></h2>
+<h2 id="what-works-today">What works today</h2>
 <table>
 <thead>
 <tr>

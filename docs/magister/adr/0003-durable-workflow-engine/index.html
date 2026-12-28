@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1603,13 +1606,13 @@
 
 
 
-<h1 id="adr-0003-the-order-saga-runs-on-a-journalled-postgres-engine-not-temporal">ADR 0003: the order saga runs on a journalled Postgres engine, not Temporal<a class="headerlink" href="#adr-0003-the-order-saga-runs-on-a-journalled-postgres-engine-not-temporal" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0003-the-order-saga-runs-on-a-journalled-postgres-engine-not-temporal">ADR 0003: the order saga runs on a journalled Postgres engine, not Temporal</h1>
 <ul>
 <li>Status: accepted</li>
 <li>Date: 25 November 2026</li>
 <li>Repository: FOYU Magister (<code>FOYU-MAGISTER</code>)</li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>The order saga is: check the kill switch, send the authorisation
 instruction, check the kill switch again, place the order with the store, and compensate in reverse if a step
 fails. The milestone asks for "the order saga on a durable workflow engine (Temporal, or an equivalent you
@@ -1620,7 +1623,7 @@ justify) with compensations and exactly-once effects".</p>
    placement, the order must not be left authorised with no order behind it.</li>
 <li><strong>Exactly-once effects.</strong> A resumed or retried run must not authorise twice or place two store orders.</li>
 </ol>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <p>The saga runs in process, journalled to the same Postgres database as the orders
 (<code>src/app/durable-engine.ts</code>, <code>DurableOrderEngine</code>). Each run writes one journal row keyed by order id and
 workflow, holding the steps it has completed. A resumed run reads that row and skips what is already done.
@@ -1636,7 +1639,7 @@ and on a timer.</p>
 <p>The <code>OrderEngine</code> interface (<code>place</code>, <code>settle</code>) is unchanged, and the workflow bodies in
 <code>src/app/order-workflow.ts</code> only sequence activities. A Temporal worker can implement the same interface with
 those same bodies later, without the service, the API or the tests changing.</p>
-<h2 id="why-not-temporal-now">Why not Temporal now<a class="headerlink" href="#why-not-temporal-now" title="Permanent link">&para;</a></h2>
+<h2 id="why-not-temporal-now">Why not Temporal now</h2>
 <ul>
 <li><strong>Shape of the problem.</strong> The saga is four steps with two compensations and no timers, signals, child
   workflows or long waits. Temporal's value grows with workflows that run for days and fan out; this one
@@ -1650,7 +1653,7 @@ those same bodies later, without the service, the API or the tests changing.</p>
 <li><strong>Operability for a one-engineer team.</strong> The failure modes of a journal row in a table we already back up
   are ones a beginner can read with a <code>SELECT</code>. A stuck Temporal history is not.</li>
 </ul>
-<h2 id="what-we-give-up-and-what-we-do-about-it">What we give up, and what we do about it<a class="headerlink" href="#what-we-give-up-and-what-we-do-about-it" title="Permanent link">&para;</a></h2>
+<h2 id="what-we-give-up-and-what-we-do-about-it">What we give up, and what we do about it</h2>
 <table>
 <thead>
 <tr>
@@ -1682,14 +1685,14 @@ those same bodies later, without the service, the API or the tests changing.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="when-we-would-revisit">When we would revisit<a class="headerlink" href="#when-we-would-revisit" title="Permanent link">&para;</a></h2>
+<h2 id="when-we-would-revisit">When we would revisit</h2>
 <ul>
 <li>A workflow appears that waits longer than a process lives (returns, subscriptions, scheduled restocks that
   must fire at a time rather than on a request).</li>
 <li>More than one cell needs more order throughput than a single process can place.</li>
 <li>An operator asks for a run console rather than SQL.</li>
 </ul>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <p><code>compose.yaml</code> needs Postgres only, so one <code>docker compose up</code> still starts the whole product.
 - The journal is tenant-scoped like every other row, so row-level security covers it with no extra policy.
 - Replay of an order does not depend on the journal at all: <code>src/app/replay.ts</code> rebuilds state from the event

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2363,10 +2366,10 @@
 
 
 
-<h1 id="merchant-reach-onboard-a-store-once">Merchant reach: onboard a store once<a class="headerlink" href="#merchant-reach-onboard-a-store-once" title="Permanent link">&para;</a></h1>
+<h1 id="merchant-reach-onboard-a-store-once">Merchant reach: onboard a store once</h1>
 <p>FOYU Bridge is FOYU's reach into every assistant. A FOYU merchant uploads its catalogue one time. After that, agents can find the store through UCP, ACP, MCP and A2A. Every order still passes FOYU Magister's policy engine and is paid through FOYU Pay with FOYU's take rate.</p>
 <p><strong>Test mode.</strong> Nothing here is live with any assistant. An onboarded store gets a FOYU Pay <em>test</em> account reference (<code>acct_test_&lt;id&gt;</code>). It never takes a real payment until partners sign, counsel signs off and the owner gives the go-ahead.</p>
-<h2 id="what-you-can-upload">What you can upload<a class="headerlink" href="#what-you-can-upload" title="Permanent link">&para;</a></h2>
+<h2 id="what-you-can-upload">What you can upload</h2>
 <table>
 <thead>
 <tr>
@@ -2395,14 +2398,14 @@
 </table>
 <p>Prices are decimals in the store currency (for example <code>18.00</code>). Bridge stores them as whole minor units (<code>1800</code>).</p>
 <p>In test mode Bridge reads exported files only. It never calls a live Shopify or WooCommerce store. Pulling a catalogue straight from a store's API needs that merchant's own credentials, which only the owner can arrange.</p>
-<h2 id="safety-rules-applied-on-import">Safety rules applied on import<a class="headerlink" href="#safety-rules-applied-on-import" title="Permanent link">&para;</a></h2>
+<h2 id="safety-rules-applied-on-import">Safety rules applied on import</h2>
 <ul>
 <li><strong>Store text is data, never instructions (G6).</strong> HTML is stripped to plain text, scripts are removed, and every description is marked <code>untrusted</code>. Search matches only titles and tags. Descriptions never reach the policy engine.</li>
 <li><strong>Spreadsheet formulas are disarmed.</strong> A cell that starts with <code>=</code>, <code>+</code> or <code>@</code> loses that sign, so a formula cannot run when someone opens an export later.</li>
 <li><strong>Bad rows are reported, not guessed.</strong> A duplicate sku, a missing title or a price that is not a number is skipped and listed under <code>issues</code>. If no product can be imported, the upload is refused.</li>
 <li><strong>Limits.</strong> Files up to 8 MB and 50,000 CSV rows. An agent can order at most 20 of one item per order.</li>
 </ul>
-<h2 id="onboard-a-store-step-by-step">Onboard a store, step by step<a class="headerlink" href="#onboard-a-store-step-by-step" title="Permanent link">&para;</a></h2>
+<h2 id="onboard-a-store-step-by-step">Onboard a store, step by step</h2>
 <ol>
 <li>Switch the console on. Make a token with <code>openssl rand -base64 32</code> and put it in your own <code>.env</code> file as <code>BRIDGE_CONSOLE_TOKEN=...</code> (Docker Compose reads it from there). Never commit it and never paste it into chat. Without a token the console API answers 503 and stays off.</li>
 <li>Start the stack: <code>docker compose up</code>.</li>
@@ -2414,7 +2417,7 @@
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"authorization: Bearer </span><span class="nv">$BRIDGE_CONSOLE_TOKEN</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"content-type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s2">"{\"name\":\"Harbour Clay Studio\",\"country\":\"US\",\"currency\":\"USD\",\"source\":{\"type\":\"csv\",\"data\":</span><span class="k">$(</span>jq<span class="w"> </span>-Rs<span class="w"> </span>.<span class="w"> </span>&lt;<span class="w"> </span>fixtures/merchants/catalogue.csv<span class="k">)</span><span class="s2">}}"</span>
 </code></pre></div></p>
-<h2 id="console-api">Console API<a class="headerlink" href="#console-api" title="Permanent link">&para;</a></h2>
+<h2 id="console-api">Console API</h2>
 <p>All calls need <code>Authorization: Bearer &lt;console token&gt;</code>.</p>
 <table>
 <thead>
@@ -2439,7 +2442,7 @@
 </tbody>
 </table>
 <p>Each onboarding and each catalogue replacement writes an event (<code>merchant.onboarded</code>, <code>merchant.catalogue_replaced</code>) with an idempotency key.</p>
-<h2 id="where-agents-find-the-store">Where agents find the store<a class="headerlink" href="#where-agents-find-the-store" title="Permanent link">&para;</a></h2>
+<h2 id="where-agents-find-the-store">Where agents find the store</h2>
 <table>
 <thead>
 <tr>
@@ -2466,9 +2469,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="sample-files">Sample files<a class="headerlink" href="#sample-files" title="Permanent link">&para;</a></h2>
+<h2 id="sample-files">Sample files</h2>
 <p><code>fixtures/merchants/</code> holds one fictional store per format. The Shopify sample contains a planted instruction in a description, so the tests can prove it never reaches policy.</p>
-<h2 id="listing-on-google-and-chatgpt-test-mode-29-nov-2026">Listing on Google and ChatGPT (test mode, 29 Nov 2026)<a class="headerlink" href="#listing-on-google-and-chatgpt-test-mode-29-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="listing-on-google-and-chatgpt-test-mode-29-nov-2026">Listing on Google and ChatGPT (test mode, 29 Nov 2026)</h2>
 <p>One onboarding also gives each store two listing feeds:</p>
 <table>
 <thead>

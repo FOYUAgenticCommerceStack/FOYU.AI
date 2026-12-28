@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,11 +1864,11 @@
 
 
 
-<h1 id="verify-a-receipt">Verify a receipt<a class="headerlink" href="#verify-a-receipt" title="Permanent link">&para;</a></h1>
+<h1 id="verify-a-receipt">Verify a receipt</h1>
 <p>Every completed order has a receipt signed by FOYU Pay: what was asked (the shopper's mandates), what was decided
 (Magister's decision and every fee line), what was charged and refunded, any dispute, and the hash of every ledger
 entry booked for it. Anyone with Pay's public keys can check it, without trusting FOYU's word.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>
 node<span class="w"> </span>examples/guides/verify-a-receipt.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1951,7 +1954,7 @@ node<span class="w"> </span>examples/guides/verify-a-receipt.mjs<span class="w">
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">verifyReceipt</span><span class="p">(</span><span class="nx">receipt</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">verifyReceipt</span><span class="p">(</span><span class="nx">changed</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">leaf</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">entry</span><span class="p">.</span><span class="nx">hash</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">folded</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">root</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"the receipt does not check out"</span><span class="p">);</span>
 </code></pre></div>
 </details>
-<h2 id="1-get-the-signed-receipt">1. Get the signed receipt<a class="headerlink" href="#1-get-the-signed-receipt" title="Permanent link">&para;</a></h2>
+<h2 id="1-get-the-signed-receipt">1. Get the signed receipt</h2>
 <p>A receipt exists once the order is complete: captured, refunded, partially refunded, returned or voided. An order
 still in flight answers <code>409</code>. Scope: <code>receipts:read</code>.</p>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/receipts/{id}/signed</code> · <a href="../../reference/rest/#getsignedreceipt">reference</a></p>
@@ -2080,7 +2083,7 @@ still in flight answers <code>409</code>. Scope: <code>receipts:read</code>.</p>
 </code></pre></div>
 <p>The answer above has FOYU's own fee line left out, as every example on this site does, so it will not verify as
 printed. A receipt from your sandbox verifies as it comes.</p>
-<h2 id="2-get-pays-public-keys">2. Get Pay's public keys<a class="headerlink" href="#2-get-pays-public-keys" title="Permanent link">&para;</a></h2>
+<h2 id="2-get-pays-public-keys">2. Get Pay's public keys</h2>
 <p>The keys are public: this call needs no API key. Each key has the time it became valid and, once retired, the time
 it stopped.</p>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/keys</code> · <a href="../../reference/rest/#listsigningkeys">reference</a></p>
@@ -2127,7 +2130,7 @@ it stopped.</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="3-check-the-signature">3. Check the signature<a class="headerlink" href="#3-check-the-signature" title="Permanent link">&para;</a></h2>
+<h2 id="3-check-the-signature">3. Check the signature</h2>
 <p>The signature is Ed25519 (<code>alg: "EdDSA"</code>) over the canonical JSON of <code>body</code>: keys sorted at every level, no
 whitespace, UTF-8. <code>sig</code> is base64url. Find the key whose <code>kid</code> the signature names, check that <code>issuedAt</code> falls
 inside that key's validity, then verify.</p>
@@ -2184,7 +2187,7 @@ inside that key's validity, then verify.</p>
 </div>
 </div>
 <p>Change any single field of the body and the check fails.</p>
-<h2 id="4-check-the-sums-and-the-ledger">4. Check the sums and the ledger<a class="headerlink" href="#4-check-the-sums-and-the-ledger" title="Permanent link">&para;</a></h2>
+<h2 id="4-check-the-sums-and-the-ledger">4. Check the sums and the ledger</h2>
 <p>A valid signature proves Pay issued the receipt. To check that it is consistent, also confirm that:</p>
 <ul>
 <li>the fee lines add up to the total;</li>

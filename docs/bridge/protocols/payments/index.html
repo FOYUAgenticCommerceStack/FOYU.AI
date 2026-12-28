@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2162,7 +2165,7 @@
 
 
 
-<h1 id="payment-credentials-and-identity-gate-1">Payment credentials and identity (Gate 1)<a class="headerlink" href="#payment-credentials-and-identity-gate-1" title="Permanent link">&para;</a></h1>
+<h1 id="payment-credentials-and-identity-gate-1">Payment credentials and identity (Gate 1)</h1>
 <p>Bridge never decides and never moves money. Each adapter below turns a protocol's credential into a canonical
 <code>PaymentCredential</code>, <code>Mandate</code> or <code>Agent</code>. FOYU Magister's policy engine decides, and FOYU Pay instructs its
 licensed partner. Card numbers are never received or stored (G2). Test mode only.</p>
@@ -2211,14 +2214,14 @@ licensed partner. Card numbers are never received or stored (G2). Test mode only
 own developer pages could not be read from the build machine; see <code>versions.md</code>.</p>
 <p>The canonical credential has no field for the MPP Payment Account Reference (PAR). It is dropped, not stored.
 A typed extension <code>mpp.payment_account_reference</code> is registered for when FOYU Pay's partner needs it.</p>
-<h1 id="ag-ui-renderer">AG-UI renderer<a class="headerlink" href="#ag-ui-renderer" title="Permanent link">&para;</a></h1>
+<h1 id="ag-ui-renderer">AG-UI renderer</h1>
 <p><strong>Pinned:</strong> <code>@ag-ui/core</code> 1.0.5 (protocol 1.0). Package: <code>packages/adapters/agui</code>. Outbound only.</p>
 <p><code>renderCart</code> and <code>renderOrder</code> turn a FOYU cart or order into AG-UI events: <code>RUN_STARTED</code>, <code>ACTIVITY_SNAPSHOT</code>
 (<code>foyu.cart</code> or <code>foyu.order</code>, carrying the canonical object and the approval link), then fixed FOYU sentences in
 <code>TEXT_MESSAGE_*</code>, then <code>RUN_FINISHED</code>. Store text appears only inside the activity content, as data, never in
 assistant text (G6). Every event is checked against the official <code>@ag-ui/core</code> schema in the tests. AG-UI is a
 renderer, not one of the nine order doors, so it has no conformance report.</p>
-<h1 id="agent-order-risk-signal-to-the-networks">Agent order risk signal to the networks<a class="headerlink" href="#agent-order-risk-signal-to-the-networks" title="Permanent link">&para;</a></h1>
+<h1 id="agent-order-risk-signal-to-the-networks">Agent order risk signal to the networks</h1>
 <p>FOYU Magister signs an agent order risk claim into every decision token about an agent's cart (rule
 <code>agent-order-risk/1</code>, FOYU-MAGISTER <code>src/order-risk.ts</code>, commit <code>73b025d</code>): score 0 to 100, band, factor codes and
 the circuit breaker (<code>score</code> or <code>price_halt</code>). Bridge carries it to the card networks' outbound messages.</p>

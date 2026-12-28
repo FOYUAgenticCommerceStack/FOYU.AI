@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -4869,13 +4872,13 @@
 
 
 
-<h1 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h1>
+<h1 id="rest-api">REST API</h1>
 <p>API version 1.0.0 · Pay 1.1.0 · OpenAPI 3.1.0 · <a href="../pay-v1.public.json">download the OpenAPI file</a></p>
 <p>Every route is under <code>/pay/v1</code>, apart from the health and version checks. Send your API key as <code>Authorization: Bearer &lt;key&gt;</code>; each key carries scopes. Every <code>POST</code> needs an <code>Idempotency-Key</code> header: a retry with the same key returns the first answer and never creates a second charge. Amounts are integers in minor units. Errors are RFC 9457 problem documents.</p>
 <p>The examples set two environment variables: <code>FOYU_PAY_URL</code>, your sandbox's address, and <code>FOYU_PAY_KEY</code>, your sandbox key (see <a href="../../api/">Using the API</a>). Every answer shown is a real answer from the API, recorded by its test suite against the payment partners' test simulators; lists are cut to three items. FOYU's own fee lines and the ledger's postings are left out of the examples. Operator routes are not listed.</p>
-<h2 id="system">System<a class="headerlink" href="#system" title="Permanent link">&para;</a></h2>
+<h2 id="system">System</h2>
 <p>Health, version, the OpenAPI file and the public keys that verify Pay's signed records</p>
-<h3 id="health">Liveness and readiness<a class="headerlink" href="#health" title="Permanent link">&para;</a></h3>
+<h3 id="health">Liveness and readiness</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/healthz</code></p>
@@ -4945,7 +4948,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="ready">Readiness: the database answers and the key directory is loaded (same checks as /healthz)<a class="headerlink" href="#ready" title="Permanent link">&para;</a></h3>
+<h3 id="ready">Readiness: the database answers and the key directory is loaded (same checks as /healthz)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/readyz</code></p>
@@ -5015,7 +5018,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getversion">Git commit, build time, package and API version, pinned contract hash and mode<a class="headerlink" href="#getversion" title="Permanent link">&para;</a></h3>
+<h3 id="getversion">Git commit, build time, package and API version, pinned contract hash and mode</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/v1/version</code></p>
@@ -5088,7 +5091,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getopenapi">This document<a class="headerlink" href="#getopenapi" title="Permanent link">&para;</a></h3>
+<h3 id="getopenapi">This document</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/openapi.json</code></p>
@@ -5160,7 +5163,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listsigningkeys">Public keys that verify FOYU Pay's signed records (active and retired)<a class="headerlink" href="#listsigningkeys" title="Permanent link">&para;</a></h3>
+<h3 id="listsigningkeys">Public keys that verify FOYU Pay's signed records (active and retired)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/keys</code></p>
@@ -5232,9 +5235,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="charges">Charges<a class="headerlink" href="#charges" title="Permanent link">&para;</a></h2>
+<h2 id="charges">Charges</h2>
 <p>Fee quotes and charges: Pay tells the licensed partner to authorise, after checking the mandate and the policy decision</p>
-<h3 id="createfeequote">Preview every fee before authorisation<a class="headerlink" href="#createfeequote" title="Permanent link">&para;</a></h3>
+<h3 id="createfeequote">Preview every fee before authorisation</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/fee-quotes</code></p>
@@ -5374,7 +5377,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listcharges">List this tenant's charges<a class="headerlink" href="#listcharges" title="Permanent link">&para;</a></h3>
+<h3 id="listcharges">List this tenant's charges</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/charges</code></p>
@@ -5525,7 +5528,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createcharge">Instruct the partner to authorise a charge<a class="headerlink" href="#createcharge" title="Permanent link">&para;</a></h3>
+<h3 id="createcharge">Instruct the partner to authorise a charge</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges</code></p>
@@ -5887,7 +5890,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getcharge">Get a charge<a class="headerlink" href="#getcharge" title="Permanent link">&para;</a></h3>
+<h3 id="getcharge">Get a charge</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/charges/{id}</code></p>
@@ -5997,7 +6000,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="confirmcharge">After 3-D Secure: ask the partner whether the shopper finished<a class="headerlink" href="#confirmcharge" title="Permanent link">&para;</a></h3>
+<h3 id="confirmcharge">After 3-D Secure: ask the partner whether the shopper finished</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/confirm</code></p>
@@ -6110,9 +6113,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="captures">Captures<a class="headerlink" href="#captures" title="Permanent link">&para;</a></h2>
+<h2 id="captures">Captures</h2>
 <p>Take the money for an authorised charge</p>
-<h3 id="capturecharge">Capture an authorised charge<a class="headerlink" href="#capturecharge" title="Permanent link">&para;</a></h3>
+<h3 id="capturecharge">Capture an authorised charge</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/capture</code></p>
@@ -6220,9 +6223,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="voids">Voids<a class="headerlink" href="#voids" title="Permanent link">&para;</a></h2>
+<h2 id="voids">Voids</h2>
 <p>Release an authorisation without taking the money</p>
-<h3 id="voidcharge">Void an authorisation<a class="headerlink" href="#voidcharge" title="Permanent link">&para;</a></h3>
+<h3 id="voidcharge">Void an authorisation</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/void</code></p>
@@ -6335,9 +6338,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="refunds">Refunds<a class="headerlink" href="#refunds" title="Permanent link">&para;</a></h2>
+<h2 id="refunds">Refunds</h2>
 <p>Give back all or part of a captured charge</p>
-<h3 id="createrefund">Refund all or part of a captured charge<a class="headerlink" href="#createrefund" title="Permanent link">&para;</a></h3>
+<h3 id="createrefund">Refund all or part of a captured charge</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/refunds</code></p>
@@ -6470,9 +6473,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h2>
+<h2 id="returns">Returns</h2>
 <p>Return or exchange order lines</p>
-<h3 id="listreturns">Returns and exchanges on a charge, with its order lines<a class="headerlink" href="#listreturns" title="Permanent link">&para;</a></h3>
+<h3 id="listreturns">Returns and exchanges on a charge, with its order lines</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/charges/{id}/returns</code></p>
@@ -6578,7 +6581,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createreturn">Return lines of a captured charge: refund their value less any restocking fee<a class="headerlink" href="#createreturn" title="Permanent link">&para;</a></h3>
+<h3 id="createreturn">Return lines of a captured charge: refund their value less any restocking fee</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/returns</code></p>
@@ -6768,7 +6771,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createexchange">Exchange lines: charge the replacement under the same mandate, then refund the lines (needs refunds:write and charges:write)<a class="headerlink" href="#createexchange" title="Permanent link">&para;</a></h3>
+<h3 id="createexchange">Exchange lines: charge the replacement under the same mandate, then refund the lines (needs refunds:write and charges:write)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/exchanges</code></p>
@@ -7225,9 +7228,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="disputes">Disputes<a class="headerlink" href="#disputes" title="Permanent link">&para;</a></h2>
+<h2 id="disputes">Disputes</h2>
 <p>Chargebacks and inquiries, with the evidence pack Pay builds</p>
-<h3 id="listdisputes">Disputes on this tenant's charges<a class="headerlink" href="#listdisputes" title="Permanent link">&para;</a></h3>
+<h3 id="listdisputes">Disputes on this tenant's charges</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/disputes</code></p>
@@ -7299,7 +7302,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getdispute">Get a dispute by its partner id<a class="headerlink" href="#getdispute" title="Permanent link">&para;</a></h3>
+<h3 id="getdispute">Get a dispute by its partner id</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/disputes/{id}</code></p>
@@ -7383,7 +7386,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getevidencepack">Preview the evidence pack FOYU would send for this dispute<a class="headerlink" href="#getevidencepack" title="Permanent link">&para;</a></h3>
+<h3 id="getevidencepack">Preview the evidence pack FOYU would send for this dispute</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/disputes/{id}/evidence-pack</code></p>
@@ -7538,7 +7541,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="submitdisputeevidence">Build the evidence pack and submit it through the partner's dispute API now<a class="headerlink" href="#submitdisputeevidence" title="Permanent link">&para;</a></h3>
+<h3 id="submitdisputeevidence">Build the evidence pack and submit it through the partner's dispute API now</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/disputes/{id}/evidence</code></p>
@@ -7625,9 +7628,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="receipts">Receipts<a class="headerlink" href="#receipts" title="Permanent link">&para;</a></h2>
+<h2 id="receipts">Receipts</h2>
 <p>What was asked, decided, charged and refunded for one order, signed</p>
-<h3 id="getsignedreceipt">Signed receipt of a completed order: what was asked, decided, charged and refunded, with its ledger entry hashes<a class="headerlink" href="#getsignedreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="getsignedreceipt">Signed receipt of a completed order: what was asked, decided, charged and refunded, with its ledger entry hashes</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/receipts/{id}/signed</code></p>
@@ -7784,7 +7787,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getorderpart">FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart<a class="headerlink" href="#getorderpart" title="Permanent link">&para;</a></h3>
+<h3 id="getorderpart">FOYU Pay's own signed part of the order file: what was captured and given back for this order and cart</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/receipts/{id}/order-part</code></p>
@@ -7873,7 +7876,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getreceipt">Get the receipt of a charge (by receipt or charge id)<a class="headerlink" href="#getreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="getreceipt">Get the receipt of a charge (by receipt or charge id)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/receipts/{id}</code></p>
@@ -7980,9 +7983,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="ledger">Ledger<a class="headerlink" href="#ledger" title="Permanent link">&para;</a></h2>
+<h2 id="ledger">Ledger</h2>
 <p>Ledger entries, Merkle proofs and the daily signed anchors</p>
-<h3 id="listledger">Ledger entries for this tenant's mandates<a class="headerlink" href="#listledger" title="Permanent link">&para;</a></h3>
+<h3 id="listledger">Ledger entries for this tenant's mandates</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/ledger</code></p>
@@ -8095,7 +8098,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getledgerproof">Merkle inclusion proof of a ledger entry in its day's root<a class="headerlink" href="#getledgerproof" title="Permanent link">&para;</a></h3>
+<h3 id="getledgerproof">Merkle inclusion proof of a ledger entry in its day's root</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/ledger/entries/{id}/proof</code></p>
@@ -8199,7 +8202,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listledgeranchors">Daily signed Merkle anchors of the ledger, in chain order<a class="headerlink" href="#listledgeranchors" title="Permanent link">&para;</a></h3>
+<h3 id="listledgeranchors">Daily signed Merkle anchors of the ledger, in chain order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/ledger/anchors</code></p>
@@ -8286,9 +8289,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="webhooks">Webhooks<a class="headerlink" href="#webhooks" title="Permanent link">&para;</a></h2>
+<h2 id="webhooks">Webhooks</h2>
 <p>Signed events sent to your endpoint, and the same events as a list</p>
-<h3 id="listwebhookendpoints">List webhook endpoints<a class="headerlink" href="#listwebhookendpoints" title="Permanent link">&para;</a></h3>
+<h3 id="listwebhookendpoints">List webhook endpoints</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/webhook-endpoints</code></p>
@@ -8360,7 +8363,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createwebhookendpoint">Register an https endpoint for events (the secret is shown once)<a class="headerlink" href="#createwebhookendpoint" title="Permanent link">&para;</a></h3>
+<h3 id="createwebhookendpoint">Register an https endpoint for events (the secret is shown once)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/webhook-endpoints</code></p>
@@ -8472,7 +8475,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="deletewebhookendpoint">Disable a webhook endpoint<a class="headerlink" href="#deletewebhookendpoint" title="Permanent link">&para;</a></h3>
+<h3 id="deletewebhookendpoint">Disable a webhook endpoint</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--delete">DELETE</span> <code>/pay/v1/webhook-endpoints/{id}</code></p>
@@ -8552,7 +8555,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listevents">Events for this tenant (the same ones webhooks deliver)<a class="headerlink" href="#listevents" title="Permanent link">&para;</a></h3>
+<h3 id="listevents">Events for this tenant (the same ones webhooks deliver)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/events</code></p>
@@ -8671,9 +8674,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="pay-on-proof">Pay-on-Proof<a class="headerlink" href="#pay-on-proof" title="Permanent link">&para;</a></h2>
+<h2 id="pay-on-proof">Pay-on-Proof</h2>
 <p>Capture on a signed delivery proof, refund when the goods do not arrive</p>
-<h3 id="submitproof">Apply a signed delivery proof: capture on shipment, refund on non-delivery<a class="headerlink" href="#submitproof" title="Permanent link">&para;</a></h3>
+<h3 id="submitproof">Apply a signed delivery proof: capture on shipment, refund on non-delivery</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/proofs</code></p>
@@ -8839,7 +8842,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="reauthorisecharge">Re-authorise a held charge as a merchant-initiated transaction under its mandate<a class="headerlink" href="#reauthorisecharge" title="Permanent link">&para;</a></h3>
+<h3 id="reauthorisecharge">Re-authorise a held charge as a merchant-initiated transaction under its mandate</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/reauthorise</code></p>
@@ -8966,9 +8969,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="pools">Pools<a class="headerlink" href="#pools" title="Permanent link">&para;</a></h2>
+<h2 id="pools">Pools</h2>
 <p>Group orders that capture when the pool fills</p>
-<h3 id="listpools">Pools this tenant opened<a class="headerlink" href="#listpools" title="Permanent link">&para;</a></h3>
+<h3 id="listpools">Pools this tenant opened</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/pools</code></p>
@@ -9040,7 +9043,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createpool">Open a pool: members authorise on join, capture on fill, void on expiry (not used by FOYU Magister pools, which hold each member's own charge)<a class="headerlink" href="#createpool" title="Permanent link">&para;</a></h3>
+<h3 id="createpool">Open a pool: members authorise on join, capture on fill, void on expiry (not used by FOYU Magister pools, which hold each member's own charge)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/pools</code></p>
@@ -9158,7 +9161,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getpool">Get a pool<a class="headerlink" href="#getpool" title="Permanent link">&para;</a></h3>
+<h3 id="getpool">Get a pool</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/pools/{id}</code></p>
@@ -9250,7 +9253,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="joinpool">Join a pool with an authorised charge (not used by FOYU Magister pools)<a class="headerlink" href="#joinpool" title="Permanent link">&para;</a></h3>
+<h3 id="joinpool">Join a pool with an authorised charge (not used by FOYU Magister pools)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/pools/{id}/members</code></p>
@@ -9366,9 +9369,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="shopper">Shopper<a class="headerlink" href="#shopper" title="Permanent link">&para;</a></h2>
+<h2 id="shopper">Shopper</h2>
 <p>Mandate Wallet, Result Dividend, Price-Guard, Auto-Claims and Commerce Vault for one shopper</p>
-<h3 id="getwallet">Mandate Wallet: mandates, orders, dividend grants and claims (no balance)<a class="headerlink" href="#getwallet" title="Permanent link">&para;</a></h3>
+<h3 id="getwallet">Mandate Wallet: mandates, orders, dividend grants and claims (no balance)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/wallet</code></p>
@@ -9534,7 +9537,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listdividends">Result Dividend grants, one by one (never a total)<a class="headerlink" href="#listdividends" title="Permanent link">&para;</a></h3>
+<h3 id="listdividends">Result Dividend grants, one by one (never a total)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/dividends</code></p>
@@ -9664,7 +9667,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="submitpriceobservation">Price-Guard: a Magister-signed lower price refunds the difference automatically<a class="headerlink" href="#submitpriceobservation" title="Permanent link">&para;</a></h3>
+<h3 id="submitpriceobservation">Price-Guard: a Magister-signed lower price refunds the difference automatically</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/price-observations</code></p>
@@ -9811,7 +9814,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="listclaims">Auto-Claims paid for the shopper (price drops, non-delivery, partial delivery)<a class="headerlink" href="#listclaims" title="Permanent link">&para;</a></h3>
+<h3 id="listclaims">Auto-Claims paid for the shopper (price drops, non-delivery, partial delivery)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/claims</code></p>
@@ -9922,7 +9925,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getvault">Commerce Vault with Merkle inclusion proofs<a class="headerlink" href="#getvault" title="Permanent link">&para;</a></h3>
+<h3 id="getvault">Commerce Vault with Merkle inclusion proofs</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/vault</code></p>
@@ -10095,7 +10098,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="exportvault">Download the Commerce Vault as JSON<a class="headerlink" href="#exportvault" title="Permanent link">&para;</a></h3>
+<h3 id="exportvault">Download the Commerce Vault as JSON</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/vault/export</code></p>
@@ -10268,9 +10271,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="trust">Trust<a class="headerlink" href="#trust" title="Permanent link">&para;</a></h2>
+<h2 id="trust">Trust</h2>
 <p>Trust Scores of merchants and agents, for the licensed partner's risk team only</p>
-<h3 id="listtrustscores">Trust Scores of every merchant and agent (partner risk signal only)<a class="headerlink" href="#listtrustscores" title="Permanent link">&para;</a></h3>
+<h3 id="listtrustscores">Trust Scores of every merchant and agent (partner risk signal only)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/trust</code></p>
@@ -10342,7 +10345,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getmerchanttrust">A merchant's Trust Score (partner risk signal only)<a class="headerlink" href="#getmerchanttrust" title="Permanent link">&para;</a></h3>
+<h3 id="getmerchanttrust">A merchant's Trust Score (partner risk signal only)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/trust/merchants/{id}</code></p>
@@ -10455,7 +10458,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getagenttrust">An agent's Trust Score (partner risk signal only)<a class="headerlink" href="#getagenttrust" title="Permanent link">&para;</a></h3>
+<h3 id="getagenttrust">An agent's Trust Score (partner risk signal only)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/trust/agents/{id}</code></p>
@@ -10568,9 +10571,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="referrals">Referrals<a class="headerlink" href="#referrals" title="Permanent link">&para;</a></h2>
+<h2 id="referrals">Referrals</h2>
 <p>Refer a new merchant</p>
-<h3 id="listreferrals">Referrals made with this key<a class="headerlink" href="#listreferrals" title="Permanent link">&para;</a></h3>
+<h3 id="listreferrals">Referrals made with this key</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/referrals</code></p>
@@ -10661,7 +10664,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createreferral">Refer a new merchant (hook: referral.qualified after its first settled orders)<a class="headerlink" href="#createreferral" title="Permanent link">&para;</a></h3>
+<h3 id="createreferral">Refer a new merchant (hook: referral.qualified after its first settled orders)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/referrals</code></p>
@@ -10773,9 +10776,9 @@
 </code></pre></div>
 </div>
 </div>
-<h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
+<h2 id="objects">Objects</h2>
 <p>The objects that requests and answers are made of.</p>
-<h3 id="schema-agentpaymentcredential">AgentPaymentCredential<a class="headerlink" href="#schema-agentpaymentcredential" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agentpaymentcredential">AgentPaymentCredential</h3>
 <p>An agent's own payment credential for this one charge: a Stripe shared payment token (spt_) or a network agent token (ntk_, only once FOYU is enrolled through its partner). It pays instead of the saved method, is never stored and never reused. FOYU Bridge's canonical shape (tokenRef, kinds visa_tap_token and mastercard_agentic_token, limits) is read too; kind foyu_pay means the method on file. Never card data.</p>
 <table>
 <thead>
@@ -10831,7 +10834,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-charge">Charge<a class="headerlink" href="#schema-charge" title="Permanent link">&para;</a></h3>
+<h3 id="schema-charge">Charge</h3>
 <table>
 <thead>
 <tr>
@@ -10952,7 +10955,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-chargecreate">ChargeCreate<a class="headerlink" href="#schema-chargecreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-chargecreate">ChargeCreate</h3>
 <p>A payment instruction. Refused without a signed policy decision and a valid mandate.</p>
 <table>
 <thead>
@@ -11032,7 +11035,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-chargecreated">ChargeCreated<a class="headerlink" href="#schema-chargecreated" title="Permanent link">&para;</a></h3>
+<h3 id="schema-chargecreated">ChargeCreated</h3>
 <table>
 <thead>
 <tr>
@@ -11057,7 +11060,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-chargelist">ChargeList<a class="headerlink" href="#schema-chargelist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-chargelist">ChargeList</h3>
 <table>
 <thead>
 <tr>
@@ -11082,7 +11085,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-claim">Claim<a class="headerlink" href="#schema-claim" title="Permanent link">&para;</a></h3>
+<h3 id="schema-claim">Claim</h3>
 <p>Opened and paid automatically from signed evidence; the shopper never files it.</p>
 <table>
 <thead>
@@ -11168,7 +11171,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-claimlist">ClaimList<a class="headerlink" href="#schema-claimlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-claimlist">ClaimList</h3>
 <table>
 <thead>
 <tr>
@@ -11187,7 +11190,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-deliveryproof">DeliveryProof<a class="headerlink" href="#schema-deliveryproof" title="Permanent link">&para;</a></h3>
+<h3 id="schema-deliveryproof">DeliveryProof</h3>
 <p>Signed by FOYU Promise or FOYU Magister's saga. A merchant self-report is refused.</p>
 <table>
 <thead>
@@ -11255,7 +11258,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-deskaction">DeskAction<a class="headerlink" href="#schema-deskaction" title="Permanent link">&para;</a></h3>
+<h3 id="schema-deskaction">DeskAction</h3>
 <table>
 <thead>
 <tr>
@@ -11310,7 +11313,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-dispute">Dispute<a class="headerlink" href="#schema-dispute" title="Permanent link">&para;</a></h3>
+<h3 id="schema-dispute">Dispute</h3>
 <table>
 <thead>
 <tr>
@@ -11335,7 +11338,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-disputelist">DisputeList<a class="headerlink" href="#schema-disputelist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-disputelist">DisputeList</h3>
 <table>
 <thead>
 <tr>
@@ -11354,9 +11357,9 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-disputesubmission">DisputeSubmission<a class="headerlink" href="#schema-disputesubmission" title="Permanent link">&para;</a></h3>
+<h3 id="schema-disputesubmission">DisputeSubmission</h3>
 <p>Type: object</p>
-<h3 id="schema-disputesummary">DisputeSummary<a class="headerlink" href="#schema-disputesummary" title="Permanent link">&para;</a></h3>
+<h3 id="schema-disputesummary">DisputeSummary</h3>
 <table>
 <thead>
 <tr>
@@ -11411,7 +11414,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-dividendgrant">DividendGrant<a class="headerlink" href="#schema-dividendgrant" title="Permanent link">&para;</a></h3>
+<h3 id="schema-dividendgrant">DividendGrant</h3>
 <p>One Result Dividend grant: 15% of FOYU's net fee on one order, usable only as an equal cut in price and fee on a later order, by the same shopper, in the same currency, within 12 months. Never cash.</p>
 <table>
 <thead>
@@ -11485,7 +11488,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-dividendlist">DividendList<a class="headerlink" href="#schema-dividendlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-dividendlist">DividendList</h3>
 <table>
 <thead>
 <tr>
@@ -11510,7 +11513,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-event">Event<a class="headerlink" href="#schema-event" title="Permanent link">&para;</a></h3>
+<h3 id="schema-event">Event</h3>
 <table>
 <thead>
 <tr>
@@ -11547,7 +11550,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-eventlist">EventList<a class="headerlink" href="#schema-eventlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-eventlist">EventList</h3>
 <table>
 <thead>
 <tr>
@@ -11566,7 +11569,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-evidencepack">EvidencePack<a class="headerlink" href="#schema-evidencepack" title="Permanent link">&para;</a></h3>
+<h3 id="schema-evidencepack">EvidencePack</h3>
 <table>
 <thead>
 <tr>
@@ -11621,7 +11624,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-exchangecreate">ExchangeCreate<a class="headerlink" href="#schema-exchangecreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-exchangecreate">ExchangeCreate</h3>
 <p>Return lines and charge a replacement under the same mandate (its own policy decision; replacement.idempotencyKey is required and differs from this request's key). The replacement is authorised first; then the lines are refunded with no restocking fee.</p>
 <table>
 <thead>
@@ -11659,7 +11662,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-exchangeresult">ExchangeResult<a class="headerlink" href="#schema-exchangeresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-exchangeresult">ExchangeResult</h3>
 <table>
 <thead>
 <tr>
@@ -11690,7 +11693,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-feequote">FeeQuote<a class="headerlink" href="#schema-feequote" title="Permanent link">&para;</a></h3>
+<h3 id="schema-feequote">FeeQuote</h3>
 <p>Every fee, shown before authorisation (Route A: application fee; Route B: monthly invoice).</p>
 <table>
 <thead>
@@ -11734,7 +11737,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-feequoteline">FeeQuoteLine<a class="headerlink" href="#schema-feequoteline" title="Permanent link">&para;</a></h3>
+<h3 id="schema-feequoteline">FeeQuoteLine</h3>
 <table>
 <thead>
 <tr>
@@ -11771,7 +11774,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-feequoterequest">FeeQuoteRequest<a class="headerlink" href="#schema-feequoterequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-feequoterequest">FeeQuoteRequest</h3>
 <table>
 <thead>
 <tr>
@@ -11808,7 +11811,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-feequoteresult">FeeQuoteResult<a class="headerlink" href="#schema-feequoteresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-feequoteresult">FeeQuoteResult</h3>
 <table>
 <thead>
 <tr>
@@ -11839,7 +11842,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-fxquote">FxQuote<a class="headerlink" href="#schema-fxquote" title="Permanent link">&para;</a></h3>
+<h3 id="schema-fxquote">FxQuote</h3>
 <p>Conversion done by the licensed partner, disclosed before authorisation. Integer minor units.</p>
 <table>
 <thead>
@@ -11925,7 +11928,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-health">Health<a class="headerlink" href="#schema-health" title="Permanent link">&para;</a></h3>
+<h3 id="schema-health">Health</h3>
 <table>
 <thead>
 <tr>
@@ -11962,7 +11965,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-instruction">Instruction<a class="headerlink" href="#schema-instruction" title="Permanent link">&para;</a></h3>
+<h3 id="schema-instruction">Instruction</h3>
 <table>
 <thead>
 <tr>
@@ -12023,7 +12026,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ledgeranchor">LedgerAnchor<a class="headerlink" href="#schema-ledgeranchor" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ledgeranchor">LedgerAnchor</h3>
 <p>Ed25519-signed Merkle root over one closed day's ledger entries, chained to the previous anchor.</p>
 <table>
 <thead>
@@ -12103,7 +12106,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ledgeranchorlist">LedgerAnchorList<a class="headerlink" href="#schema-ledgeranchorlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ledgeranchorlist">LedgerAnchorList</h3>
 <table>
 <thead>
 <tr>
@@ -12134,7 +12137,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ledgerentry">LedgerEntry<a class="headerlink" href="#schema-ledgerentry" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ledgerentry">LedgerEntry</h3>
 <table>
 <thead>
 <tr>
@@ -12213,7 +12216,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ledgerline">LedgerLine<a class="headerlink" href="#schema-ledgerline" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ledgerline">LedgerLine</h3>
 <table>
 <thead>
 <tr>
@@ -12244,7 +12247,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ledgerpage">LedgerPage<a class="headerlink" href="#schema-ledgerpage" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ledgerpage">LedgerPage</h3>
 <table>
 <thead>
 <tr>
@@ -12275,7 +12278,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-merkleproof">MerkleProof<a class="headerlink" href="#schema-merkleproof" title="Permanent link">&para;</a></h3>
+<h3 id="schema-merkleproof">MerkleProof</h3>
 <p>Inclusion proof of one ledger entry in its day's Merkle tree</p>
 <table>
 <thead>
@@ -12331,7 +12334,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-money">Money<a class="headerlink" href="#schema-money" title="Permanent link">&para;</a></h3>
+<h3 id="schema-money">Money</h3>
 <table>
 <thead>
 <tr>
@@ -12356,7 +12359,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-nextaction">NextAction<a class="headerlink" href="#schema-nextaction" title="Permanent link">&para;</a></h3>
+<h3 id="schema-nextaction">NextAction</h3>
 <table>
 <thead>
 <tr>
@@ -12387,9 +12390,9 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-openapidocument">OpenApiDocument<a class="headerlink" href="#schema-openapidocument" title="Permanent link">&para;</a></h3>
+<h3 id="schema-openapidocument">OpenApiDocument</h3>
 <p>Type: object</p>
-<h3 id="schema-orderline">OrderLine<a class="headerlink" href="#schema-orderline" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderline">OrderLine</h3>
 <p>One line of the order as charged. All lines together add up to the charge total exactly.</p>
 <table>
 <thead>
@@ -12427,7 +12430,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-pool">Pool<a class="headerlink" href="#schema-pool" title="Permanent link">&para;</a></h3>
+<h3 id="schema-pool">Pool</h3>
 <table>
 <thead>
 <tr>
@@ -12500,7 +12503,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolcreate">PoolCreate<a class="headerlink" href="#schema-poolcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolcreate">PoolCreate</h3>
 <table>
 <thead>
 <tr>
@@ -12543,7 +12546,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-pooljoin">PoolJoin<a class="headerlink" href="#schema-pooljoin" title="Permanent link">&para;</a></h3>
+<h3 id="schema-pooljoin">PoolJoin</h3>
 <table>
 <thead>
 <tr>
@@ -12562,7 +12565,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poollist">PoolList<a class="headerlink" href="#schema-poollist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poollist">PoolList</h3>
 <table>
 <thead>
 <tr>
@@ -12581,7 +12584,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolmember">PoolMember<a class="headerlink" href="#schema-poolmember" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolmember">PoolMember</h3>
 <table>
 <thead>
 <tr>
@@ -12624,7 +12627,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-priceobservation">PriceObservation<a class="headerlink" href="#schema-priceobservation" title="Permanent link">&para;</a></h3>
+<h3 id="schema-priceobservation">PriceObservation</h3>
 <table>
 <thead>
 <tr>
@@ -12679,7 +12682,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-problem">Problem<a class="headerlink" href="#schema-problem" title="Permanent link">&para;</a></h3>
+<h3 id="schema-problem">Problem</h3>
 <p>RFC 9457 problem details</p>
 <table>
 <thead>
@@ -12723,7 +12726,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-proofresult">ProofResult<a class="headerlink" href="#schema-proofresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-proofresult">ProofResult</h3>
 <table>
 <thead>
 <tr>
@@ -12766,7 +12769,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-reauthoriserequest">ReauthoriseRequest<a class="headerlink" href="#schema-reauthoriserequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-reauthoriserequest">ReauthoriseRequest</h3>
 <table>
 <thead>
 <tr>
@@ -12785,7 +12788,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-receipt">Receipt<a class="headerlink" href="#schema-receipt" title="Permanent link">&para;</a></h3>
+<h3 id="schema-receipt">Receipt</h3>
 <table>
 <thead>
 <tr>
@@ -12882,7 +12885,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-referral">Referral<a class="headerlink" href="#schema-referral" title="Permanent link">&para;</a></h3>
+<h3 id="schema-referral">Referral</h3>
 <p>A hook: qualification sends referral.qualified; any reward is set by contract and paid from FOYU's own fee.</p>
 <table>
 <thead>
@@ -12944,7 +12947,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-referralcreate">ReferralCreate<a class="headerlink" href="#schema-referralcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-referralcreate">ReferralCreate</h3>
 <table>
 <thead>
 <tr>
@@ -12963,7 +12966,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-referrallist">ReferralList<a class="headerlink" href="#schema-referrallist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-referrallist">ReferralList</h3>
 <table>
 <thead>
 <tr>
@@ -12982,7 +12985,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-refundcreate">RefundCreate<a class="headerlink" href="#schema-refundcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-refundcreate">RefundCreate</h3>
 <table>
 <thead>
 <tr>
@@ -13007,7 +13010,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-return">Return<a class="headerlink" href="#schema-return" title="Permanent link">&para;</a></h3>
+<h3 id="schema-return">Return</h3>
 <table>
 <thead>
 <tr>
@@ -13080,7 +13083,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-returncreate">ReturnCreate<a class="headerlink" href="#schema-returncreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-returncreate">ReturnCreate</h3>
 <p>Return lines of a captured charge. The refund is their value less the merchant's restocking fee (floor, at most 50%), never more than is still refundable. The first return declares orderLines.</p>
 <table>
 <thead>
@@ -13112,7 +13115,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-returnline">ReturnLine<a class="headerlink" href="#schema-returnline" title="Permanent link">&para;</a></h3>
+<h3 id="schema-returnline">ReturnLine</h3>
 <table>
 <thead>
 <tr>
@@ -13137,7 +13140,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-returnlist">ReturnList<a class="headerlink" href="#schema-returnlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-returnlist">ReturnList</h3>
 <table>
 <thead>
 <tr>
@@ -13162,10 +13165,10 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-returnreason">ReturnReason<a class="headerlink" href="#schema-returnreason" title="Permanent link">&para;</a></h3>
+<h3 id="schema-returnreason">ReturnReason</h3>
 <p>defective, not_as_described, wrong_item and damaged_in_transit waive the restocking fee</p>
 <p>Type: <code>changed_mind</code> · <code>wrong_size</code> · <code>no_longer_needed</code> · <code>defective</code> · <code>not_as_described</code> · <code>wrong_item</code> · <code>damaged_in_transit</code></p>
-<h3 id="schema-returnresult">ReturnResult<a class="headerlink" href="#schema-returnresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-returnresult">ReturnResult</h3>
 <table>
 <thead>
 <tr>
@@ -13190,7 +13193,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signeddeliveryproof">SignedDeliveryProof<a class="headerlink" href="#schema-signeddeliveryproof" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signeddeliveryproof">SignedDeliveryProof</h3>
 <table>
 <thead>
 <tr>
@@ -13221,7 +13224,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedorderpart">SignedOrderPart<a class="headerlink" href="#schema-signedorderpart" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedorderpart">SignedOrderPart</h3>
 <p>One party's part of an order file (foyu-order-part/1), signed with Ed25519 over the canonical JSON of body. Verify it with the public key from GET /pay/v1/keys whose kid follows did:foyu:svc:pay#.</p>
 <table>
 <thead>
@@ -13253,7 +13256,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedpriceobservation">SignedPriceObservation<a class="headerlink" href="#schema-signedpriceobservation" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedpriceobservation">SignedPriceObservation</h3>
 <p>Signed by FOYU Magister.</p>
 <table>
 <thead>
@@ -13285,7 +13288,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedreceipt">SignedReceipt<a class="headerlink" href="#schema-signedreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedreceipt">SignedReceipt</h3>
 <p>A completed order's receipt, signed with Ed25519 over the canonical JSON of body (keys sorted at every level). Verify with the public key of signature.kid from GET /pay/v1/keys, or offline with <code>pnpm receipt:verify</code> (ADR 0006).</p>
 <table>
 <thead>
@@ -13311,7 +13314,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signingkeylist">SigningKeyList<a class="headerlink" href="#schema-signingkeylist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signingkeylist">SigningKeyList</h3>
 <table>
 <thead>
 <tr>
@@ -13330,7 +13333,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-trustscore">TrustScore<a class="headerlink" href="#schema-trustscore" title="Permanent link">&para;</a></h3>
+<h3 id="schema-trustscore">TrustScore</h3>
 <p>A risk signal for the licensed payment partner only. Never used for consumer credit or to rank offers; no shopper has a score.</p>
 <table>
 <thead>
@@ -13410,7 +13413,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-trustscorelist">TrustScoreList<a class="headerlink" href="#schema-trustscorelist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-trustscorelist">TrustScoreList</h3>
 <table>
 <thead>
 <tr>
@@ -13429,7 +13432,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-vault">Vault<a class="headerlink" href="#schema-vault" title="Permanent link">&para;</a></h3>
+<h3 id="schema-vault">Vault</h3>
 <p>Commerce Vault: every record as a sha256 Merkle leaf, each with its inclusion proof.</p>
 <table>
 <thead>
@@ -13485,7 +13488,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-version">Version<a class="headerlink" href="#schema-version" title="Permanent link">&para;</a></h3>
+<h3 id="schema-version">Version</h3>
 <p>Which build is running. No secrets.</p>
 <table>
 <thead>
@@ -13535,7 +13538,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-wallet">Wallet<a class="headerlink" href="#schema-wallet" title="Permanent link">&para;</a></h3>
+<h3 id="schema-wallet">Wallet</h3>
 <p>Mandate Wallet: mandates, orders, dividend grants and claims. No stored value, no total.</p>
 <table>
 <thead>
@@ -13591,7 +13594,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhookendpoint">WebhookEndpoint<a class="headerlink" href="#schema-webhookendpoint" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhookendpoint">WebhookEndpoint</h3>
 <table>
 <thead>
 <tr>
@@ -13640,7 +13643,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhookendpointcreate">WebhookEndpointCreate<a class="headerlink" href="#schema-webhookendpointcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhookendpointcreate">WebhookEndpointCreate</h3>
 <table>
 <thead>
 <tr>
@@ -13665,7 +13668,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhookendpointlist">WebhookEndpointList<a class="headerlink" href="#schema-webhookendpointlist" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhookendpointlist">WebhookEndpointList</h3>
 <table>
 <thead>
 <tr>

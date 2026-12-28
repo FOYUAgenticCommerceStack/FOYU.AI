@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1581,10 +1584,10 @@
 
 
 
-<h1 id="check-a-decision">Check a decision<a class="headerlink" href="#check-a-decision" title="Permanent link">&para;</a></h1>
+<h1 id="check-a-decision">Check a decision</h1>
 <p>Every order carries its evidence: the signed decision, the shopper's approval when there was one, every event in
 order, and a Merkle root over those events. You can check it with Magister's public keys alone.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step below, with its own key, mandate and ids. Start Magister, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pnpm<span class="w"> </span>serve<span class="w">        </span><span class="c1"># http://localhost:8080, three fictional demo stores, kept in memory</span>
 node<span class="w"> </span>examples/guides/check-a-decision.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1678,7 +1681,7 @@ node<span class="w"> </span>examples/guides/check-a-decision.mjs<span class="w">
 </details>
 <p>The requests below are for one order from the API's test suite. Put your own order's <code>id</code> in the address: the scripts in
 <a href="../place-an-order/">Place an order</a> print it, and <code>GET /magister/v1/orders</code> lists it.</p>
-<h2 id="the-evidence-for-one-order">The evidence for one order<a class="headerlink" href="#the-evidence-for-one-order" title="Permanent link">&para;</a></h2>
+<h2 id="the-evidence-for-one-order">The evidence for one order</h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/evidence</code> · <a href="../../reference/rest/#getevidence">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">curl</label><label for="__tabbed_1_2">Node</label><label for="__tabbed_1_3">Python</label></div>
 <div class="tabbed-content">
@@ -1827,7 +1830,7 @@ node<span class="w"> </span>examples/guides/check-a-decision.mjs<span class="w">
 <p><code>chainIntact</code> says whether the order's events still hash into an unbroken chain up to <code>chainHead</code>. Change or remove
 one event and it turns false. <code>merkleRoot</code> is the root over the order's events, and <code>signedBy</code> names the key that
 signed the decision.</p>
-<h2 id="magisters-public-keys">Magister's public keys<a class="headerlink" href="#magisters-public-keys" title="Permanent link">&para;</a></h2>
+<h2 id="magisters-public-keys">Magister's public keys</h2>
 <p>The decision token and the signed agent card are signed with these keys. The call needs no API key.</p>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/.well-known/jwks.json</code> · <a href="../../reference/rest/#getjwks">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">curl</label><label for="__tabbed_2_2">Node</label><label for="__tabbed_2_3">Python</label></div>
@@ -1884,7 +1887,7 @@ signed the decision.</p>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="the-orders-receipt-from-foyu-pay">The order's receipt from FOYU Pay<a class="headerlink" href="#the-orders-receipt-from-foyu-pay" title="Permanent link">&para;</a></h2>
+<h2 id="the-orders-receipt-from-foyu-pay">The order's receipt from FOYU Pay</h2>
 <p>Once the order is complete, FOYU Pay signs a receipt of what was asked, decided, charged and refunded. Magister
 serves it with the keys that verify it. FOYU Pay's stand-in in the local sandbox gives none: there <code>receipt</code> is <code>null</code> and
 <code>pending</code> says why. <a href="https://foyu.ai/docs/pay/guides/verify-a-receipt/">Verify a receipt</a> shows the check.</p>
@@ -1987,7 +1990,7 @@ serves it with the keys that verify it. FOYU Pay's stand-in in the local sandbox
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="check-who-said-what">Check who said what<a class="headerlink" href="#check-who-said-what" title="Permanent link">&para;</a></h2>
+<h2 id="check-who-said-what">Check who said what</h2>
 <p>The order's file holds one signed part for each party: the assistant that asked, the shopper who said yes, the store
 that accepted, the partner that brought the order, Magister's decision and what FOYU Pay took and gave back. Each party
 signs only its own part. Magister seals the list, so a missing or changed part shows. <code>check</code> says what the file proves,

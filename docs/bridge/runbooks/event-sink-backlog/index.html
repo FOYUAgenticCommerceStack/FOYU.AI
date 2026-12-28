@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2162,7 +2165,7 @@
 
 
 
-<h1 id="bridgeeventsinkbacklog-bridgeeventsinkerrors-events-are-not-reaching-postgres">BridgeEventSinkBacklog / BridgeEventSinkErrors: events are not reaching Postgres<a class="headerlink" href="#bridgeeventsinkbacklog-bridgeeventsinkerrors-events-are-not-reaching-postgres" title="Permanent link">&para;</a></h1>
+<h1 id="bridgeeventsinkbacklog-bridgeeventsinkerrors-events-are-not-reaching-postgres">BridgeEventSinkBacklog / BridgeEventSinkErrors: events are not reaching Postgres</h1>
 <p><strong>Means:</strong> event rows are queued in memory because writes to <code>bridge.event_log</code> fail or are slow. Nothing is lost while the process runs: rows stay queued in order and are retried. If the process stops before Postgres comes back, the queued rows are lost, so act fast.</p>
 <p><strong>Check first</strong>
 1. <code>docker compose ps postgres</code> and <code>docker compose logs --tail 50 postgres</code>.

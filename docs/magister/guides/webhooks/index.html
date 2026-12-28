@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,11 +1562,11 @@
 
 
 
-<h1 id="listen-for-order-events">Listen for order events<a class="headerlink" href="#listen-for-order-events" title="Permanent link">&para;</a></h1>
+<h1 id="listen-for-order-events">Listen for order events</h1>
 <p>Magister posts an event to your https endpoint when an order changes, so your system does not have to poll.</p>
 <p>The endpoint must be a public https address. A Magister on your own machine takes an address there too when it is
 started with <code>MAGISTER_WEBHOOK_ALLOW_LOCAL=1</code>, as below; without it, an address on this machine is refused with <code>422</code>.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step below, with its own key, mandate and ids. Start Magister, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">MAGISTER_WEBHOOK_ALLOW_LOCAL</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>pnpm<span class="w"> </span>serve<span class="w">        </span><span class="c1"># http://localhost:8080, three fictional demo stores, kept in memory</span>
 node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1668,7 +1671,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 <span class="nx">server</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
 </code></pre></div>
 </details>
-<h2 id="subscribe">Subscribe<a class="headerlink" href="#subscribe" title="Permanent link">&para;</a></h2>
+<h2 id="subscribe">Subscribe</h2>
 <p>The signing secret is in this answer only. Store it as a secret; the answer shown here hides it.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/webhooks</code> · <a href="../../reference/rest/#createwebhook">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">curl</label><label for="__tabbed_1_2">Node</label><label for="__tabbed_1_3">Python</label></div>
@@ -1740,7 +1743,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 <span class="w">  </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="check-every-deliverys-signature">Check every delivery's signature<a class="headerlink" href="#check-every-deliverys-signature" title="Permanent link">&para;</a></h2>
+<h2 id="check-every-deliverys-signature">Check every delivery's signature</h2>
 <p>Each delivery carries <code>Foyu-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256 of "&lt;t&gt;.&lt;raw body&gt;"&gt;</code>. Check it over
 the raw body, before you parse it, and refuse anything signed more than 5 minutes ago. Then answer with any 2xx.
 A failed delivery is retried up to 8 times, backing off each time.</p>
@@ -1780,7 +1783,7 @@ A failed delivery is retried up to 8 times, backing off each time.</p>
 </div>
 </div>
 </div>
-<h2 id="list-and-remove-subscriptions">List and remove subscriptions<a class="headerlink" href="#list-and-remove-subscriptions" title="Permanent link">&para;</a></h2>
+<h2 id="list-and-remove-subscriptions">List and remove subscriptions</h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/webhooks</code> · <a href="../../reference/rest/#listwebhooks">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
 <div class="tabbed-content">

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1817,14 +1820,14 @@
 
 
 
-<h1 id="dr-0001-direct-charges-never-destination-charges-zero-custody">DR 0001: Direct charges, never destination charges (zero custody)<a class="headerlink" href="#dr-0001-direct-charges-never-destination-charges-zero-custody" title="Permanent link">&para;</a></h1>
+<h1 id="dr-0001-direct-charges-never-destination-charges-zero-custody">DR 0001: Direct charges, never destination charges (zero custody)</h1>
 <p>Status: accepted, 25 Nov 2026.</p>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>FOYU Pay must never hold funds (G1). Up to v0.3 the Stripe
 adapter created <strong>destination charges</strong> (<code>transfer_data[destination]</code>). With a destination charge the
 platform is the settlement merchant: the full amount lands in FOYU's platform balance and Stripe then
 transfers the merchant's part. For a moment FOYU's balance holds the shopper's money. That is custody.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Stripe Connect: direct charges.</strong> Every PaymentIntent is created on the merchant's connected account
    with the <code>Stripe-Account: acct_…</code> header. FOYU's fee is <code>application_fee_amount</code>. Only that fee ever
@@ -1844,7 +1847,7 @@ transfers the merchant's part. For a moment FOYU's balance holds the shopper's m
    off-balance memo (9000) may be larger than FOYU's own fee plus the costs FOYU owes. A sample also goes
    through the real Stripe and Adyen adapters, and 2,000 lives go through the real kernel.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>The merchant is merchant of record. The merchant's connected account bears refunds and disputes
   (plan decision D2: Standard-style accounts, or Custom accounts with "merchant bears losses").</li>

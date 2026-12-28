@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2162,7 +2165,7 @@
 
 
 
-<h1 id="bridgedownstreamerrors-bridgedownstreamslow-magister-or-foyu-pay-is-failing-or-slow">BridgeDownstreamErrors / BridgeDownstreamSlow: Magister or FOYU Pay is failing or slow<a class="headerlink" href="#bridgedownstreamerrors-bridgedownstreamslow-magister-or-foyu-pay-is-failing-or-slow" title="Permanent link">&para;</a></h1>
+<h1 id="bridgedownstreamerrors-bridgedownstreamslow-magister-or-foyu-pay-is-failing-or-slow">BridgeDownstreamErrors / BridgeDownstreamSlow: Magister or FOYU Pay is failing or slow</h1>
 <p><strong>Means:</strong> calls from the order path to FOYU Magister (<code>target="magister"</code>) or FOYU Pay (<code>target="pay"</code>) fail, or their p99 is over 2 s.</p>
 <p><strong>What agents see:</strong> the order is not placed. With an error the door answers 502 or 503 and the agent can retry with the same idempotency key; a retry never makes a second order.</p>
 <p><strong>Check first</strong>

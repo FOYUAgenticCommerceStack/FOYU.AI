@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,15 +1562,15 @@
 
 
 
-<h1 id="runbook-payments-partner-or-foyu-pay-outage">Runbook: payments partner or FOYU Pay outage<a class="headerlink" href="#runbook-payments-partner-or-foyu-pay-outage" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-payments-partner-or-foyu-pay-outage">Runbook: payments partner or FOYU Pay outage</h1>
 <p><strong>Alerts:</strong> <code>PaymentsPartnerDown</code>, <code>KernelInstructionsBudgetBurnFast</code>, <code>OrderPathBudgetBurnFast</code>, <code>OrderPathBudgetBurnSlow</code>.
 <strong>Objective:</strong> kernel instructions 99.95% accepted first time (22 min a month); order path 99.9% complete or fail cleanly (43 min).
 <strong>Drill:</strong> "Black-hole a payments partner", monthly. Pass: orders queue or route to the second partner; no duplicate charge.</p>
-<h2 id="what-the-shopper-sees">What the shopper sees<a class="headerlink" href="#what-the-shopper-sees" title="Permanent link">&para;</a></h2>
+<h2 id="what-the-shopper-sees">What the shopper sees</h2>
 <p>Orders stop at "authorising". Nobody is charged twice: every FOYU Pay call carries an idempotency key, so a
 retry returns the first answer. A saga that gives up voids what it authorised and ends <code>declined_or_expired</code>
 with the reason, so the shopper can try again.</p>
-<h2 id="check-in-order">Check, in order<a class="headerlink" href="#check-in-order" title="Permanent link">&para;</a></h2>
+<h2 id="check-in-order">Check, in order</h2>
 <ol>
 <li><strong>Is it errors or refusals?</strong> Grafana, panel "FOYU Pay calls by result". <code>refused</code> is FOYU Pay saying no to a
    bad token or proof: that is a bug or an attack upstream, not an outage. <code>error</code> is the outage.
@@ -1578,7 +1581,7 @@ with the reason, so the shopper can try again.</p>
    in FOYU Pay as <code>pending</code> instructions.</li>
 <li><strong>Traces:</strong> in the collector output, spans named <code>foyu_pay.authorise</code> with <code>error.type</code>.</li>
 </ol>
-<h2 id="act">Act<a class="headerlink" href="#act" title="Permanent link">&para;</a></h2>
+<h2 id="act">Act</h2>
 <ul>
 <li><strong>Do not</strong> restart Magister to "clear" it: sagas are durable and resume on their own (<code>MAGISTER_RECOVER_INTERVAL_MS</code>).</li>
 <li>If FOYU Pay can route to its second partner, that is FOYU Pay's switch, made in FOYU Pay (its runbook).</li>
@@ -1589,7 +1592,7 @@ with the reason, so the shopper can try again.</p>
   check each has <code>failure.compensated</code> and an empty <code>failure.stuck</code>. A non-empty <code>stuck</code> is an unclean failure:
   void it by hand in FOYU Pay with the authorisation id from the order, then write it up.</li>
 </ul>
-<h2 id="store-agents-slow">Store agents slow<a class="headerlink" href="#store-agents-slow" title="Permanent link">&para;</a></h2>
+<h2 id="store-agents-slow">Store agents slow</h2>
 <p><strong>Alerts:</strong> <code>StoreAgentsBudgetBurnFast</code>, <code>ProposalLatencyOverObjective</code>. <strong>Drill:</strong> "slow every store agent by 2 s", monthly.</p>
 <p>The time box holds by design: proposals come back with fewer offers, not later. Check
 <code>sum by (outcome) (rate(magister_store_answers_total[5m]))</code>. If one store is late, its response score falls and

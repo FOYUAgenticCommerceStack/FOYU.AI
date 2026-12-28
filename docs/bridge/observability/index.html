@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,11 +2322,11 @@
 
 
 
-<h1 id="running-foyu-bridge-metrics-traces-alerts">Running FOYU Bridge: metrics, traces, alerts<a class="headerlink" href="#running-foyu-bridge-metrics-traces-alerts" title="Permanent link">&para;</a></h1>
+<h1 id="running-foyu-bridge-metrics-traces-alerts">Running FOYU Bridge: metrics, traces, alerts</h1>
 <p>Bridge is FOYU's reach into every assistant, so the questions an operator asks are: are orders coming in through
 every door, does Magister decide, does FOYU Pay pay, and is anything slow or failing? This page shows where to see
 each answer. Test mode only.</p>
-<h2 id="start-it">Start it<a class="headerlink" href="#start-it" title="Permanent link">&para;</a></h2>
+<h2 id="start-it">Start it</h2>
 <p><div class="highlight"><pre><span></span><code>OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 docker compose --profile observability up
 </code></pre></div>
 | What | Where |
@@ -2333,7 +2336,7 @@ each answer. Test mode only.</p>
 | Jaeger traces | http://localhost:16686 |
 | Raw metrics | http://localhost:8080/metrics (also:8090 and:8095) |</p>
 <p>Without the profile, <code>docker compose up</code> runs Bridge alone; <code>/metrics</code> still works and traces are off.</p>
-<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<h2 id="metrics">Metrics</h2>
 <p>Every app exposes <code>GET /metrics</code> in Prometheus text format. Set <code>BRIDGE_METRICS_TOKEN</code> to require
 <code>Authorization: Bearer &lt;token&gt;</code> (do this in any shared environment). Labels hold only route patterns, door names,
 outcomes and status codes, never ids, store text or agent text (G6). A test checks this.</p>
@@ -2399,15 +2402,15 @@ outcomes and status codes, never ids, store text or agent text (G6). A test chec
 </tr>
 </tbody>
 </table>
-<h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
+<h2 id="traces">Traces</h2>
 <p>Set <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> (base URL; Bridge sends to <code>/v1/traces</code> over OTLP/HTTP). Each request is a span
 named after its route pattern; calls to Magister (<code>magister.decide_cart</code>) and FOYU Pay (<code>pay.instruct</code>) are child
 spans. Span attributes carry no bodies, tokens or store text.</p>
-<h2 id="when-magister-or-foyu-pay-fails">When Magister or FOYU Pay fails<a class="headerlink" href="#when-magister-or-foyu-pay-fails" title="Permanent link">&para;</a></h2>
+<h2 id="when-magister-or-foyu-pay-fails">When Magister or FOYU Pay fails</h2>
 <p>The agent gets <strong>503</strong> <code>downstream_unavailable</code> (try again with the same Idempotency-Key; no second order is made)
 or <strong>502</strong> <code>downstream_error</code> (the answer failed Bridge's checks, for example a decision token that does not
 verify, or Pay answering in live mode). The detail stays in Bridge's logs.</p>
-<h2 id="alerts-and-runbooks">Alerts and runbooks<a class="headerlink" href="#alerts-and-runbooks" title="Permanent link">&para;</a></h2>
+<h2 id="alerts-and-runbooks">Alerts and runbooks</h2>
 <p>Rules: <code>infra/observability/alerts.yml</code>. Each alert links its runbook in <code>docs/runbooks/</code>. CI checks the rules with
 <code>promtool</code>, starts the profile, and checks that Prometheus scrapes all three apps and loads every rule. A test checks
 that each alert and dashboard panel reads only metrics Bridge exposes.</p>

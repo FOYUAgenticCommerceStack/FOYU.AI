@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2297,20 +2300,20 @@
 
 
 
-<h1 id="adr-0001-typescript-now-go-only-if-the-numbers-ask-for-it">ADR 0001: TypeScript now, Go only if the numbers ask for it<a class="headerlink" href="#adr-0001-typescript-now-go-only-if-the-numbers-ask-for-it" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0001-typescript-now-go-only-if-the-numbers-ask-for-it">ADR 0001: TypeScript now, Go only if the numbers ask for it</h1>
 <p>Date: 25 Nov 2026. Status: accepted (owner's brief).</p>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>The protocol appendix sketched the adapters in Go. FOYU Magister and FOYU Pay are TypeScript on Node 22 with pnpm and vitest, and share their contracts through <code>@foyu/schemas</code>.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <p>Bridge is TypeScript (Node 22, pnpm, vitest), like Magister and Pay.</p>
-<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<h2 id="why">Why</h2>
 <ul>
 <li>One language means the three products import the same <code>@foyu/schemas</code> types. A Go port would need a second copy of every contract, which the rules forbid.</li>
 <li>The official SDKs Bridge leans on for testing are TypeScript first: MCP (<code>@modelcontextprotocol/server</code>), A2A (<code>@a2a-js/sdk</code>), UCP (<code>@ucp-js/sdk</code>), AG-UI (<code>@ag-ui/core</code>), Web Bot Auth (<code>web-bot-auth</code>).</li>
 <li>Canonical JSON, hashing and Ed25519 must be byte-identical with Magister. The same runtime makes that a test, not a hope.</li>
 <li>The team is one lead engineer and one contract engineer (scenario C). One language halves the review load.</li>
 </ul>
-<h2 id="what-would-justify-a-go-port-later">What would justify a Go port later<a class="headerlink" href="#what-would-justify-a-go-port-later" title="Permanent link">&para;</a></h2>
+<h2 id="what-would-justify-a-go-port-later">What would justify a Go port later</h2>
 <p>Port one adapter, not the whole service, when any of these is measured in production:
 1. Adapter p99 above 5 ms (excluding downstream calls) at the per-cell peak, after profiling.
 2. Memory per edge instance above budget at 10x the 2029 per-cell order peak.

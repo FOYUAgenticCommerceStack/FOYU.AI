@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2231,7 +2234,7 @@
 
 
 
-<h1 id="pinned-protocol-versions">Pinned protocol versions<a class="headerlink" href="#pinned-protocol-versions" title="Permanent link">&para;</a></h1>
+<h1 id="pinned-protocol-versions">Pinned protocol versions</h1>
 <p>Checked on 25 Nov 2026 from each owner's official repository (git tags) and the npm registry. Re-checked on 19 Dec 2026: the conformance kits moved, and Stripe, Visa and Mastercard were read from their own developer pages. Never build from a main branch. A protocol with no release is pinned to a commit hash and marked unreleased.</p>
 <table>
 <thead>
@@ -2383,7 +2386,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="not-verified-yet">Not verified yet<a class="headerlink" href="#not-verified-yet" title="Permanent link">&para;</a></h2>
+<h2 id="not-verified-yet">Not verified yet</h2>
 <ul>
 <li>AP2 v0.2.0: the JSON Schemas fix <code>vct</code> to <code>mandate.checkout.1</code> (and <code>.open.1</code>, <code>mandate.payment.1</code>, <code>mandate.payment.open.1</code>) while their descriptions say <code>mandate.checkout</code>. Bridge writes the schema constant and accepts both. Two schema <code>$id</code>s are irregular (<code>open_checkout_mandate</code> without <code>.json</code>, <code>payment_mandate_open.json</code>).</li>
 <li>MCP Tasks extension (<code>io.modelcontextprotocol/tasks</code>): the shape Bridge serves (CreateTaskResult with <code>resultType: "task"</code>, <code>tasks/get</code>, <code>tasks/update</code>, <code>tasks/cancel</code>, statuses working, input_required, completed, failed, cancelled) is taken from <code>docs/extensions/tasks/overview.mdx</code> in the 2026-07-28 specification. The <code>experimental-ext-tasks</code> repository has no release tag, so Bridge does not pin it. Unverified until it tags a release.</li>

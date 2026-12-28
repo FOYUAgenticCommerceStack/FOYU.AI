@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2162,7 +2165,7 @@
 
 
 
-<h1 id="bridgenoplacedorders-orders-arrive-but-none-is-placed">BridgeNoPlacedOrders: orders arrive but none is placed<a class="headerlink" href="#bridgenoplacedorders-orders-arrive-but-none-is-placed" title="Permanent link">&para;</a></h1>
+<h1 id="bridgenoplacedorders-orders-arrive-but-none-is-placed">BridgeNoPlacedOrders: orders arrive but none is placed</h1>
 <p><strong>Means:</strong> for 30 minutes orders came in but every one ended waiting for the shopper or cancelled.</p>
 <p><strong>Check first</strong>
 1. Grafana "Agent messages by door": if every message is <code>verified=false</code>, agent identity checks are failing and every order is held for the shopper (by design). See <code>signature-failures.md</code>.

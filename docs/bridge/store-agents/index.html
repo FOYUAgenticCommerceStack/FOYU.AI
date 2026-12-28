@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2253,13 +2256,13 @@
 
 
 
-<h1 id="self-hosted-store-agents">Self-hosted store agents<a class="headerlink" href="#self-hosted-store-agents" title="Permanent link">&para;</a></h1>
+<h1 id="self-hosted-store-agents">Self-hosted store agents</h1>
 <p>Some stores run their own agent. FOYU Bridge lets them plug it into FOYU, so every assistant that reaches FOYU can
 find their products, while every order still goes through FOYU: FOYU Magister's policy engine decides against the
 shopper's signed limits and FOYU Pay pays, with FOYU's take rate. Test mode only.</p>
 <p>Stores build the agent with the store-agent SDK (FOYU-POC <code>surfaces/store-agent-sdk</code>, profile <code>foyu-store-agent/0.1</code>).
 Bridge never trusts the SDK: it runs the seven profile checks itself.</p>
-<h2 id="what-bridge-does">What Bridge does<a class="headerlink" href="#what-bridge-does" title="Permanent link">&para;</a></h2>
+<h2 id="what-bridge-does">What Bridge does</h2>
 <ol>
 <li><strong>Register</strong> (<code>POST /bridge/v1/store-agents</code> with <code>{ cardUrl }</code>). Bridge reads the card, checks its EdDSA signature
    against the store's key set on the same origin, and probes the agent: an unnamed caller is refused (G4), a search
@@ -2272,7 +2275,7 @@ Bridge never trusts the SDK: it runs the seven profile checks itself.</p>
    a changed card sends the agent back to sandbox and nothing is asked. Bridge passes on identifiers, integer prices,
    plain titles and https links only.</li>
 </ol>
-<h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">&para;</a></h2>
+<h2 id="safety">Safety</h2>
 <ul>
 <li>Bridge calls only public https addresses: no private, loopback, link-local or carrier-grade NAT addresses, no
   redirects, an 8 second limit and 256 KB per answer. <code>BRIDGE_STORE_AGENTS_ALLOW_LOCAL=true</code> also allows

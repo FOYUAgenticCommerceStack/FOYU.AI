@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,9 +2322,9 @@
 
 
 
-<h1 id="conformance">Conformance<a class="headerlink" href="#conformance" title="Permanent link">&para;</a></h1>
+<h1 id="conformance">Conformance</h1>
 <p>Bridge is FOYU's reach into every assistant, so every adapter must speak its protocol exactly as the protocol's owner wrote it. Each adapter must also keep FOYU's rules. This page explains how that is checked.</p>
-<h2 id="what-runs">What runs<a class="headerlink" href="#what-runs" title="Permanent link">&para;</a></h2>
+<h2 id="what-runs">What runs</h2>
 <p>For each of the nine adapters there are two layers of checks.</p>
 <p><strong>1. The official kit, where the protocol owner publishes one</strong> (<code>packages/conformance/src/kits.ts</code>)</p>
 <table>
@@ -2384,7 +2387,7 @@
 </table>
 <p>A suite can pass, fail, warn (for example, an unreleased spec pinned to a commit), skip (with a written reason, for example a protocol that carries no caller credential) or show "not run". A protocol whose adapter is not built yet is reported as <strong>not run</strong>, never as a pass.</p>
 <p>The harness is tested against itself. A reference target, which uses the FOYU API shape, passes every suite. Broken copies of it fail the right suite: one with wrong output, one that loses a field, one that accepts anything, one that leaks text, one that reprices a line (<code>test/m3-conformance.test.ts</code>).</p>
-<h2 id="reports">Reports<a class="headerlink" href="#reports" title="Permanent link">&para;</a></h2>
+<h2 id="reports">Reports</h2>
 <p><code>pnpm conformance:report</code> writes <code>reports/conformance/&lt;protocol&gt;/latest.json</code> and <code>reports/conformance/index.json</code>.
 <code>--release</code> also writes <code>&lt;version&gt;.json</code>, and the release workflow keeps those.
 <code>--strict</code> exits with an error if any adapter fails.
@@ -2394,16 +2397,16 @@
 <code>GET /bridge/v1/conformance/{protocol}</code>: the latest report, its releases, and the official kit.
 <code>GET /bridge/v1/conformance/{protocol}?version=0.1.0</code>: the report for one release.</p>
 <p>The Docker image builds the reports while it is being built, so the service always describes the code it ships with.</p>
-<h2 id="the-checked-snapshot-served-by-bridge-edge">The checked snapshot, served by bridge-edge<a class="headerlink" href="#the-checked-snapshot-served-by-bridge-edge" title="Permanent link">&para;</a></h2>
+<h2 id="the-checked-snapshot-served-by-bridge-edge">The checked snapshot, served by bridge-edge</h2>
 <p>The hosted deployment runs bridge-edge only, so bridge-edge serves conformance too, from a file kept in git:
 <code>pnpm conformance:snapshot</code> runs the five FOYU suites offline for every adapter and writes <code>reports/conformance/snapshot.json</code>: each protocol's result and cases, adapter version, pinned spec, the commit it ran on, and a plain line on how far the adapter is verified (<code>packages/conformance/src/verification.ts</code>).
 <code>pnpm conformance:check</code> runs the suites again and fails if the result differs from the file. It is part of <code>pnpm verify</code> and CI. After a change that moves a result, run <code>pnpm conformance:snapshot</code> and commit the file.
 <code>GET /bridge/v1/conformance</code> lists every protocol; <code>GET /bridge/v1/conformance/{protocol}</code> gives every suite and case. An unknown protocol is a 404 problem JSON (<code>application/problem+json</code>).
 - The snapshot leaves out official kit results and the live drift check: they need the running stack and the network, and stay in the conformance workflow's reports.</p>
-<h2 id="drift-watcher">Drift watcher<a class="headerlink" href="#drift-watcher" title="Permanent link">&para;</a></h2>
+<h2 id="drift-watcher">Drift watcher</h2>
 <p><code>pnpm drift:watch</code> compares every pin (<code>packages/conformance/src/pins.ts</code>, which mirrors <a href="../protocols/versions/">versions.md</a>) with the newest release at its official source. It checks git tags, npm, and the newest commit for specs that are not released.</p>
 <p>The <code>drift-watch</code> workflow runs it every day. When it finds something newer, it opens or updates one issue labelled <code>protocol-drift</code>. It never upgrades anything itself. An upgrade is a pull request that touches one adapter folder.</p>
-<h2 id="workflows">Workflows<a class="headerlink" href="#workflows" title="Permanent link">&para;</a></h2>
+<h2 id="workflows">Workflows</h2>
 <p><code>.github/workflows/conformance.yml</code>: on every pull request and on main, it starts the stack, runs the drift watch, the official kits and the FOYU suites, then uploads the reports as an artifact.
 <code>.github/workflows/drift-watch.yml</code>: runs daily and opens an issue when something has drifted.</p>
 

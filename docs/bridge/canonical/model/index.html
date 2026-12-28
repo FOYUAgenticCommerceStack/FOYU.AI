@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,9 +2278,9 @@
 
 
 
-<h1 id="the-canonical-model-in-plain-words">The canonical model, in plain words<a class="headerlink" href="#the-canonical-model-in-plain-words" title="Permanent link">&para;</a></h1>
+<h1 id="the-canonical-model-in-plain-words">The canonical model, in plain words</h1>
 <p>Bridge is FOYU's reach into every assistant. Each assistant speaks its own protocol (UCP, ACP, A2A, MCP, AP2 and others). Bridge turns all of them into one shared shape, the canonical model <code>canonical/1.0</code>, and only that shape goes further: to FOYU Magister's policy engine, then to FOYU Pay with FOYU's take rate.</p>
-<h2 id="the-main-objects">The main objects<a class="headerlink" href="#the-main-objects" title="Permanent link">&para;</a></h2>
+<h2 id="the-main-objects">The main objects</h2>
 <table>
 <thead>
 <tr>
@@ -2320,13 +2323,13 @@
 </tr>
 </tbody>
 </table>
-<h2 id="three-rules-built-into-the-shapes">Three rules built into the shapes<a class="headerlink" href="#three-rules-built-into-the-shapes" title="Permanent link">&para;</a></h2>
+<h2 id="three-rules-built-into-the-shapes">Three rules built into the shapes</h2>
 <ol>
 <li><strong>Money is whole numbers of minor units.</strong> <code>1230</code> USD means $12.30.</li>
 <li><strong>Store text is <code>UntrustedText</code>.</strong> It is shown to people and never sent to policy (G6).</li>
 <li><strong>Unknown fields are refused</strong>, except registered extensions.</li>
 </ol>
-<h2 id="where-things-live">Where things live<a class="headerlink" href="#where-things-live" title="Permanent link">&para;</a></h2>
+<h2 id="where-things-live">Where things live</h2>
 <ul>
 <li>Source: <code>packages/canonical/src/model.ts</code>, with one file per topic in <code>packages/canonical/src/model/</code></li>
 <li>Generated JSON Schema files: <code>packages/canonical/schema/*.schema.json</code> (IDs under <code>https://schemas.foyu.ai/canonical/1.0/</code>)</li>

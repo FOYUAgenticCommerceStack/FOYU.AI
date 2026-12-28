@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1839,8 +1842,8 @@
 
 
 
-<h1 id="runbook-run-foyu-pay-on-one-machine">Runbook: run FOYU Pay on one machine<a class="headerlink" href="#runbook-run-foyu-pay-on-one-machine" title="Permanent link">&para;</a></h1>
-<h2 id="with-docker-recommended">With Docker (recommended)<a class="headerlink" href="#with-docker-recommended" title="Permanent link">&para;</a></h2>
+<h1 id="runbook-run-foyu-pay-on-one-machine">Runbook: run FOYU Pay on one machine</h1>
+<h2 id="with-docker-recommended">With Docker (recommended)</h2>
 <ol>
 <li>Install Docker Desktop.</li>
 <li>In the repository folder, run <code>cp .env.example .env</code>. The defaults use the local simulators, so no keys are needed.</li>
@@ -1855,11 +1858,11 @@
 <code>CONSOLES_PORT</code> (3000), <code>POSTGRES_PORT</code> (5432), <code>SIM_CONTROL_PORT</code> (12111), <code>SIM_STRIPE_HOST_PORT</code> (12112),
 <code>SIM_ADYEN_HOST_PORT</code> (12113) or <code>OTLP_PORT</code> (4318). For example <code>PAY_PORT=8180 docker compose up --build</code>. The smoke test
 and the guides read <code>FOYU_PAY_URL</code> and <code>FOYU_PAY_EVIDENCE_URL</code>.</p>
-<h2 id="without-docker">Without Docker<a class="headerlink" href="#without-docker" title="Permanent link">&para;</a></h2>
+<h2 id="without-docker">Without Docker</h2>
 <p><code>pnpm build &amp;&amp; node scripts/sandbox.mjs</code> starts the API, the simulators and the webhook worker in memory: enough for every
 guide. For the consoles as well:</p>
 <p>Run <code>pnpm install &amp;&amp; pnpm build &amp;&amp; scripts/local-stack.sh</code>. This runs the same services with an in-memory store.</p>
-<h2 id="using-the-real-stripe-and-adyen-test-sandboxes-instead-of-the-simulator">Using the real Stripe and Adyen test sandboxes instead of the simulator<a class="headerlink" href="#using-the-real-stripe-and-adyen-test-sandboxes-instead-of-the-simulator" title="Permanent link">&para;</a></h2>
+<h2 id="using-the-real-stripe-and-adyen-test-sandboxes-instead-of-the-simulator">Using the real Stripe and Adyen test sandboxes instead of the simulator</h2>
 <p>You (the owner) put these in <code>.env</code>. Never commit them.
 - <strong>Stripe:</strong> set <code>STRIPE_TEST_SECRET_KEY</code> to an <code>sk_test_</code> key, and set <code>STRIPE_API_BASE=https://api.stripe.com/v1</code>.
 - <strong>Adyen:</strong>
@@ -1868,7 +1871,7 @@ guide. For the consoles as well:</p>
   - set <code>ADYEN_HMAC_KEY_HEX</code>.
 - <strong>Connected accounts:</strong> each merchant in <code>config/seed.json</code> needs its own connected account id (<code>acct_...</code>) and its Adyen balance account id (<code>BA...</code>).
 - Live keys or live hosts make every service refuse to start. That is deliberate.</p>
-<h2 id="what-runs">What runs<a class="headerlink" href="#what-runs" title="Permanent link">&para;</a></h2>
+<h2 id="what-runs">What runs</h2>
 <table>
 <thead>
 <tr>

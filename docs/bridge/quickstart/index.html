@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,7 +2278,7 @@
 
 
 
-<h1 id="whole-stack-quickstart">Whole-stack quickstart<a class="headerlink" href="#whole-stack-quickstart" title="Permanent link">&para;</a></h1>
+<h1 id="whole-stack-quickstart">Whole-stack quickstart</h1>
 <p>FOYU's three back-end services on one machine, with one command, and one order all the way through them:</p>
 <table>
 <thead>
@@ -2315,7 +2318,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
 <p>A second run starts the services again with empty memory and new keys; nothing is built twice.</p>
 <p>The stack uses ports 7100 to 7102, so it runs next to anything on 8080. All three must be free: the services know
 each other and themselves by these addresses.</p>
-<h2 id="what-the-checks-prove">What the checks prove<a class="headerlink" href="#what-the-checks-prove" title="Permanent link">&para;</a></h2>
+<h2 id="what-the-checks-prove">What the checks prove</h2>
 <ol>
 <li><strong>Wired, not stubbed.</strong> All three answer <code>/healthz</code>. Bridge's <code>/bridge/v1/info</code> reports <code>magister:http</code> and
    <code>pay:http</code> (the real services, not the stand-ins Bridge uses on its own). FOYU Pay has read Magister's published
@@ -2333,7 +2336,7 @@ each other and themselves by these addresses.</p>
 <li><strong>A key FOYU ID never published.</strong> A shopper registers a key with Magister only and orders there. Magister allows
    it and signs the decision, and Pay still refuses to pay: Pay checks the shopper's key with FOYU ID for itself.</li>
 </ol>
-<h2 id="what-it-does-not-show">What it does not show<a class="headerlink" href="#what-it-does-not-show" title="Permanent link">&para;</a></h2>
+<h2 id="what-it-does-not-show">What it does not show</h2>
 <ul>
 <li><strong>The real FOYU ID.</strong> It lives in the private PoC repo and is not packaged yet. <code>foyu-id.mjs</code> stands in for the one
   thing the others need from it: the shopper's public key. No passkey, no sign-up, no app screens.</li>
@@ -2343,7 +2346,7 @@ each other and themselves by these addresses.</p>
 <li><strong>Shopping for the same basket twice.</strong> FOYU Bridge treats the same basket at the same price, from the same shopper
   and store, as one order, however many assistants send it.</li>
 </ul>
-<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<h2 id="files">Files</h2>
 <table>
 <thead>
 <tr>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -953,20 +956,20 @@
 
 
 
-<h1 id="onboard-an-outside-assistant">Onboard an outside assistant<a class="headerlink" href="#onboard-an-outside-assistant" title="Permanent link">&para;</a></h1>
+<h1 id="onboard-an-outside-assistant">Onboard an outside assistant</h1>
 <p>For teams whose assistant or agent shops for its own users. It signs in as itself, never as a person, and can order only after that person links it and sets limits.</p>
 <div class="admonition note">
 <p class="admonition-title">Using Claude, Claude Code or another MCP client yourself?</p>
 <p>You do not need this page. <a href="../../mcp/">Connect your assistant</a> takes one address.</p>
 </div>
-<h2 id="how">How it works<a class="headerlink" href="#how" title="Permanent link">&para;</a></h2>
+<h2 id="how">How it works</h2>
 <ol>
 <li>Your assistant signs in with its own key.</li>
 <li>It finds products and prices a cart. No person is needed for this.</li>
 <li>The first time it asks to order for someone, the answer holds a link. That person opens it, sees who is asking, sets limits and confirms with their passkey.</li>
 <li>After that, the policy engine decides each order against those limits: placed, waiting for the person's yes, or refused.</li>
 </ol>
-<h2 id="key">1. Make your key<a class="headerlink" href="#key" title="Permanent link">&para;</a></h2>
+<h2 id="key">1. Make your key</h2>
 <p>You need Node 22. Save this as <code>first-call.mjs</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// An outside assistant's first call: sign in with your own key, search, price a cart, ask to order.</span>
 <span class="c1">//   node first-call.mjs                          makes your key and prints the public half to send us</span>
@@ -1046,9 +1049,9 @@
 <p>Run it once with no settings. It makes your private key in <code>assistant-key.json</code> and prints the public half:</p>
 <div class="highlight"><pre><span></span><code>node<span class="w"> </span>first-call.mjs
 </code></pre></div>
-<h2 id="id">2. Get your id<a class="headerlink" href="#id" title="Permanent link">&para;</a></h2>
+<h2 id="id">2. Get your id</h2>
 <p><a href="/business/developers/register-interest">Register your interest</a> and include your assistant's name and the public key it printed. We answer with your assistant's id. Never send the private key.</p>
-<h2 id="first-call">3. Make your first call<a class="headerlink" href="#first-call" title="Permanent link">&para;</a></h2>
+<h2 id="first-call">3. Make your first call</h2>
 <div class="highlight"><pre><span></span><code><span class="nv">ASSISTANT_ID</span><span class="o">=</span>&lt;your<span class="w"> </span>id&gt;<span class="w"> </span>node<span class="w"> </span>first-call.mjs<span class="w"> </span><span class="s2">"oat milk"</span>
 </code></pre></div>
 <p>It worked when you see a product, a cart with a total, and an answer that asks for a link:</p>
@@ -1056,7 +1059,7 @@
 Cart: cart_8b9ec79d1bb444d2e9d9, total 5.2 SGD
 Order: this assistant is not linked to a FOYU shopper yet: ask the shopper to open https://foyu.ai/app/connect?code=KZ3Q9ADH in the FOYU app and confirm (code KZ3Q9ADH, valid until 2026-12-24T02:26:30.165Z)
 </code></pre></div>
-<h2 id="link">4. Link a person<a class="headerlink" href="#link" title="Permanent link">&para;</a></h2>
+<h2 id="link">4. Link a person</h2>
 <p>Show the link from the answer to your user. The code works once and lasts 15 minutes. When they have confirmed, ask to order again with the same <code>foyu-end-user</code> value: your own name for that person, such as an internal id. Do not put an email or a real name in it.</p>
 <table>
 <thead>
@@ -1080,9 +1083,9 @@ Order: this assistant is not linked to a FOYU shopper yet: ask the shopper to op
 </tr>
 </tbody>
 </table>
-<h2 id="retry">5. Send the same key when you retry<a class="headerlink" href="#retry" title="Permanent link">&para;</a></h2>
+<h2 id="retry">5. Send the same key when you retry</h2>
 <p><code>idempotency_key</code> names one order. If a call fails on the network, send it again with the same key and the order is placed once.</p>
-<h2 id="doors">Other ways in<a class="headerlink" href="#doors" title="Permanent link">&para;</a></h2>
+<h2 id="doors">Other ways in</h2>
 <table>
 <thead>
 <tr>
@@ -1109,7 +1112,7 @@ Order: this assistant is not linked to a FOYU shopper yet: ask the shopper to op
 </tr>
 </tbody>
 </table>
-<h2 id="help">If something stops you<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
+<h2 id="help">If something stops you</h2>
 <table>
 <thead>
 <tr>

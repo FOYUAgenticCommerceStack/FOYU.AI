@@ -5,6 +5,10 @@ Every notable change to foyu.ai, the FOYU website and developer docs, newest fir
 The site deploys continuously from `main`, so this log is grouped by week rather than by version.
 
 
+## Week of 28 Dec 2026
+
+- Docs: Foundry is in the header next to Magister, Pay, Bridge and Trust, on every docs page. Headings no longer show a ¶ link; the docs build fails if one comes back.
+
 ## Week of 21 Dec 2026
 
 - Repository: the page snapshots search engines read are checked on the pull request that changes a page, instead of by a job that could never save them; CI fails when a page of the repository names a file or repository that does not exist.

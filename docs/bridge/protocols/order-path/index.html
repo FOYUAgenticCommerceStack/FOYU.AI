@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2341,7 +2344,7 @@
 
 
 
-<h1 id="the-order-path-behind-every-door">The order path behind every door<a class="headerlink" href="#the-order-path-behind-every-door" title="Permanent link">&para;</a></h1>
+<h1 id="the-order-path-behind-every-door">The order path behind every door</h1>
 <p>Code: <code>apps/bridge-edge/src/commerce/</code>. Every door calls the same <code>Commerce</code> interface (<code>packages/canonical/src/ports.ts</code>).
 Bridge is FOYU's reach into every assistant: whichever door an agent uses, the order passes FOYU Magister's policy
 engine and is paid through FOYU Pay with FOYU's take rate.</p>
@@ -2353,7 +2356,7 @@ engine and is paid through FOYU Pay with FOYU's take rate.</p>
 <li><strong>Pay.</strong> Only allow (or ask plus the shopper's approval or signed cart mandate) reaches FOYU Pay. Pay re-checks every field of the token, applies FOYU's take rate (500 basis points) and posts a balanced ledger entry.</li>
 <li><strong>Record.</strong> Every message and step writes an append-only, hash-chained event with an idempotency key and the mandate id.</li>
 </ol>
-<h2 id="the-six-order-doors">The six order doors<a class="headerlink" href="#the-six-order-doors" title="Permanent link">&para;</a></h2>
+<h2 id="the-six-order-doors">The six order doors</h2>
 <p>The same cart reaches one order whichever door the agent uses. <code>pnpm demo:six-doors</code> runs it and writes <code>reports/demo/six-doors.json</code>.</p>
 <table>
 <thead>
@@ -2404,12 +2407,12 @@ engine and is paid through FOYU Pay with FOYU's take rate.</p>
 </tbody>
 </table>
 <p>The MPP and TAP doors are described in <code>mpp-and-tap-doors.md</code>.</p>
-<h2 id="idempotency-keys-and-limits">Idempotency keys and limits<a class="headerlink" href="#idempotency-keys-and-limits" title="Permanent link">&para;</a></h2>
+<h2 id="idempotency-keys-and-limits">Idempotency keys and limits</h2>
 <p>Every order needs an idempotency key: the <code>Idempotency-Key</code> header (UCP, ACP, MPP, Visa TAP), <code>idempotency_key</code> (MCP)
 or the FOYU extension's <code>idempotencyKey</code> (A2A). A key holds only letters, digits and <code>. _ : -</code>, up to 128 characters;
 anything else is refused, so no text an agent writes reaches the event log (G6). Requests are rate limited per door,
 per agent credential and per merchant (<code>RATE_LIMIT_*</code> in <code>.env.example</code>); a refused request gets 429 with <code>Retry-After</code>.</p>
-<h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h2>
+<h2 id="storage">Storage</h2>
 <p>Without <code>DATABASE_URL</code> everything lives in memory (fine for tests). With it, Bridge creates the <code>bridge</code> schema at start:</p>
 <table>
 <thead>
@@ -2434,7 +2437,7 @@ per agent credential and per merchant (<code>RATE_LIMIT_*</code> in <code>.env.e
 </tbody>
 </table>
 <p>Events are written behind the request, in order, and retried if the database is briefly away. <code>docker compose up</code> starts Postgres and Bridge reports <code>"storage":"postgres"</code> in <code>/bridge/v1/info</code>.</p>
-<h2 id="magister-and-foyu-pay-real-or-double">Magister and FOYU Pay: real or double<a class="headerlink" href="#magister-and-foyu-pay-real-or-double" title="Permanent link">&para;</a></h2>
+<h2 id="magister-and-foyu-pay-real-or-double">Magister and FOYU Pay: real or double</h2>
 <table>
 <thead>
 <tr>
@@ -2493,9 +2496,9 @@ per agent credential and per merchant (<code>RATE_LIMIT_*</code> in <code>.env.e
 </tbody>
 </table>
 <p>Known limits with the real products are listed in <code>versions.md</code> under "Not verified yet".</p>
-<h2 id="attribution">Attribution<a class="headerlink" href="#attribution" title="Permanent link">&para;</a></h2>
+<h2 id="attribution">Attribution</h2>
 <p><code>GET /bridge/v1/attribution</code> (console token) counts orders per door, assistant and currency: placed, waiting for the shopper, cancelled, the amount placed and FOYU's fee. The door is the one the order first arrived through.</p>
-<h2 id="demo-mandates">Demo mandates<a class="headerlink" href="#demo-mandates" title="Permanent link">&para;</a></h2>
+<h2 id="demo-mandates">Demo mandates</h2>
 <table>
 <thead>
 <tr>

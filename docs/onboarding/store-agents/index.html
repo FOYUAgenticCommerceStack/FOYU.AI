@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -909,13 +912,13 @@
 
 
 
-<h1 id="onboard-a-store-agent">Onboard a store agent<a class="headerlink" href="#onboard-a-store-agent" title="Permanent link">&para;</a></h1>
+<h1 id="onboard-a-store-agent">Onboard a store agent</h1>
 <p>For stores that want to run their own agent. Other agents ask it what is in stock. It only answers questions: every order still goes through the policy engine.</p>
 <div class="admonition note">
 <p class="admonition-title">Most stores do not need this</p>
 <p>Every launched store already gets a hosted store agent. See <a href="../merchants/">Onboard a merchant</a>.</p>
 </div>
-<h2 id="start">1. Start the agent<a class="headerlink" href="#start" title="Permanent link">&para;</a></h2>
+<h2 id="start">1. Start the agent</h2>
 <p>You need Node 22 and a public https address. Save this as <code>store-agent.mjs</code>, then put your own store and products at the top:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// A read-only store agent for one small catalogue. No packages: Node 22 is enough.</span>
 <span class="c1">//   PUBLIC_URL=https://agent.your-shop.example node store-agent.mjs</span>
@@ -1010,13 +1013,13 @@
 <div class="highlight"><pre><span></span><code><span class="nv">PUBLIC_URL</span><span class="o">=</span>https://agent.your-shop.example<span class="w"> </span>node<span class="w"> </span>store-agent.mjs
 </code></pre></div>
 <p>Open <code>https://agent.your-shop.example/.well-known/agent-card.json</code> in a browser. You should see your agent's card with a <code>signatures</code> list.</p>
-<h2 id="first-call">2. Register it<a class="headerlink" href="#first-call" title="Permanent link">&para;</a></h2>
+<h2 id="first-call">2. Register it</h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://foyu-bridge.onrender.com/bridge/v1/store-agents<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"cardUrl":"https://agent.your-shop.example/.well-known/agent-card.json"}'</span>
 </code></pre></div>
 <p>It worked when <code>status</code> is <code>sandbox</code> and all seven checks pass. Keep the <code>id</code>. No account is needed for this call; signed in to the <a href="/developers/app/">developer console</a>, the <strong>Store agents</strong> page does the same.</p>
-<h2 id="checks">The seven checks<a class="headerlink" href="#checks" title="Permanent link">&para;</a></h2>
+<h2 id="checks">The seven checks</h2>
 <table>
 <thead>
 <tr>
@@ -1055,12 +1058,12 @@
 </tr>
 </tbody>
 </table>
-<h2 id="live">3. Go live<a class="headerlink" href="#live" title="Permanent link">&para;</a></h2>
+<h2 id="live">3. Go live</h2>
 <p>A new agent starts in the Sandbox: no shopper's agent is sent to it. We review it, link it to your store and set it live. Check where it stands:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>https://foyu-bridge.onrender.com/bridge/v1/store-agents/&lt;your<span class="w"> </span>id&gt;
 </code></pre></div>
 <p>If you change the card or its key, the agent goes back to the Sandbox until we review it again.</p>
-<h2 id="help">If something stops you<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
+<h2 id="help">If something stops you</h2>
 <table>
 <thead>
 <tr>
@@ -1083,7 +1086,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<h2 id="next">Next</h2>
 <ul>
 <li><a href="/docs/bridge/store-agents/">How the registry works</a></li>
 <li><a href="/docs/bridge/protocols/a2a/">A2A, the protocol it speaks</a></li>

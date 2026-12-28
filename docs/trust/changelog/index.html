@@ -198,6 +198,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -856,9 +859,9 @@
 
 
 
-<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h1 id="changelog">Changelog</h1>
 <p>Every notable change to FOYU Trust, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="unreleased">Unreleased</h2>
 <ul>
 <li>Quote replies: without a model, the agent ignored the owner's "Never more than (%)" and could quote a bigger usual discount. The cap now binds on both paths.</li>
 <li>
@@ -870,12 +873,12 @@
 <li>Docs: the first page says how to get access to the repository, and the spec calls a limit by the name the code uses (<code>autoBuy</code>).</li>
 <li>The spec calls what one owner's copy of an agent runs with its <strong>setup</strong>, so it is no longer confused with the agent manifest a developer publishes (one format everywhere: <code>AgentManifest</code> in <code>@foyu/schemas</code>). Only the word changed: the same fields, the same hash, and records keep the field <code>manifestHash</code>.</li>
 </ul>
-<h2 id="050-23-dec-2026">0.5.0 (23 Dec 2026)<a class="headerlink" href="#050-23-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="050-23-dec-2026">0.5.0 (23 Dec 2026)</h2>
 <p>Conformance rule 28. No database change.</p>
 <ul>
 <li>Outside minds: a host skill can name a developer's own agent as its mind (<code>skill.mind</code>, <code>host.mind</code>). It proposes, the same guard decides, and no FOYU model ever stands in for it.</li>
 </ul>
-<h2 id="040-23-dec-2026">0.4.0 (23 Dec 2026)<a class="headerlink" href="#040-23-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="040-23-dec-2026">0.4.0 (23 Dec 2026)</h2>
 <p>Spec v0.3, conformance rules 21 to 27. Run <code>sql/0005_host_skills.sql</code> before upgrading.</p>
 <ul>
 <li>Host skills: a host brings its own skills and tools (<code>createEngine(host, { skills })</code>, <code>host.tools</code>). A write runs only through the guard; no host tool can order or pay.</li>
@@ -888,7 +891,7 @@
 <li>Prices: Opus 5.6, Sonnet 5.6, and Haiku 5.5's higher price for long prompts.</li>
 <li>Releases carry signed build provenance (Sigstore) for the package tarball, as in FOYU-MAGISTER and FOYU-PAY; Scorecard reads a private repository.</li>
 </ul>
-<h2 id="030-19-dec-2026">0.3.0 (19 Dec 2026)<a class="headerlink" href="#030-19-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="030-19-dec-2026">0.3.0 (19 Dec 2026)</h2>
 <ul>
 <li>Freeze sweep: GitHub Actions updated (checkout 7, setup-node 7, upload-artifact 7; one set of pins in every workflow); README screens from the live apps.</li>
 <li>Formal guard model in Quint, 20 edge tests, a guided tour and a guarded-agent example (#33)</li>
@@ -903,12 +906,12 @@
 <li>Cost cap per agent run (spec rule and conformance test 15) (#15)</li>
 <li>Stop timed under 1 second, missed-eval alarm, settings list (audit 30 Nov) (#14)</li>
 </ul>
-<h2 id="021-and-020-29-nov-2026">0.2.1 and 0.2.0 (29 Nov 2026)<a class="headerlink" href="#021-and-020-29-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="021-and-020-29-nov-2026">0.2.1 and 0.2.0 (29 Nov 2026)</h2>
 <ul>
 <li>Release 0.2.1: the repeat-ping fix in the package (#13)</li>
 <li>Live Claude run in the history; drop pings that say nothing new (#12)</li>
 </ul>
-<h2 id="010-28-nov-2026">0.1.0 (28 Nov 2026)<a class="headerlink" href="#010-28-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="010-28-nov-2026">0.1.0 (28 Nov 2026)</h2>
 <ul>
 <li>Iteration 10: open edges (A2A card, MCP tools, intent mandate) and spec 0.2 (#11)</li>
 <li>Iteration 9: quiet hours, daily ping cap, no repeats, digests (#10)</li>

@@ -198,6 +198,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1925,9 +1928,9 @@
 
 
 
-<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h1 id="changelog">Changelog</h1>
 <p>Every notable change to FOYU Pay, newest first. Entries come from merged pull requests; each links to its pull request for the detail.</p>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="unreleased">Unreleased</h2>
 <ul>
 <li>HitPay: a refund that is tried again after a lost answer is not made twice. FOYU Pay sends HitPay's <code>Idempotency-Key</code> and compares what HitPay says went back with its own books; when they differ it stops and sends nothing.</li>
 <li>
@@ -1944,25 +1947,25 @@
 <li>The TypeScript clients are kept built with their types, so <code>npm install ./foyu-pay/sdk-public/typescript</code> works with no build step. CI installs it outside the repository, imports it and type-checks it.</li>
 <li>Docs say what was missing: an endpoint hears about its own key's charges, an exchange's replacement carries its own idempotency key and uses the same mandate, how to fold a ledger proof, and that a held charge is captured by a delivery proof, not in the merchant console.</li>
 </ul>
-<h2 id="110-23-dec-2026">1.1.0 (23 Dec 2026)<a class="headerlink" href="#110-23-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="110-23-dec-2026">1.1.0 (23 Dec 2026)</h2>
 <p><code>GET /pay/v1/receipts/{id}/order-part</code>: FOYU Pay's own signed part of the order file, which says what was captured and given back for one order and one exact cart. It carries no fee lines, reasons or shopper id. A charge that names no order, such as one FOYU Bridge sends for an outside assistant, is filed under its policy decision's id.
 - Docs site for foyu.ai/docs/pay: MkDocs Material from <code>docs/</code> (<code>mkdocs.yml</code>, <code>docs-site/</code>), REST reference generated from the OpenAPI file, SDK pages, CI job that builds it with <code>--strict</code>. Docs drop test-mode labels. Lifecycle diagrams draw guard semicolons as commas so Mermaid renders them.</p>
-<h2 id="103-19-dec-2026">1.0.3 (19 Dec 2026)<a class="headerlink" href="#103-19-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="103-19-dec-2026">1.0.3 (19 Dec 2026)</h2>
 <ul>
 <li>Freeze sweep: dependencies updated (Dependabot's minor and patch groups; GitHub Actions checkout 7, setup-node 7, upload-artifact 7; one set of pins in every workflow); <code>openapi/README.md</code>, the API reference, is generated from <code>openapi/pay-v1.json</code> next to the SDKs, and CI fails if it is out of date (<code>pnpm docs:api</code>); README screens from the live apps.</li>
 <li>Formal ledger model in Quint and a posting-and-refund example (#61)</li>
 <li>Repo shell: agent, testing and release guides, bots, pinned actions, Buzz-layout README (#52)</li>
 <li>Docs: CHANGELOG for 0.3.0 and 1.0.0 (#49)</li>
 </ul>
-<h2 id="102-17-dec-2026">1.0.2 (17 Dec 2026)<a class="headerlink" href="#102-17-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="102-17-dec-2026">1.0.2 (17 Dec 2026)</h2>
 <ul>
 <li>The release workflow publishes the packed tarball by its path (<code>./pack/*.tgz</code>). 1.0.1 was tagged but not published: npm read <code>pack/...tgz</code> as a GitHub repository. No code changes.</li>
 </ul>
-<h2 id="101-17-dec-2026">1.0.1 (17 Dec 2026)<a class="headerlink" href="#101-17-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="101-17-dec-2026">1.0.1 (17 Dec 2026)</h2>
 <ul>
 <li>The package is published as <code>@foyuagenticcommercestack/pay</code> (and the SDK as <code>@foyuagenticcommercestack/pay-sdk</code>), matching the organisation's new name. 1.0.0 could not publish under the old scope. No code changes.</li>
 </ul>
-<h2 id="100-11-dec-2026">1.0.0 (11 Dec 2026)<a class="headerlink" href="#100-11-dec-2026" title="Permanent link">&para;</a></h2>
+<h2 id="100-11-dec-2026">1.0.0 (11 Dec 2026)</h2>
 <ul>
 <li>Brand: product logo from the official FOYU logo files (#48)</li>
 <li>Bring the repository to A2A-level presentation (#47)</li>
@@ -2006,11 +2009,11 @@
 <li>OpenAPI 3.1 API, SDKs, four consoles and docker compose (#7)</li>
 <li>Zero custody (Stripe direct charges, Adyen split at authorisation, 1M-sequence property test) (#6)</li>
 </ul>
-<h2 id="030-24-nov-2026">0.3.0 (24 Nov 2026)<a class="headerlink" href="#030-24-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="030-24-nov-2026">0.3.0 (24 Nov 2026)</h2>
 <ul>
 <li>FOYU Pay v0.3: first real version (durable, strict, web interface, two partners) (#5)</li>
 </ul>
-<h2 id="020-24-nov-2026">0.2.0 (24 Nov 2026)<a class="headerlink" href="#020-24-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="020-24-nov-2026">0.2.0 (24 Nov 2026)</h2>
 <ul>
 <li>FOYU Pay v0.2: mandate check, decision tokens, partial refunds, disputes, payouts, receipts, webhooks, failover (#4)</li>
 <li>Build Pay core: splits, ledger partner adapters, reconciliation, kernel (#3)</li>

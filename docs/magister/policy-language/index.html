@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1703,7 +1706,7 @@
 
 
 
-<h1 id="foyu-policy-language-fpl-v01">FOYU Policy Language (FPL) v0.1<a class="headerlink" href="#foyu-policy-language-fpl-v01" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-policy-language-fpl-v01">FOYU Policy Language (FPL) v0.1</h1>
 <p>FPL is a small declarative format for what a shopper, a business or a store lets an agent do. A policy is a JSON
 or YAML document, validated against a JSON Schema, and compiled to the deterministic guard Magister already runs.
 No model reads it, writes it or decides with it (CLAUDE.md rule 2).</p>
@@ -1712,8 +1715,8 @@ No model reads it, writes it or decides with it (CLAUDE.md rule 2).</p>
 <p><strong>Status.</strong> FPL v0.1 is a library with proofs. The service still calls the hand-written <code>evaluatePolicy</code>
 (<code>src/policy.ts</code>) directly; FPL compiles <em>to</em> the same <code>Limit[]</code> and <code>MandateScope</code>, and its own rule evaluator
 is proven equivalent (below). Switching the service to read FPL documents is a later, separate step.</p>
-<h2 id="1-two-kinds-of-document">1. Two kinds of document<a class="headerlink" href="#1-two-kinds-of-document" title="Permanent link">&para;</a></h2>
-<h3 id="a-mandate-policy-shopper-or-business-and-their-agents">A mandate policy (shopper or business, and their agents)<a class="headerlink" href="#a-mandate-policy-shopper-or-business-and-their-agents" title="Permanent link">&para;</a></h3>
+<h2 id="1-two-kinds-of-document">1. Two kinds of document</h2>
+<h3 id="a-mandate-policy-shopper-or-business-and-their-agents">A mandate policy (shopper or business, and their agents)</h3>
 <div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mandate</span>
 <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alice-groceries</span>
@@ -1738,7 +1741,7 @@ is proven equivalent (below). Switching the service to read FPL documents is a l
 <span class="w">  </span><span class="nt">notAlreadyOwned</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1"># ask when the shopper already owns the item</span>
 <span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># the loop brake: 1 to 5, never more</span>
 </code></pre></div>
-<h3 id="a-store-policy-a-merchant-and-the-store-agent-acting-for-it">A store policy (a merchant, and the store agent acting for it)<a class="headerlink" href="#a-store-policy-a-merchant-and-the-store-agent-acting-for-it" title="Permanent link">&para;</a></h3>
+<h3 id="a-store-policy-a-merchant-and-the-store-agent-acting-for-it">A store policy (a merchant, and the store agent acting for it)</h3>
 <div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">store</span>
 <span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kopi-corner</span>
@@ -1748,7 +1751,7 @@ is proven equivalent (below). Switching the service to read FPL documents is a l
 <span class="nt">maxDiscountBps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span><span class="w">            </span><span class="c1"># never agree more than 10% off the list price</span>
 <span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<h3 id="a-delegated-agent-policy">A delegated (agent) policy<a class="headerlink" href="#a-delegated-agent-policy" title="Permanent link">&para;</a></h3>
+<h3 id="a-delegated-agent-policy">A delegated (agent) policy</h3>
 <p>Any document may name the policy it narrows with <code>delegates</code>. It is compiled together with that policy, and
 compilation fails unless it only narrows (section 4):</p>
 <div class="highlight"><pre><span></span><code><span class="nt">fpl</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1"</span>
@@ -1767,7 +1770,7 @@ compilation fails unless it only narrows (section 4):</p>
 <span class="nt">checks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> authenticity</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> promiseAtLeast</span><span class="p">:</span><span class="w"> </span><span class="nv">0.95</span><span class="p p-Indicator">,</span><span class="nt"> returnsDaysAtLeast</span><span class="p">:</span><span class="w"> </span><span class="nv">14</span><span class="p p-Indicator">,</span><span class="nt"> notAlreadyOwned</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="nt">negotiation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxRounds</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<h2 id="2-schema-rules-beyond-types">2. Schema rules (beyond types)<a class="headerlink" href="#2-schema-rules-beyond-types" title="Permanent link">&para;</a></h2>
+<h2 id="2-schema-rules-beyond-types">2. Schema rules (beyond types)</h2>
 <ul>
 <li>Unknown fields are refused everywhere (<code>additionalProperties: false</code>).</li>
 <li>Amounts are whole minor units, 0 to 10^12. One currency per document.</li>
@@ -1779,7 +1782,7 @@ compilation fails unless it only narrows (section 4):</p>
 </ul>
 <p><code>parseFpl(text)</code> and <code>validateFpl(doc)</code> throw <code>FplCompileError</code> whose <code>problems</code> name the field, e.g.
 <code>/negotiation/maxRounds must be &lt;= 5</code>.</p>
-<h2 id="3-semantics-what-each-field-compiles-to">3. Semantics: what each field compiles to<a class="headerlink" href="#3-semantics-what-each-field-compiles-to" title="Permanent link">&para;</a></h2>
+<h2 id="3-semantics-what-each-field-compiles-to">3. Semantics: what each field compiles to</h2>
 <table>
 <thead>
 <tr>
@@ -1871,7 +1874,7 @@ compilation fails unless it only narrows (section 4):</p>
 another currency denies.</p>
 <p>Outcome: deny if any deny rule fired, else ask if any ask rule fired, else allow. <code>reasons</code> are the fired rules'
 reasons for the winning effect, in rule order, without repeats.</p>
-<h2 id="4-narrowing-a-delegated-policy-may-only-narrow">4. Narrowing: a delegated policy may only narrow<a class="headerlink" href="#4-narrowing-a-delegated-policy-may-only-narrow" title="Permanent link">&para;</a></h2>
+<h2 id="4-narrowing-a-delegated-policy-may-only-narrow">4. Narrowing: a delegated policy may only narrow</h2>
 <p><code>checkNarrowing(owner, delegated)</code> is a static check over the two documents. Every widening is an error naming the
 field; <code>compileFpl(delegated, owner)</code> throws <code>FplCompileError</code> with all of them. A delegated policy narrows when:</p>
 <table>
@@ -1946,12 +1949,12 @@ limits.budgets.week: no budget is wider than the owner's SGD 400.00 a week
 stores.allow: the owner allows only certified stores; a list of stores would admit uncertified ones
 floors.A: SGD 20.00 is below the owner's floor of SGD 22.00
 </code></pre></div>
-<h2 id="5-explanations-come-from-the-rule-trace">5. Explanations come from the rule trace<a class="headerlink" href="#5-explanations-come-from-the-rule-trace" title="Permanent link">&para;</a></h2>
+<h2 id="5-explanations-come-from-the-rule-trace">5. Explanations come from the rule trace</h2>
 <p><code>evaluateFpl(compiled, facts)</code> returns <code>{ outcome, reasons, trace }</code>, where <code>trace</code> lists every rule that fired with
 its effect and reason. <code>explainFromTrace(decision)</code> builds the explanation from the trace alone, e.g.
 <code>ask by rule limits.perOrder: over the per-order limit of SGD 10.00</code>. A model may rephrase it for a person; it can
 neither add a rule nor change the outcome.</p>
-<h2 id="6-what-is-proven-testfpltestts">6. What is proven (test/fpl.test.ts)<a class="headerlink" href="#6-what-is-proven-testfpltestts" title="Permanent link">&para;</a></h2>
+<h2 id="6-what-is-proven-testfpltestts">6. What is proven (test/fpl.test.ts)</h2>
 <table>
 <thead>
 <tr>
@@ -1996,7 +1999,7 @@ neither add a rule nor change the outcome.</p>
 <p>The soundness property found one real gap while this was written: dropping the delegated policy's last money limit
 also dropped the currency check, so an owner's deny could become an ask. The check now refuses that, and a fixed
 regression case keeps it refused.</p>
-<h2 id="7-not-in-v01">7. Not in v0.1<a class="headerlink" href="#7-not-in-v01" title="Permanent link">&para;</a></h2>
+<h2 id="7-not-in-v01">7. Not in v0.1</h2>
 <p>Family mandates (<code>Mandate.family</code>, src/policy.ts) are not expressible in FPL v0.1; they keep their hand-written
 checks. Merchant bundles, stock and delivery rules stay in the store's <code>StoreRules</code>. Signing a policy document is
 done the same way as a mandate (<code>signBody</code>, src/authority.ts); FPL adds no new signature format.</p>

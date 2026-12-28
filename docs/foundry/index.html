@@ -177,8 +177,8 @@
   <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
-        <li class="md-tabs__item md-tabs__item--active">
-          <a href="/docs/" class="md-tabs__link" aria-current="page">Get started</a>
+        <li class="md-tabs__item">
+          <a href="/docs/" class="md-tabs__link">Get started</a>
         </li>
         <li class="md-tabs__item">
           <a href="/docs/mcp/" class="md-tabs__link">MCP</a>
@@ -197,6 +197,9 @@
         </li>
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
+        </li>
+        <li class="md-tabs__item md-tabs__item--active">
+          <a href="/docs/foundry/" class="md-tabs__link" aria-current="page">Foundry</a>
         </li>
     </ul>
   </div>
@@ -841,10 +844,10 @@
 
 
 
-<h1 id="foundry">Foundry<a class="headerlink" href="#foundry" title="Permanent link">&para;</a></h1>
+<h1 id="foundry">Foundry</h1>
 <p>Foundry looks for work the agents cannot do yet. It names the problem, argues against its own idea, and only then designs, builds and tests a new agent. A person decides at three gates, with a passkey.</p>
 <p>Foundry is built and passed its first test. It is not switched on.</p>
-<h2 id="steps">From a problem to an agent<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<h2 id="steps">From a problem to an agent</h2>
 <table>
 <thead>
 <tr>
@@ -912,7 +915,7 @@
 </tbody>
 </table>
 <p>No answer in 14 days means no. An agent that does not beat plain code is dropped.</p>
-<h2 id="limits">What keeps it in check<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<h2 id="limits">What keeps it in check</h2>
 <ul>
 <li><strong>It only makes agents.</strong> <a href="/docs/trust/">Trust</a> runs them, starts each one in Sandbox and can stop it at any time. The agents only suggest.</li>
 <li><strong>It never gives an agent</strong> an order, a payment, a limit, an approval, a stop switch or a secret.</li>
@@ -920,7 +923,7 @@
 <li><strong>It never sees a person.</strong> It reads totals. Lines that could point at somebody are removed before a model reads them.</li>
 <li><strong>It works to a budget:</strong> at most US$20 a month on models, and US$3 on one proposal.</li>
 </ul>
-<h2 id="trial">The blind trial<a class="headerlink" href="#trial" title="Permanent link">&para;</a></h2>
+<h2 id="trial">The blind trial</h2>
 <p>Foundry may not build until its current version passes a blind trial. It reads a set of records with eight known problems and two false ones, without knowing which is which. To pass, it must find at least six and reject both false ones. A new version sits the trial again.</p>
 <table>
 <thead>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,14 +2278,14 @@
 
 
 
-<h1 id="the-foyu-mpp-payment-method-foyu-charge-00">The <code>foyu</code> MPP payment method (foyu-charge-00)<a class="headerlink" href="#the-foyu-mpp-payment-method-foyu-charge-00" title="Permanent link">&para;</a></h1>
+<h1 id="the-foyu-mpp-payment-method-foyu-charge-00">The <code>foyu</code> MPP payment method (foyu-charge-00)</h1>
 <p><code>foyu</code> is FOYU's own payment method for MPP (HTTP Payment authentication, <code>tempoxyz/mpp-specs</code> commit <code>aeaeb83</code>).
 It is for FOYU agents that pay for their owner. It is not in the MPP method registry: only agents that know FOYU
 use it. Test mode only.</p>
 <p>A FOYU agent never carries payment data. It carries the owner's authority: the mandate the owner signed with a
 passkey in the FOYU app. Magister decides every order under that mandate. FOYU Pay charges the owner's payment
 method on file and takes FOYU's fee. Bridge never decides and never moves money.</p>
-<h2 id="challenge">Challenge<a class="headerlink" href="#challenge" title="Permanent link">&para;</a></h2>
+<h2 id="challenge">Challenge</h2>
 <p>Bridge offers <code>foyu</code> in the same <code>402</code> answer as the other methods, with <code>method="foyu"</code> and <code>intent="charge"</code>.
 The <code>request</code> (JCS, base64url, as the core spec says):</p>
 <table>
@@ -2326,7 +2329,7 @@ The <code>request</code> (JCS, base64url, as the core spec says):</p>
 </tr>
 </tbody>
 </table>
-<h2 id="credential">Credential<a class="headerlink" href="#credential" title="Permanent link">&para;</a></h2>
+<h2 id="credential">Credential</h2>
 <p><code>Authorization: Payment &lt;base64url JSON&gt;</code> with the echoed <code>challenge</code> and this <code>payload</code>:</p>
 <table>
 <thead>
@@ -2354,7 +2357,7 @@ authority one way: <code>payload.mandateId</code>, the <code>mandate_id</code> i
 its FOYU link (<code>FOYU-End-User</code> header) or its FOYU delegation token (<code>FOYU-Delegation</code> header). With none, Bridge
 answers <code>402 verification-failed</code>.</p>
 <p>The agent also signs the request with Web Bot Auth (the Visa TAP profile), so FOYU knows which agent is buying (G4).</p>
-<h2 id="what-happens">What happens<a class="headerlink" href="#what-happens" title="Permanent link">&para;</a></h2>
+<h2 id="what-happens">What happens</h2>
 <ol>
 <li>Bridge checks the challenge (HMAC, realm, expiry, the cart hash and the amount).</li>
 <li>The order goes into the shared order path. The link and mandate rules apply as for every door: a linked agent

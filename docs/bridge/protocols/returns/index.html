@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,14 +2322,14 @@
 
 
 
-<h1 id="after-the-order-returns-exchanges-and-refunds-inside-the-assistant">After the order: returns, exchanges and refunds inside the assistant<a class="headerlink" href="#after-the-order-returns-exchanges-and-refunds-inside-the-assistant" title="Permanent link">&para;</a></h1>
+<h1 id="after-the-order-returns-exchanges-and-refunds-inside-the-assistant">After the order: returns, exchanges and refunds inside the assistant</h1>
 <p>FOYU Bridge is FOYU's reach into every assistant: outside agents' traffic becomes FOYU orders that pass FOYU
 Magister's policy engine and are paid through FOYU Pay with FOYU's take rate. This page covers what happens after
 an order is placed: the shopper, through their assistant, sends lines back, swaps them, or gets money back.</p>
 <p><strong>Status: test mode.</strong> Built against FOYU Pay's test double, which keeps the contract FOYU Pay is adding in parallel
 (FOYU-PAY <code>docs/returns.md</code>, routes <code>POST /pay/v1/charges/{id}/returns</code>, <code>/exchanges</code>, <code>POST /pay/v1/refunds</code>).
 Bridge's HTTP client (<code>PayHttp</code>) speaks that contract but has not been run against a deployed Pay with these routes.</p>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h2 id="rules">Rules</h2>
 <ul>
 <li><strong>Bridge never decides and never moves money.</strong> FOYU Pay refunds through its licensed partner (G1). A return or a
   refund is bound to the order's original Magister decision: Bridge sends <code>Foyu-Policy-Decision-Id: &lt;decision id&gt;</code>
@@ -2348,7 +2351,7 @@ Bridge's HTTP client (<code>PayHttp</code>) speaks that contract but has not bee
   <code>return.update_ignored</code>, and <code>exchange.decided</code> for the replacement's decision. The order's own state stays
   <code>placed</code>, so replay of the order is unchanged.</li>
 </ul>
-<h2 id="operations">Operations<a class="headerlink" href="#operations" title="Permanent link">&para;</a></h2>
+<h2 id="operations">Operations</h2>
 <table>
 <thead>
 <tr>
@@ -2388,7 +2391,7 @@ Bridge's HTTP client (<code>PayHttp</code>) speaks that contract but has not bee
 <p><code>orderLines</code> are the order's cart lines (<code>lineId</code>, <code>quantity</code>, <code>unitMinor</code>, <code>sku</code>) plus, when the order paid for
 delivery, one line <code>li_fulfillment</code> for the delivery fee, so they add up to the charge exactly as Pay requires. The
 delivery line cannot be returned.</p>
-<h2 id="ucp-v2026-08-25">UCP (v2026-08-25)<a class="headerlink" href="#ucp-v2026-08-25" title="Permanent link">&para;</a></h2>
+<h2 id="ucp-v2026-08-25">UCP (v2026-08-25)</h2>
 <p>UCP's order capability (<code>dev.ucp.shopping.order</code>) reports post-order events as <code>adjustments[]</code> but defines no way for
 a platform to ask for a return. FOYU adds one as a capability extension, advertised in each merchant's profile:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"ai.foyu.shopping.order_returns"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-25"</span><span class="p">,</span><span class="w"> </span><span class="nt">"spec"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{BRIDGE}/bridge/v1/ucp/ai.foyu.shopping.order_returns"</span><span class="p">,</span><span class="w"> </span><span class="nt">"extends"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev.ucp.shopping.order"</span><span class="w"> </span><span class="p">}]</span>
@@ -2479,13 +2482,13 @@ orders.</p>
 <p>Conformance: <code>fixtures/samples/ucp/order-returns.json</code> (a return with a restocking fee, a pending exchange and a
 refund) runs through the UCP suites: schema (sample and adapter output against the pinned UCP <code>order.json</code>),
 canonical validity and round trip. <code>test/fuzz-adapters.test.ts</code> fuzzes the order and return-request parsers.</p>
-<h2 id="acp-2026-04-17">ACP (2026-04-17)<a class="headerlink" href="#acp-2026-04-17" title="Permanent link">&para;</a></h2>
+<h2 id="acp-2026-04-17">ACP (2026-04-17)</h2>
 <p>ACP defines <code>Order.adjustments[]</code> (refund, return, exchange,...) delivered in <code>order_update</code> webhooks, and no request
 for a return. Bridge maps every adjustment into the webhook's order (<code>packages/adapters/acp/src/webhook.ts</code>
 <code>orderEvent</code>, <code>adjustmentOut</code>): <code>line_items</code> with positive quantities, <code>amount</code> = money credited to the buyer (the
 negated canonical total), <code>currency</code> lower case, <code>reason</code> = Pay's code. Schema-valid against ACP's <code>$defs/Order</code>
 (<code>test/returns.test.ts</code>). An ACP agent reads returns; it cannot ask for one through ACP.</p>
-<h2 id="not-done">Not done<a class="headerlink" href="#not-done" title="Permanent link">&para;</a></h2>
+<h2 id="not-done">Not done</h2>
 <ul>
 <li>No sweeper for a return left <code>pending</code> without a Pay reference (a crash between the write-ahead record and Pay's
   answer): the agent's retry with the same key finishes it. The order sweeper does not look at adjustments.</li>

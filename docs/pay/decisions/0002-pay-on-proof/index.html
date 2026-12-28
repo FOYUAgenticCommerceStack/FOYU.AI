@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1817,12 +1820,12 @@
 
 
 
-<h1 id="dr-0002-pay-on-proof-re-authorisation-and-pools">DR 0002: Pay-on-Proof, re-authorisation and pools<a class="headerlink" href="#dr-0002-pay-on-proof-re-authorisation-and-pools" title="Permanent link">&para;</a></h1>
+<h1 id="dr-0002-pay-on-proof-re-authorisation-and-pools">DR 0002: Pay-on-Proof, re-authorisation and pools</h1>
 <p>Status: accepted, 25 Nov 2026.</p>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>Before this decision a merchant could capture any authorised charge with one API call. That means the shopper pays on the
 merchant's word. FOYU's promise is the opposite: the money moves when the goods move, and FOYU can show why.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Every charge with an order id and a cart hash is held for shipment</strong> as soon as it is authorised
    (<code>hold.releaseOn = "shipment"</code>). <code>POST /pay/v1/charges/{id}/capture</code> on such a charge answers 409.
@@ -1885,7 +1888,7 @@ merchant's word. FOYU's promise is the opposite: the money moves when the goods 
    charge whose authorisation would run out before the pool closes cannot join. Members whose capture or void
    failed are retried by the next sweep. FOYU never holds pooled money: each member's money stays on their own
    card authorisation at the partner.</p>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>A merchant can no longer take money for goods that were never shipped. The merchant console shows
   "Held until FOYU Promise proves shipment" in place of a Capture button.</li>

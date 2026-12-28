@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1747,14 +1750,14 @@
 
 
 
-<h1 id="protocol-reach">Protocol reach<a class="headerlink" href="#protocol-reach" title="Permanent link">&para;</a></h1>
+<h1 id="protocol-reach">Protocol reach</h1>
 <p>Magister speaks five wire protocols and signs for a sixth. This page is the honest version of a logo wall:
 for each one, what we read, when we read it, which of our field mappings rest on a stated requirement and
 which rest on an example, and what we could not verify at all.</p>
 <p><code>GET /magister/v1/protocols</code> serves the same information as JSON, so a counterparty never has to read this
 file or our source to find out.</p>
 <p>Nothing here is live. No payment keys exist in this repository and FOYU Pay runs as a test double.</p>
-<h2 id="the-register">The register<a class="headerlink" href="#the-register" title="Permanent link">&para;</a></h2>
+<h2 id="the-register">The register</h2>
 <table>
 <thead>
 <tr>
@@ -1817,8 +1820,8 @@ file or our source to find out.</p>
 </table>
 <p>"reference" means implemented with a conformance test against a recorded sample, not that anything is
 running against a counterparty.</p>
-<h2 id="what-each-adapter-does-and-what-it-refuses-to-do">What each adapter does, and what it refuses to do<a class="headerlink" href="#what-each-adapter-does-and-what-it-refuses-to-do" title="Permanent link">&para;</a></h2>
-<h3 id="ap2-srcprotocolsap2ts">AP2 — <code>src/protocols/ap2.ts</code><a class="headerlink" href="#ap2-srcprotocolsap2ts" title="Permanent link">&para;</a></h3>
+<h2 id="what-each-adapter-does-and-what-it-refuses-to-do">What each adapter does, and what it refuses to do</h2>
+<h3 id="ap2-srcprotocolsap2ts">AP2 — <code>src/protocols/ap2.ts</code></h3>
 <p>AP2 states that the Checkout Mandate's <code>checkout_hash</code> and the Payment Mandate's <code>transaction_id</code> are both
 the base64url hash of the <code>checkout_jwt</code> value. The adapter computes both and, on the way in, recomputes
 both and refuses the pair if either differs. Swapping a cheaper cart into a mandate pair therefore fails on
@@ -1834,7 +1837,7 @@ the first check, and swapping it into both mandates fails on the second — ther
 </ul>
 <p>The Intent Mandate and Cart Mandate pages do not load, and nothing we read says whether "Checkout Mandate"
 is the renamed Cart Mandate — so this adapter binds a cart, not an intent, and says so.</p>
-<h3 id="acp-srcprotocolsacpts">ACP — <code>src/protocols/acp.ts</code><a class="headerlink" href="#acp-srcprotocolsacpts" title="Permanent link">&para;</a></h3>
+<h3 id="acp-srcprotocolsacpts">ACP — <code>src/protocols/acp.ts</code></h3>
 <p>The parts we could verify are modelled; the part we could not is not guessed. The <code>CheckoutSession</code> object
 — its status enum, totals, currency and fulfilment fields — is served only through a raw file view and a
 json-schema directory, both of which refuse automated fetches, so this adapter does not model a
@@ -1849,7 +1852,7 @@ asserts the string <code>payment_method</code> does not appear anywhere in what 
 mandate id and decision id ride in <code>metadata</code>, which the spec types as a required object of string values.
 On the way back in, the session's items must match those priced lines one for one, and the allowance's
 <code>max_amount</code> must equal their sum.</p>
-<h3 id="ucp-srcprotocolsucpts">UCP — <code>src/protocols/ucp.ts</code><a class="headerlink" href="#ucp-srcprotocolsucpts" title="Permanent link">&para;</a></h3>
+<h3 id="ucp-srcprotocolsucpts">UCP — <code>src/protocols/ucp.ts</code></h3>
 <p>The best specified of the five, so the mapping is the most literal. Three facts shape it:</p>
 <ol>
 <li><strong>UCP has no merchant-identity field.</strong> The business is identified out of band, by its base URL and its
@@ -1864,7 +1867,7 @@ and <code>keys</code> at the top level outside <code>ucp</code>, as the spec req
 <p>The one place we are guessing is marked as such: FOYU's mandate id and priced lines travel in <code>signals</code>
 under <code>ai.foyu.decision</code>, following UCP's reverse-domain extension convention, but the spec names only
 <code>dev.ucp.buyer_ip</code> and <code>dev.ucp.user_agent</code> there, so a business may reject an unknown key.</p>
-<h3 id="a2a-srcprotocolsa2ats">A2A — <code>src/protocols/a2a.ts</code><a class="headerlink" href="#a2a-srcprotocolsa2ats" title="Permanent link">&para;</a></h3>
+<h3 id="a2a-srcprotocolsa2ats">A2A — <code>src/protocols/a2a.ts</code></h3>
 <p>Reading the v1.0 specification found a real conformance break in our own agent card, now fixed: <strong>there is
 no top-level <code>url</code> in A2A v1.0</strong>. The endpoint lives in <code>supportedInterfaces[]</code>, each entry carrying <code>url</code>,
 <code>protocolBinding</code> and <code>protocolVersion</code>; <code>protocolVersion</code> moved off the card and <code>preferredTransport</code> and
@@ -1880,7 +1883,7 @@ learn our endpoint or which binding we speak. <code>capabilities.extendedAgentCa
 <li>Role values are <code>ROLE_USER</code> and <code>ROLE_AGENT</code>.</li>
 </ul>
 <p>An absent or empty <code>A2A-Version</code> means version 0.3, which this adapter refuses rather than treat as 1.0.</p>
-<h3 id="mcp-srcprotocolsmcpts">MCP — <code>src/protocols/mcp.ts</code><a class="headerlink" href="#mcp-srcprotocolsmcpts" title="Permanent link">&para;</a></h3>
+<h3 id="mcp-srcprotocolsmcpts">MCP — <code>src/protocols/mcp.ts</code></h3>
 <p>This is Magister's own small reference server, at MCP <code>2025-06-18</code>. The servers assistants connect to are
 FOYU's at foyu.ai and FOYU Bridge, with newer versions:
 <a href="https://foyu.ai/docs/mcp/#versions">which server speaks which version</a>.</p>
@@ -1897,7 +1900,7 @@ REST client would have seen, so an MCP client can branch on the same values.</p>
 cannot be asked to invent a key to read a tool list. The three tools that write refuse without one, so the
 house rule still holds: every action carries a mandate id and an idempotency key. The invariant test in
 <code>test/api.test.ts</code> names this exception explicitly rather than quietly skipping it.</p>
-<h3 id="visa-tap-srcprotocolstapts">Visa TAP — <code>src/protocols/tap.ts</code><a class="headerlink" href="#visa-tap-srcprotocolstapts" title="Permanent link">&para;</a></h3>
+<h3 id="visa-tap-srcprotocolstapts">Visa TAP — <code>src/protocols/tap.ts</code></h3>
 <p>TAP's agent-recognition requirement is small and fully published, so it is implemented rather than
 described: two standard RFC 9421 headers (<code>Signature-Input</code>, <code>Signature</code>), covered components
 <code>("@authority" "@path")</code> and no others, and six required parameters — <code>created</code>, <code>expires</code>, <code>keyid</code>, <code>alg</code>,
@@ -1912,14 +1915,14 @@ string (<code>"@signature-params": sig2=(...)</code>), which RFC 9421 §2.5 does
 itself cites that RFC. A counterparty test would settle it.</p>
 <p>TAP's richer objects — the Agentic Consumer Recognition Object, the Agentic Payment Container, the browsing
 IOU — are published and deliberately not implemented: they carry cardholder credentials and payment tokens.</p>
-<h3 id="mastercard-agent-pay-unspecified">Mastercard Agent Pay — unspecified<a class="headerlink" href="#mastercard-agent-pay-unspecified" title="Permanent link">&para;</a></h3>
+<h3 id="mastercard-agent-pay-unspecified">Mastercard Agent Pay — unspecified</h3>
 <p>Mastercard publishes no header or field-level wire contract in its reachable developer documentation. The
 Verifiable Intent pages describe a three-layer SD-JWT credential (L1 issued by Mastercard, L2 signed by the
 cardholder, L3 signed by the agent) and mTLS on some APIs; "Agentic Tokens" appears only in an April 2025
 press release and not in any technical page. The OpenAPI files that would state the names could not be
 retrieved from this environment. Building an adapter now would mean inventing field names, so there isn't
 one, and the register says why.</p>
-<h3 id="x402-and-mpp-off-on-purpose">x402 and MPP — off, on purpose<a class="headerlink" href="#x402-and-mpp-off-on-purpose" title="Permanent link">&para;</a></h3>
+<h3 id="x402-and-mpp-off-on-purpose">x402 and MPP — off, on purpose</h3>
 <p>Both are pay-per-request schemes: the server answers HTTP 402 with a price and the agent pays from its own
 wallet to proceed. FOYU's model is the other way round. Every movement of money here is bound to a mandate
 the shopper signed, to a cart, and to a policy decision that can be replayed afterwards; and FOYU never
@@ -1932,7 +1935,7 @@ code change; setting it does not conjure an adapter, and a test proves the defau
 <p>FOYU Bridge does have an <a href="https://foyu.ai/docs/bridge/protocols/mpp-and-tap-doors/">MPP door</a>, and it does not go
 around this rule. It turns the request into an ordinary order under the shopper's mandate, Magister decides it, and
 FOYU Pay charges only what was allowed or approved. Bridge keeps x402 off too.</p>
-<h2 id="a-cart-that-arrives-from-outside">A cart that arrives from outside<a class="headerlink" href="#a-cart-that-arrives-from-outside" title="Permanent link">&para;</a></h2>
+<h2 id="a-cart-that-arrives-from-outside">A cart that arrives from outside</h2>
 <p><code>POST /magister/v1/carts/decide</code> is the single entry point for a cart that came in over any of these wires
 rather than from a FOYU proposal. Agreed with the FOYU Bridge thread, and deliberately narrow:</p>
 <ul>
@@ -1964,7 +1967,7 @@ hash. A token for an "ask" cannot be used without the shopper's signed cart mand
 anything else.</p>
 <p>A test sends the same cart through the AP2 adapter and the UCP adapter and asserts both produce one cart
 hash and one outcome: one cart, one decision, whichever wire it came in on.</p>
-<h2 id="keeping-this-page-honest">Keeping this page honest<a class="headerlink" href="#keeping-this-page-honest" title="Permanent link">&para;</a></h2>
+<h2 id="keeping-this-page-honest">Keeping this page honest</h2>
 <p>The samples in <code>test/protocols.test.ts</code> are recorded, not fetched, so the suite runs offline and a spec
 change shows up as a failing test rather than silent drift. Each adapter's <code>provenance</code> record carries the
 pages it was built from and the date they were read, and every mapping is labelled <code>spec</code>, <code>example</code>,

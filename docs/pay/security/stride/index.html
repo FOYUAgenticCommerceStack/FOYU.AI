@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1927,17 +1930,17 @@
 
 
 
-<h1 id="foyu-pay-threat-model-stride">FOYU Pay threat model (STRIDE)<a class="headerlink" href="#foyu-pay-threat-model-stride" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-pay-threat-model-stride">FOYU Pay threat model (STRIDE)</h1>
 <p>Scope: the Pay API, its workers, the Postgres store, the partner adapters (Stripe Connect and Adyen for Platforms,
 sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magister and the partners' own systems.</p>
-<h2 id="assets">Assets<a class="headerlink" href="#assets" title="Permanent link">&para;</a></h2>
+<h2 id="assets">Assets</h2>
 <ul>
 <li>Shopper money: never in FOYU's hands (direct charges on the merchant's account; G1).</li>
 <li>FOYU's own fee and the ledger (hash-chained, append-only, anchored daily).</li>
 <li>Mandates and policy decisions (signed by FOYU ID and Magister's policy engine).</li>
 <li>API keys (only their SHA-256 is stored), partner keys and webhook secrets (environment only), signing keys.</li>
 </ul>
-<h2 id="s-spoofing">S: Spoofing<a class="headerlink" href="#s-spoofing" title="Permanent link">&para;</a></h2>
+<h2 id="s-spoofing">S: Spoofing</h2>
 <table>
 <thead>
 <tr>
@@ -1974,7 +1977,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="t-tampering">T: Tampering<a class="headerlink" href="#t-tampering" title="Permanent link">&para;</a></h2>
+<h2 id="t-tampering">T: Tampering</h2>
 <table>
 <thead>
 <tr>
@@ -2006,7 +2009,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="r-repudiation">R: Repudiation<a class="headerlink" href="#r-repudiation" title="Permanent link">&para;</a></h2>
+<h2 id="r-repudiation">R: Repudiation</h2>
 <table>
 <thead>
 <tr>
@@ -2028,7 +2031,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="i-information-disclosure">I: Information disclosure<a class="headerlink" href="#i-information-disclosure" title="Permanent link">&para;</a></h2>
+<h2 id="i-information-disclosure">I: Information disclosure</h2>
 <table>
 <thead>
 <tr>
@@ -2060,7 +2063,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="d-denial-of-service">D: Denial of service<a class="headerlink" href="#d-denial-of-service" title="Permanent link">&para;</a></h2>
+<h2 id="d-denial-of-service">D: Denial of service</h2>
 <table>
 <thead>
 <tr>
@@ -2087,7 +2090,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="e-elevation-of-privilege">E: Elevation of privilege<a class="headerlink" href="#e-elevation-of-privilege" title="Permanent link">&para;</a></h2>
+<h2 id="e-elevation-of-privilege">E: Elevation of privilege</h2>
 <table>
 <thead>
 <tr>
@@ -2114,7 +2117,7 @@ sandbox hosts), and incoming and outgoing webhooks. Out of scope: FOYU ID, Magis
 </tr>
 </tbody>
 </table>
-<h2 id="open-items-for-the-gap-table">Open items (for the gap table)<a class="headerlink" href="#open-items-for-the-gap-table" title="Permanent link">&para;</a></h2>
+<h2 id="open-items-for-the-gap-table">Open items (for the gap table)</h2>
 <ul>
 <li>Rate limiting at the edge; WAF rules.</li>
 <li>Signing in a real key service (the KMS slot exists; the provider and its Ed25519 support are a deployment choice).</li>

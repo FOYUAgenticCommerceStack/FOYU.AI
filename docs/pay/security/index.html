@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,10 +1864,10 @@
 
 
 
-<h1 id="security-policy">Security policy<a class="headerlink" href="#security-policy" title="Permanent link">&para;</a></h1>
+<h1 id="security-policy">Security policy</h1>
 <p>FOYU Pay is FOYU's payment instruction and ledger service. No live keys, no real money and no switch for real money
 exist in this repository (ADR 0004).</p>
-<h2 id="reporting-a-vulnerability">Reporting a vulnerability<a class="headerlink" href="#reporting-a-vulnerability" title="Permanent link">&para;</a></h2>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 <p>Please report privately to the owner, Edoardo Ferrazzani (<code>@EdoardoFerrazzani</code> on GitHub), not in an issue,
 pull request or any shared channel. This repository is internal, so GitHub's private vulnerability reporting is not
 available for it.</p>
@@ -1872,7 +1875,7 @@ available for it.</p>
 own: use <code>docker compose up</code> locally (see AUDIT.md). The staging service at
 <code>https://foyu-pay-api.onrender.com</code> holds no real money; please do not load-test or fuzz it.</p>
 <p>No response time or bug bounty is promised at this stage.</p>
-<h2 id="what-foyu-pay-never-holds">What FOYU Pay never holds<a class="headerlink" href="#what-foyu-pay-never-holds" title="Permanent link">&para;</a></h2>
+<h2 id="what-foyu-pay-never-holds">What FOYU Pay never holds</h2>
 <ul>
 <li><strong>No funds (G1).</strong> FOYU Pay sends instructions to a licensed partner. Charges are direct charges on the merchant's
   own account at the partner; FOYU's fee is an application fee. <code>assertZeroCustody</code> (<code>src/partner.ts</code>) refuses any
@@ -1886,7 +1889,7 @@ own: use <code>docker compose up</code> locally (see AUDIT.md). The staging serv
 <li><strong>No secrets in the repository.</strong> Partner keys, webhook secrets and database URLs come from the host's settings
   (<code>.env</code> locally, gitignored; Render's environment in staging). <code>.env.example</code> holds only local simulator values.</li>
 </ul>
-<h2 id="controls-in-place">Controls in place<a class="headerlink" href="#controls-in-place" title="Permanent link">&para;</a></h2>
+<h2 id="controls-in-place">Controls in place</h2>
 <table>
 <thead>
 <tr>
@@ -1944,13 +1947,13 @@ own: use <code>docker compose up</code> locally (see AUDIT.md). The staging serv
 </tbody>
 </table>
 <p>The threat model (STRIDE), with the test behind each control, is docs/security/stride.md.</p>
-<h2 id="scanning">Scanning<a class="headerlink" href="#scanning" title="Permanent link">&para;</a></h2>
+<h2 id="scanning">Scanning</h2>
 <p>On every pull request: <code>pnpm audit</code> (moderate and above fails), a licence allow list, the repo's secret pattern scan
 (<code>.github/workflows/ci.yml</code>), gitleaks over the full history (<code>.github/workflows/secrets.yml</code>), and CodeQL through
 GitHub's default code-scanning setup. A CycloneDX SBOM is produced on main and on each release
 (<code>.github/workflows/sbom.yml</code>), and release tarballs carry a build-provenance attestation
 (<code>.github/workflows/release.yml</code>). All actions are pinned to commit SHAs.</p>
-<h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
+<h2 id="known-gaps">Known gaps</h2>
 <ul>
 <li>No rate limiting or WAF in this service; it belongs at the edge and is not in place yet (live-readiness gate E3).</li>
 <li>No external penetration test yet (gate E2).</li>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -836,13 +839,13 @@
 
 
 
-<h1 id="security-policy">Security policy<a class="headerlink" href="#security-policy" title="Permanent link">&para;</a></h1>
+<h1 id="security-policy">Security policy</h1>
 <p>FOYU Trust is proprietary and runs in <strong>test mode only</strong>: no real money moves until a signed payments partner contract, counsel's sign-off and the owner's explicit go-ahead. FOYU Trust itself never moves money and never decides an order; orders go through FOYU Magister's policy engine and FOYU Pay.</p>
-<h2 id="reporting-a-vulnerability">Reporting a vulnerability<a class="headerlink" href="#reporting-a-vulnerability" title="Permanent link">&para;</a></h2>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 <p>Do not open a public issue or pull request. Report it privately to the code owner, @EdoardoFerrazzani (see <code>.github/CODEOWNERS</code>), through GitHub: a draft security advisory on this repository (Security &gt; Advisories) if you have access, otherwise a direct message. Include the commit, the steps or test that shows the problem, and what an attacker gains. Please do not test against anything but your own local copy.</p>
-<h2 id="supported-versions">Supported versions<a class="headerlink" href="#supported-versions" title="Permanent link">&para;</a></h2>
+<h2 id="supported-versions">Supported versions</h2>
 <p>Only the latest release tag and <code>main</code> get fixes. The package version is in <code>package.json</code>; releases are published to GitHub Packages by <code>.github/workflows/release.yml</code>.</p>
-<h2 id="what-is-in-scope">What is in scope<a class="headerlink" href="#what-is-in-scope" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-in-scope">What is in scope</h2>
 <ul>
 <li>The guard (<code>src/agent/guard.ts</code>): any way a model, store text, shopper text or another agent gets an action past it, widens a limit, approves, or moves money.</li>
 <li>Kill switches, approval cards, idempotency (the same slot running twice, a card acting twice).</li>
@@ -851,7 +854,7 @@
 <li>Secrets in the repository or its history.</li>
 </ul>
 <p>The threat model is <code>docs/threat-model.md</code>.</p>
-<h2 id="how-the-repo-protects-itself">How the repo protects itself<a class="headerlink" href="#how-the-repo-protects-itself" title="Permanent link">&para;</a></h2>
+<h2 id="how-the-repo-protects-itself">How the repo protects itself</h2>
 <table>
 <thead>
 <tr>
@@ -886,7 +889,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
+<h2 id="secrets">Secrets</h2>
 <p>Never commit secrets (CLAUDE.md rule 8). <code>.env</code> files are ignored by git; <code>.env.example</code> lists the names only. The engine reads its signing key from <code>FOYU_TRUST_SIGNING_KEY</code> in the host's secret settings; without it, it signs with a key made for that process and marks it <code>ephemeral</code>. The live evals read <code>ANTHROPIC_API_KEY</code> from GitHub Actions secrets.</p>
 
 

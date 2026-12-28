@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2363,11 +2366,11 @@
 
 
 
-<h1 id="exactly-once-under-faults-the-order-path-and-the-shoppers-approval">Exactly once under faults: the order path and the shopper's approval<a class="headerlink" href="#exactly-once-under-faults-the-order-path-and-the-shoppers-approval" title="Permanent link">&para;</a></h1>
+<h1 id="exactly-once-under-faults-the-order-path-and-the-shoppers-approval">Exactly once under faults: the order path and the shopper's approval</h1>
 <p>FOYU Bridge is FOYU's reach into every assistant: one canonical commerce model and one adapter per agent protocol. Traffic from outside agents becomes FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.</p>
 <p><strong>Status: test mode.</strong> Everything here runs in one process against the labelled test doubles of Magister and Pay (<code>apps/bridge-edge/src/commerce/magister-double.ts</code>, <code>pay-double.ts</code>) and a model of the Postgres store. No assistant, card network or payment partner is involved.</p>
 <p>This page says what was checked, how, what it found, and how to run it yourself. The harness is <code>test/sim/exactly-once.ts</code>; the tests are <code>test/exactly-once.test.ts</code> and <code>test/replay.test.ts</code>.</p>
-<h2 id="the-claim">The claim<a class="headerlink" href="#the-claim" title="Permanent link">&para;</a></h2>
+<h2 id="the-claim">The claim</h2>
 <p>For the outside-agent order path (an agent's order through any door, Bridge to Magister to Pay) and the shopper's approval path (Magister answers ask, the shopper approves in the FOYU app, Bridge pays), under crashes, lost messages, duplicates, reordering and two Bridge instances sharing one store:</p>
 <table>
 <thead>
@@ -2431,7 +2434,7 @@
 </tbody>
 </table>
 <p>"Exactly once" here means at-most-once effects (I2, I3, I5) plus eventual completion (I4, I8). Bridge reaches it the standard way: every retry carries the same keys, every downstream call is idempotent on its key, and every half-done step is recorded before it is taken so that someone can finish it.</p>
-<h2 id="what-a-schedule-is">What a schedule is<a class="headerlink" href="#what-a-schedule-is" title="Permanent link">&para;</a></h2>
+<h2 id="what-a-schedule-is">What a schedule is</h2>
 <p>One seed makes one schedule. Time is a logical clock; every wait is a timer on it; every choice comes from one seeded generator (mulberry32); keys are derived from the seed. The same seed gives the same schedule and the same result on any machine: <code>test/exactly-once.test.ts</code> runs seed 424242 twice and compares the results field by field.</p>
 <p>Each schedule has:
 - <strong>Six order intents</strong> (shopper, basket, mandate): allowed (<code>mdt_demo_1</code>), held for the shopper (<code>mdt_demo_small</code>), allowed at one merchant and denied elsewhere (<code>mdt_demo_grocer_only</code>), and denied (<code>mdt_demo_expired</code>).
@@ -2443,7 +2446,7 @@
 - <strong>The shopper's approval</strong>: for 60% of the intents the shopper approves (<code>OrderPath.approve</code>), at a random moment, to either instance, with the same faults and retries; 30% of them tap twice; one approval in ten comes minutes later, past the decision token. For some of the others an intruder tries to approve with another principal. Approving an order Magister did not hold changes nothing.
 - <strong>FOYU Pay webhooks</strong>: a quarter of new payments are answered <code>pending</code> and settled later by a status callback, delivered at least once (40% twice), sometimes preceded by a stale <code>pending</code>, to either instance, redelivered until acknowledged.
 - <strong>Heal</strong>: faults stop, time moves 120 s past every lease, both instances restart and sweep, every shopper who approved approves once more, open webhooks are delivered, and every intent is sent once more. Then I1 to I10 are checked.</p>
-<h2 id="bugs-it-found-each-fixed-with-a-failing-test-first">Bugs it found, each fixed with a failing test first<a class="headerlink" href="#bugs-it-found-each-fixed-with-a-failing-test-first" title="Permanent link">&para;</a></h2>
+<h2 id="bugs-it-found-each-fixed-with-a-failing-test-first">Bugs it found, each fixed with a failing test first</h2>
 <table>
 <thead>
 <tr>
@@ -2512,7 +2515,7 @@
 </table>
 <p>The harness was checked against itself: with each fix removed in turn it reports violations (write-ahead log removed: 39 of 100 seeds; resume removed: 52 of 100; resume re-running the checks: 7 of 200; a per-attempt Pay key: 100 of 100; no order-key claim: 100 of 100; cancel without the fate row: 19 of 300). For the approval path: with the old approval code, 7 of 300 seeds (I5, I6, I9); with only bug 9 fixed (one approval key per order), 2 of 600 (I9). A harness that injects nothing proves nothing, so <code>test/exactly-once.test.ts</code> also fails if the schedules inject too few crashes, timeouts, duplicates or webhooks.</p>
 <p>The code: <code>apps/bridge-edge/src/commerce/order-path.ts</code> and its parts in <code>order-path/</code> (<code>waitFor</code>, <code>resume</code>, <code>recover</code>, <code>pay</code>, <code>sendToPay</code>, <code>paymentUpdate</code>, <code>cancelOrder</code>, <code>approve</code>, <code>approveSigned</code>, <code>save</code>) and <code>store.ts</code> (<code>intend</code>, <code>intentOf</code>, <code>unsettled</code>, forward-only <code>save</code>, table <code>bridge.pay_intents</code> with <code>decision_key</code>). The sweeper runs at start-up and every 30 s (<code>apps/bridge-edge/src/main.ts</code>).</p>
-<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<h2 id="results">Results</h2>
 <p>100,000 schedules, seeds 1 to 100,000, commit <code>ce9382a</code> (with the approval path), Node 22.23.5, 8 worker processes on the laptop this page was written on, 202 s:</p>
 <table>
 <thead>
@@ -2603,21 +2606,21 @@
 <p>The earlier run (commit <code>dd69fb2</code>, outside-agent path only) placed 325,953 of the same 600,000 orders and held 111,234 for the shopper; the difference is the shoppers who now approve.</p>
 <p>The report is <code>docs/proof/exactly-once.json</code> (written by the command below; <code>reports/proof/</code> is not kept in git).</p>
 <p>In CI: <code>pnpm test</code> runs 1,000 schedules, the <code>ci</code> workflow's "Exactly-once under faults" step runs 5,000, and the <code>proof</code> workflow runs 20,000 and uploads the report.</p>
-<h2 id="run-it-yourself">Run it yourself<a class="headerlink" href="#run-it-yourself" title="Permanent link">&para;</a></h2>
+<h2 id="run-it-yourself">Run it yourself</h2>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>proof:exactly-once<span class="w">                    </span><span class="c1"># 20,000 schedules on all cores but one; exit 1 on any broken invariant</span>
 pnpm<span class="w"> </span>proof:exactly-once<span class="w"> </span>--seeds<span class="w"> </span><span class="m">100000</span><span class="w">     </span><span class="c1"># the run above</span>
 <span class="nv">EXACTLY_ONCE_SEEDS</span><span class="o">=</span><span class="m">5000</span><span class="w"> </span>pnpm<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>test/exactly-once.test.ts
 pnpm<span class="w"> </span>replay<span class="w"> </span>--seed<span class="w"> </span><span class="m">7</span><span class="w">                       </span><span class="c1"># one schedule: every order rebuilt from its event log, compared with the store</span>
 </code></pre></div>
 <p>A failing seed reproduces exactly: <code>runSchedule(&lt;seed&gt;)</code> in a test, or <code>pnpm replay --seed &lt;seed&gt;</code>.</p>
-<h2 id="deterministic-replay">Deterministic replay<a class="headerlink" href="#deterministic-replay" title="Permanent link">&para;</a></h2>
+<h2 id="deterministic-replay">Deterministic replay</h2>
 <p><code>replayOrder</code> (<code>apps/bridge-edge/src/commerce/replay.ts</code>) rebuilds one order from its event rows alone: state, decision id and outcome, payment instruction and status, total. The fold is monotone (<code>ready</code> &lt; <code>needs_shopper</code> &lt; <code>placing</code> &lt; <code>placed</code> or <code>cancelled</code>), so rows from several instances give the same answer in any order and with duplicates (<code>test/replay.test.ts</code>, 200 random permutations with repeats). A fact stated twice with different values, such as two payment instructions or <code>placed</code> and <code>cancelled</code>, is reported as a conflict and never folded in.</p>
 <p><code>pnpm replay</code> compares replay with live:
 <code>pnpm replay --database</code> reads <code>bridge.event_log</code> and <code>bridge.orders</code> from <code>DATABASE_URL</code> (add <code>--order &lt;id&gt;</code> for one order);
 <code>pnpm replay --file export.json</code> reads <code>{ "events": [...], "orders": [...] }</code>;
 <code>pnpm replay --seed &lt;n&gt;</code> runs one fault schedule in memory.
 It prints every difference and exits 1 if any order differs.</p>
-<h2 id="what-this-does-not-prove">What this does not prove<a class="headerlink" href="#what-this-does-not-prove" title="Permanent link">&para;</a></h2>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
 <ul>
 <li>The store is a model of Postgres (<code>SimStore</code>), not Postgres. The SQL itself is checked by the Postgres tests in <code>test/m7-storage-clients.test.ts</code> (fate rows, forward-only saves, <code>unsettled</code>, and an order whose Pay answer was lost on one instance finished once by another, with replay equal to live), which run in CI with a real Postgres 16. They were not run on the machine this page was written on (no Docker).</li>
 <li>Magister and Pay are the test doubles. Exactly-once at Pay rests on Pay answering the same idempotency key with the same instruction; FOYU Pay's own tests must hold that.</li>

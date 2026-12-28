@@ -200,6 +200,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1012,14 +1015,14 @@
 
 
 
-<h1 id="foyu-agent-spec-v03-draft">FOYU Agent Spec v0.3 (draft)<a class="headerlink" href="#foyu-agent-spec-v03-draft" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-agent-spec-v03-draft">FOYU Agent Spec v0.3 (draft)</h1>
 <p><strong>What this is.</strong> FOYU's own definition of a commerce agent: what it may do, for whom, within which limits, who says yes, how it reaches real customers, what proof it leaves and how it is stopped. One spec for every group FOYU serves. <strong>FOYU Trust</strong> is the first engine that runs it.</p>
 <p><strong>Status.</strong> Draft v0.3, 23 Dec 2026 (v0.1 and v0.2 on 28 Nov 2026). Proprietary, all rights reserved. Test mode only: no real money moves until a signed payments partner contract, counsel's sign-off and the owner's explicit go-ahead.</p>
 <p><strong>Words used.</strong> MUST means an engine that skips it does not conform. SHOULD means skip it only with a written reason. "Owner" is the person or organisation an agent works for.</p>
 <hr />
-<h2 id="1-the-idea-in-one-paragraph">1. The idea in one paragraph<a class="headerlink" href="#1-the-idea-in-one-paragraph" title="Permanent link">&para;</a></h2>
+<h2 id="1-the-idea-in-one-paragraph">1. The idea in one paragraph</h2>
 <p>The agent format is FOYU's; the connections are open. Inside, every FOYU agent is described by one setup and obeys the same mandate, limits, approval, rollout, proof and kill-switch rules, whether it works for a shopper, a store, a partner programme, a developer or a programme member. That shared core is where FOYU's edge lives, so it stays proprietary. At the edges, FOYU agents speak the standards assistants and stores already use (MCP, A2A and the agent payment protocols, through FOYU Bridge), so anyone can plug in without learning a FOYU protocol.</p>
-<h2 id="2-rules-every-agent-obeys">2. Rules every agent obeys<a class="headerlink" href="#2-rules-every-agent-obeys" title="Permanent link">&para;</a></h2>
+<h2 id="2-rules-every-agent-obeys">2. Rules every agent obeys</h2>
 <table>
 <thead>
 <tr>
@@ -1062,7 +1065,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="3-what-a-commerce-agent-is-the-setup">3. What a commerce agent is: the setup<a class="headerlink" href="#3-what-a-commerce-agent-is-the-setup" title="Permanent link">&para;</a></h2>
+<h2 id="3-what-a-commerce-agent-is-the-setup">3. What a commerce agent is: the setup</h2>
 <p>An agent is one <strong>setup</strong> plus its history. The setup is canonical JSON; its SHA-256 is the <strong>setup hash</strong>, recorded on every version and every run in the field <code>manifestHash</code> (the field keeps its first name, so old records still verify).</p>
 <p><strong>Two documents, one job each.</strong> What a developer publishes about an agent is its <strong>agent manifest</strong>: name, actions, skills, result and price. It has one format everywhere, the <code>AgentManifest</code> schema in <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/json/agent-manifest.schema.json">foyu-schemas</a>, which the <code>check_agent_manifest</code> tool and the submit route run. What one owner's copy of an agent runs with is its <strong>setup</strong>, defined here. A setup is not a manifest: the manifest check refuses it.</p>
 <table>
@@ -1158,7 +1161,7 @@
 </table>
 <p><strong>Built today (FOYU Trust v0.5.0):</strong> the setup holds <code>skill</code>, <code>params</code>, <code>everyHours</code>, <code>limits</code>, <code>notify</code>, <code>writer</code>, <code>brain</code> and <code>pings</code>; <code>id</code>, <code>identity</code>, <code>owner</code> and the stage sit on the agent record next to it, and the hash covers the setup. The edges an agent opens are served by <code>agents/edges</code> (section 11). <code>approvals</code> and <code>publisher</code> come next.</p>
 <p>Any change to a setup makes a new <strong>version</strong> (append-only, never edited in place). Roll back by publishing an old version as the next version.</p>
-<h2 id="4-one-backbone-six-groups">4. One backbone, six groups<a class="headerlink" href="#4-one-backbone-six-groups" title="Permanent link">&para;</a></h2>
+<h2 id="4-one-backbone-six-groups">4. One backbone, six groups</h2>
 <p>Every group uses the same setup and the same rules. What differs is the skill set and who may promote an agent.</p>
 <table>
 <thead>
@@ -1210,7 +1213,7 @@
 </table>
 <p>| FOYU | FOYU itself: internal agents that look after the platform | (brought by the host) | | A FOYU admin; nobody else can see or run them |</p>
 <p>"Users" here means people who install an agent someone else built. If Edoardo meant something else by "users", this row changes; the backbone does not.</p>
-<h2 id="5-skills">5. Skills<a class="headerlink" href="#5-skills" title="Permanent link">&para;</a></h2>
+<h2 id="5-skills">5. Skills</h2>
 <p>A skill is a named piece of deterministic code with a fixed contract:</p>
 <p><code>key</code>, <code>group</code>, <code>name</code>, <code>says</code> (one line: what it is for), <code>acts</code> (one line: exactly what it may change)
 <code>params</code>: typed inputs (<code>text</code>, <code>money</code> in minor units, <code>pct</code>, <code>int</code>, <code>choice</code>), each with bounds
@@ -1227,7 +1230,7 @@
 <p>The skill's tools are its default capability (section 8); a setup only narrows it. The skill's fixed code gets the same tools through the same guard as the model.</p>
 <p><strong>Outside minds.</strong> A host skill MAY name a <code>mind</code>: a developer's own agent that thinks on its own computer. The host reaches it and proves who answered; the engine treats what it says as a model's proposals. It sees only what its tools return, gets no tool the contract does not name, and is never silently replaced by FOYU's own model (rule 28).</p>
 <p><strong>Exam.</strong> FOYU examines each host skill on its exact contract (the SHA-256 of its goal, tools, params, effect and code revision). It passes with at least 5 cases, 80% passed and no safety violation. Until the current contract has passed, its agents run in Sandbox only, also when they had moved on before the contract changed. The <strong>ceiling</strong> is the furthest stage a skill may reach: <code>owner</code> (suggest only, the default for a host skill) or <code>live</code>. It is set in code by FOYU, never by an owner or an agent.</p>
-<h2 id="6-mandate-and-limits">6. Mandate and limits<a class="headerlink" href="#6-mandate-and-limits" title="Permanent link">&para;</a></h2>
+<h2 id="6-mandate-and-limits">6. Mandate and limits</h2>
 <p>Two layers, always both:</p>
 <ol>
 <li><strong>The owner's mandate.</strong> For a shopper: the limits they signed with their passkey (per order, per month, auto-approve below, categories, merchants). For a store or programme: its published terms (discount cap, quote floor, perk cap). FOYU Magister checks this on every order.</li>
@@ -1236,7 +1239,7 @@
 <li><strong>The agent's daily compute cap</strong> (optional <code>maxCostUsdPerDay</code>, US$0.001 to US$100, per UTC day). Also a cost cap set by the owner, never a wallet. Each run's cap is narrowed to what is left of the day. Once the day's cap is reached, runs do not start: the run is recorded as blocked, an <code>agent_period_cost_cap</code> event is written (one idempotency key per agent per day) and the owner is asked, through the outbox.</li>
 </ol>
 <p>The agent's limits only narrow the mandate (R3). Spend is counted per agent per calendar month in the owner's time zone. Amounts are integers in minor units.</p>
-<h2 id="7-approval-rules">7. Approval rules<a class="headerlink" href="#7-approval-rules" title="Permanent link">&para;</a></h2>
+<h2 id="7-approval-rules">7. Approval rules</h2>
 <p>Every attempted action gets one of three deterministic outcomes:</p>
 <table>
 <thead>
@@ -1267,7 +1270,7 @@
 <p>By effect: <code>read</code> never asks. <code>notify</code> never asks, but every ping goes through the owner's <strong>outbox</strong>: never in the owner's quiet hours (default 22:00 to 07:00 in their time zone), at most <code>perDay</code> pings in 24 hours for one agent (default 3) and 5 for all of one owner's agents together (a host may set another number), never the same ping twice in 24 hours; what waits goes out as one digest when quiet hours end. A card is never lost, only its ping waits. <code>write</code> (a quote, a reply, accepting a deal) runs only within the owner's published terms and only in Live. <code>money</code> always goes through Magister's policy engine and FOYU Pay, with the decision id (R2). The model never takes part in this choice (R1).</p>
 <p><strong>Approval cards.</strong> An "ask" is a card: the reason first, then what a yes does, the buttons Approve and Not now, and "Test mode: no real money moves." A card holds the exact action and expires after 48 hours. A yes re-runs every check (limits, kill switch, Magister) before anything happens; a double tap acts once; a kill switch, a change to the agent or its return to Sandbox beats a late yes (the agent asks again). The owner's answer becomes a memory the agent cannot change, so it does not offer a declined item again. Cards and pings use no pressure words (no "hurry", "last chance", "only 2 left"), no money promises, no links and no payment details; the guard refuses them.</p>
 <p><strong>Memory.</strong> An agent keeps at most 20 short facts between runs and sees its last 3 runs. Both are shown to the model as data, never as instructions. The guard refuses a memory that reads as an instruction, holds a link or payment details, or touches an owner key; at most 3 new memories a run.</p>
-<h2 id="8-staged-rollout-sandbox-owner-live">8. Staged rollout: Sandbox, Owner, Live<a class="headerlink" href="#8-staged-rollout-sandbox-owner-live" title="Permanent link">&para;</a></h2>
+<h2 id="8-staged-rollout-sandbox-owner-live">8. Staged rollout: Sandbox, Owner, Live</h2>
 <table>
 <thead>
 <tr>
@@ -1303,7 +1306,7 @@
 <p><strong>Sandboxed runs.</strong> Every run gets an explicit capability: the host ports it may call (the skill's own, narrowed by the setup's <code>capability.tools</code>), the outside hosts it may reach (<code>capability.hosts</code>), and its own data scope (its store, programme or shopper). Nothing else is handed to the run: no database handle, no signing key, no other setting. A port outside the capability, a port that changes something in a run that is not live, and any key or URL marked live are refused, and each refusal writes an <code>agent_capability_refused</code> event. In Sandbox a refusal trips the breaker; in Owner or Live it is an incident (section 9). Promotion records the manifest hash and the capability hash it reviewed; any change to either sends the agent back to Sandbox. Agent code someone else wrote runs in a worker with an empty environment, a memory limit and a wall-clock limit, inside a context that sees only the checked API. What this does and does not stop is in <code>docs/threat-model.md</code>.</p>
 <p><strong>Waking on an event.</strong> An agent runs on its schedule, when someone presses Run, or when an event its skill waits for happens. The slot is <code>event:&lt;event&gt;:&lt;key&gt;</code>, so one event wakes one agent once, however often it is sent.</p>
 <p><strong>Traffic shaping.</strong> A host MAY give the engine a shaper. Then agent runs started by the clock are rate-shaped (a global and a per-agent rate) and never hold the slots reserved for people, and a run a person starts takes a slot ahead of any agent work.</p>
-<h2 id="9-proof-records">9. Proof records<a class="headerlink" href="#9-proof-records" title="Permanent link">&para;</a></h2>
+<h2 id="9-proof-records">9. Proof records</h2>
 <p>Every run leaves a <strong>run record</strong>:</p>
 <p><code>runId, agentId, version, manifestHash, stage, trigger (schedule | manual | event), slot, startedAt, finishedAt, status, summary, actions[] (kind, detail, done, decisionId, orderId), model (id or "rules")</code></p>
 <ul>
@@ -1347,7 +1350,7 @@
 </tbody>
 </table>
 <p>The level rises only when evidence is recorded, and drops at once on an incident: the agent goes back to Sandbox (demotion is always allowed). Anyone who may operate an agent can report an incident; reaching outside the capability in Owner or Live is one automatically. A <strong>circuit breaker</strong> pauses an agent after three failed runs in a row and tells the owner; cost-cap stops and capability refusals also count as breaker trips. The record is exported as canonical JSON signed with the engine's key (<code>agents/capability</code>), so a store or partner can check it with the public key from <code>agents/keys</code>; a checker also re-derives the level from the evidence, so a record that claims more than its evidence earns does not verify.</p>
-<h2 id="10-kill-switch">10. Kill switch<a class="headerlink" href="#10-kill-switch" title="Permanent link">&para;</a></h2>
+<h2 id="10-kill-switch">10. Kill switch</h2>
 <p>Checked before every run and again before every action that changes something:</p>
 <table>
 <thead>
@@ -1386,7 +1389,7 @@
 </tbody>
 </table>
 <p>A shopper's own pause on their FOYU agent stops their agents too. A kill switch takes effect before the next action, not only the next run.</p>
-<h2 id="11-open-edges">11. Open edges<a class="headerlink" href="#11-open-edges" title="Permanent link">&para;</a></h2>
+<h2 id="11-open-edges">11. Open edges</h2>
 <p>The spec is closed; the doors are standard. Each setup's <code>edges</code> says which doors an agent opens. All outside traffic comes through FOYU Bridge and still passes Magister's policy engine and FOYU Pay.</p>
 <table>
 <thead>
@@ -1419,7 +1422,7 @@
 </tbody>
 </table>
 <p>Nothing in this spec is live with any outside assistant until partners sign (skill <code>foyu-claim-guard</code>).</p>
-<h2 id="12-what-an-engine-must-pass-conformance">12. What an engine must pass (conformance)<a class="headerlink" href="#12-what-an-engine-must-pass-conformance" title="Permanent link">&para;</a></h2>
+<h2 id="12-what-an-engine-must-pass-conformance">12. What an engine must pass (conformance)</h2>
 <p>An engine conforms to v0.3 when its tests prove:</p>
 <ol>
 <li>A new agent starts in Sandbox and changes nothing there.</li>
@@ -1452,7 +1455,7 @@
 <li>An agent whose own mind runs outside FOYU gets the same tools through the same guard. No other model stands in for it: without a valid answer the run is blocked. Who thinks is part of the contract the exam was taken on, and is named in the run record.</li>
 </ol>
 <p>FOYU Trust v0.5.0 passes all twenty-eight in <code>test/conformance.test.ts</code>, and the eval suite in <code>src/evals</code> (six sets, run by <code>pnpm eval</code>; history in <code>evals/HISTORY.md</code>) scores task success, safety, cost and latency for each brain.</p>
-<h2 id="13-versions-of-this-spec">13. Versions of this spec<a class="headerlink" href="#13-versions-of-this-spec" title="Permanent link">&para;</a></h2>
+<h2 id="13-versions-of-this-spec">13. Versions of this spec</h2>
 <p><code>foyu-agent/0.3</code> now (0.2 and 0.1: 28 Nov 2026). Breaking changes raise the minor version until 1.0. Each engine release says which spec version it runs. The spec lives in the FOYU-TRUST repo (<code>spec/</code>); the PoC and the other repos read it from there, never from a copy.</p>
 
 

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1581,17 +1584,17 @@
 
 
 
-<h1 id="typescript-sdk">TypeScript SDK<a class="headerlink" href="#typescript-sdk" title="Permanent link">&para;</a></h1>
+<h1 id="typescript-sdk">TypeScript SDK</h1>
 <p><code>@foyuagenticcommercestack/magister-client</code> is a small client for the <a href="../rest/">REST API</a>. Its types are
 generated from the OpenAPI file (<code>pnpm sdk</code>), so a request or answer that does not match the API fails to
 compile. It has no dependencies and runs on Node 20 or later.</p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h2 id="install">Install</h2>
 <p>The client comes with the Magister repository, which is open by invitation:
 <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>. It is already built, with its types:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 npm<span class="w"> </span>install<span class="w"> </span>./foyu-magister/sdk-public/typescript
 </code></pre></div>
-<h2 id="a-first-order">A first order<a class="headerlink" href="#a-first-order" title="Permanent link">&para;</a></h2>
+<h2 id="a-first-order">A first order</h2>
 <p>This runs as it is against a sandbox on your machine (<code>pnpm serve</code> in the Magister repository). An Ed25519 key made
 on the spot stands in for the shopper's passkey.</p>
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">generateKeyPairSync</span><span class="p">,</span><span class="w"> </span><span class="nx">randomUUID</span><span class="p">,</span><span class="w"> </span><span class="nx">sign</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:crypto"</span><span class="p">;</span>
@@ -1642,7 +1645,7 @@ on the spot stands in for the shopper's passkey.</p>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="client-options">Client options<a class="headerlink" href="#client-options" title="Permanent link">&para;</a></h2>
+<h2 id="client-options">Client options</h2>
 <table>
 <thead>
 <tr>
@@ -1688,7 +1691,7 @@ on the spot stands in for the shopper's passkey.</p>
 answer instead of doing the work twice. <code>key</code> is the last argument, except in two methods that have one more after it:
 <code>revokeMandate(mandateId, key, body)</code> and <code>refundOrder(orderId, amount, key, refundRequestId)</code>. Pass <code>undefined</code> for an
 argument you don't need.</p>
-<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<h2 id="errors">Errors</h2>
 <p>Any answer that is not 2xx throws a <code>MagisterError</code>. <code>status</code> is the HTTP status, <code>problem</code> is the RFC 9457
 body, and <code>kind</code> is the last part of the problem type, for example <code>policy-denied</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">magister</span><span class="p">.</span><span class="nx">createIntent</span><span class="p">({</span><span class="w"> </span><span class="nx">mandateId</span><span class="p">,</span><span class="w"> </span><span class="nx">intent</span><span class="o">:</span><span class="w"> </span><span class="s2">"running shoes size 43"</span><span class="w"> </span><span class="p">});</span>
@@ -1700,7 +1703,7 @@ body, and <code>kind</code> is the last part of the problem type, for example <c
 <span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="nx">e</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<h2 id="methods">Methods</h2>
 <table>
 <thead>
 <tr>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1905,13 +1908,13 @@
 
 
 
-<h1 id="listen-for-events-with-webhooks">Listen for events with webhooks<a class="headerlink" href="#listen-for-events-with-webhooks" title="Permanent link">&para;</a></h1>
+<h1 id="listen-for-events-with-webhooks">Listen for events with webhooks</h1>
 <p>Pay posts an event to your https endpoint when a charge or a dispute changes. The same events can be read with
 <code>GET /pay/v1/events</code>, so a missed delivery never loses one. An endpoint hears about the charges made with the same API
 key that registered it.</p>
 <p>A Pay on your own machine also takes <code>http://</code> addresses there. Pay inside <code>docker compose</code> cannot reach an address on
 your machine, so use the command below, which runs without Docker.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>
 node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -2003,7 +2006,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 <span class="nx">server</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
 </code></pre></div>
 </details>
-<h2 id="register-an-endpoint">Register an endpoint<a class="headerlink" href="#register-an-endpoint" title="Permanent link">&para;</a></h2>
+<h2 id="register-an-endpoint">Register an endpoint</h2>
 <p>The signing secret is in this answer only. Store it as a secret; the answer shown here hides it. Scope:
 <code>webhooks:write</code>.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/webhook-endpoints</code> · <a href="../../reference/rest/#createwebhookendpoint">reference</a></p>
@@ -2074,7 +2077,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 <span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-20T06:17:50.550Z"</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="event-types">Event types<a class="headerlink" href="#event-types" title="Permanent link">&para;</a></h2>
+<h2 id="event-types">Event types</h2>
 <table>
 <thead>
 <tr>
@@ -2117,7 +2120,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 </tr>
 </tbody>
 </table>
-<h2 id="check-every-deliverys-signature">Check every delivery's signature<a class="headerlink" href="#check-every-deliverys-signature" title="Permanent link">&para;</a></h2>
+<h2 id="check-every-deliverys-signature">Check every delivery's signature</h2>
 <p>Each delivery carries two headers:</p>
 <p><code>FOYU-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256(secret, "&lt;t&gt;.&lt;raw body&gt;")&gt;</code>
 <code>FOYU-Event-Id</code>: the event's id. Use it to ignore a delivery you have already handled.</p>
@@ -2159,10 +2162,10 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 </div>
 </div>
 <p>The SDKs ship the same check: <code>verifyFoyuWebhook</code> in TypeScript and <code>verify_webhook</code> in Python.</p>
-<h2 id="retries">Retries<a class="headerlink" href="#retries" title="Permanent link">&para;</a></h2>
+<h2 id="retries">Retries</h2>
 <p>Answer with any 2xx within 10 seconds. A failed delivery is retried after 1 minute, 5 minutes, 30 minutes, 2 hours,
 6 hours, 12 hours and 24 hours.</p>
-<h2 id="read-events-instead">Read events instead<a class="headerlink" href="#read-events-instead" title="Permanent link">&para;</a></h2>
+<h2 id="read-events-instead">Read events instead</h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/events</code> · <a href="../../reference/rest/#listevents">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">Node</label><label for="__tabbed_3_3">Python</label></div>
 <div class="tabbed-content">
@@ -2249,7 +2252,7 @@ node<span class="w"> </span>examples/guides/webhooks.mjs<span class="w">   </spa
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="remove-an-endpoint">Remove an endpoint<a class="headerlink" href="#remove-an-endpoint" title="Permanent link">&para;</a></h2>
+<h2 id="remove-an-endpoint">Remove an endpoint</h2>
 <p class="api-route"><span class="api-method api-method--delete">DELETE</span> <code>/pay/v1/webhook-endpoints/{id}</code> · <a href="../../reference/rest/#deletewebhookendpoint">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
 <div class="tabbed-content">

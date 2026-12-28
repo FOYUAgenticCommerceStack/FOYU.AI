@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1839,12 +1842,12 @@
 
 
 
-<h1 id="returns-and-exchanges">Returns and exchanges<a class="headerlink" href="#returns-and-exchanges" title="Permanent link">&para;</a></h1>
+<h1 id="returns-and-exchanges">Returns and exchanges</h1>
 <p>FOYU Pay instructs the licensed partner to refund; it never holds the money
 (G1). Code: <code>src/returns.ts</code> (planning and the restocking-fee rule), <code>src/kernel/returning.ts</code> (<code>returnLines</code>, <code>exchange</code>),
 the <code>return_*</code> and <code>exchange_*</code> rows of <code>src/lifecycle.ts</code> (<a href="../lifecycle/">docs/lifecycle.md</a>). Decision:
 nothing new; returns reuse the ledger's refund postings.</p>
-<h2 id="what-a-caller-can-do">What a caller can do<a class="headerlink" href="#what-a-caller-can-do" title="Permanent link">&para;</a></h2>
+<h2 id="what-a-caller-can-do">What a caller can do</h2>
 <table>
 <thead>
 <tr>
@@ -1878,7 +1881,7 @@ nothing new; returns reuse the ledger's refund postings.</p>
 </table>
 <p>Every POST takes an <code>Idempotency-Key</code>; for a return it is the return's key, so a retry returns the same record and
 the partner refunds once. The same key with different lines is refused.</p>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h2 id="rules">Rules</h2>
 <ol>
 <li><strong>Order lines.</strong> The first return on a charge declares the order's lines (<code>lineId</code>, <code>quantity</code>, <code>unitMinor</code>).
    They must add up to the charge total exactly, in minor units; later returns are checked against them and may
@@ -1901,7 +1904,7 @@ the partner refunds once. The same key with different lines is refused.</p>
 </ol>
 <p>Merchant policy lives in the seed (<code>config/seed.json</code>, <code>returns: { restockingFeeBps, windowDays }</code>); demo-shoes has
 10% and 30 days.</p>
-<h2 id="proofs">Proofs<a class="headerlink" href="#proofs" title="Permanent link">&para;</a></h2>
+<h2 id="proofs">Proofs</h2>
 <table>
 <thead>
 <tr>
@@ -1936,7 +1939,7 @@ the partner refunds once. The same key with different lines is refused.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="mapping-to-ucp-order-capability">Mapping to UCP (order capability)<a class="headerlink" href="#mapping-to-ucp-order-capability" title="Permanent link">&para;</a></h2>
+<h2 id="mapping-to-ucp-order-capability">Mapping to UCP (order capability)</h2>
 <p>Mapping only. FOYU Bridge is unchanged; when its UCP adapter carries post-order events, these are the fields.
 Names are from the UCP schemas vendored in FOYU-BRIDGE (<code>fixtures/specs/ucp/2026-08-25</code>): capability
 <code>dev.ucp.shopping.order</code>, its <code>adjustments[]</code> (schema <code>shopping/types/adjustment.json</code>), and the policy type

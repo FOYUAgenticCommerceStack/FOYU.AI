@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2341,11 +2344,11 @@
 
 
 
-<h1 id="foyu-bridge-threat-model-stride">FOYU Bridge threat model (STRIDE)<a class="headerlink" href="#foyu-bridge-threat-model-stride" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-bridge-threat-model-stride">FOYU Bridge threat model (STRIDE)</h1>
 <p>FOYU Bridge is FOYU's reach into every assistant: it takes orders from agents on nine protocols and turns them into
 FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay. This page lists what an attacker
 could try at each step, what stops it, and the test that proves it. Test mode only; reviewed 26 Nov 2026.</p>
-<h2 id="what-we-protect">What we protect<a class="headerlink" href="#what-we-protect" title="Permanent link">&para;</a></h2>
+<h2 id="what-we-protect">What we protect</h2>
 <table>
 <thead>
 <tr>
@@ -2380,7 +2383,7 @@ could try at each step, what stops it, and the test that proves it. Test mode on
 </tr>
 </tbody>
 </table>
-<h2 id="trust-boundaries">Trust boundaries<a class="headerlink" href="#trust-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="trust-boundaries">Trust boundaries</h2>
 <ol>
 <li><strong>Agent to Bridge</strong> (internet): every door. Untrusted: bodies, headers, credentials, text.</li>
 <li><strong>Merchant catalogue to Bridge</strong> (console import): untrusted text in titles and descriptions.</li>
@@ -2388,7 +2391,7 @@ could try at each step, what stops it, and the test that proves it. Test mode on
 <li><strong>Bridge to Postgres</strong>: trusted store; the event log refuses changes at the database level.</li>
 <li><strong>Operators</strong>: console token, metrics token, environment settings.</li>
 </ol>
-<h2 id="stride">STRIDE<a class="headerlink" href="#stride" title="Permanent link">&para;</a></h2>
+<h2 id="stride">STRIDE</h2>
 <table>
 <thead>
 <tr>
@@ -2514,13 +2517,13 @@ could try at each step, what stops it, and the test that proves it. Test mode on
 </tr>
 </tbody>
 </table>
-<h2 id="found-and-fixed-in-the-security-review">Found and fixed in the security review<a class="headerlink" href="#found-and-fixed-in-the-security-review" title="Permanent link">&para;</a></h2>
+<h2 id="found-and-fixed-in-the-security-review">Found and fixed in the security review</h2>
 <ul>
 <li>Free text in an Idempotency-Key header (TAP, MPP, UCP, ACP) or an A2A metadata key was copied into the event log and the order record. Keys must now be identifiers (letters, digits, <code>. _ : -</code>, up to 128); the order path refuses anything with spaces as a second line of defence.</li>
 <li>Fuzzing found 500s from a non-string <code>currency</code> (UCP), an object with its own <code>toString</code> as the MCP tool name, and <code>null</code> A2A message parts. Review then closed the same <code>toString</code> crash for the UCP buyer, A2A ids and page tokens, the A2A method name and the console store name. All now answer 4xx.</li>
 <li>A production dependency (zod, via the AG-UI adapter) had a high advisory; upgraded to the patched 4.6.6.</li>
 </ul>
-<h2 id="scans-in-ci">Scans in CI<a class="headerlink" href="#scans-in-ci" title="Permanent link">&para;</a></h2>
+<h2 id="scans-in-ci">Scans in CI</h2>
 <table>
 <thead>
 <tr>
@@ -2551,7 +2554,7 @@ could try at each step, what stops it, and the test that proves it. Test mode on
 </tr>
 </tbody>
 </table>
-<h2 id="what-is-left-residual-risk">What is left (residual risk)<a class="headerlink" href="#what-is-left-residual-risk" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-left-residual-risk">What is left (residual risk)</h2>
 <ul>
 <li>Unsigned visitors share one rate-limit bucket, so a flood of unsigned requests can slow other unsigned visitors (signed agents are unaffected).</li>
 <li>Rate limits are per instance. With several instances the effective limit is the number of instances times the setting; a shared limiter (Postgres or Redis) is for production.

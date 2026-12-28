@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,10 +2278,10 @@
 
 
 
-<h1 id="the-mpp-and-visa-tap-order-doors">The MPP and Visa TAP order doors<a class="headerlink" href="#the-mpp-and-visa-tap-order-doors" title="Permanent link">&para;</a></h1>
+<h1 id="the-mpp-and-visa-tap-order-doors">The MPP and Visa TAP order doors</h1>
 <p>Both doors are for agents that buy on the web with a signed HTTP request. Both use the shared order path
 (<code>order-path.md</code>): Magister decides, FOYU Pay pays. Test mode only.</p>
-<h2 id="who-the-agent-is">Who the agent is<a class="headerlink" href="#who-the-agent-is" title="Permanent link">&para;</a></h2>
+<h2 id="who-the-agent-is">Who the agent is</h2>
 <p>The agent signs the request with Web Bot Auth (the Visa TAP profile, RFC 9421). For an order the signature must
 cover <code>@method</code>, <code>@authority</code>, <code>@path</code> and <code>content-digest</code>, so nobody can change the cart on the way. A nonce can
 be used once. An unsigned order gets 401 with <code>WWW-Authenticate: Signature</code>. Bridge never presents the agent as a
@@ -2287,9 +2290,9 @@ human (G4).</p>
 agent may look at products; an order from one that FOYU has not set <code>live</code> gets 403 <code>agent_not_live</code>.</p>
 <p>The body holds only <code>lines</code> (sku and quantity) and an optional <code>mandate_id</code>. Any other field is refused, so store or
 agent text cannot reach policy (G6). Every order needs an <code>Idempotency-Key</code> header (up to 128 characters).</p>
-<h2 id="visa-tap-post-mmerchantcheckout">Visa TAP: <code>POST /m/{merchant}/checkout</code><a class="headerlink" href="#visa-tap-post-mmerchantcheckout" title="Permanent link">&para;</a></h2>
+<h2 id="visa-tap-post-mmerchantcheckout">Visa TAP: <code>POST /m/{merchant}/checkout</code></h2>
 <p>One signed request places the order. Answers: 201 placed, 202 waiting for the shopper, 403 refused by policy.</p>
-<h2 id="mpp-post-mppmerchantorders">MPP: <code>POST /mpp/{merchant}/orders</code><a class="headerlink" href="#mpp-post-mppmerchantorders" title="Permanent link">&para;</a></h2>
+<h2 id="mpp-post-mppmerchantorders">MPP: <code>POST /mpp/{merchant}/orders</code></h2>
 <p>Pinned to <code>tempoxyz/mpp-specs</code> commit <code>aeaeb83</code>. Three methods: <code>card</code> (draft-card-charge-00), <code>stripe</code>
 (draft-stripe-charge-00) and FOYU's own <code>foyu</code> (<a href="../mpp-foyu-method/">mpp-foyu-method.md</a>).</p>
 <ol>

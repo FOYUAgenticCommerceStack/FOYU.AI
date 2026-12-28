@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,12 +1562,12 @@
 
 
 
-<h1 id="security-policy">Security policy<a class="headerlink" href="#security-policy" title="Permanent link">&para;</a></h1>
+<h1 id="security-policy">Security policy</h1>
 <p>FOYU Magister is proprietary. No payment key for real money exists in this repository or in the staging service, and
 <code>HttpPay</code> refuses a live key and any FOYU Pay answer that says <code>livemode: true</code>
 (<code>src/app/http-pay.ts</code>). Real money needs a signed partner contract, counsel's sign-off and the owner's explicit
 go-ahead (<code>docs/owner-actions.md</code>).</p>
-<h2 id="reporting-a-vulnerability">Reporting a vulnerability<a class="headerlink" href="#reporting-a-vulnerability" title="Permanent link">&para;</a></h2>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 <ul>
 <li>Do not open a public issue, pull request or discussion about it.</li>
 <li>Use GitHub's private reporting for this repository (Security &gt; Report a vulnerability) if it is offered to you.
@@ -1575,9 +1578,9 @@ go-ahead (<code>docs/owner-actions.md</code>).</p>
 <li>Never send real card numbers, bank details, passwords or live keys. None are needed to show a defect here.</li>
 </ul>
 <p>No response time is promised yet; the owner is a single person (<code>.github/CODEOWNERS</code>).</p>
-<h2 id="supported-versions">Supported versions<a class="headerlink" href="#supported-versions" title="Permanent link">&para;</a></h2>
+<h2 id="supported-versions">Supported versions</h2>
 <p>Only the latest commit on <code>main</code> and the latest <code>v*</code> tag are fixed. Older tags are not patched.</p>
-<h2 id="what-is-already-in-place">What is already in place<a class="headerlink" href="#what-is-already-in-place" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-already-in-place">What is already in place</h2>
 <table>
 <thead>
 <tr>
@@ -1632,7 +1635,7 @@ go-ahead (<code>docs/owner-actions.md</code>).</p>
 </tr>
 </tbody>
 </table>
-<h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
+<h2 id="secrets">Secrets</h2>
 <p>Never commit a secret (<code>CLAUDE.md</code> rule 8). <code>.env</code> and <code>.env.*</code> are ignored except <code>.env.example</code>, which holds
 names and empty values only. Signing keys come from the environment (<code>MAGISTER_KEY_SEED</code> or PEM variables);
 without them each process makes throwaway keys. API keys are stored as SHA-256 hashes only (<code>src/server/app.ts</code>).

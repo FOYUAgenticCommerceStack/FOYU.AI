@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1795,9 +1798,9 @@
 
 
 
-<h1 id="dr-0008-ledger-at-scale-monthly-partitions-7-year-retention-daily-signed-anchors">DR 0008: Ledger at scale: monthly partitions, 7-year retention, daily signed anchors<a class="headerlink" href="#dr-0008-ledger-at-scale-monthly-partitions-7-year-retention-daily-signed-anchors" title="Permanent link">&para;</a></h1>
+<h1 id="dr-0008-ledger-at-scale-monthly-partitions-7-year-retention-daily-signed-anchors">DR 0008: Ledger at scale: monthly partitions, 7-year retention, daily signed anchors</h1>
 <p>Status: accepted, 25 Nov 2026. </p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Partitions.</strong> <code>foyu_pay.ledger_entries</code> is range-partitioned by <code>booked_on</code> (the UTC day of the entry) with one
    partition per month (<code>ledger_entries_yYYYYmMM</code>) and an always-empty default partition. A month's partition is
@@ -1821,7 +1824,7 @@
    well under a second. Every run is kept and each break is aged from the day it is first seen
    (<code>GET /pay/v1/reports/reconciliation</code>). Targets: auto-match &gt;= 99.9%, oldest open break &lt;= 48 hours.</li>
 </ol>
-<h2 id="known-limits-gap-table">Known limits (gap table)<a class="headerlink" href="#known-limits-gap-table" title="Permanent link">&para;</a></h2>
+<h2 id="known-limits-gap-table">Known limits (gap table)</h2>
 <ul>
 <li>The kernel still keeps the ledger in memory (it catches up incrementally from other instances). At 150 entries/s
   sustained that is too much for one process over years: the next step is a head-only kernel ledger with balances

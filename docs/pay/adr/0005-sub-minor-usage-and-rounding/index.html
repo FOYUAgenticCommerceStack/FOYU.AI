@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,13 +1864,13 @@
 
 
 
-<h1 id="adr-0005-sub-minor-usage-is-summed-exactly-and-settled-once-by-floor-with-the-remainder-carried">ADR 0005: Sub-minor usage is summed exactly and settled once, by floor with the remainder carried<a class="headerlink" href="#adr-0005-sub-minor-usage-is-summed-exactly-and-settled-once-by-floor-with-the-remainder-carried" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0005-sub-minor-usage-is-summed-exactly-and-settled-once-by-floor-with-the-remainder-carried">ADR 0005: Sub-minor usage is summed exactly and settled once, by floor with the remainder carried</h1>
 <ul>
 <li>Status: Accepted</li>
 <li>Date: 2 Dec 2026</li>
 <li>Related: ADR 0001 (integers in minor units), <code>src/metering.ts</code>, <code>src/splits.ts</code>, <code>src/posting-model.ts</code>, <code>src/fx.ts</code></li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>Agents pay for things that cost less than one minor unit: a tool call, a quote, a search. A card network or a bank
 cannot move SGD 0.004, and the ledger (ADR 0001) holds integers in minor units only. If each event were rounded on
 its own, a thousand events of 0.4 cents would become a thousand zeros (FOYU and the developer lose 4 dollars) or a
@@ -1878,7 +1881,7 @@ rule has to be written down, so that FOYU, the partner and an auditor get the sa
 refund (<code>refundReversal</code> in <code>src/posting-model.ts</code>). Once <code>a * b</code> passes 2^53 the product is rounded before the
 division, and a value that is exactly.5 can round the wrong way: a refund of 10,000,000,010 on an order of
 20,000,000,000 with a fee of 1,000,000,000 reversed 500,000,000 instead of 500,000,001.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Unit.</strong> Usage is recorded as an integer number of micro-minor units: 1,000,000 per minor unit
    (<code>MICRO_PER_MINOR</code>). 0.4 cents is 400,000.</li>
@@ -1897,7 +1900,7 @@ division, and a value that is exactly.5 can round the wrong way: a refund of 10,
    configuration, so no existing caller changes.) FX conversion already used BigInt and rounds the shopper's
    amount up (<code>src/fx.ts</code>); it now also refuses a zero rate and a result past 2^53.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>The payer is never charged more than they used; the shortfall at any moment is under one minor unit per payer
   and currency, and it is collected in a later period, never lost.</li>
@@ -1907,10 +1910,10 @@ division, and a value that is exactly.5 can round the wrong way: a refund of 10,
 <li>Settlement is order-independent: the same events in any order give the same lines.</li>
 <li>Large orders now round fees and refunds exactly as an exact half-up partner would.</li>
 </ul>
-<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h2 id="where-it-lives">Where it lives</h2>
 <p><code>src/metering.ts</code> (<code>settleUsage</code>, <code>MICRO_PER_MINOR</code>), <code>src/splits.ts</code> (<code>mulDivHalfUp</code>, <code>bps</code>),
 <code>src/posting-model.ts</code> (<code>refundReversal</code>), <code>src/fx.ts</code> (<code>fxQuote</code>).</p>
-<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-is-tested">How it is tested</h2>
 <p><code>test/wb.money.property.test.ts</code> "1,000 sub-cent usage events produce one settlement line with no rounding
   drift"; fast-check properties: conservation across any split into periods, order independence, replays count
   once, carry always under one minor unit; FX round trip bounded; <code>mulDivHalfUp</code> equals exact rational rounding.

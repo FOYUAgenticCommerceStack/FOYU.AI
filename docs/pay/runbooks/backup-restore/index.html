@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1839,13 +1842,13 @@
 
 
 
-<h1 id="backups-and-the-restore-check-staging">Backups and the restore check (staging)<a class="headerlink" href="#backups-and-the-restore-check-staging" title="Permanent link">&para;</a></h1>
+<h1 id="backups-and-the-restore-check-staging">Backups and the restore check (staging)</h1>
 <p>Pay's records are in the Render database <code>foyu-pay-db</code> (Postgres 16, Singapore). A backup only counts once it has been restored and checked, so this is the procedure, and it was run once on staging (see the log at the end).</p>
-<h2 id="where-the-backups-are">Where the backups are<a class="headerlink" href="#where-the-backups-are" title="Permanent link">&para;</a></h2>
+<h2 id="where-the-backups-are">Where the backups are</h2>
 <p>Render keeps backups of paid Postgres databases on its own: <strong>Render &gt; foyu-pay-db &gt; Recovery</strong>.
 - <strong>Point-in-time recovery</strong> restores the database as it was at any moment in the recovery window into a <em>new</em> database. The original is never touched.
 - <strong>Exports</strong> are daily logical backups that can be downloaded.</p>
-<h2 id="restore-and-check-about-15-minutes">Restore and check (about 15 minutes)<a class="headerlink" href="#restore-and-check-about-15-minutes" title="Permanent link">&para;</a></h2>
+<h2 id="restore-and-check-about-15-minutes">Restore and check (about 15 minutes)</h2>
 <ol>
 <li>Render &gt; foyu-pay-db &gt; Recovery &gt; <em>Restore to a point in time</em>. Pick a time and name the new database <code>foyu-pay-db-restore-check</code>. Render shows the price first; the copy costs only while it exists.</li>
 <li>When the copy is <em>Available</em>, note two things on its Info page: its hostname (<code>dpg-...-a</code>) and its <strong>Database</strong> name. The name gets a new suffix (on 26 Nov 2026 the copy's database was <code>foyu_pay_xeiv</code>), so the live name does not work there. The copy keeps the live database's user and password.</li>
@@ -1861,9 +1864,9 @@
    It only reads: both connections are opened read-only.</li>
 <li>Delete <code>foyu-pay-db-restore-check</code> (Render &gt; the copy &gt; Settings &gt; Delete) so it stops costing.</li>
 </ol>
-<h2 id="uptime">Uptime<a class="headerlink" href="#uptime" title="Permanent link">&para;</a></h2>
+<h2 id="uptime">Uptime</h2>
 <p>The GitHub workflow <strong>Staging uptime</strong> calls <code>https://foyu-pay-api.onrender.com/healthz</code> every 10 minutes. After 3 failed tries it opens the issue "Staging down: foyu-pay-api", assigned to the owner. When the service answers again, it closes that issue.</p>
-<h2 id="log">Log<a class="headerlink" href="#log" title="Permanent link">&para;</a></h2>
+<h2 id="log">Log</h2>
 <table>
 <thead>
 <tr>

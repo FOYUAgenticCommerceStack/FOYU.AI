@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1883,11 +1886,11 @@
 
 
 
-<h1 id="refunds-returns-and-exchanges">Refunds, returns and exchanges<a class="headerlink" href="#refunds-returns-and-exchanges" title="Permanent link">&para;</a></h1>
+<h1 id="refunds-returns-and-exchanges">Refunds, returns and exchanges</h1>
 <p>Money goes back to the shopper through the same partner and the same mandate that paid. Pay books every refund in
 the ledger and adds it to the order's signed receipt. Scope: <code>refunds:write</code>. The sandbox's keys are in
 <a href="../accept-a-payment/#keys">Keys</a>.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>
 node<span class="w"> </span>examples/guides/refunds-and-returns.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1969,7 +1972,7 @@ node<span class="w"> </span>examples/guides/refunds-and-returns.mjs<span class="
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`returns on </span><span class="si">${</span><span class="nx">b</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">history</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">reason</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 </code></pre></div>
 </details>
-<h2 id="who-can-refund">Who can refund<a class="headerlink" href="#who-can-refund" title="Permanent link">&para;</a></h2>
+<h2 id="who-can-refund">Who can refund</h2>
 <p>Pay looks at the key, never at a person. A key with <code>refunds:write</code> can refund a charge it can see:</p>
 <table>
 <thead>
@@ -1996,7 +1999,7 @@ node<span class="w"> </span>examples/guides/refunds-and-returns.mjs<span class="
 <p>The shopper key belongs to the shopping app, not to a shopper. A shopper never holds a Pay key: they ask the store, and
 a person at the store gives the refund. An assistant cannot give one
 (<a href="https://foyu.ai/docs/mcp/#refunds">Who can give a refund</a>).</p>
-<h2 id="refund-all-or-part-of-a-charge">Refund all or part of a charge<a class="headerlink" href="#refund-all-or-part-of-a-charge" title="Permanent link">&para;</a></h2>
+<h2 id="refund-all-or-part-of-a-charge">Refund all or part of a charge</h2>
 <p>Leave out <code>amountMinor</code> to refund the whole captured amount. A charge can be refunded in parts until its captured
 amount is used up.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/refunds</code> · <a href="../../reference/rest/#createrefund">reference</a></p>
@@ -2093,7 +2096,7 @@ amount is used up.</p>
 <span class="w">  </span><span class="nt">"livemode"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="return-order-lines">Return order lines<a class="headerlink" href="#return-order-lines" title="Permanent link">&para;</a></h2>
+<h2 id="return-order-lines">Return order lines</h2>
 <p>A return names the lines and quantities coming back. Pay works out their value from the order lines, keeps the
 merchant's restocking fee when their terms have one, and refunds the rest.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/pay/v1/charges/{id}/returns</code> · <a href="../../reference/rest/#createreturn">reference</a></p>
@@ -2240,7 +2243,7 @@ merchant's restocking fee when their terms have one, and refunds the rest.</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="exchange-order-lines">Exchange order lines<a class="headerlink" href="#exchange-order-lines" title="Permanent link">&para;</a></h2>
+<h2 id="exchange-order-lines">Exchange order lines</h2>
 <p>An exchange charges the replacement under the same mandate, with its own decision from Magister, then refunds the
 lines that came back. It needs <code>refunds:write</code> and <code>charges:write</code>. <code>replacement</code> is a charge body like any other, with
 two rules: it uses the same <code>mandateId</code> as the first order, and it carries its own <code>idempotencyKey</code>, different from this
@@ -2659,7 +2662,7 @@ request's <code>Idempotency-Key</code> header. On your machine the stand-in sign
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="see-what-happened-to-a-charge">See what happened to a charge<a class="headerlink" href="#see-what-happened-to-a-charge" title="Permanent link">&para;</a></h2>
+<h2 id="see-what-happened-to-a-charge">See what happened to a charge</h2>
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/pay/v1/charges/{id}/returns</code> · <a href="../../reference/rest/#listreturns">reference</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">curl</label><label for="__tabbed_4_2">Node</label><label for="__tabbed_4_3">Python</label></div>
 <div class="tabbed-content">

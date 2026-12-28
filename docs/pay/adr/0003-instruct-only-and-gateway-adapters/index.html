@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,19 +1864,19 @@
 
 
 
-<h1 id="adr-0003-instruct-only-never-hold-funds-g1-one-adapter-interface-for-every-gateway">ADR 0003: Instruct only, never hold funds (G1); one adapter interface for every gateway<a class="headerlink" href="#adr-0003-instruct-only-never-hold-funds-g1-one-adapter-interface-for-every-gateway" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0003-instruct-only-never-hold-funds-g1-one-adapter-interface-for-every-gateway">ADR 0003: Instruct only, never hold funds (G1); one adapter interface for every gateway</h1>
 <ul>
 <li>Status: Accepted</li>
 <li>Date: 1 Dec 2026</li>
 <li>Related: DR 0001 (direct charges, zero custody), DR 0006 (x402 off), DR 0007 (bank rails settle at the partner),
   guardrails G1 and G2</li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>FOYU has no licence to hold client money or stored value. Guardrail G1: licensed partners only, FOYU holds no
 funds. G2: no raw credentials, so no card numbers or bank details in FOYU's systems. At the same time FOYU Pay must
 work with several gateways (Stripe Connect, Adyen for Platforms, Checkout.com, PayPal, HitPay) and fail over between
 them, without each one bending the kernel.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>FOYU Pay sends instructions; the partner moves the money.</strong> Charges are direct charges on the merchant's own
    account at the partner, with FOYU's fee as an application fee (Stripe) or a split commission (Adyen and the
@@ -1892,7 +1895,7 @@ them, without each one bending the kernel.</p>
    one adapter plus one register entry. <code>FailoverPartner</code> wraps several adapters.</li>
 <li><strong>Payouts to merchants are the partner's job.</strong></li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>The ledger never needs a client-money account (ADR 0001), and a property test can assert that over a million
   random sequences.</li>
@@ -1901,11 +1904,11 @@ them, without each one bending the kernel.</p>
 <li>Adapter field names for providers other than Stripe still carry VERIFY notes in the register until each is
   checked against the provider's sandbox.</li>
 </ul>
-<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h2 id="where-it-lives">Where it lives</h2>
 <p><code>src/partner.ts</code> (<code>PaymentPartner</code>, error classes, <code>assertZeroCustody</code>, <code>assertNoCardData</code>, <code>SandboxPartner</code>,
 <code>StripeConnectTestPartner</code>), <code>src/adyen.ts</code>, <code>src/providers/checkout.ts</code>, <code>src/providers/paypal.ts</code>,
 <code>src/providers/hitpay.ts</code>, <code>src/providers/registry.ts</code>, <code>src/routing.ts</code>, <code>src/rails.ts</code>, <code>src/kernel.ts</code>.</p>
-<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-is-tested">How it is tested</h2>
 <p><code>test/custody.property.test.ts</code>: 1,000,000 random sequences in CI; "sampled sequences through the real adapters
   never use destination charges or platform-held splits"; "Stripe calls after authorisation are made on the
   merchant's account, and refuse without it"; "no file in src/ sends transfer_data, on_behalf_of, reverse_transfer
