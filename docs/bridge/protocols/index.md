@@ -9,7 +9,7 @@ One page per protocol. Versions are pinned in `versions.md`.
 | UCP v2026-08-25 | 0 | [ucp.md](https://foyu.ai/docs/bridge/protocols/ucp/) |
 | AP2 v0.2.0, Universal Cart | 0 | [ap2.md](https://foyu.ai/docs/bridge/protocols/ap2/) |
 | ACP 2026-04-17 | 1 | [acp.md](https://foyu.ai/docs/bridge/protocols/acp/) |
-| Stripe SPT, Visa TAP, Mastercard Agent Pay (Verifiable Intent), MPP card | 1 | [payments.md](https://foyu.ai/docs/bridge/protocols/payments/) |
+| Stripe SPT, Visa TAP, Mastercard Agent Pay (Verifiable Intent), MPP | 1 | [payments.md](https://foyu.ai/docs/bridge/protocols/payments/) |
 | AG-UI 1.0.5 renderer | 1 | [payments.md](https://foyu.ai/docs/bridge/protocols/payments/#ag-ui-renderer) |
 | Official conformance kits: results and open gaps | | kit-gaps.md |
 | The order path behind every door | | [order-path.md](https://foyu.ai/docs/bridge/protocols/order-path/) |

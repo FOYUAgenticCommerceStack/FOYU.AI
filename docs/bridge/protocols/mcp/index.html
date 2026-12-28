@@ -2402,6 +2402,8 @@
 </tr>
 </tbody>
 </table>
+<p>The same cart is the same order, also under a new <code>idempotency_key</code>. To buy it once more, <code>place_order</code> takes <code>repeat_of</code>,
+the id of the finished order (<a href="../order-path/#buying-the-same-basket-again">the order path</a>).</p>
 <h2 id="tasks-extension">Tasks extension</h2>
 <p>When the client declares <code>io.modelcontextprotocol/tasks</code>, an order that waits for the shopper returns <code>resultType: "task"</code>. The client polls <code>tasks/get</code> until FOYU's engine or the shopper settles it. The extension shape is unverified (see <code>versions.md</code>).</p>
 <h2 id="try-it">Try it</h2>

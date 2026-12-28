@@ -2206,7 +2206,7 @@ licensed partner. Card numbers are never received or stored (G2). Test mode only
 <td>commit <code>aeaeb83</code></td>
 <td><code>packages/adapters/mpp</code></td>
 <td>warn (unreleased pin)</td>
-<td>Issues <code>WWW-Authenticate: Payment</code> challenges bound with HMAC-SHA256 (matches the spec's test vectors). Accepts intent <code>charge</code> with method <code>card</code> (an encrypted network-token payload), <code>stripe</code> (a Stripe Shared Payment Token, redeemed by FOYU Pay in test mode) or FOYU's own <code>foyu</code> (the owner's passkey-signed mandate, no payment data). Refuses anything shaped like a card number. Crypto methods stay off (ADR 0003)</td>
+<td>Issues <code>WWW-Authenticate: Payment</code> challenges bound with HMAC-SHA256 (matches the spec's test vectors). Accepts intent <code>charge</code> with method <code>card</code> (an encrypted network-token payload), <code>stripe</code> (a Stripe Shared Payment Token, redeemed by FOYU Pay in test mode) or FOYU's own <code>foyu</code> (the owner's passkey-signed mandate, no payment data). The door offers <code>stripe</code> and <code>foyu</code>; <code>card</code> waits until FOYU Pay can charge a network token. Refuses anything shaped like a card number. Crypto methods stay off (ADR 0003)</td>
 </tr>
 </tbody>
 </table>
