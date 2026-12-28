@@ -6,7 +6,7 @@ Early work landed as direct commits; those entries have no pull request link.
 
 ## Unreleased
 
-- ACP checkout: a Stripe shared payment token reaches FOYU Pay named as one, so FOYU Pay charges that token. It used to arrive without its kind, and FOYU Pay charged the shopper's saved method.
+- ACP and UCP checkout: a Stripe shared payment token reaches FOYU Pay named as one, so FOYU Pay charges that token. It used to arrive without its kind, and FOYU Pay charged the shopper's saved method.
 - The one-command stack (`node stack/quickstart.mjs`) now takes an order all the way: a shopper signs limits, an assistant orders, Magister decides, FOYU Pay's sandbox holds and takes the money, and the ledger adds up. It also tries what must fail: forged limits, a yes to another price, an order after the shopper's stop. Each run starts afresh, so `--no-start` is gone.
 - The one-command stack (`node stack/quickstart.mjs`) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.
 - When FOYU ID cannot be reached, Bridge trusts the shopper keys it read last for five minutes, not without end. After that it takes no new link, limit or approval until FOYU ID answers. Orders inside limits signed before go on. What only stops something keeps working on the last keys Bridge read: disconnect, pause and decline.
