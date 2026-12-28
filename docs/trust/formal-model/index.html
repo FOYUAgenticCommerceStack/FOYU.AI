@@ -775,7 +775,10 @@
 hundred lines: it states the rule as an invariant, describes every step that could break it (retries, crashes,
 a hostile model, a late tap), and Quint checks the invariant after every step of thousands of random runs.
 CI runs them on every pull request (<code>.github/workflows/formal-specs.yml</code>).</p>
-<p>A model checks the design, not the code: it mirrors the files named below. <code>test/conformance.test.ts</code> proves the same rules against the real engine.</p>
+<p>A model checks the design. To tie the code to it, Quint also writes down random walks through each model
+(<code>spec/quint/traces.mjs</code>), and <code>test/model-traces.test.ts</code> takes the same steps in the real code: after every step both
+must agree. 60 walks are kept in <code>test/model-traces/</code> and run with the other tests; CI adds 200 fresh ones on every pull
+request. <code>test/conformance.test.ts</code> proves the same rules against the real engine.</p>
 <h2 id="what-guardqnt-proves">What <code>guard.qnt</code> proves<a class="headerlink" href="#what-guardqnt-proves" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -820,8 +823,10 @@ CI runs them on every pull request (<code>.github/workflows/formal-specs.yml</co
 </table>
 <p><code>allInvariants</code> is all of them together. The <code>...Test</code> runs are fixed scenarios that must pass.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>make<span class="w"> </span>specs<span class="w">                               </span><span class="c1"># or: spec/quint/check-specs.sh</span>
-<span class="nv">SAMPLES</span><span class="o">=</span><span class="m">20000</span><span class="w"> </span><span class="nv">STEPS</span><span class="o">=</span><span class="m">25</span><span class="w"> </span>make<span class="w"> </span>specs<span class="w">        </span><span class="c1"># a longer search</span>
+<div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>test/model-traces.test.ts<span class="w"> </span><span class="c1">#  the code against the walks kept here</span>
+pnpm<span class="w"> </span>model:walks<span class="w">                          </span><span class="c1"># new walks, after a change to a model</span>
+make<span class="w"> </span>specs<span class="w">                                </span><span class="c1"># or: spec/quint/check-specs.sh</span>
+<span class="nv">SAMPLES</span><span class="o">=</span><span class="m">20000</span><span class="w"> </span><span class="nv">STEPS</span><span class="o">=</span><span class="m">25</span><span class="w"> </span>make<span class="w"> </span>specs<span class="w">         </span><span class="c1"># a longer search</span>
 </code></pre></div>
 <p>It needs Node 22 and fetches Quint 0.35.0 with npx. To see a model catch a bug, break a rule in a copy of
 <code>guard.qnt</code> (for example, remove one condition from an action) and run <code>quint run --backend=typescript

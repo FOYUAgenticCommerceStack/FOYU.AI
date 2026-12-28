@@ -130,7 +130,7 @@ The fintech kernel. It sends payment instructions to a licensed partner and keep
 FOYU's reach into every assistant: one adapter per agent protocol.
 
 - [Overview](https://foyu.ai/docs/bridge/index.md): One canonical commerce model and one adapter per agent protocol. Traffic from any assistant becomes an order that passes FOYU Magister's policy engine and is paid through FOYU Pay.
-- [Quickstart](https://foyu.ai/docs/bridge/quickstart/index.md): FOYU's three back-end services on one machine, with one command
+- [Quickstart](https://foyu.ai/docs/bridge/quickstart/index.md): FOYU's three back-end services on one machine, with one command, and one order all the way through them
 - [Examples](https://foyu.ai/docs/bridge/examples/index.md): Assistants buy through FOYU Bridge, each over its own protocol.
 - [Your first hour in the code](https://foyu.ai/docs/bridge/onboarding/index.md): For a new engineer, starting from a laptop with Node 22 and Docker.
 - [Every assistant, one FOYU](https://foyu.ai/docs/bridge/every-assistant/index.md)

@@ -2276,7 +2276,7 @@
 
 
 <h1 id="whole-stack-quickstart">Whole-stack quickstart<a class="headerlink" href="#whole-stack-quickstart" title="Permanent link">&para;</a></h1>
-<p>FOYU's three back-end services on one machine, with one command:</p>
+<p>FOYU's three back-end services on one machine, with one command, and one order all the way through them:</p>
 <table>
 <thead>
 <tr>
@@ -2309,10 +2309,10 @@ from the release tags (<code>v1.0.0-rc.4</code> in FOYU Magister, <code>v1.1.0</
 against <code>vendor/SHA256SUMS</code>. Fictional demo stores, in-memory storage and FOYU Pay's sandbox partner: no real money
 moves.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>foyu-bridge
-node<span class="w"> </span>stack/quickstart.mjs<span class="w">                 </span><span class="c1"># build, start, run the checks; the stack keeps running</span>
-node<span class="w"> </span>stack/quickstart.mjs<span class="w"> </span>--no-start<span class="w">      </span><span class="c1"># run the checks again</span>
+node<span class="w"> </span>stack/quickstart.mjs<span class="w">                 </span><span class="c1"># build, start afresh, run the checks; the stack keeps running</span>
 docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>stack/compose.yaml<span class="w"> </span>down<span class="w"> </span><span class="c1"># stop it</span>
 </code></pre></div>
+<p>A second run starts the services again with empty memory and new keys; nothing is built twice.</p>
 <p>The stack uses ports 7100 to 7102, so it runs next to anything on 8080. All three must be free: the services know
 each other and themselves by these addresses.</p>
 <h2 id="what-the-checks-prove">What the checks prove<a class="headerlink" href="#what-the-checks-prove" title="Permanent link">&para;</a></h2>
@@ -2320,16 +2320,29 @@ each other and themselves by these addresses.</p>
 <li><strong>Wired, not stubbed.</strong> All three answer <code>/healthz</code>. Bridge's <code>/bridge/v1/info</code> reports <code>magister:http</code> and
    <code>pay:http</code> (the real services, not the stand-ins Bridge uses on its own). FOYU Pay has read Magister's published
    policy key, so it can check Magister's signed decisions.</li>
-<li><strong>An assistant buys through Bridge.</strong> A test assistant signs in with its own key (it never poses as a person),
-   prices a cart at the demo store Kopi Corner over MCP, and tries to order. With no shopper's link, Bridge refuses.</li>
-<li><strong>A shopper orders on Magister.</strong> The shopper registers a key and signs a mandate; Magister's policy engine
-   allows the order and signs the decision. Magister then asks FOYU Pay to pay. Pay checks the shopper's mandate
-   against the keys it trusts, and refuses: shopper keys come from FOYU ID, which is not part of this stack.</li>
+<li><strong>An assistant cannot order on its own.</strong> A test assistant signs in with its own key (it never poses as a person)
+   and prices a cart at the demo store Kopi Corner over MCP. With no shopper's link, Bridge refuses the order.</li>
+<li><strong>The shopper links it once, and the order is paid.</strong> The shopper signs limits: up to S$100 an order, and no
+   question under S$10. Limits signed with another key are refused. Then:</li>
+<li>Oat milk for S$5.20: Magister allows it, Pay holds the money, the order is placed. Sent twice, it is one order.</li>
+<li>Coffee pods for S$24.90: over the no-question amount, so the order waits. A yes to another price is refused; the
+     shopper's signed yes to that basket and that price places it.</li>
+<li>The store ships the milk, and Pay takes the money it held. Pay's ledger holds each order once, its debits equal
+     its credits, and its hash chain is whole.</li>
+<li>The shopper switches the assistant off, and it can order nothing more.</li>
+<li><strong>A key FOYU ID never published.</strong> A shopper registers a key with Magister only and orders there. Magister allows
+   it and signs the decision, and Pay still refuses to pay: Pay checks the shopper's key with FOYU ID for itself.</li>
 </ol>
 <h2 id="what-it-does-not-show">What it does not show<a class="headerlink" href="#what-it-does-not-show" title="Permanent link">&para;</a></h2>
-<p>A paid order from end to end. That needs FOYU ID, which issues shopper keys and links an assistant to a shopper.
-FOYU ID lives in the private PoC repo and is not packaged yet. The checks above show the two places where the stack
-stops an order without it.</p>
+<ul>
+<li><strong>The real FOYU ID.</strong> It lives in the private PoC repo and is not packaged yet. <code>foyu-id.mjs</code> stands in for the one
+  thing the others need from it: the shopper's public key. No passkey, no sign-up, no app screens.</li>
+<li><strong>A real payment company.</strong> FOYU Pay's sandbox partner answers at once and no money moves.</li>
+<li><strong>A database or a crash.</strong> Everything is in memory. For crashes and lost messages, see
+  <a href="../proof/exactly-once/">docs/proof/exactly-once.md</a>.</li>
+<li><strong>Shopping for the same basket twice.</strong> FOYU Bridge treats the same basket at the same price, from the same shopper
+  and store, as one order, however many assistants send it.</li>
+</ul>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2341,15 +2354,19 @@ stops an order without it.</p>
 <tbody>
 <tr>
 <td><code>compose.yaml</code></td>
-<td>The three services and how they reach each other. Every key in it is a fixed local value that works only inside this stack.</td>
+<td>The three services, the stand-in for FOYU ID, and how they reach each other. Every key in it is a fixed local value that works only inside this stack.</td>
 </tr>
 <tr>
 <td><code>service.Dockerfile</code></td>
 <td>Installs one package file from <code>vendor/</code> after checking its SHA-256.</td>
 </tr>
 <tr>
+<td><code>foyu-id.mjs</code></td>
+<td>The stand-in for FOYU ID: publishes the test shopper's public key.</td>
+</tr>
+<tr>
 <td><code>pay-seed.json</code></td>
-<td>FOYU Pay's demo merchants, from Pay's <code>config/seed.json</code> at <code>v1.1.0</code> (it is not inside the package).</td>
+<td>FOYU Pay's demo merchants, from Pay's <code>config/seed.json</code> at <code>v1.1.0</code> (it is not inside the package), plus Bridge's three demo stores and one saved test card.</td>
 </tr>
 <tr>
 <td><code>magister-order.mjs</code></td>

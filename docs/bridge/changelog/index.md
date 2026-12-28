@@ -6,6 +6,8 @@ Early work landed as direct commits; those entries have no pull request link.
 
 ## Unreleased
 
+- ACP checkout: a Stripe shared payment token reaches FOYU Pay named as one, so FOYU Pay charges that token. It used to arrive without its kind, and FOYU Pay charged the shopper's saved method.
+- The one-command stack (`node stack/quickstart.mjs`) now takes an order all the way: a shopper signs limits, an assistant orders, Magister decides, FOYU Pay's sandbox holds and takes the money, and the ledger adds up. It also tries what must fail: forged limits, a yes to another price, an order after the shopper's stop. Each run starts afresh, so `--no-start` is gone.
 - The one-command stack (`node stack/quickstart.mjs`) runs FOYU Magister 1.0.0-rc.4 and FOYU Pay 1.1.0; it ran 1.0.0-rc.2 and 1.0.2.
 - When FOYU ID cannot be reached, Bridge trusts the shopper keys it read last for five minutes, not without end. After that it takes no new link, limit or approval until FOYU ID answers. Orders inside limits signed before go on. What only stops something keeps working on the last keys Bridge read: disconnect, pause and decline.
 - A slow database no longer holds up orders. The event log is written in batches, one statement each, and an order waits only for the events before its own.
@@ -14,7 +16,6 @@ Early work landed as direct commits; those entries have no pull request link.
 - New example `examples/own-assistant.mjs`: your own key signs in to your own Bridge over HTTP, then orders over ACP and A2A. The ACP, UCP and A2A pages show each request with its body and headers.
 `docker compose up` takes other ports when 8080 and the rest are in use (`BRIDGE_PORT_HOST`, `MCP_PORT_HOST`, `CONFORMANCE_PORT_HOST` and the dashboards' own).
 - Docs: every page is also plain Markdown, at the page's address plus `index.md`, for AI tools.
-`node stack/quickstart.mjs --no-start` works after a start: the test assistant's key is kept in this machine's temporary folder instead of being made again.
 - Docs say how to ask for access to the repository, and the clone address is the organisation's current one.
 
 ## 0.3.0 (23 Dec 2026)

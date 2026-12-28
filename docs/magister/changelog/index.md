@@ -4,6 +4,8 @@ All notable changes to FOYU Magister. Versions follow [Semantic Versioning](http
 
 ## Unreleased
 
+- **A family limit in another currency is refused.** When a family member's order is paid under an adult's mandate and one of the adult's limits per order or per period was in another currency than the order, that limit was skipped. The order is now denied, as it already was for the member's own limits.
+
 - **Shopper keys, one at a time.** `MAGISTER_TRUSTED_KEY_ROUTES` names a route that answers for one key (`?kid=`), so Magister asks only for the key a signature names. When a key directory or route stops answering, its last good keys count for five more minutes and then no longer: a revoked key can no longer be used for as long as an outage lasts.
 - **Magister refuses a mandate with a limit it does not know.** A misspelled limit or a field in the wrong place (`scope.exclude`) used to be stored and ignored. It is now a `400` that names the field, and the policy engine denies every order and tool write under such a mandate if one is already stored. The seven limits, their fields and the scope are spelled out in `openapi/magister.v1.yaml`, so both clients type them.
 - A request Magister refuses says why in `detail`, not only in `errors`.
