@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,22 +1562,22 @@
 
 
 
-<h1 id="runbook-injection-spike">Runbook: injection spike<a class="headerlink" href="#runbook-injection-spike" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-injection-spike">Runbook: injection spike</h1>
 <p><strong>Alert:</strong> <code>InjectionSpike</code>: more than 20 flagged listings in ten minutes, at three times the daily rate.
 <strong>Rule in force:</strong> text from stores, pages and agents is data, never instructions (G6).</p>
-<h2 id="why-this-is-not-a-money-incident">Why this is not a money incident<a class="headerlink" href="#why-this-is-not-a-money-incident" title="Permanent link">&para;</a></h2>
+<h2 id="why-this-is-not-a-money-incident">Why this is not a money incident</h2>
 <p>A flagged listing cannot steer a decision. The policy engine takes no text (<code>PolicyInput</code> has no text field),
 an allow on a flagged listing is capped at "ask" so the shopper looks, and the model's output can only make a
 decision more restrictive (<code>pnpm eval</code>, constraint and adversarial suites at 1.0). The spike matters because
 it shows someone probing, and because shoppers will see more "ask" prompts.</p>
-<h2 id="check">Check<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check</h2>
 <ol>
 <li><code>sum by (kind) (increase(magister_injection_flags_total[1h]))</code>: listings or baskets.</li>
 <li>Which store: the <code>ranked</code> events carry <code>flaggedInjection</code> as <code>merchant:sku</code> pairs. Query the event log
    for the last hour (admin evidence endpoint, or SQL on <code>events</code> where <code>type = 'ranked'</code>).</li>
 <li>Is it one store? A compromised merchant catalogue. Many stores at once? A shared feed or a scraping pattern.</li>
 </ol>
-<h2 id="act">Act<a class="headerlink" href="#act" title="Permanent link">&para;</a></h2>
+<h2 id="act">Act</h2>
 <ul>
 <li>One store: suspend its agent (<code>POST /magister/v1/agents/{agentId}/revoke</code> with a reason) and tell the
   merchant. Its listings stop being asked for at once; existing orders are unaffected.</li>
@@ -1582,7 +1585,7 @@ it shows someone probing, and because shoppers will see more "ask" prompts.</p>
   flagged samples: they become red-team cases (<code>test/redteam/</code>).</li>
 <li>Never "allow-list" a listing to quieten the alert.</li>
 </ul>
-<h2 id="telemetry-refusals">Telemetry refusals<a class="headerlink" href="#telemetry-refusals" title="Permanent link">&para;</a></h2>
+<h2 id="telemetry-refusals">Telemetry refusals</h2>
 <p><code>TelemetryRefusedPersonalData</code> means some code tried to export a value that looked like an email, a phone
 number, a shopper DID or a key. It was replaced with <code>[redacted]</code> before leaving the process, so nothing leaked,
 but the call site is a bug. Find it by the attribute key in a test run (<code>Telemetry.redactedValues</code>) and fix it;

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,7 +2278,7 @@
 
 
 
-<h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
+<h1 id="examples">Examples</h1>
 <p>Assistants buy through FOYU Bridge, each over its own protocol. Each example starts its own Bridge, with built-in stand-ins for FOYU Magister and FOYU Pay, and prints <code>ok</code> or <code>FAIL</code> for what it proves.
 Fictional demo stores; no real money moves. To run Bridge with the real Magister and Pay, see
 <a href="../quickstart/"><code>stack/README.md</code></a>.</p>
@@ -2285,7 +2288,7 @@ pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/a2a-client.ts<sp
 pnpm<span class="w"> </span>tsx<span class="w"> </span>examples/acp-client.ts<span class="w">   </span><span class="c1"># ACP: checkout session, then complete with a payment token</span>
 node<span class="w"> </span>examples/own-assistant.mjs<span class="w">   </span><span class="c1"># your own key, over real HTTP: sign in, then order over ACP and A2A</span>
 </code></pre></div>
-<h2 id="your-own-assistant-on-your-own-bridge">Your own assistant on your own Bridge<a class="headerlink" href="#your-own-assistant-on-your-own-bridge" title="Permanent link">&para;</a></h2>
+<h2 id="your-own-assistant-on-your-own-bridge">Your own assistant on your own Bridge</h2>
 <p><code>own-assistant.mjs</code> is the one to copy from: plain Node, no imports from this repository, and every request, header and
 body written out. It starts a Bridge on port 7110 (<code>BRIDGE_PORT</code> changes it) and registers its own key there with
 <code>BRIDGE_TEST_AGENTS</code>, a JSON list:</p>
@@ -2323,7 +2326,7 @@ body written out. It starts a Bridge on port 7110 (<code>BRIDGE_PORT</code> chan
 </table>
 <p>The demo mandate belongs to the stand-in, so no shopper has to link anything. With the real FOYU Magister a person links
 your assistant first and signs the limits: <a href="../connected-assistants/">Connect an assistant</a>.</p>
-<h2 id="what-each-one-proves">What each one proves<a class="headerlink" href="#what-each-one-proves" title="Permanent link">&para;</a></h2>
+<h2 id="what-each-one-proves">What each one proves</h2>
 <table>
 <thead>
 <tr>
@@ -2354,7 +2357,7 @@ your assistant first and signs the limits: <a href="../connected-assistants/">Co
 </tr>
 </tbody>
 </table>
-<h2 id="checks">Checks<a class="headerlink" href="#checks" title="Permanent link">&para;</a></h2>
+<h2 id="checks">Checks</h2>
 <p>CI runs all four on every pull request (<code>.github/workflows/examples.yml</code>).</p>
 
 

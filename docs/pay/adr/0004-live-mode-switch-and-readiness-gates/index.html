@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,17 +1864,17 @@
 
 
 
-<h1 id="adr-0004-no-live-mode-switch-in-code-live-readiness-is-a-register-of-gates">ADR 0004: No live-mode switch in code; live readiness is a register of gates<a class="headerlink" href="#adr-0004-no-live-mode-switch-in-code-live-readiness-is-a-register-of-gates" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0004-no-live-mode-switch-in-code-live-readiness-is-a-register-of-gates">ADR 0004: No live-mode switch in code; live readiness is a register of gates</h1>
 <ul>
 <li>Status: Accepted</li>
 <li>Date: 1 Dec 2026</li>
 <li>Related: CLAUDE.md rule 3, <code>config/live-readiness.json</code>, <code>docs/owner-actions.md</code>, <code>docs/counsel-questions.md</code></li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>Real money needs a signed payments-partner contract, counsel's sign-off and the owner's explicit go-ahead. Until
 then, nothing in FOYU Pay may be able to move real money, by configuration mistake or otherwise. But the path to
 live must still be visible and measurable, so the owner, counsel and engineering know what is left.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Live is refused at start-up, not just off by default.</strong> <code>loadConfig</code> throws on <code>PAY_MODE=live</code>, on a Stripe key
    that is not <code>sk_test_</code>/<code>rk_test_</code>, on any gateway host that is not its sandbox host or the local simulator, and
@@ -1884,7 +1887,7 @@ live must still be visible and measurable, so the owner, counsel and engineering
    0 only when every gate is done with evidence. A gate marked done without evidence does not count, and E7 cannot
    be done before L1-L4. The tool is read-only: even an all-done register changes nothing at runtime.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Staging and every developer machine can never move real money; a leaked live key makes the service refuse to start
   instead of charging.</li>
@@ -1892,10 +1895,10 @@ live must still be visible and measurable, so the owner, counsel and engineering
 <li>At the time of writing, E4 (restore drill) and E5 (a Stripe test order end to end) are done with evidence; the
   legal, partner and other engineering gates are open (<code>config/live-readiness.json</code>).</li>
 </ul>
-<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h2 id="where-it-lives">Where it lives</h2>
 <p><code>src/runtime/config.ts</code> (the refusals), <code>src/rails.ts</code> (<code>assertX402Off</code>), <code>src/providers/registry.ts</code> (live hosts and
 key names listed for the owner only), <code>src/tools/live-readiness.ts</code>, <code>config/live-readiness.json</code>, <code>src/version.ts</code>.</p>
-<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-is-tested">How it is tested</h2>
 <p><code>test/live-readiness.test.ts</code>: the committed register is not ready; a gate done without evidence does not count;
   the live switch cannot be done before the contract, counsel, terms and go-ahead; all gates done still leaves live
   mode refused; gate ids unique and <code>after</code> links valid.

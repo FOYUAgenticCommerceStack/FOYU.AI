@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,19 +2322,19 @@
 
 
 
-<h1 id="foyu-pay-status-callback-the-contract-pay-calls">FOYU Pay status callback: the contract Pay calls<a class="headerlink" href="#foyu-pay-status-callback-the-contract-pay-calls" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-pay-status-callback-the-contract-pay-calls">FOYU Pay status callback: the contract Pay calls</h1>
 <p>FOYU Bridge is FOYU's reach into every assistant: outside agents' traffic becomes FOYU orders that pass FOYU
 Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.</p>
 <p><strong>Status: test mode.</strong> Built in Bridge on 2 Dec 2026. FOYU Pay does not send these callbacks yet; this page
 is what it needs to send them. Code: <code>apps/bridge-edge/src/commerce/pay-callback.ts</code> (checks),
 <code>apps/bridge-edge/src/doors/pay-status.ts</code> (route), <code>OrderPath.paymentUpdate</code> and <code>OrderPath.returnUpdate</code>
 (effects). Tests: <code>test/pay-callback.test.ts</code>, <code>test/returns.test.ts</code>.</p>
-<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<h2 id="why">Why</h2>
 <p>FOYU Pay answers some instructions <code>pending</code> (its partner has not decided yet). Bridge then holds the order as
 <code>placing</code>. When the partner decides, Pay tells Bridge, and the order becomes <code>placed</code> or <code>cancelled</code>. The same holds
 for a return or refund Pay answered <code>pending</code>. Bridge only records what Pay says. It never moves money and never
 decides (CLAUDE.md rule 2).</p>
-<h2 id="request">Request<a class="headerlink" href="#request" title="Permanent link">&para;</a></h2>
+<h2 id="request">Request</h2>
 <p><code>POST {BRIDGE_PUBLIC_URL}/bridge/v1/pay/status</code>, <code>Content-Type: application/json</code>. No bearer token: the signature is
 the authentication. The body is one signed envelope, the same shape as Magister's decision tokens:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -2410,7 +2413,7 @@ the authentication. The body is one signed envelope, the same shape as Magister'
   Pay can rotate by publishing the new key first.
 With the test double of Pay (no <code>PAY_URL</code>), Bridge checks the double's own key (<code>PayDouble.statusCallback</code>). With a
 real Pay and neither setting, every callback is refused.</p>
-<h2 id="answers">Answers<a class="headerlink" href="#answers" title="Permanent link">&para;</a></h2>
+<h2 id="answers">Answers</h2>
 <table>
 <thead>
 <tr>
@@ -2459,7 +2462,7 @@ real Pay and neither setting, every callback is refused.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="guarantees-and-the-tests-that-prove-them">Guarantees (and the tests that prove them)<a class="headerlink" href="#guarantees-and-the-tests-that-prove-them" title="Permanent link">&para;</a></h2>
+<h2 id="guarantees-and-the-tests-that-prove-them">Guarantees (and the tests that prove them)</h2>
 <table>
 <thead>
 <tr>
@@ -2498,7 +2501,7 @@ real Pay and neither setting, every callback is refused.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<h2 id="limits">Limits</h2>
 <ul>
 <li>The window of seen event ids is kept per Bridge instance, in memory. A replay of a captured callback to another
   instance inside the five-minute window passes the signature check, but it can only repeat what Pay already said:

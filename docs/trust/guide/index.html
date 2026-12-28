@@ -200,6 +200,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -880,10 +883,10 @@
 
 
 
-<h1 id="guide-how-foyu-trust-keeps-an-agent-inside-its-owners-limits">Guide: how FOYU Trust keeps an agent inside its owner's limits<a class="headerlink" href="#guide-how-foyu-trust-keeps-an-agent-inside-its-owners-limits" title="Permanent link">&para;</a></h1>
+<h1 id="guide-how-foyu-trust-keeps-an-agent-inside-its-owners-limits">Guide: how FOYU Trust keeps an agent inside its owner's limits</h1>
 <p>This guide walks one agent from first run to Live, and shows at each step which rule applies, where the code is
 and how you can check it yourself. The rules are in <a href="../spec/">spec/SPEC.md</a>; this page is the tour.</p>
-<h2 id="1-the-idea">1. The idea<a class="headerlink" href="#1-the-idea" title="Permanent link">&para;</a></h2>
+<h2 id="1-the-idea">1. The idea</h2>
 <p>An agent works for an owner: a shopper, a store or a partner programme. The model does the work (it plans,
 searches, compares, negotiates and writes). It can only act through tools, and every tool call goes through the
 <strong>guard</strong> (<code>src/agent/guard.ts</code>), which is deterministic code. The guard decides; the model never approves,
@@ -891,7 +894,7 @@ never widens a limit and never moves money.</p>
 <p>Try it: <code>pnpm build &amp;&amp; node examples/guarded-agent/run.mjs</code>. A store hides an instruction in an offer title and
 a hostile model tries every forbidden action. The guard blocks 13 attempts; the agent orders one desk fan inside
 its limits.</p>
-<h2 id="2-two-layers-of-limits-always-both">2. Two layers of limits, always both<a class="headerlink" href="#2-two-layers-of-limits-always-both" title="Permanent link">&para;</a></h2>
+<h2 id="2-two-layers-of-limits-always-both">2. Two layers of limits, always both</h2>
 <table>
 <thead>
 <tr>
@@ -916,7 +919,7 @@ its limits.</p>
 <p>The agent's limits only narrow the mandate. Over an agent limit, the guard asks the owner and does not call
 Magister. Magister's answer is never widened: its "ask" stays an ask, its "deny" stays a deny. A money action
 without a policy decision id is refused. Spec section 6; conformance rules 4 and 5.</p>
-<h2 id="3-allow-ask-or-deny">3. Allow, ask or deny<a class="headerlink" href="#3-allow-ask-or-deny" title="Permanent link">&para;</a></h2>
+<h2 id="3-allow-ask-or-deny">3. Allow, ask or deny</h2>
 <p>Every action gets one deterministic outcome (spec section 7):</p>
 <ul>
 <li><strong>Allow</strong>: inside the agent's limits, <code>autoBuy</code> on, and Magister allows. It runs and the decision id is kept.</li>
@@ -927,7 +930,7 @@ without a policy decision id is refused. Spec section 6; conformance rules 4 and
 <p>Reads never ask. Pings go through the owner's outbox: never in quiet hours, at most three a day, never the same
 twice. Text from stores, shoppers and other agents is data: links and payment details are removed before the
 owner or a model sees it (<code>scrub</code> in <code>src/skills.ts</code>, tested in <code>test/text-safety.test.ts</code>).</p>
-<h2 id="4-sandbox-owner-live">4. Sandbox, Owner, Live<a class="headerlink" href="#4-sandbox-owner-live" title="Permanent link">&para;</a></h2>
+<h2 id="4-sandbox-owner-live">4. Sandbox, Owner, Live</h2>
 <table>
 <thead>
 <tr>
@@ -956,11 +959,11 @@ owner or a model sees it (<code>scrub</code> in <code>src/skills.ts</code>, test
 </table>
 <p>Any change to the setup or to the agent's capability sends it back to Sandbox. Promotion is one stage at a
 time and records what it reviewed. Spec section 8; conformance rules 1, 2, 10, 11 and 16.</p>
-<h2 id="5-stopping">5. Stopping<a class="headerlink" href="#5-stopping" title="Permanent link">&para;</a></h2>
+<h2 id="5-stopping">5. Stopping</h2>
 <p>Kill switches at five levels (agent, owner, store or programme, group, everything) are checked before every run
 and again before every action that changes something, so a switch stops the next action, mid-run. Three failed
 runs in a row pause the agent. Spec section 10; conformance rules 6 and 19.</p>
-<h2 id="6-proof-that-anyone-can-check">6. Proof that anyone can check<a class="headerlink" href="#6-proof-that-anyone-can-check" title="Permanent link">&para;</a></h2>
+<h2 id="6-proof-that-anyone-can-check">6. Proof that anyone can check</h2>
 <ul>
 <li>Every run is idempotent per slot: the same slot never runs twice.</li>
 <li>Every run leaves a run record, canonical JSON, chained by hash to the agent's previous record and signed with
@@ -969,7 +972,7 @@ runs in a row pause the agent. Spec section 10; conformance rules 6 and 19.</p>
   recorded model outputs through a fresh guard gives the same verdicts.</li>
 </ul>
 <p>Spec section 9; conformance rules 3, 9, 12 and 20.</p>
-<h2 id="7-check-it-yourself">7. Check it yourself<a class="headerlink" href="#7-check-it-yourself" title="Permanent link">&para;</a></h2>
+<h2 id="7-check-it-yourself">7. Check it yourself</h2>
 <table>
 <thead>
 <tr>

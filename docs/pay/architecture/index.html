@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1883,11 +1886,11 @@
 
 
 
-<h1 id="foyu-pay-architecture">FOYU Pay architecture<a class="headerlink" href="#foyu-pay-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-pay-architecture">FOYU Pay architecture</h1>
 <p>FOYU Pay is FOYU's Fintech Kernel. It <strong>sends instructions</strong> to a
 licensed payment partner and <strong>keeps the books</strong>. It never holds money and never sees card numbers or bank
 details (guardrails G1 and G2). No key for real money, no live mode and no switch for real money exists.</p>
-<h2 id="the-picture-in-one-paragraph">The picture in one paragraph<a class="headerlink" href="#the-picture-in-one-paragraph" title="Permanent link">&para;</a></h2>
+<h2 id="the-picture-in-one-paragraph">The picture in one paragraph</h2>
 <p>A shopper's agent (through FOYU Magister) asks Pay to charge an order. Pay checks the signed cart mandate and the
 signed policy decision, shows every fee, then tells the partner (Stripe Connect or Adyen for Platforms) to
 authorise a <strong>direct charge on the merchant's own account</strong>, with FOYU's fee as an application fee. The money goes
@@ -1899,7 +1902,7 @@ partner to capture (or refund). Workers reconcile against the partner's reports,
                               │
  partners ──webhooks──► pay-api       workers: webhooks, reconciliation (+ daily anchors), payouts, holds
 </code></pre></div>
-<h2 id="processes-docker-compose">Processes (docker compose)<a class="headerlink" href="#processes-docker-compose" title="Permanent link">&para;</a></h2>
+<h2 id="processes-docker-compose">Processes (docker compose)</h2>
 <table>
 <thead>
 <tr>
@@ -1958,7 +1961,7 @@ partner to capture (or refund). Workers reconcile against the partner's reports,
 </table>
 <p>The two simulators exist only for local runs and tests. With real Stripe or Adyen test keys, point
 <code>STRIPE_API_BASE</code> / <code>ADYEN_API_BASE</code> at the partner instead (see <code>.env.example</code>).</p>
-<h2 id="code-map">Code map<a class="headerlink" href="#code-map" title="Permanent link">&para;</a></h2>
+<h2 id="code-map">Code map</h2>
 <table>
 <thead>
 <tr>
@@ -2035,7 +2038,7 @@ partner to capture (or refund). Workers reconcile against the partner's reports,
 </tr>
 </tbody>
 </table>
-<h2 id="how-safety-is-built-in">How safety is built in<a class="headerlink" href="#how-safety-is-built-in" title="Permanent link">&para;</a></h2>
+<h2 id="how-safety-is-built-in">How safety is built in</h2>
 <ul>
 <li><strong>Zero custody (G1).</strong> Direct charges only; no account for client money; a 1M-sequence property test in CI.</li>
 <li><strong>No card data (G2).</strong> Only partner tokens and mandate ids; <code>assertNoCardData</code> refuses card-like numbers anywhere.</li>
@@ -2051,11 +2054,11 @@ partner to capture (or refund). Workers reconcile against the partner's reports,
   commits run at read committed after taking that lock; other multi-statement writes are serialisable and retried
   when Postgres cannot serialise them; single statements run at read committed.</li>
 </ul>
-<h2 id="real-money-is-configuration-but-the-switch-is-not-built">Real money is configuration, but the switch is not built<a class="headerlink" href="#real-money-is-configuration-but-the-switch-is-not-built" title="Permanent link">&para;</a></h2>
+<h2 id="real-money-is-configuration-but-the-switch-is-not-built">Real money is configuration, but the switch is not built</h2>
 <p><code>PAY_MODE=live</code>, live keys (<code>sk_live_</code>, Adyen live endpoints) and <code>PAY_RAIL_X402</code> are refused at start-up
 (<code>src/runtime/config.ts</code>). Adding it needs a signed partner contract, counsel's sign-off and the owner's
 explicit go-ahead, and then a reviewed change to that file.</p>
-<h2 id="related-documents">Related documents<a class="headerlink" href="#related-documents" title="Permanent link">&para;</a></h2>
+<h2 id="related-documents">Related documents</h2>
 <p>API: <code>docs/api.md</code> and <code>openapi/pay-v1.json</code>. 
 Decisions: <code>docs/decisions/</code>. Runbooks: <code>docs/runbooks/</code>. Threat model: <code>docs/security/stride.md</code>.</p>
 

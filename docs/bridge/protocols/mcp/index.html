@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2341,12 +2344,12 @@
 
 
 
-<h1 id="mcp-door">MCP door<a class="headerlink" href="#mcp-door" title="Permanent link">&para;</a></h1>
+<h1 id="mcp-door">MCP door</h1>
 <p><strong>Pinned:</strong> MCP 2026-07-28, with 2025-11-25 clients still served (turn off with <code>BRIDGE_MCP_LEGACY_2025_11_25=false</code>). Adapter: <code>packages/adapters/mcp</code>. App routes: <code>apps/bridge-edge/src/doors/mcp.ts</code> (port 8080) and <code>apps/mcp-server</code> (port 8090).</p>
 <p>FOYU's MCP server is how assistants that speak MCP reach FOYU merchants. It is test mode only: no assistant uses it live until partners sign.</p>
-<h2 id="endpoint">Endpoint<a class="headerlink" href="#endpoint" title="Permanent link">&para;</a></h2>
+<h2 id="endpoint">Endpoint</h2>
 <p><code>POST /mcp</code>, Streamable HTTP with JSON responses. <code>GET /mcp</code> answers 405: the server is stateless and sends every result on the POST.</p>
-<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<h2 id="versions">Versions</h2>
 <table>
 <thead>
 <tr>
@@ -2370,9 +2373,9 @@
 </table>
 <p>These are Bridge's versions. FOYU's own MCP servers at foyu.ai speak others:
 <a href="https://foyu.ai/docs/mcp/#versions">which server speaks which version</a>.</p>
-<h2 id="identity-g4">Identity (G4)<a class="headerlink" href="#identity-g4" title="Permanent link">&para;</a></h2>
+<h2 id="identity-g4">Identity (G4)</h2>
 <p>Agents get a five-minute bearer token from <code>POST /oauth/token</code> (client credentials with a signed client assertion, RFC 7523). <code>server/discover</code>, <code>initialize</code> and <code>tools/list</code> are public; tools need the token. Bridge records the caller as an agent, never as a person.</p>
-<h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
+<h2 id="tools">Tools</h2>
 <table>
 <thead>
 <tr>
@@ -2399,9 +2402,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="tasks-extension">Tasks extension<a class="headerlink" href="#tasks-extension" title="Permanent link">&para;</a></h2>
+<h2 id="tasks-extension">Tasks extension</h2>
 <p>When the client declares <code>io.modelcontextprotocol/tasks</code>, an order that waits for the shopper returns <code>resultType: "task"</code>. The client polls <code>tasks/get</code> until FOYU's engine or the shopper settles it. The extension shape is unverified (see <code>versions.md</code>).</p>
-<h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">&para;</a></h2>
+<h2 id="try-it">Try it</h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8080/mcp<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'mcp-protocol-version: 2026-07-28'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{},"io.modelcontextprotocol/clientInfo":{"name":"curl","version":"1"}}}}'</span>
 </code></pre></div>

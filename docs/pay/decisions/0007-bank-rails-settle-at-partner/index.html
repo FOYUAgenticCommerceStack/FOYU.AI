@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1795,9 +1798,9 @@
 
 
 
-<h1 id="dr-0007-bank-rails-paynow-ach-sepa-settle-at-the-partner-and-are-never-held">DR 0007: Bank rails (PayNow, ACH, SEPA) settle at the partner and are never held<a class="headerlink" href="#dr-0007-bank-rails-paynow-ach-sepa-settle-at-the-partner-and-are-never-held" title="Permanent link">&para;</a></h1>
+<h1 id="dr-0007-bank-rails-paynow-ach-sepa-settle-at-the-partner-and-are-never-held">DR 0007: Bank rails (PayNow, ACH, SEPA) settle at the partner and are never held</h1>
 <p>Status: accepted, 25 Nov 2026. </p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li>The rail comes from the shopper's saved method at the partner (<code>paymentMethods.methodFor</code>): <code>card</code>, <code>paynow</code>
    (SGD), <code>ach_debit</code> (USD) or <code>sepa_debit</code> (EUR). The wrong currency is refused.</li>
@@ -1814,7 +1817,7 @@
 <li>Only the Stripe adapter offers bank rails for now. The Adyen adapter declines them with
    <code>rail_not_supported_by_this_adapter</code> before sending anything, so the router may try the next partner.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Shoppers on bank rails are protected by refunds, not by holds. Copy must not promise "you are only charged
   when it ships" for bank rails (claim guard).</li>

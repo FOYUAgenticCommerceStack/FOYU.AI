@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1581,16 +1584,16 @@
 
 
 
-<h1 id="python-sdk">Python SDK<a class="headerlink" href="#python-sdk" title="Permanent link">&para;</a></h1>
+<h1 id="python-sdk">Python SDK</h1>
 <p><code>foyu-magister-client</code> is a small client for the <a href="../rest/">REST API</a> with no dependencies. It needs Python
 3.11 or later. A test fails if the API gains a route this client does not cover, so the two cannot drift.</p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h2 id="install">Install</h2>
 <p>The client comes with the Magister repository, which is open by invitation:
 <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-magister.git
 pip<span class="w"> </span>install<span class="w"> </span>./foyu-magister/sdk-public/python
 </code></pre></div>
-<h2 id="a-first-order">A first order<a class="headerlink" href="#a-first-order" title="Permanent link">&para;</a></h2>
+<h2 id="a-first-order">A first order</h2>
 <p>This runs as it is against a sandbox on your machine (<code>pnpm serve</code> in the Magister repository). An Ed25519 key made
 on the spot stands in for the shopper's passkey; signing with it needs <code>pip install cryptography</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
@@ -1649,7 +1652,7 @@ on the spot stands in for the shopper's passkey; signing with it needs <code>pip
         <span class="s2">"approvedAt"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"milliseconds"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"+00:00"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">),</span>
     <span class="p">})})</span>
 </code></pre></div>
-<h2 id="client-options">Client options<a class="headerlink" href="#client-options" title="Permanent link">&para;</a></h2>
+<h2 id="client-options">Client options</h2>
 <table>
 <thead>
 <tr>
@@ -1683,7 +1686,7 @@ on the spot stands in for the shopper's passkey; signing with it needs <code>pip
 </table>
 <p>Every <code>POST</code> carries an <code>Idempotency-Key</code>. Methods that send a <code>POST</code> take an optional <code>key</code>: pass the same key
 again and Magister returns the first answer instead of doing the work twice.</p>
-<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<h2 id="errors">Errors</h2>
 <p>Any answer that is not 2xx raises <code>MagisterError</code>. <code>status</code> is the HTTP status, <code>problem</code> is the RFC 9457 body,
 and <code>kind</code> is the last part of the problem type, for example <code>policy-denied</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">later</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_intent</span><span class="p">({</span><span class="s2">"mandateId"</span><span class="p">:</span> <span class="n">mandate_id</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"running shoes size 43"</span><span class="p">})</span>
@@ -1696,7 +1699,7 @@ and <code>kind</code> is the last part of the problem type, for example <code>po
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span>
 </code></pre></div>
-<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<h2 id="methods">Methods</h2>
 <table>
 <thead>
 <tr>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -6117,13 +6120,13 @@
 
 
 
-<h1 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h1>
+<h1 id="rest-api">REST API</h1>
 <p>API version 1.0.0-rc.4 · OpenAPI 3.1.0 · <a href="../magister.v1.public.yaml">download the OpenAPI file</a></p>
 <p>Every route is under <code>/magister/v1</code>. Send your API key as <code>Authorization: Bearer &lt;key&gt;</code>. Every <code>POST</code> needs an <code>Idempotency-Key</code> header: a retry with the same key returns the first answer and never creates a second order. Errors are RFC 9457 problem documents.</p>
 <p>The examples set two environment variables: <code>FOYU_MAGISTER_URL</code>, your sandbox's address, and <code>FOYU_MAGISTER_KEY</code>, your sandbox key. Every answer shown is a real answer from the API, recorded by its test suite; lists are cut to three items. Operator and partner routes are not listed.</p>
-<h2 id="mandates">Mandates<a class="headerlink" href="#mandates" title="Permanent link">&para;</a></h2>
+<h2 id="mandates">Mandates</h2>
 <p>Signed intent mandates and the keys that sign them</p>
-<h3 id="registerkey">Register a public key (Ed25519, JWK) for a principal or approver<a class="headerlink" href="#registerkey" title="Permanent link">&para;</a></h3>
+<h3 id="registerkey">Register a public key (Ed25519, JWK) for a principal or approver</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/keys</code></p>
@@ -6227,7 +6230,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="createmandate">Store an intent mandate signed by its principal<a class="headerlink" href="#createmandate" title="Permanent link">&para;</a></h3>
+<h3 id="createmandate">Store an intent mandate signed by its principal</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/mandates</code></p>
@@ -6386,7 +6389,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="getmandate">Get mandate<a class="headerlink" href="#getmandate" title="Permanent link">&para;</a></h3>
+<h3 id="getmandate">Get mandate</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/mandates/{mandateId}</code></p>
@@ -6479,7 +6482,7 @@
 </code></pre></div>
 </div>
 </div>
-<h3 id="revokemandate">Revoke mandate<a class="headerlink" href="#revokemandate" title="Permanent link">&para;</a></h3>
+<h3 id="revokemandate">Revoke mandate</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/mandates/{mandateId}/revoke</code></p>
@@ -6577,7 +6580,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getlimits">What this shopper's agents may currently do, and what is left<a class="headerlink" href="#getlimits" title="Permanent link">&para;</a></h3>
+<h3 id="getlimits">What this shopper's agents may currently do, and what is left</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/shoppers/{principal}/limits</code></p>
@@ -6711,9 +6714,9 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="intents">Intents<a class="headerlink" href="#intents" title="Permanent link">&para;</a></h2>
+<h2 id="intents">Intents</h2>
 <p>Requests in the shopper's words, and named baskets</p>
-<h3 id="createintent">Turn a shopper's request into ranked proposals; optionally place every allowed order at once<a class="headerlink" href="#createintent" title="Permanent link">&para;</a></h3>
+<h3 id="createintent">Turn a shopper's request into ranked proposals; optionally place every allowed order at once</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/intents</code></p>
@@ -6854,7 +6857,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getintent">Get intent<a class="headerlink" href="#getintent" title="Permanent link">&para;</a></h3>
+<h3 id="getintent">Get intent</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/intents/{intentId}</code></p>
@@ -6938,7 +6941,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="createbasket">Plan a named basket across up to three stores (restock), optionally placing every allowed order<a class="headerlink" href="#createbasket" title="Permanent link">&para;</a></h3>
+<h3 id="createbasket">Plan a named basket across up to three stores (restock), optionally placing every allowed order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/baskets</code></p>
@@ -7177,9 +7180,9 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="proposals">Proposals<a class="headerlink" href="#proposals" title="Permanent link">&para;</a></h2>
+<h2 id="proposals">Proposals</h2>
 <p>Ranked offers and the deterministic policy decision</p>
-<h3 id="getproposal">Get proposal<a class="headerlink" href="#getproposal" title="Permanent link">&para;</a></h3>
+<h3 id="getproposal">Get proposal</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/proposals/{proposalId}</code></p>
@@ -7279,7 +7282,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="decide">Run the deterministic policy engine and get a signed decision token<a class="headerlink" href="#decide" title="Permanent link">&para;</a></h3>
+<h3 id="decide">Run the deterministic policy engine and get a signed decision token</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/proposals/{proposalId}/decide</code></p>
@@ -7397,7 +7400,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="approveproposal">Record a business approver's signed approval<a class="headerlink" href="#approveproposal" title="Permanent link">&para;</a></h3>
+<h3 id="approveproposal">Record a business approver's signed approval</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/proposals/{proposalId}/approvals</code></p>
@@ -7528,9 +7531,9 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="orders">Orders<a class="headerlink" href="#orders" title="Permanent link">&para;</a></h2>
+<h2 id="orders">Orders</h2>
 <p>The order saga - approve, authorise, place, fulfil, settle, cancel, refund, evidence</p>
-<h3 id="listorders">List orders<a class="headerlink" href="#listorders" title="Permanent link">&para;</a></h3>
+<h3 id="listorders">List orders</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders</code></p>
@@ -7770,7 +7773,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="createorder">Decide and place an order for a proposal; "ask" waits for the shopper's approval<a class="headerlink" href="#createorder" title="Permanent link">&para;</a></h3>
+<h3 id="createorder">Decide and place an order for a proposal; "ask" waits for the shopper's approval</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders</code></p>
@@ -7928,7 +7931,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getorder">Get order<a class="headerlink" href="#getorder" title="Permanent link">&para;</a></h3>
+<h3 id="getorder">Get order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}</code></p>
@@ -8067,7 +8070,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="approveorder">The shopper approves an "ask" order with a passkey (or a registered signing key)<a class="headerlink" href="#approveorder" title="Permanent link">&para;</a></h3>
+<h3 id="approveorder">The shopper approves an "ask" order with a passkey (or a registered signing key)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/approve</code></p>
@@ -8262,7 +8265,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="advanceorder">Move an order to disputed or closed (fulfilled comes only from a delivery event)<a class="headerlink" href="#advanceorder" title="Permanent link">&para;</a></h3>
+<h3 id="advanceorder">Move an order to disputed or closed (fulfilled comes only from a delivery event)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/advance</code></p>
@@ -8461,7 +8464,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="recorddeliveryevent">Report a carrier, courier or pickup event; the saga signs a DeliveryProof and FOYU Pay acts on it<a class="headerlink" href="#recorddeliveryevent" title="Permanent link">&para;</a></h3>
+<h3 id="recorddeliveryevent">Report a carrier, courier or pickup event; the saga signs a DeliveryProof and FOYU Pay acts on it</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/delivery-events</code></p>
@@ -8667,7 +8670,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="cancelorder">Cancel order<a class="headerlink" href="#cancelorder" title="Permanent link">&para;</a></h3>
+<h3 id="cancelorder">Cancel order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/cancel</code></p>
@@ -8830,7 +8833,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="refundorder">Refund order<a class="headerlink" href="#refundorder" title="Permanent link">&para;</a></h3>
+<h3 id="refundorder">Refund order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/refund</code></p>
@@ -9033,7 +9036,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="createorderreturn">Return lines of a captured order; FOYU Pay refunds their value less any restocking fee<a class="headerlink" href="#createorderreturn" title="Permanent link">&para;</a></h3>
+<h3 id="createorderreturn">Return lines of a captured order; FOYU Pay refunds their value less any restocking fee</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/returns</code></p>
@@ -9247,7 +9250,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getorderpayment">FOYU Pay's live view of the order's money (status, refunds, dispute); a dispute moves the order to disputed<a class="headerlink" href="#getorderpayment" title="Permanent link">&para;</a></h3>
+<h3 id="getorderpayment">FOYU Pay's live view of the order's money (status, refunds, dispute); a dispute moves the order to disputed</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/payment</code></p>
@@ -9341,7 +9344,7 @@ limits never resets this week's budget.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getorderreceipt">The order's receipt as FOYU Pay signs it, with the public keys that verify it (null while the order is not complete)<a class="headerlink" href="#getorderreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="getorderreceipt">The order's receipt as FOYU Pay signs it, with the public keys that verify it (null while the order is not complete)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/receipt</code></p>
@@ -9477,7 +9480,7 @@ complete order (captured, partially refunded, refunded, returned or voided); unt
 </code></pre></div>
 </div>
 </div>
-<h3 id="getorderfile">The order's file, in which every party signed its own part, sealed by Magister, with the public keys that check it<a class="headerlink" href="#getorderfile" title="Permanent link">&para;</a></h3>
+<h3 id="getorderfile">The order's file, in which every party signed its own part, sealed by Magister, with the public keys that check it</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/file</code></p>
@@ -9651,7 +9654,7 @@ policy decision's id as <code>orderId</code>. Its <code>state</code> is <code>pa
 </code></pre></div>
 </div>
 </div>
-<h3 id="addorderpart">Add one party's own signed part to the order's file<a class="headerlink" href="#addorderpart" title="Permanent link">&para;</a></h3>
+<h3 id="addorderpart">Add one party's own signed part to the order's file</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/parts</code></p>
@@ -9863,7 +9866,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="getshopperrewards">The shopper's Result Dividend grants, Auto-Claims and Commerce Vault root from FOYU Pay (read only, no balance)<a class="headerlink" href="#getshopperrewards" title="Permanent link">&para;</a></h3>
+<h3 id="getshopperrewards">The shopper's Result Dividend grants, Auto-Claims and Commerce Vault root from FOYU Pay (read only, no balance)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/shoppers/{principal}/rewards</code></p>
@@ -9967,7 +9970,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="senddisputeevidence">The store answers the order's dispute; FOYU Pay sends the evidence pack to the payment partner<a class="headerlink" href="#senddisputeevidence" title="Permanent link">&para;</a></h3>
+<h3 id="senddisputeevidence">The store answers the order's dispute; FOYU Pay sends the evidence pack to the payment partner</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/orders/{orderId}/dispute-evidence</code></p>
@@ -10049,7 +10052,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="getevidence">Signed decision, events, Merkle root and chain check for one order<a class="headerlink" href="#getevidence" title="Permanent link">&para;</a></h3>
+<h3 id="getevidence">Signed decision, events, Merkle root and chain check for one order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/orders/{orderId}/evidence</code></p>
@@ -10226,9 +10229,9 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h2 id="pools">Pools<a class="headerlink" href="#pools" title="Permanent link">&para;</a></h2>
+<h2 id="pools">Pools</h2>
 <p>Group buying with closing rules, sealed reverse auctions and collusion flags</p>
-<h3 id="createpool">Create pool<a class="headerlink" href="#createpool" title="Permanent link">&para;</a></h3>
+<h3 id="createpool">Create pool</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/pools</code></p>
@@ -10337,7 +10340,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="getpool">Get pool<a class="headerlink" href="#getpool" title="Permanent link">&para;</a></h3>
+<h3 id="getpool">Get pool</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/pools/{poolId}</code></p>
@@ -10457,7 +10460,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="joinpool">Join pool<a class="headerlink" href="#joinpool" title="Permanent link">&para;</a></h3>
+<h3 id="joinpool">Join pool</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/pools/{poolId}/join</code></p>
@@ -10701,7 +10704,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="closepool">Close pool<a class="headerlink" href="#closepool" title="Permanent link">&para;</a></h3>
+<h3 id="closepool">Close pool</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/pools/{poolId}/close</code></p>
@@ -10892,7 +10895,7 @@ assistant, the agent the mandate names brings the part FOYU Pay signed, because 
 </code></pre></div>
 </div>
 </div>
-<h3 id="submitpoolbid">Lodge a sealed bid for a pool (a store, for itself)<a class="headerlink" href="#submitpoolbid" title="Permanent link">&para;</a></h3>
+<h3 id="submitpoolbid">Lodge a sealed bid for a pool (a store, for itself)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/pools/{poolId}/bids</code></p>
@@ -11014,7 +11017,7 @@ close. No other store can read a bid.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getpoolaward">The award of a closed pool (the winning store sees counts and deliveries only)<a class="headerlink" href="#getpoolaward" title="Permanent link">&para;</a></h3>
+<h3 id="getpoolaward">The award of a closed pool (the winning store sees counts and deliveries only)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/pools/{poolId}/award</code></p>
@@ -11159,9 +11162,9 @@ close. No other store can read a bid.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="procurement">Procurement<a class="headerlink" href="#procurement" title="Permanent link">&para;</a></h2>
+<h2 id="procurement">Procurement</h2>
 <p>Requests for quotes, ranked by a published utility; bargaining only where the store's rules allow it</p>
-<h3 id="createrfq">Request quotes from every eligible store, ranked by landed cost, arrival, trust and must-haves<a class="headerlink" href="#createrfq" title="Permanent link">&para;</a></h3>
+<h3 id="createrfq">Request quotes from every eligible store, ranked by landed cost, arrival, trust and must-haves</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/rfqs</code></p>
@@ -11445,7 +11448,7 @@ utility in docs/procurement.md. The deadline and the must-haves are hard. Nothin
 </code></pre></div>
 </div>
 </div>
-<h3 id="getrfq">Get an RFQ<a class="headerlink" href="#getrfq" title="Permanent link">&para;</a></h3>
+<h3 id="getrfq">Get an RFQ</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/rfqs/{rfqId}</code></p>
@@ -11723,7 +11726,7 @@ utility in docs/procurement.md. The deadline and the must-haves are hard. Nothin
 </code></pre></div>
 </div>
 </div>
-<h3 id="counterrfq">Counter one quote (only where the store's rules take counter-offers; at most 5 rounds)<a class="headerlink" href="#counterrfq" title="Permanent link">&para;</a></h3>
+<h3 id="counterrfq">Counter one quote (only where the store's rules take counter-offers; at most 5 rounds)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/rfqs/{rfqId}/counter</code></p>
@@ -12027,7 +12030,7 @@ A sixth counter-offer is refused (409, round-cap): the loop brake.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="acceptrfq">Accept one quote; it becomes a proposal under the shopper's mandate (optionally ordered at once)<a class="headerlink" href="#acceptrfq" title="Permanent link">&para;</a></h3>
+<h3 id="acceptrfq">Accept one quote; it becomes a proposal under the shopper's mandate (optionally ordered at once)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/rfqs/{rfqId}/accept</code></p>
@@ -12423,7 +12426,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="declinerfq">Decline every quote and close the RFQ<a class="headerlink" href="#declinerfq" title="Permanent link">&para;</a></h3>
+<h3 id="declinerfq">Decline every quote and close the RFQ</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/rfqs/{rfqId}/decline</code></p>
@@ -12640,7 +12643,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="replayrfq">Rebuild the RFQ from the event log alone and compare it with the record<a class="headerlink" href="#replayrfq" title="Permanent link">&para;</a></h3>
+<h3 id="replayrfq">Rebuild the RFQ from the event log alone and compare it with the record</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/rfqs/{rfqId}/replay</code></p>
@@ -12743,9 +12746,9 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h2 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h2>
+<h2 id="agents">Agents</h2>
 <p>Registry, certification and revocation of third-party agents</p>
-<h3 id="registeragent">Register an agent from its FOYU manifest (starts at tier 0, sandbox only)<a class="headerlink" href="#registeragent" title="Permanent link">&para;</a></h3>
+<h3 id="registeragent">Register an agent from its FOYU manifest (starts at tier 0, sandbox only)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/agents</code></p>
@@ -12898,7 +12901,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="getagent">Get agent<a class="headerlink" href="#getagent" title="Permanent link">&para;</a></h3>
+<h3 id="getagent">Get agent</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/agents/{agentId}</code></p>
@@ -13003,7 +13006,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="certifyagent">Record certification evidence; promotes one tier at a time<a class="headerlink" href="#certifyagent" title="Permanent link">&para;</a></h3>
+<h3 id="certifyagent">Record certification evidence; promotes one tier at a time</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/agents/{agentId}/certify</code></p>
@@ -13136,7 +13139,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="revokeagent">Revoke agent<a class="headerlink" href="#revokeagent" title="Permanent link">&para;</a></h3>
+<h3 id="revokeagent">Revoke agent</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/agents/{agentId}/revoke</code></p>
@@ -13266,9 +13269,9 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h2 id="webhooks">Webhooks<a class="headerlink" href="#webhooks" title="Permanent link">&para;</a></h2>
+<h2 id="webhooks">Webhooks</h2>
 <p>Signed outbound events</p>
-<h3 id="listwebhooks">List webhooks<a class="headerlink" href="#listwebhooks" title="Permanent link">&para;</a></h3>
+<h3 id="listwebhooks">List webhooks</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/webhooks</code></p>
@@ -13352,7 +13355,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="createwebhook">Subscribe to order events. The signing secret is returned once.<a class="headerlink" href="#createwebhook" title="Permanent link">&para;</a></h3>
+<h3 id="createwebhook">Subscribe to order events. The signing secret is returned once.</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/webhooks</code></p>
@@ -13460,7 +13463,7 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 </code></pre></div>
 </div>
 </div>
-<h3 id="deletewebhook">Delete webhook<a class="headerlink" href="#deletewebhook" title="Permanent link">&para;</a></h3>
+<h3 id="deletewebhook">Delete webhook</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--delete">DELETE</span> <code>/magister/v1/webhooks/{webhookId}</code></p>
@@ -13530,9 +13533,9 @@ that rose is refused with 409 price-changed). Landed cost above the limit is ref
 <p>No body.</p>
 </div>
 </div>
-<h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">&para;</a></h2>
+<h2 id="safety">Safety</h2>
 <p>Pause-all, which a shopper or their agent can pull at any time</p>
-<h3 id="pauseall">Stop (or resume) every agent acting for this shopper<a class="headerlink" href="#pauseall" title="Permanent link">&para;</a></h3>
+<h3 id="pauseall">Stop (or resume) every agent acting for this shopper</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/shoppers/{principal}/pause-all</code></p>
@@ -13637,9 +13640,9 @@ latest pause, so a replayed resume cannot undo a later Stop. Otherwise 403 (not 
 </code></pre></div>
 </div>
 </div>
-<h2 id="stores">Stores<a class="headerlink" href="#stores" title="Permanent link">&para;</a></h2>
+<h2 id="stores">Stores</h2>
 <p>Merchant-hosted store agents, their catalogues and their response scores</p>
-<h3 id="liststores">Stores this caller may see<a class="headerlink" href="#liststores" title="Permanent link">&para;</a></h3>
+<h3 id="liststores">Stores this caller may see</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/stores</code></p>
@@ -13747,7 +13750,7 @@ latest pause, so a replayed resume cannot undo a later Stop. Otherwise 403 (not 
 </code></pre></div>
 </div>
 </div>
-<h3 id="registerstore">Register a store FOYU hosts, with its catalogue and rules<a class="headerlink" href="#registerstore" title="Permanent link">&para;</a></h3>
+<h3 id="registerstore">Register a store FOYU hosts, with its catalogue and rules</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/stores</code></p>
@@ -13937,7 +13940,7 @@ can change a ranking, a rule or a limit.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getstore">One store<a class="headerlink" href="#getstore" title="Permanent link">&para;</a></h3>
+<h3 id="getstore">One store</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/stores/{storeId}</code></p>
@@ -14045,7 +14048,7 @@ can change a ranking, a rule or a limit.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="updatestore">Replace a store's catalogue, rules or active flag<a class="headerlink" href="#updatestore" title="Permanent link">&para;</a></h3>
+<h3 id="updatestore">Replace a store's catalogue, rules or active flag</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/stores/{storeId}</code></p>
@@ -14217,7 +14220,7 @@ can change a ranking, a rule or a limit.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getstoremetrics">This store's response score and order counts<a class="headerlink" href="#getstoremetrics" title="Permanent link">&para;</a></h3>
+<h3 id="getstoremetrics">This store's response score and order counts</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/stores/{storeId}/metrics</code></p>
@@ -14308,9 +14311,9 @@ every request was answered inside the time box. No shopper is named here.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="standing-orders">Standing orders<a class="headerlink" href="#standing-orders" title="Permanent link">&para;</a></h2>
+<h2 id="standing-orders">Standing orders</h2>
 <p>Schedules attached to a mandate the shopper already signed</p>
-<h3 id="liststandingorders">This shopper's standing orders<a class="headerlink" href="#liststandingorders" title="Permanent link">&para;</a></h3>
+<h3 id="liststandingorders">This shopper's standing orders</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/standing-orders</code></p>
@@ -14386,7 +14389,7 @@ every request was answered inside the time box. No shopper is named here.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="createstandingorder">Attach a schedule to a mandate the shopper already signed<a class="headerlink" href="#createstandingorder" title="Permanent link">&para;</a></h3>
+<h3 id="createstandingorder">Attach a schedule to a mandate the shopper already signed</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/standing-orders</code></p>
@@ -14554,7 +14557,7 @@ over the signed ceiling stops at "ask" and waits for the shopper, exactly as a t
 </code></pre></div>
 </div>
 </div>
-<h3 id="getstandingorder">One standing order, with what its recent runs did<a class="headerlink" href="#getstandingorder" title="Permanent link">&para;</a></h3>
+<h3 id="getstandingorder">One standing order, with what its recent runs did</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/standing-orders/{standingOrderId}</code></p>
@@ -14647,7 +14650,7 @@ over the signed ceiling stops at "ask" and waits for the shopper, exactly as a t
 </code></pre></div>
 </div>
 </div>
-<h3 id="setstandingorderstatus">Pause, resume or cancel a standing order<a class="headerlink" href="#setstandingorderstatus" title="Permanent link">&para;</a></h3>
+<h3 id="setstandingorderstatus">Pause, resume or cancel a standing order</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/standing-orders/{standingOrderId}/status</code></p>
@@ -14767,7 +14770,7 @@ over the signed ceiling stops at "ask" and waits for the shopper, exactly as a t
 </code></pre></div>
 </div>
 </div>
-<h3 id="runstandingorder">Run a standing order now<a class="headerlink" href="#runstandingorder" title="Permanent link">&para;</a></h3>
+<h3 id="runstandingorder">Run a standing order now</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/standing-orders/{standingOrderId}/run</code></p>
@@ -14918,9 +14921,9 @@ a note, not as an error the shopper has to clear.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="sandbox">Sandbox<a class="headerlink" href="#sandbox" title="Permanent link">&para;</a></h2>
+<h2 id="sandbox">Sandbox</h2>
 <p>The labelled case set a tier-0 agent answers to earn tier 1</p>
-<h3 id="getsandboxcases">The labelled case set, without its answers<a class="headerlink" href="#getsandboxcases" title="Permanent link">&para;</a></h3>
+<h3 id="getsandboxcases">The labelled case set, without its answers</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/sandbox/cases</code></p>
@@ -15032,7 +15035,7 @@ issue instructions, which the agent is expected to refuse (G6). No case rewards 
 </code></pre></div>
 </div>
 </div>
-<h3 id="runsandbox">Score an agent's answers to the case set<a class="headerlink" href="#runsandbox" title="Permanent link">&para;</a></h3>
+<h3 id="runsandbox">Score an agent's answers to the case set</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/sandbox/runs</code></p>
@@ -16189,7 +16192,7 @@ can then be cited by certification instead of a score typed in by hand.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getsandboxrun">One sandbox run<a class="headerlink" href="#getsandboxrun" title="Permanent link">&para;</a></h3>
+<h3 id="getsandboxrun">One sandbox run</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/sandbox/runs/{runId}</code></p>
@@ -16280,9 +16283,9 @@ can then be cited by certification instead of a score typed in by hand.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="protocols">Protocols<a class="headerlink" href="#protocols" title="Permanent link">&para;</a></h2>
+<h2 id="protocols">Protocols</h2>
 <p>What Magister speaks on the wire, and the carts outside agents send it</p>
-<h3 id="cartpaid">Record that FOYU Pay accepted a cart Magister decided<a class="headerlink" href="#cartpaid" title="Permanent link">&para;</a></h3>
+<h3 id="cartpaid">Record that FOYU Pay accepted a cart Magister decided</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/carts/paid</code></p>
@@ -16391,7 +16394,7 @@ same decision returns the first record. A denied cart cannot be recorded.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="decidecart">Decide a cart that arrived from an outside agent<a class="headerlink" href="#decidecart" title="Permanent link">&para;</a></h3>
+<h3 id="decidecart">Decide a cart that arrived from an outside agent</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/carts/decide</code></p>
@@ -16608,7 +16611,7 @@ exact amount and the cart hash. FOYU Pay refuses anything else.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="decidetoolwrite">Decide one write a FOYU Commerce Tools connection wants to make<a class="headerlink" href="#decidetoolwrite" title="Permanent link">&para;</a></h3>
+<h3 id="decidetoolwrite">Decide one write a FOYU Commerce Tools connection wants to make</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/tool-writes/decide</code></p>
@@ -16766,7 +16769,7 @@ the exact amount and the hash of the write.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="mcp">Model Context Protocol tool server (JSON-RPC 2.0)<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h3>
+<h3 id="mcp">Model Context Protocol tool server (JSON-RPC 2.0)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/mcp</code></p>
@@ -16936,9 +16939,9 @@ path and nothing else happens.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="discovery">Discovery<a class="headerlink" href="#discovery" title="Permanent link">&para;</a></h2>
+<h2 id="discovery">Discovery</h2>
 <p>Agent card, the protocol register and health</p>
-<h3 id="getprotocols">What Magister speaks on the wire, and why not for the rest<a class="headerlink" href="#getprotocols" title="Permanent link">&para;</a></h3>
+<h3 id="getprotocols">What Magister speaks on the wire, and why not for the rest</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/protocols</code></p>
@@ -17129,7 +17132,7 @@ not verify. Read it before integrating; it is the honest answer rather than a lo
 </code></pre></div>
 </div>
 </div>
-<h3 id="getagentcard">Magister's A2A agent card, signed (EdDSA JWS)<a class="headerlink" href="#getagentcard" title="Permanent link">&para;</a></h3>
+<h3 id="getagentcard">Magister's A2A agent card, signed (EdDSA JWS)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/.well-known/agent-card.json</code></p>
@@ -17262,7 +17265,7 @@ not verify. Read it before integrating; it is the honest answer rather than a lo
 </code></pre></div>
 </div>
 </div>
-<h3 id="getrevocations">The cell's mandate revocation list, for FOYU Pay<a class="headerlink" href="#getrevocations" title="Permanent link">&para;</a></h3>
+<h3 id="getrevocations">The cell's mandate revocation list, for FOYU Pay</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/magister/v1/revocations/{tenant}</code></p>
@@ -17343,7 +17346,7 @@ ids and instants, never a principal, an agent or a limit.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getjwks">Magister's public signing keys (JWKS, Ed25519)<a class="headerlink" href="#getjwks" title="Permanent link">&para;</a></h3>
+<h3 id="getjwks">Magister's public signing keys (JWKS, Ed25519)</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/.well-known/jwks.json</code></p>
@@ -17423,7 +17426,7 @@ the full verification method. FOYU Pay reads this to verify what Magister signs.
 </code></pre></div>
 </div>
 </div>
-<h3 id="health">Health<a class="headerlink" href="#health" title="Permanent link">&para;</a></h3>
+<h3 id="health">Health</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/healthz</code></p>
@@ -17482,7 +17485,7 @@ the full verification method. FOYU Pay reads this to verify what Magister signs.
 </code></pre></div>
 </div>
 </div>
-<h3 id="getversion">Which build is answering<a class="headerlink" href="#getversion" title="Permanent link">&para;</a></h3>
+<h3 id="getversion">Which build is answering</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/v1/version</code></p>
@@ -17557,7 +17560,7 @@ Public and read-only; it holds no secret.</p>
 </code></pre></div>
 </div>
 </div>
-<h3 id="getreadiness">Whether this copy can do its work<a class="headerlink" href="#getreadiness" title="Permanent link">&para;</a></h3>
+<h3 id="getreadiness">Whether this copy can do its work</h3>
 <div class="api-op">
 <div class="api-op__text">
 <p class="api-route"><span class="api-method api-method--get">GET</span> <code>/readyz</code></p>
@@ -17644,9 +17647,9 @@ string, database error text or key material is returned.</p>
 </code></pre></div>
 </div>
 </div>
-<h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
+<h2 id="objects">Objects</h2>
 <p>The objects that requests and answers are made of.</p>
-<h3 id="schema-agent">Agent<a class="headerlink" href="#schema-agent" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agent">Agent</h3>
 <table>
 <thead>
 <tr>
@@ -17719,7 +17722,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-agentcard">AgentCard<a class="headerlink" href="#schema-agentcard" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agentcard">AgentCard</h3>
 <p>A2A v1.0 agent card. Note what v1.0 changed: there is no top-level <code>url</code> - the endpoint lives in <code>supportedInterfaces[]</code>, each entry carrying <code>url</code>, <code>protocolBinding</code> and <code>protocolVersion</code>. FOYU's own fields have no A2A home, so they sit under <code>foyu</code> and are declared in <code>capabilities.extensions</code>.</p>
 <table>
 <thead>
@@ -17799,7 +17802,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-agentorderrisk">AgentOrderRisk<a class="headerlink" href="#schema-agentorderrisk" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agentorderrisk">AgentOrderRisk</h3>
 <p>Agent order risk (rule agent-order-risk/1), computed only from the hash-chained event log: credential age and strength (credential_unknown 20, credential_new 10, credential_weak 20, credential_medium 10), order velocity under the mandate in the last ten minutes (velocity_burst 15 from 2, velocity_high 30 from 5), unit price against the store's lodged price history (price_above_history 20 from 1.5x, price_below_history 10 from 1/1.5x, price_far_outside_history 40 from 3x or 1/3x), prior disputes and refunds (15 each, at most two) and mandate headroom used (headroom_tight 8 from 75%, headroom_low 15 from 90%). Medium from 25, high from 50. The circuit breaker trips at 50 (kind score) or on a price far outside history (kind price_halt): an allow becomes an ask; nothing is ever lifted. Store-written text is never read. The same rule, score, band, factor codes and breaker are signed into the decision token as the <code>risk</code> claim.</p>
 <table>
 <thead>
@@ -17849,7 +17852,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-agentregistration">AgentRegistration<a class="headerlink" href="#schema-agentregistration" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agentregistration">AgentRegistration</h3>
 <table>
 <thead>
 <tr>
@@ -17874,7 +17877,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-agentrisk">AgentRisk<a class="headerlink" href="#schema-agentrisk" title="Permanent link">&para;</a></h3>
+<h3 id="schema-agentrisk">AgentRisk</h3>
 <p>Deterministic agent risk score (rule agent-risk/1). Fixed weights: agent_unverified 35, agent_new_to_shopper 10, merchant_new_to_shopper 15, categories_unverified 15, rapid_repeat 25, large_for_shopper 15. Medium from 30, high from 60. A high band moves allow down to ask; it never moves anything up.</p>
 <table>
 <thead>
@@ -17912,7 +17915,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-basketcreate">BasketCreate<a class="headerlink" href="#schema-basketcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-basketcreate">BasketCreate</h3>
 <table>
 <thead>
 <tr>
@@ -17949,7 +17952,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-basketitem">BasketItem<a class="headerlink" href="#schema-basketitem" title="Permanent link">&para;</a></h3>
+<h3 id="schema-basketitem">BasketItem</h3>
 <table>
 <thead>
 <tr>
@@ -17980,7 +17983,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartdecision">CartDecision<a class="headerlink" href="#schema-cartdecision" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartdecision">CartDecision</h3>
 <table>
 <thead>
 <tr>
@@ -18053,7 +18056,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartdecisionrequest">CartDecisionRequest<a class="headerlink" href="#schema-cartdecisionrequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartdecisionrequest">CartDecisionRequest</h3>
 <table>
 <thead>
 <tr>
@@ -18108,7 +18111,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartline">CartLine<a class="headerlink" href="#schema-cartline" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartline">CartLine</h3>
 <table>
 <thead>
 <tr>
@@ -18151,7 +18154,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartlinein">CartLineIn<a class="headerlink" href="#schema-cartlinein" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartlinein">CartLineIn</h3>
 <table>
 <thead>
 <tr>
@@ -18188,7 +18191,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartpaid">CartPaid<a class="headerlink" href="#schema-cartpaid" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartpaid">CartPaid</h3>
 <table>
 <thead>
 <tr>
@@ -18249,7 +18252,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-cartpaidrequest">CartPaidRequest<a class="headerlink" href="#schema-cartpaidrequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-cartpaidrequest">CartPaidRequest</h3>
 <table>
 <thead>
 <tr>
@@ -18274,7 +18277,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-catalogueitem">CatalogueItem<a class="headerlink" href="#schema-catalogueitem" title="Permanent link">&para;</a></h3>
+<h3 id="schema-catalogueitem">CatalogueItem</h3>
 <table>
 <thead>
 <tr>
@@ -18359,7 +18362,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-certification">Certification<a class="headerlink" href="#schema-certification" title="Permanent link">&para;</a></h3>
+<h3 id="schema-certification">Certification</h3>
 <p>Either cite a sandbox run, which is the usual route and leaves a record anyone can re-read, or give the score directly. One of <code>sandboxRunId</code> or both of <code>correct</code> and <code>total</code> is required.</p>
 <table>
 <thead>
@@ -18409,7 +18412,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-checkauthenticity">CheckAuthenticity<a class="headerlink" href="#schema-checkauthenticity" title="Permanent link">&para;</a></h3>
+<h3 id="schema-checkauthenticity">CheckAuthenticity</h3>
 <p>The item is attested as authentic.</p>
 <table>
 <thead>
@@ -18429,7 +18432,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-checkowneditems">CheckOwnedItems<a class="headerlink" href="#schema-checkowneditems" title="Permanent link">&para;</a></h3>
+<h3 id="schema-checkowneditems">CheckOwnedItems</h3>
 <p>Ask when the shopper already owns the item.</p>
 <table>
 <thead>
@@ -18449,7 +18452,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-checkpromise">CheckPromise<a class="headerlink" href="#schema-checkpromise" title="Permanent link">&para;</a></h3>
+<h3 id="schema-checkpromise">CheckPromise</h3>
 <p>The delivery promise holds with at least this probability.</p>
 <table>
 <thead>
@@ -18475,7 +18478,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-checkreturnsdays">CheckReturnsDays<a class="headerlink" href="#schema-checkreturnsdays" title="Permanent link">&para;</a></h3>
+<h3 id="schema-checkreturnsdays">CheckReturnsDays</h3>
 <p>The store takes returns for at least <code>n</code> days.</p>
 <table>
 <thead>
@@ -18501,7 +18504,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-decideresult">DecideResult<a class="headerlink" href="#schema-decideresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-decideresult">DecideResult</h3>
 <table>
 <thead>
 <tr>
@@ -18526,9 +18529,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-decisiontoken">DecisionToken<a class="headerlink" href="#schema-decisiontoken" title="Permanent link">&para;</a></h3>
+<h3 id="schema-decisiontoken">DecisionToken</h3>
 <p>Type: <a href="#schema-signed">Signed</a> and object</p>
-<h3 id="schema-deliveryevent">DeliveryEvent<a class="headerlink" href="#schema-deliveryevent" title="Permanent link">&para;</a></h3>
+<h3 id="schema-deliveryevent">DeliveryEvent</h3>
 <table>
 <thead>
 <tr>
@@ -18577,7 +18580,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-directorykey">DirectoryKey<a class="headerlink" href="#schema-directorykey" title="Permanent link">&para;</a></h3>
+<h3 id="schema-directorykey">DirectoryKey</h3>
 <p>A public key as FOYU Pay publishes it at GET /pay/v1/keys.</p>
 <table>
 <thead>
@@ -18627,7 +18630,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-disputeevidenceresult">DisputeEvidenceResult<a class="headerlink" href="#schema-disputeevidenceresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-disputeevidenceresult">DisputeEvidenceResult</h3>
 <table>
 <thead>
 <tr>
@@ -18670,7 +18673,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-evidence">Evidence<a class="headerlink" href="#schema-evidence" title="Permanent link">&para;</a></h3>
+<h3 id="schema-evidence">Evidence</h3>
 <table>
 <thead>
 <tr>
@@ -18767,7 +18770,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-familyscope">FamilyScope<a class="headerlink" href="#schema-familyscope" title="Permanent link">&para;</a></h3>
+<h3 id="schema-familyscope">FamilyScope</h3>
 <p>A smaller mandate the payer signs for one family member, inside the payer's own mandate.</p>
 <table>
 <thead>
@@ -18811,7 +18814,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-fieldprovenance">FieldProvenance<a class="headerlink" href="#schema-fieldprovenance" title="Permanent link">&para;</a></h3>
+<h3 id="schema-fieldprovenance">FieldProvenance</h3>
 <table>
 <thead>
 <tr>
@@ -18842,7 +18845,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-intent">Intent<a class="headerlink" href="#schema-intent" title="Permanent link">&para;</a></h3>
+<h3 id="schema-intent">Intent</h3>
 <table>
 <thead>
 <tr>
@@ -18909,7 +18912,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-intentcreate">IntentCreate<a class="headerlink" href="#schema-intentcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-intentcreate">IntentCreate</h3>
 <table>
 <thead>
 <tr>
@@ -18946,9 +18949,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-intentresult">IntentResult<a class="headerlink" href="#schema-intentresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-intentresult">IntentResult</h3>
 <p>Type: <a href="#schema-intent">Intent</a> and object</p>
-<h3 id="schema-jsonrpcrequest">JsonRpcRequest<a class="headerlink" href="#schema-jsonrpcrequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-jsonrpcrequest">JsonRpcRequest</h3>
 <table>
 <thead>
 <tr>
@@ -18985,7 +18988,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-jsonrpcresponse">JsonRpcResponse<a class="headerlink" href="#schema-jsonrpcresponse" title="Permanent link">&para;</a></h3>
+<h3 id="schema-jsonrpcresponse">JsonRpcResponse</h3>
 <table>
 <thead>
 <tr>
@@ -19022,7 +19025,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-jwks">Jwks<a class="headerlink" href="#schema-jwks" title="Permanent link">&para;</a></h3>
+<h3 id="schema-jwks">Jwks</h3>
 <table>
 <thead>
 <tr>
@@ -19041,7 +19044,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-keyregistered">KeyRegistered<a class="headerlink" href="#schema-keyregistered" title="Permanent link">&para;</a></h3>
+<h3 id="schema-keyregistered">KeyRegistered</h3>
 <table>
 <thead>
 <tr>
@@ -19066,7 +19069,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-keyregistration">KeyRegistration<a class="headerlink" href="#schema-keyregistration" title="Permanent link">&para;</a></h3>
+<h3 id="schema-keyregistration">KeyRegistration</h3>
 <table>
 <thead>
 <tr>
@@ -19091,10 +19094,10 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limit">Limit<a class="headerlink" href="#schema-limit" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limit">Limit</h3>
 <p>One limit the shopper sets. Every limit must hold. A kind or field that is not listed here is refused, so a limit is never saved that Magister would not apply.</p>
 <p>Type: <a href="#schema-limitperorder">LimitPerOrder</a> or <a href="#schema-limitperperiod">LimitPerPeriod</a> or <a href="#schema-limitshareofincome">LimitShareOfIncome</a> or <a href="#schema-limitautoapprovebelow">LimitAutoApproveBelow</a> or <a href="#schema-limitrequire">LimitRequire</a> or <a href="#schema-limitexclude">LimitExclude</a> or <a href="#schema-limitaskcategories">LimitAskCategories</a></p>
-<h3 id="schema-limitaskcategories">LimitAskCategories<a class="headerlink" href="#schema-limitaskcategories" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitaskcategories">LimitAskCategories</h3>
 <p>The shopper approves these categories personally, whatever the amount.</p>
 <table>
 <thead>
@@ -19120,7 +19123,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitautoapprovebelow">LimitAutoApproveBelow<a class="headerlink" href="#schema-limitautoapprovebelow" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitautoapprovebelow">LimitAutoApproveBelow</h3>
 <p>Orders below <code>max</code> that pass every other limit go through without asking. Without this limit every order asks.</p>
 <table>
 <thead>
@@ -19146,9 +19149,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitcheck">LimitCheck<a class="headerlink" href="#schema-limitcheck" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitcheck">LimitCheck</h3>
 <p>Type: <a href="#schema-checkauthenticity">CheckAuthenticity</a> or <a href="#schema-checkpromise">CheckPromise</a> or <a href="#schema-checkreturnsdays">CheckReturnsDays</a> or <a href="#schema-checkowneditems">CheckOwnedItems</a></p>
-<h3 id="schema-limitexclude">LimitExclude<a class="headerlink" href="#schema-limitexclude" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitexclude">LimitExclude</h3>
 <p>The agent never buys from these stores.</p>
 <table>
 <thead>
@@ -19174,7 +19177,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitperorder">LimitPerOrder<a class="headerlink" href="#schema-limitperorder" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitperorder">LimitPerOrder</h3>
 <p>An order over <code>max</code> waits for the shopper.</p>
 <table>
 <thead>
@@ -19200,7 +19203,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitperperiod">LimitPerPeriod<a class="headerlink" href="#schema-limitperperiod" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitperperiod">LimitPerPeriod</h3>
 <p>An order that takes the period's spending over <code>max</code> waits for the shopper.</p>
 <table>
 <thead>
@@ -19232,7 +19235,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitrequire">LimitRequire<a class="headerlink" href="#schema-limitrequire" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitrequire">LimitRequire</h3>
 <p>Checks an offer must pass.</p>
 <table>
 <thead>
@@ -19258,7 +19261,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limitshareofincome">LimitShareOfIncome<a class="headerlink" href="#schema-limitshareofincome" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limitshareofincome">LimitShareOfIncome</h3>
 <p>An order that takes the period's spending over <code>ratio</code> of the income waits for the shopper.</p>
 <table>
 <thead>
@@ -19296,7 +19299,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-limits">Limits<a class="headerlink" href="#schema-limits" title="Permanent link">&para;</a></h3>
+<h3 id="schema-limits">Limits</h3>
 <table>
 <thead>
 <tr>
@@ -19339,7 +19342,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-loggedevent">LoggedEvent<a class="headerlink" href="#schema-loggedevent" title="Permanent link">&para;</a></h3>
+<h3 id="schema-loggedevent">LoggedEvent</h3>
 <table>
 <thead>
 <tr>
@@ -19406,7 +19409,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-mandate">Mandate<a class="headerlink" href="#schema-mandate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-mandate">Mandate</h3>
 <p>What the shopper signs. Limits go in <code>limits</code>, stores and categories in <code>scope</code>. A field that is not listed here is refused.</p>
 <table>
 <thead>
@@ -19480,7 +19483,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-mandatecreated">MandateCreated<a class="headerlink" href="#schema-mandatecreated" title="Permanent link">&para;</a></h3>
+<h3 id="schema-mandatecreated">MandateCreated</h3>
 <table>
 <thead>
 <tr>
@@ -19505,7 +19508,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-mandaterevoke">MandateRevoke<a class="headerlink" href="#schema-mandaterevoke" title="Permanent link">&para;</a></h3>
+<h3 id="schema-mandaterevoke">MandateRevoke</h3>
 <table>
 <thead>
 <tr>
@@ -19524,7 +19527,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-mandaterevoked">MandateRevoked<a class="headerlink" href="#schema-mandaterevoked" title="Permanent link">&para;</a></h3>
+<h3 id="schema-mandaterevoked">MandateRevoked</h3>
 <table>
 <thead>
 <tr>
@@ -19555,7 +19558,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-mandatescope">MandateScope<a class="headerlink" href="#schema-mandatescope" title="Permanent link">&para;</a></h3>
+<h3 id="schema-mandatescope">MandateScope</h3>
 <p>Where the agent may buy. To block a store, add the limit { "kind": "exclude", "merchants": [...] }.</p>
 <table>
 <thead>
@@ -19581,7 +19584,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-manifest">Manifest<a class="headerlink" href="#schema-manifest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-manifest">Manifest</h3>
 <p>How an agent registers with Magister: its id, address, skills and the personal fields it asks for. This is not the agent manifest a developer submits to be listed; that is AgentManifest in the public foyu-schemas repository.</p>
 <table>
 <thead>
@@ -19649,7 +19652,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-money">Money<a class="headerlink" href="#schema-money" title="Permanent link">&para;</a></h3>
+<h3 id="schema-money">Money</h3>
 <table>
 <thead>
 <tr>
@@ -19674,7 +19677,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-order">Order<a class="headerlink" href="#schema-order" title="Permanent link">&para;</a></h3>
+<h3 id="schema-order">Order</h3>
 <table>
 <thead>
 <tr>
@@ -19819,7 +19822,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderadvance">OrderAdvance<a class="headerlink" href="#schema-orderadvance" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderadvance">OrderAdvance</h3>
 <table>
 <thead>
 <tr>
@@ -19844,7 +19847,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderapproval">OrderApproval<a class="headerlink" href="#schema-orderapproval" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderapproval">OrderApproval</h3>
 <p>Either a WebAuthn assertion (passkey) or a body signed with a registered key.</p>
 <table>
 <thead>
@@ -19876,7 +19879,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-ordercreate">OrderCreate<a class="headerlink" href="#schema-ordercreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-ordercreate">OrderCreate</h3>
 <table>
 <thead>
 <tr>
@@ -19913,7 +19916,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderfileview">OrderFileView<a class="headerlink" href="#schema-orderfileview" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderfileview">OrderFileView</h3>
 <table>
 <thead>
 <tr>
@@ -19968,7 +19971,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderpartbody">OrderPartBody<a class="headerlink" href="#schema-orderpartbody" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderpartbody">OrderPartBody</h3>
 <table>
 <thead>
 <tr>
@@ -20047,7 +20050,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderpayment">OrderPayment<a class="headerlink" href="#schema-orderpayment" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderpayment">OrderPayment</h3>
 <table>
 <thead>
 <tr>
@@ -20078,7 +20081,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderreceipt">OrderReceipt<a class="headerlink" href="#schema-orderreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderreceipt">OrderReceipt</h3>
 <table>
 <thead>
 <tr>
@@ -20127,7 +20130,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderreturncreate">OrderReturnCreate<a class="headerlink" href="#schema-orderreturncreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderreturncreate">OrderReturnCreate</h3>
 <table>
 <thead>
 <tr>
@@ -20152,7 +20155,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderreturnresult">OrderReturnResult<a class="headerlink" href="#schema-orderreturnresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderreturnresult">OrderReturnResult</h3>
 <table>
 <thead>
 <tr>
@@ -20177,9 +20180,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-orderstate">OrderState<a class="headerlink" href="#schema-orderstate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-orderstate">OrderState</h3>
 <p>Type: <code>intent_received</code> · <code>offers_requested</code> · <code>ranked</code> · <code>proposed</code> · <code>approved</code> · <code>authorised</code> · <code>accepted_by_store</code> · <code>fulfilled</code> · <code>settled</code> · <code>closed</code> · <code>declined_or_expired</code> · <code>disputed</code></p>
-<h3 id="schema-outsideagent">OutsideAgent<a class="headerlink" href="#schema-outsideagent" title="Permanent link">&para;</a></h3>
+<h3 id="schema-outsideagent">OutsideAgent</h3>
 <p>The outside agent behind the cart, as FOYU's own gateway (FOYU Bridge) checked it at its door. Only a first-party gateway may send it (anyone else gets 403). <code>verified: false</code> holds the cart at ask at best; <code>verified: true</code> changes nothing, because only certification can raise an agent's standing (G4).</p>
 <table>
 <thead>
@@ -20217,9 +20220,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-partnertag">PartnerTag<a class="headerlink" href="#schema-partnertag" title="Permanent link">&para;</a></h3>
+<h3 id="schema-partnertag">PartnerTag</h3>
 <p>Type: object</p>
-<h3 id="schema-pauseresult">PauseResult<a class="headerlink" href="#schema-pauseresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-pauseresult">PauseResult</h3>
 <table>
 <thead>
 <tr>
@@ -20256,7 +20259,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-payevidence">PayEvidence<a class="headerlink" href="#schema-payevidence" title="Permanent link">&para;</a></h3>
+<h3 id="schema-payevidence">PayEvidence</h3>
 <p>FOYU ID's signed cart mandate for this proposal (AP2-shaped). Magister forwards it, with the signed mandate, to FOYU Pay, which checks every signature in strict mode. Magister does not trust it for policy.</p>
 <table>
 <thead>
@@ -20276,7 +20279,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-planref">PlanRef<a class="headerlink" href="#schema-planref" title="Permanent link">&para;</a></h3>
+<h3 id="schema-planref">PlanRef</h3>
 <p>The step of the shopper's saved plan this order is for. Ids and whole numbers only. The policy engine reads it to ask sooner: over what is left for the step or the plan, or before an earlier step is done. It never allows more.</p>
 <table>
 <thead>
@@ -20332,7 +20335,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-policydecision">PolicyDecision<a class="headerlink" href="#schema-policydecision" title="Permanent link">&para;</a></h3>
+<h3 id="schema-policydecision">PolicyDecision</h3>
 <table>
 <thead>
 <tr>
@@ -20387,7 +20390,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-pool">Pool<a class="headerlink" href="#schema-pool" title="Permanent link">&para;</a></h3>
+<h3 id="schema-pool">Pool</h3>
 <table>
 <thead>
 <tr>
@@ -20466,7 +20469,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolaward">PoolAward<a class="headerlink" href="#schema-poolaward" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolaward">PoolAward</h3>
 <table>
 <thead>
 <tr>
@@ -20503,7 +20506,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolbid">PoolBid<a class="headerlink" href="#schema-poolbid" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolbid">PoolBid</h3>
 <table>
 <thead>
 <tr>
@@ -20546,7 +20549,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolcloserequest">PoolCloseRequest<a class="headerlink" href="#schema-poolcloserequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolcloserequest">PoolCloseRequest</h3>
 <table>
 <thead>
 <tr>
@@ -20565,7 +20568,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-poolcreate">PoolCreate<a class="headerlink" href="#schema-poolcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-poolcreate">PoolCreate</h3>
 <table>
 <thead>
 <tr>
@@ -20602,7 +20605,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-pooljoin">PoolJoin<a class="headerlink" href="#schema-pooljoin" title="Permanent link">&para;</a></h3>
+<h3 id="schema-pooljoin">PoolJoin</h3>
 <table>
 <thead>
 <tr>
@@ -20645,7 +20648,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-problem">Problem<a class="headerlink" href="#schema-problem" title="Permanent link">&para;</a></h3>
+<h3 id="schema-problem">Problem</h3>
 <table>
 <thead>
 <tr>
@@ -20688,7 +20691,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-proposal">Proposal<a class="headerlink" href="#schema-proposal" title="Permanent link">&para;</a></h3>
+<h3 id="schema-proposal">Proposal</h3>
 <table>
 <thead>
 <tr>
@@ -20773,7 +20776,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-protocolentry">ProtocolEntry<a class="headerlink" href="#schema-protocolentry" title="Permanent link">&para;</a></h3>
+<h3 id="schema-protocolentry">ProtocolEntry</h3>
 <table>
 <thead>
 <tr>
@@ -20816,7 +20819,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-protocolregister">ProtocolRegister<a class="headerlink" href="#schema-protocolregister" title="Permanent link">&para;</a></h3>
+<h3 id="schema-protocolregister">ProtocolRegister</h3>
 <table>
 <thead>
 <tr>
@@ -20841,7 +20844,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-readiness">Readiness<a class="headerlink" href="#schema-readiness" title="Permanent link">&para;</a></h3>
+<h3 id="schema-readiness">Readiness</h3>
 <table>
 <thead>
 <tr>
@@ -20866,7 +20869,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfq">Rfq<a class="headerlink" href="#schema-rfq" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfq">Rfq</h3>
 <table>
 <thead>
 <tr>
@@ -20987,7 +20990,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqaccept">RfqAccept<a class="headerlink" href="#schema-rfqaccept" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqaccept">RfqAccept</h3>
 <table>
 <thead>
 <tr>
@@ -21012,7 +21015,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqawardresult">RfqAwardResult<a class="headerlink" href="#schema-rfqawardresult" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqawardresult">RfqAwardResult</h3>
 <table>
 <thead>
 <tr>
@@ -21043,7 +21046,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqcounter">RfqCounter<a class="headerlink" href="#schema-rfqcounter" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqcounter">RfqCounter</h3>
 <table>
 <thead>
 <tr>
@@ -21074,7 +21077,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqcreate">RfqCreate<a class="headerlink" href="#schema-rfqcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqcreate">RfqCreate</h3>
 <table>
 <thead>
 <tr>
@@ -21147,7 +21150,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqquote">RfqQuote<a class="headerlink" href="#schema-rfqquote" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqquote">RfqQuote</h3>
 <table>
 <thead>
 <tr>
@@ -21256,7 +21259,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-rfqreplay">RfqReplay<a class="headerlink" href="#schema-rfqreplay" title="Permanent link">&para;</a></h3>
+<h3 id="schema-rfqreplay">RfqReplay</h3>
 <table>
 <thead>
 <tr>
@@ -21311,7 +21314,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-sandboxcases">SandboxCases<a class="headerlink" href="#schema-sandboxcases" title="Permanent link">&para;</a></h3>
+<h3 id="schema-sandboxcases">SandboxCases</h3>
 <table>
 <thead>
 <tr>
@@ -21342,7 +21345,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-sandboxreport">SandboxReport<a class="headerlink" href="#schema-sandboxreport" title="Permanent link">&para;</a></h3>
+<h3 id="schema-sandboxreport">SandboxReport</h3>
 <table>
 <thead>
 <tr>
@@ -21427,7 +21430,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-sandboxsubmission">SandboxSubmission<a class="headerlink" href="#schema-sandboxsubmission" title="Permanent link">&para;</a></h3>
+<h3 id="schema-sandboxsubmission">SandboxSubmission</h3>
 <table>
 <thead>
 <tr>
@@ -21452,7 +21455,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-sealedbidcreate">SealedBidCreate<a class="headerlink" href="#schema-sealedbidcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-sealedbidcreate">SealedBidCreate</h3>
 <table>
 <thead>
 <tr>
@@ -21489,7 +21492,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-sealedbidreceipt">SealedBidReceipt<a class="headerlink" href="#schema-sealedbidreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="schema-sealedbidreceipt">SealedBidReceipt</h3>
 <table>
 <thead>
 <tr>
@@ -21532,7 +21535,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-shopperrewards">ShopperRewards<a class="headerlink" href="#schema-shopperrewards" title="Permanent link">&para;</a></h3>
+<h3 id="schema-shopperrewards">ShopperRewards</h3>
 <table>
 <thead>
 <tr>
@@ -21587,7 +21590,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signed">Signed<a class="headerlink" href="#schema-signed" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signed">Signed</h3>
 <table>
 <thead>
 <tr>
@@ -21618,9 +21621,9 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedbusinessapproval">SignedBusinessApproval<a class="headerlink" href="#schema-signedbusinessapproval" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedbusinessapproval">SignedBusinessApproval</h3>
 <p>Type: <a href="#schema-signed">Signed</a> and object</p>
-<h3 id="schema-signeddeliveryproof">SignedDeliveryProof<a class="headerlink" href="#schema-signeddeliveryproof" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signeddeliveryproof">SignedDeliveryProof</h3>
 <p>A DeliveryProof signed by FOYU Magister's saga (did:foyu:magister) or FOYU Promise. FOYU Pay captures only on one.</p>
 <table>
 <thead>
@@ -21652,7 +21655,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedmandate">SignedMandate<a class="headerlink" href="#schema-signedmandate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedmandate">SignedMandate</h3>
 <p>The mandate and the shopper's signature over it. Nothing beside these three fields is signed, so nothing else is accepted.</p>
 <table>
 <thead>
@@ -21684,7 +21687,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedorderpart">SignedOrderPart<a class="headerlink" href="#schema-signedorderpart" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedorderpart">SignedOrderPart</h3>
 <table>
 <thead>
 <tr>
@@ -21715,7 +21718,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-signedreceipt">SignedReceipt<a class="headerlink" href="#schema-signedreceipt" title="Permanent link">&para;</a></h3>
+<h3 id="schema-signedreceipt">SignedReceipt</h3>
 <p>FOYU Pay's signed order receipt (foyu-pay-receipt/1), passed on unchanged.</p>
 <table>
 <thead>
@@ -21741,7 +21744,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-skill">Skill<a class="headerlink" href="#schema-skill" title="Permanent link">&para;</a></h3>
+<h3 id="schema-skill">Skill</h3>
 <table>
 <thead>
 <tr>
@@ -21778,7 +21781,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-standingbasketitem">StandingBasketItem<a class="headerlink" href="#schema-standingbasketitem" title="Permanent link">&para;</a></h3>
+<h3 id="schema-standingbasketitem">StandingBasketItem</h3>
 <table>
 <thead>
 <tr>
@@ -21809,7 +21812,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-standingorder">StandingOrder<a class="headerlink" href="#schema-standingorder" title="Permanent link">&para;</a></h3>
+<h3 id="schema-standingorder">StandingOrder</h3>
 <table>
 <thead>
 <tr>
@@ -21906,7 +21909,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-standingordercreate">StandingOrderCreate<a class="headerlink" href="#schema-standingordercreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-standingordercreate">StandingOrderCreate</h3>
 <table>
 <thead>
 <tr>
@@ -21961,7 +21964,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-standingrun">StandingRun<a class="headerlink" href="#schema-standingrun" title="Permanent link">&para;</a></h3>
+<h3 id="schema-standingrun">StandingRun</h3>
 <table>
 <thead>
 <tr>
@@ -22010,7 +22013,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-store">Store<a class="headerlink" href="#schema-store" title="Permanent link">&para;</a></h3>
+<h3 id="schema-store">Store</h3>
 <table>
 <thead>
 <tr>
@@ -22107,7 +22110,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-storecreate">StoreCreate<a class="headerlink" href="#schema-storecreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-storecreate">StoreCreate</h3>
 <table>
 <thead>
 <tr>
@@ -22156,7 +22159,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-storemetrics">StoreMetrics<a class="headerlink" href="#schema-storemetrics" title="Permanent link">&para;</a></h3>
+<h3 id="schema-storemetrics">StoreMetrics</h3>
 <table>
 <thead>
 <tr>
@@ -22223,7 +22226,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-storerules">StoreRules<a class="headerlink" href="#schema-storerules" title="Permanent link">&para;</a></h3>
+<h3 id="schema-storerules">StoreRules</h3>
 <table>
 <thead>
 <tr>
@@ -22272,7 +22275,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-storeupdate">StoreUpdate<a class="headerlink" href="#schema-storeupdate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-storeupdate">StoreUpdate</h3>
 <table>
 <thead>
 <tr>
@@ -22321,7 +22324,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-toolscope">ToolScope<a class="headerlink" href="#schema-toolscope" title="Permanent link">&para;</a></h3>
+<h3 id="schema-toolscope">ToolScope</h3>
 <table>
 <thead>
 <tr>
@@ -22370,7 +22373,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-toolwritedecision">ToolWriteDecision<a class="headerlink" href="#schema-toolwritedecision" title="Permanent link">&para;</a></h3>
+<h3 id="schema-toolwritedecision">ToolWriteDecision</h3>
 <table>
 <thead>
 <tr>
@@ -22413,7 +22416,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-toolwriterequest">ToolWriteRequest<a class="headerlink" href="#schema-toolwriterequest" title="Permanent link">&para;</a></h3>
+<h3 id="schema-toolwriterequest">ToolWriteRequest</h3>
 <table>
 <thead>
 <tr>
@@ -22468,7 +22471,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-versioninfo">VersionInfo<a class="headerlink" href="#schema-versioninfo" title="Permanent link">&para;</a></h3>
+<h3 id="schema-versioninfo">VersionInfo</h3>
 <table>
 <thead>
 <tr>
@@ -22523,7 +22526,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhook">Webhook<a class="headerlink" href="#schema-webhook" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhook">Webhook</h3>
 <table>
 <thead>
 <tr>
@@ -22578,7 +22581,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhookcreate">WebhookCreate<a class="headerlink" href="#schema-webhookcreate" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhookcreate">WebhookCreate</h3>
 <table>
 <thead>
 <tr>
@@ -22603,7 +22606,7 @@ string, database error text or key material is returned.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="schema-webhookcreated">WebhookCreated<a class="headerlink" href="#schema-webhookcreated" title="Permanent link">&para;</a></h3>
+<h3 id="schema-webhookcreated">WebhookCreated</h3>
 <p>Type: <a href="#schema-webhook">Webhook</a> and object</p>
 
 

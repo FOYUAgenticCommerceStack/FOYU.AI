@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1817,14 +1820,14 @@
 
 
 
-<h1 id="runbook-ledger-anchors-reconciliation-breaks-and-retention">Runbook: ledger anchors, reconciliation breaks and retention<a class="headerlink" href="#runbook-ledger-anchors-reconciliation-breaks-and-retention" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-ledger-anchors-reconciliation-breaks-and-retention">Runbook: ledger anchors, reconciliation breaks and retention</h1>
 <p>All commands are for the local stack or the staging deployment, which holds no real money.</p>
-<h2 id="check-the-anchors">Check the anchors<a class="headerlink" href="#check-the-anchors" title="Permanent link">&para;</a></h2>
+<h2 id="check-the-anchors">Check the anchors</h2>
 <p><code>GET /pay/v1/ledger/anchors</code> with the operator key. <code>auditOk: true</code> means every closed day's signed root still
   matches the stored entries and the anchor chain is unbroken.
 <code>auditOk: false</code> names <code>firstBadDay</code>. Treat it as a <strong>ledger break</strong>: stop the ledger writers,
   page on-call, compare that day's entries with the last backup. Do not "fix" rows: the tables are append-only.</p>
-<h2 id="work-a-reconciliation-break">Work a reconciliation break<a class="headerlink" href="#work-a-reconciliation-break" title="Permanent link">&para;</a></h2>
+<h2 id="work-a-reconciliation-break">Work a reconciliation break</h2>
 <p><code>GET /pay/v1/reports/reconciliation</code> shows the latest run, open breaks by class and the oldest break's age.
 <code>timing</code>: wait for the next partner report; it should clear within a day.
 <code>missing_in_ledger</code>: a refund or charge made outside FOYU (e.g. the partner dashboard). Replay the partner's
@@ -1834,7 +1837,7 @@
 <code>amount_differs</code>: compare the partner's amount with the instruction and its refunds. Rounding of one minor unit
   is matched automatically (pass 3); anything else is a real difference.
 - Target: no break older than 48 hours. The run shows <code>meetsTargets.breakAge</code>.</p>
-<h2 id="retention-7-years">Retention (7 years)<a class="headerlink" href="#retention-7-years" title="Permanent link">&para;</a></h2>
+<h2 id="retention-7-years">Retention (7 years)</h2>
 <p><code>PostgresStore.retentionPlan(now)</code> lists monthly partitions and which are older than 7 years.
 <code>archivePartition(name, now)</code> detaches an eligible month and renames it <code>archive_...</code>. It refuses anything inside
   the period. Export the archive table, then remove it only with counsel's sign-off for that market.</p>

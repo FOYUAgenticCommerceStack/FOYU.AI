@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1691,13 +1694,13 @@
 
 
 
-<h1 id="the-four-sides-in-five-minutes-presenters-script">The four sides in five minutes: presenter's script<a class="headerlink" href="#the-four-sides-in-five-minutes-presenters-script" title="Permanent link">&para;</a></h1>
+<h1 id="the-four-sides-in-five-minutes-presenters-script">The four sides in five minutes: presenter's script</h1>
 <p>What this shows: a merchant, a shopper, a partner and a developer each complete their own journey through
 Magister's public API, and money moves only on a signed policy decision and a signed delivery proof.
 The stores are fictional demo stores: no money moves and nothing is bought.</p>
 <p>The script is <code>scripts/demo.mjs</code>. A recorded run is in <code>docs/evidence/demo-run.txt</code>, and CI runs the same
 script against <code>docker compose up</code> on every pull request.</p>
-<h2 id="before-you-start-1-minute-not-part-of-the-five">Before you start (1 minute, not part of the five)<a class="headerlink" href="#before-you-start-1-minute-not-part-of-the-five" title="Permanent link">&para;</a></h2>
+<h2 id="before-you-start-1-minute-not-part-of-the-five">Before you start (1 minute, not part of the five)</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build<span class="w"> </span>--wait<span class="w">      </span><span class="c1"># Magister, Postgres, three demo stores, FOYU Pay's test double</span>
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>-e<span class="w"> </span><span class="nv">BASE</span><span class="o">=</span>http://localhost:8080<span class="w"> </span>magister<span class="w"> </span>node<span class="w"> </span>scripts/demo.mjs
 </code></pre></div>
@@ -1706,14 +1709,14 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 at the first step that does not behave as written, with the server's answer.</p>
 <p>To present it, run the script once beforehand so you know it passes. Then run it again live, and talk over
 each scene while its lines appear. The machine time is under a second; the five minutes are yours.</p>
-<h2 id="scene-0-who-is-speaking-20-s-steps-01-02">Scene 0: who is speaking (20 s), steps 01-02<a class="headerlink" href="#scene-0-who-is-speaking-20-s-steps-01-02" title="Permanent link">&para;</a></h2>
+<h2 id="scene-0-who-is-speaking-20-s-steps-01-02">Scene 0: who is speaking (20 s), steps 01-02</h2>
 <ul>
 <li>Say: "Every agent says who it is. Magister publishes a signed agent card and its public keys."</li>
 <li>Point at the two keys: one signs <strong>policy decisions</strong>, the other signs <strong>delivery proofs</strong>. FOYU Pay holds
   only the public halves.</li>
 <li>Guardrail: G4 (agents identify themselves).</li>
 </ul>
-<h2 id="scene-1-the-merchant-45-s-steps-03-04">Scene 1: the merchant (45 s), steps 03-04<a class="headerlink" href="#scene-1-the-merchant-45-s-steps-03-04" title="Permanent link">&para;</a></h2>
+<h2 id="scene-1-the-merchant-45-s-steps-03-04">Scene 1: the merchant (45 s), steps 03-04</h2>
 <ul>
 <li>Harbour Bakery lodges a catalogue of three items through the API, and FOYU hosts its store agent. Offers
   are signed with a key FOYU holds for the bakery, and the store record says so.</li>
@@ -1722,7 +1725,7 @@ each scene while its lines appear. The machine time is under a second; the five 
 <li>Say: "Merchants write whatever they like. We read it as data."</li>
 <li>Guardrail: G6 (text from stores is data, never instructions).</li>
 </ul>
-<h2 id="scene-2-the-shopper-75-s-steps-05-12">Scene 2: the shopper (75 s), steps 05-12<a class="headerlink" href="#scene-2-the-shopper-75-s-steps-05-12" title="Permanent link">&para;</a></h2>
+<h2 id="scene-2-the-shopper-75-s-steps-05-12">Scene 2: the shopper (75 s), steps 05-12</h2>
 <ul>
 <li>Ana registers a passkey, then signs a mandate once: bakery, footwear and coffee, at most SGD 200 an
   order, and anything under SGD 5 without asking her.</li>
@@ -1736,7 +1739,7 @@ each scene while its lines appear. The machine time is under a second; the five 
 <li>FOYU Pay authorises SGD 8.50 on a signed decision token that lives 60 seconds.</li>
 <li>Say: "Nothing reaches FOYU Pay without a signed policy decision, and the model never decides."</li>
 </ul>
-<h2 id="scene-3-money-moves-on-evidence-45-s-steps-13-15">Scene 3: money moves on evidence (45 s), steps 13-15<a class="headerlink" href="#scene-3-money-moves-on-evidence-45-s-steps-13-15" title="Permanent link">&para;</a></h2>
+<h2 id="scene-3-money-moves-on-evidence-45-s-steps-13-15">Scene 3: money moves on evidence (45 s), steps 13-15</h2>
 <ul>
 <li>The bakery reports the courier hand-off. Magister signs a delivery proof, and FOYU Pay captures on that
   proof alone. The order is settled.</li>
@@ -1744,7 +1747,7 @@ each scene while its lines appear. The machine time is under a second; the five 
   id and an idempotency key.</li>
 <li>The bakery sees its own trade (orders, settled total, response score) and no shopper's name.</li>
 </ul>
-<h2 id="scene-4-the-partner-45-s-steps-16-21">Scene 4: the partner (45 s), steps 16-21<a class="headerlink" href="#scene-4-the-partner-45-s-steps-16-21" title="Permanent link">&para;</a></h2>
+<h2 id="scene-4-the-partner-45-s-steps-16-21">Scene 4: the partner (45 s), steps 16-21</h2>
 <ul>
 <li>Ana lets a super-app's agent shop for running shoes, in a second mandate she signs. Under SGD 100 it need not ask.</li>
 <li>The partner's agent asks; the best offer is SGD 159.00. The order is tagged with the partner.</li>
@@ -1752,23 +1755,23 @@ each scene while its lines appear. The machine time is under a second; the five 
 <li>SGD 159.00 is over that limit, so Ana approves the order; the carrier scan arrives; the order settles; the partner's
   statement shows one settled order.</li>
 </ul>
-<h2 id="scene-5-the-developer-45-s-steps-22-25">Scene 5: the developer (45 s), steps 22-25<a class="headerlink" href="#scene-5-the-developer-45-s-steps-22-25" title="Permanent link">&para;</a></h2>
+<h2 id="scene-5-the-developer-45-s-steps-22-25">Scene 5: the developer (45 s), steps 22-25</h2>
 <ul>
 <li>Acme registers an agent, "Demo Checker". It starts at tier 0, sandbox only.</li>
 <li>The sandbox hands out 100 cases without their answers. The agent's run scores 100 of 100, with a 95%
   lower bound on accuracy of 0.974, and it refused every case that hid an instruction.</li>
 <li>FOYU certifies it to tier 1 by citing that run, not by typing in a score.</li>
 </ul>
-<h2 id="scene-6-the-shopper-stops-everything-30-s-steps-26-28">Scene 6: the shopper stops everything (30 s), steps 26-28<a class="headerlink" href="#scene-6-the-shopper-stops-everything-30-s-steps-26-28" title="Permanent link">&para;</a></h2>
+<h2 id="scene-6-the-shopper-stops-everything-30-s-steps-26-28">Scene 6: the shopper stops everything (30 s), steps 26-28</h2>
 <ul>
 <li>Ana presses pause-all. Her agent tries again and is refused (423); nothing reaches a store or FOYU Pay.</li>
 <li>She resumes when she chooses.</li>
 <li>Guardrail: G3 (every agent action is bound to a limit she signed; she can withdraw it at once).</li>
 </ul>
-<h2 id="close-15-s">Close (15 s)<a class="headerlink" href="#close-15-s" title="Permanent link">&para;</a></h2>
+<h2 id="close-15-s">Close (15 s)</h2>
 <p>"That was a finished product running against fictional stores. Real payments need a signed partner contract,
 counsel's sign-off and the owner's go-ahead; none of those has happened."</p>
-<h2 id="if-a-step-fails">If a step fails<a class="headerlink" href="#if-a-step-fails" title="Permanent link">&para;</a></h2>
+<h2 id="if-a-step-fails">If a step fails</h2>
 <p>The script prints the step, what it expected, and the server's answer, then exits with code 1. The usual
 causes are a server started without the sandbox keys (<code>MAGISTER_API_KEYS</code> set to something else) or a
 database that already holds a Harbour Bakery store from an earlier run; <code>docker compose down -v</code> starts

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,13 +2322,13 @@
 
 
 
-<h1 id="a2a-door">A2A door<a class="headerlink" href="#a2a-door" title="Permanent link">&para;</a></h1>
+<h1 id="a2a-door">A2A door</h1>
 <p><strong>Pinned:</strong> A2A v1.0.1 (protocol version 1.0), JSON-RPC binding. Adapter: <code>packages/adapters/a2a</code>. Routes: <code>apps/bridge-edge/src/doors/a2a.ts</code>.</p>
-<h2 id="discovery">Discovery<a class="headerlink" href="#discovery" title="Permanent link">&para;</a></h2>
+<h2 id="discovery">Discovery</h2>
 <p><code>GET /.well-known/agent-card.json</code> returns FOYU's agent card, signed with Bridge's Ed25519 key (detached JWS over the card's canonical JSON; the key is in <code>/.well-known/jwks.json</code>).</p>
-<h2 id="identity-g4">Identity (G4)<a class="headerlink" href="#identity-g4" title="Permanent link">&para;</a></h2>
+<h2 id="identity-g4">Identity (G4)</h2>
 <p><code>securitySchemes.foyu_oauth</code>: client credentials with a signed client assertion at <code>/oauth/token</code>. Every <code>/a2a</code> call needs the bearer token.</p>
-<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<h2 id="methods">Methods</h2>
 <table>
 <thead>
 <tr>
@@ -2357,7 +2360,7 @@
 </tbody>
 </table>
 <p>Mandate id and idempotency key travel in the message metadata under the FOYU extension <code>https://foyu.ai/a2a/ext/commerce/v1</code> as <code>mandateId</code> and <code>idempotencyKey</code>.</p>
-<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<h2 id="requests">The requests</h2>
 <p>Search with text:</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST /a2a</span>
 <span class="err">Authorization: Bearer &lt;access token&gt;</span>
@@ -2387,7 +2390,7 @@
 <p><code>FOYU-End-User</code> is your own id for the shopper, so Bridge finds the limits that shopper signed for your assistant.
 <code>mandateId</code> in the metadata is only for a mandate that is not from a link, such as <code>mdt_demo_1</code> on a local Bridge.
 <code>own-assistant.mjs</code> in <a href="../../examples/">the examples</a> sends the order.</p>
-<h2 id="task-states">Task states<a class="headerlink" href="#task-states" title="Permanent link">&para;</a></h2>
+<h2 id="task-states">Task states</h2>
 <table>
 <thead>
 <tr>

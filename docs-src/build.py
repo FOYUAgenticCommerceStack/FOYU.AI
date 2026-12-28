@@ -10,7 +10,7 @@ to this one: ../foyu-magister, ../foyu-pay, ../foyu-bridge, ../foyu-trust.
 What it does, in order:
 1. Checks each product repository's docs-site/shared is the same as docs-src/shared (one theme, one product bar).
 2. Builds the hub (docs-src/hub) and each product site with `mkdocs build --strict`.
-3. Fails if a published page still carries a book citation or a milestone code.
+3. Fails if a published page still carries a book citation or a milestone code, or shows a ¶ link on its headings.
 4. Merges the search indexes, so a search on any page finds every product's pages.
 5. Puts a Markdown copy next to every page (docs-src/shared/markdown_copy.py) and lists every page in llms.txt.
 6. Replaces docs/ with the result. docs/assets/brand stays where other pages and the build scripts expect it.
@@ -176,6 +176,10 @@ def main(argv: list[str]) -> int:
             shutil.rmtree(tmp)
         else:
             problems += text_problems(path, f"{name}/")
+    signs = [str(p.relative_to(OUT / "hub")) for p in (OUT / "hub").rglob("*.html") if 'class="headerlink"' in p.read_text(encoding="utf-8")]
+    if signs:
+        print(f"\n{len(signs)} pages show a ¶ link on their headings (set toc permalink: false in mkdocs.yml):", ", ".join(signs[:5]))
+        return 1
     if problems:
         print("\nPublished pages still carry book citations or milestone codes:")
         print("\n".join(f"  {p}" for p in problems))

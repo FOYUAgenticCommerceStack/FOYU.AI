@@ -2,7 +2,7 @@
 {%- set here = (config.extra.foyu or {}).get("product", "") -%}
 {%- if here == "hub" -%}
   {%- set url = page.url if page else "" -%}
-  {%- set here = "mcp" if url.startswith("mcp/") else ("api" if url.startswith("api/") else "home") -%}
+  {%- set here = "mcp" if url.startswith("mcp/") else ("api" if url.startswith("api/") else ("foundry" if url.startswith("foundry/") else "home")) -%}
 {%- endif -%}
 {%- set products = [
   ("home", "Get started", "/docs/"),
@@ -12,6 +12,7 @@
   ("pay", "Pay", "/docs/pay/"),
   ("bridge", "Bridge", "/docs/bridge/"),
   ("trust", "Trust", "/docs/trust/"),
+  ("foundry", "Foundry", "/docs/foundry/"),
 ] -%}
 <nav class="md-tabs foyu-products" aria-label="Products" data-md-component="tabs">
   <div class="md-grid">

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1883,16 +1886,16 @@
 
 
 
-<h1 id="python-sdk">Python SDK<a class="headerlink" href="#python-sdk" title="Permanent link">&para;</a></h1>
+<h1 id="python-sdk">Python SDK</h1>
 <p><code>foyu_pay</code> is a client for the <a href="../rest/">REST API</a> that uses only the standard library (Python 3.9 or later). It
 is generated from the OpenAPI file (<code>pnpm gen</code>), and CI fails if it is out of date.</p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h2 id="install">Install</h2>
 <p>The client comes with the Pay repository, which is open by invitation:
 <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-pay.git
 pip<span class="w"> </span>install<span class="w"> </span>./foyu-pay/sdk-public/python
 </code></pre></div>
-<h2 id="create-a-client">Create a client<a class="headerlink" href="#create-a-client" title="Permanent link">&para;</a></h2>
+<h2 id="create-a-client">Create a client</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">foyu_pay</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoyuPayClient</span><span class="p">,</span> <span class="n">FoyuPayError</span>
 
@@ -1937,7 +1940,7 @@ pip<span class="w"> </span>install<span class="w"> </span>./foyu-pay/sdk-public/
 </table>
 <p>Every method that sends a <code>POST</code> sends an <code>Idempotency-Key</code> (a new UUID unless you pass <code>idempotency_key=</code>). Send
 the same key again and Pay returns the first answer instead of doing the work twice.</p>
-<h2 id="first-payment">Take a first payment<a class="headerlink" href="#first-payment" title="Permanent link">&para;</a></h2>
+<h2 id="first-payment">Take a first payment</h2>
 <p>A charge needs signed evidence. On your machine a stand-in signs it; in FOYU's own flows FOYU ID and FOYU Magister do.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
@@ -1957,7 +1960,7 @@ the same key again and Pay returns the first answer instead of doing the work tw
 <span class="nb">print</span><span class="p">(</span><span class="n">charge_id</span><span class="p">,</span> <span class="n">created</span><span class="p">[</span><span class="s2">"charge"</span><span class="p">][</span><span class="s2">"status"</span><span class="p">])</span>  <span class="c1"># authorised: held until the goods ship</span>
 </code></pre></div>
 <p><a href="../../guides/accept-a-payment/">Accept a payment</a> goes on from here to the delivery proof and the capture.</p>
-<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<h2 id="errors">Errors</h2>
 <p>Any HTTP error raises <code>FoyuPayError</code>. <code>status</code> is the HTTP status and <code>problem</code> is the RFC 9457 body.</p>
 <div class="highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
     <span class="n">pay</span><span class="o">.</span><span class="n">capture_charge</span><span class="p">(</span><span class="n">charge_id</span><span class="p">)</span>
@@ -1967,7 +1970,7 @@ the same key again and Pay returns the first answer instead of doing the work tw
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span>
 </code></pre></div>
-<h2 id="check-a-webhook">Check a webhook<a class="headerlink" href="#check-a-webhook" title="Permanent link">&para;</a></h2>
+<h2 id="check-a-webhook">Check a webhook</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">foyu_pay</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_webhook</span>
 
 
@@ -1976,7 +1979,7 @@ the same key again and Pay returns the first answer instead of doing the work tw
     <span class="k">return</span> <span class="mi">200</span> <span class="k">if</span> <span class="n">verify_webhook</span><span class="p">(</span><span class="n">secret</span><span class="p">,</span> <span class="n">raw_body</span><span class="p">,</span> <span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FOYU-Signature"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span> <span class="k">else</span> <span class="mi">400</span>
 </code></pre></div>
 <p>Anything older than five minutes (<code>tolerance=300</code>) is refused.</p>
-<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<h2 id="methods">Methods</h2>
 <table>
 <thead>
 <tr>

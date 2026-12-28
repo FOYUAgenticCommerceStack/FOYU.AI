@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,14 +2322,14 @@
 
 
 
-<h1 id="acp-door">ACP door<a class="headerlink" href="#acp-door" title="Permanent link">&para;</a></h1>
+<h1 id="acp-door">ACP door</h1>
 <p><strong>Pinned:</strong> ACP folder <code>spec/2026-04-17</code> at commit <code>7fdd78d</code> (no release tag). Adapter: <code>packages/adapters/acp</code>. Routes: <code>apps/bridge-edge/src/doors/acp.ts</code>.</p>
 <p>ACP traffic becomes FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay. Nothing is live with any assistant until partners sign.</p>
-<h2 id="discovery-and-identity">Discovery and identity<a class="headerlink" href="#discovery-and-identity" title="Permanent link">&para;</a></h2>
+<h2 id="discovery-and-identity">Discovery and identity</h2>
 <p><code>GET /m/{merchant}/.well-known/acp.json</code> names the seller endpoint <code>/acp/{merchant}</code>.
 - Agents send an OAuth bearer token from <code>POST /oauth/token</code> (client credentials with <code>private_key_jwt</code>). No token gives 401 (G4).
 <code>API-Version</code>, when sent, must be <code>2026-04-17</code>.</p>
-<h2 id="routes">Routes<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
+<h2 id="routes">Routes</h2>
 <table>
 <thead>
 <tr>
@@ -2357,7 +2360,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<h2 id="requests">The requests</h2>
 <p>Open a session with items and quantities:</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST /acp/m_demo_grocer/checkout_sessions</span>
 <span class="err">Authorization: Bearer &lt;access token&gt;</span>
@@ -2402,12 +2405,12 @@
 </tbody>
 </table>
 <p><code>own-assistant.mjs</code> in <a href="../../examples/">the examples</a> sends these requests.</p>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h2 id="rules">Rules</h2>
 <p><code>metadata</code> is refused on create, update and complete. It is free text and could reach policy (G6).
 - Payment is a Stripe SPT (<code>spt_…</code>) or a partner vault token. A card number is refused (G2).
 - ACP uses lowercase currency codes and canonical uses uppercase; the adapter converts both ways.
 - Order webhooks are signed <code>Merchant-Signature: t=…,v1=&lt;hex HMAC-SHA256 of "t.body"&gt;</code>, with a five-minute window.</p>
-<h2 id="status-map">Status map<a class="headerlink" href="#status-map" title="Permanent link">&para;</a></h2>
+<h2 id="status-map">Status map</h2>
 <table>
 <thead>
 <tr>

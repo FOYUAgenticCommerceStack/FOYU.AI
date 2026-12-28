@@ -198,6 +198,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1859,12 +1862,12 @@
 
 
 
-<h1 id="pay">Pay<a class="headerlink" href="#pay" title="Permanent link">&para;</a></h1>
+<h1 id="pay">Pay</h1>
 <p><strong>The fintech kernel.</strong> When FOYU Magister's policy engine allows an order, FOYU Pay checks the shopper's signed
 mandates and Magister's signed decision, tells the licensed payments partner what to do, and records the result in
 a double-entry, append-only ledger. The money moves only at the partner, from the shopper to the merchant's own
 account. Pay never holds funds and never sees a card number.</p>
-<h2 id="why-pay">Why Pay<a class="headerlink" href="#why-pay" title="Permanent link">&para;</a></h2>
+<h2 id="why-pay">Why Pay</h2>
 <p>Agents will spend money for people. The rails they use must make it impossible to spend without permission, and
 easy to prove what happened.</p>
 <ul>
@@ -1880,7 +1883,7 @@ easy to prove what happened.</p>
   hash-chained with a signed daily Merkle anchor. Each completed order has a signed receipt that anyone can verify
   with Pay's public keys.</li>
 </ul>
-<h2 id="how-it-fits-in-the-stack">How it fits in the stack<a class="headerlink" href="#how-it-fits-in-the-stack" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-fits-in-the-stack">How it fits in the stack</h2>
 <pre class="mermaid"><code>flowchart LR
   subgraph In["Who asks"]
     A["Shopper app"]
@@ -1895,7 +1898,7 @@ easy to prove what happened.</p>
   I --&gt; X["Licensed partner&lt;br/&gt;Stripe, Adyen, others"]
   X -- "money goes to the&lt;br/&gt;merchant's own account" --&gt; S["Merchant"]
   P -. "every step" .-&gt; L[("Ledger&lt;br/&gt;hash chain, daily anchor")]</code></pre>
-<h2 id="common-tasks">Common tasks<a class="headerlink" href="#common-tasks" title="Permanent link">&para;</a></h2>
+<h2 id="common-tasks">Common tasks</h2>
 <div class="grid cards">
 <ul>
 <li>
@@ -1917,7 +1920,7 @@ easy to prove what happened.</p>
 </ul>
 </div>
 <p>More: <a href="guides/disputes/">Handle disputes</a> · <a href="guides/retries-and-errors/">Retries and errors</a></p>
-<h2 id="quickstart-in-five-minutes">Quickstart<a class="headerlink" href="#quickstart-in-five-minutes" title="Permanent link">&para;</a></h2>
+<h2 id="quickstart-in-five-minutes">Quickstart</h2>
 <p>The FOYU Pay repository is open by invitation:
 <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a> and we email you when it is your
 turn. The tools at
@@ -1937,7 +1940,7 @@ then <code>FOYU_PAY_URL=http://localhost:8180 python3 scripts/smoke.py</code>.</
 <p>In the shopper console, press <strong>See fees</strong>, then approve and pay. Open the merchant console to see the charge. It is
 held until the goods ship, so the merchant cannot capture it: a signed delivery proof does. To see that happen, run
 <code>node examples/guides/accept-a-payment.mjs</code> (<a href="guides/accept-a-payment/">the guide</a>). <a href="runbooks/local-stack/">Run it locally</a> has the details.</p>
-<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<h2 id="where-to-go-next">Where to go next</h2>
 <table>
 <thead>
 <tr>

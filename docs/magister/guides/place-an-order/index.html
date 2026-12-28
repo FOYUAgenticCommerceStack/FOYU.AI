@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1669,7 +1672,7 @@
 
 
 
-<h1 id="place-an-order-within-a-shoppers-limits">Place an order within a shopper's limits<a class="headerlink" href="#place-an-order-within-a-shoppers-limits" title="Permanent link">&para;</a></h1>
+<h1 id="place-an-order-within-a-shoppers-limits">Place an order within a shopper's limits</h1>
 <p>An agent buys for a shopper only inside a mandate the shopper signed. Magister turns the shopper's request into
 ranked proposals, its policy engine decides each order (<code>allow</code>, <code>ask</code> or <code>deny</code>), and FOYU Pay charges only what
 was allowed or approved.</p>
@@ -1678,7 +1681,7 @@ shopper key. For a sandbox on your machine that is <code>http://localhost:8080</
 shown is one the API gave in its test suite, for one and the same order. The signatures and ids belong to that run,
 so sent again as they are they answer <code>404</code>. Make your own: the scripts below do, and each step says where its ids
 come from.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step below, with its own key, mandate and ids. Start Magister, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pnpm<span class="w"> </span>serve<span class="w">        </span><span class="c1"># http://localhost:8080, three fictional demo stores, kept in memory</span>
 node<span class="w"> </span>examples/guides/place-an-order.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1830,7 +1833,7 @@ post<span class="w"> </span><span class="s2">"/mandates/</span><span class="nv">
 post<span class="w"> </span>/orders<span class="w"> </span><span class="s1">'{"proposalId":"'</span><span class="s2">"</span><span class="nv">$PROPOSAL_ID</span><span class="s2">"</span><span class="s1">'"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'"deny: \(.status) \(.type | split("/") | last), \(.detail)"'</span>
 </code></pre></div>
 </details>
-<h2 id="1-register-the-shoppers-public-key">1. Register the shopper's public key<a class="headerlink" href="#1-register-the-shoppers-public-key" title="Permanent link">&para;</a></h2>
+<h2 id="1-register-the-shoppers-public-key">1. Register the shopper's public key</h2>
 <p>The shopper signs with a passkey in the FOYU app. In a sandbox, any Ed25519 key stands in for it. Make one and
 register its public half under the shopper's id.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Node</label></div>
@@ -1926,7 +1929,7 @@ register its public half under the shopper's id.</p>
 <span class="w">  </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana"</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="2-store-the-mandate-the-shopper-signed">2. Store the mandate the shopper signed<a class="headerlink" href="#2-store-the-mandate-the-shopper-signed" title="Permanent link">&para;</a></h2>
+<h2 id="2-store-the-mandate-the-shopper-signed">2. Store the mandate the shopper signed</h2>
 <p>The mandate names the agent, what it may buy and the limits. <code>auto_approve_below</code> is the amount under which an
 order goes through without a tap; leave it out and every order asks.</p>
 <p>A mandate says which stores and categories are open in <code>scope</code>, and everything else in <code>limits</code>:</p>
@@ -2107,7 +2110,7 @@ does not exist:</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="3-ask-for-proposals">3. Ask for proposals<a class="headerlink" href="#3-ask-for-proposals" title="Permanent link">&para;</a></h2>
+<h2 id="3-ask-for-proposals">3. Ask for proposals</h2>
 <p>Send the shopper's request in their own words. Magister asks every eligible store, ranks the offers by landed cost,
 arrival and trust (never by payment), and returns the proposals.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/intents</code> · <a href="../../reference/rest/#createintent">reference</a></p>
@@ -2211,7 +2214,7 @@ arrival and trust (never by payment), and returns the proposals.</p>
 <span class="w">  </span><span class="nt">"orders"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="4-see-what-the-policy-engine-would-decide">4. See what the policy engine would decide<a class="headerlink" href="#4-see-what-the-policy-engine-would-decide" title="Permanent link">&para;</a></h2>
+<h2 id="4-see-what-the-policy-engine-would-decide">4. See what the policy engine would decide</h2>
 <p>Optional: the decision for a proposal, signed, before you order. The token is valid for 60 seconds. In the address, put
 the <code>id</code> of one of your <code>proposals</code> from step 3.</p>
 <p class="api-route"><span class="api-method api-method--post">POST</span> <code>/magister/v1/proposals/{proposalId}/decide</code> · <a href="../../reference/rest/#decide">reference</a></p>
@@ -2294,7 +2297,7 @@ the <code>id</code> of one of your <code>proposals</code> from step 3.</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="5-place-the-order">5. Place the order<a class="headerlink" href="#5-place-the-order" title="Permanent link">&para;</a></h2>
+<h2 id="5-place-the-order">5. Place the order</h2>
 <p>Magister decides again at the moment of ordering. <code>proposalId</code> is the <code>id</code> of one of your <code>proposals</code> from step 3. The
 answer says what happened:</p>
 <table>
@@ -2441,7 +2444,7 @@ answer says what happened:</p>
 <span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T02:03:59.785Z"</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="6-the-shopper-approves-an-order-that-asks">6. The shopper approves an order that asks<a class="headerlink" href="#6-the-shopper-approves-an-order-that-asks" title="Permanent link">&para;</a></h2>
+<h2 id="6-the-shopper-approves-an-order-that-asks">6. The shopper approves an order that asks</h2>
 <p>The shopper taps to approve in the FOYU app. In a sandbox, sign the approval with the key from step 1:
 <code>signBody({ orderId, cartHash, approvedAt }, verificationMethod, privateKey)</code>, where <code>cartHash</code> is the order's
 <code>decisionToken.body.cartHash</code>. In the address and in the body, <code>orderId</code> is the <code>id</code> from step 5. The cart hash binds the approval to that exact cart, so a changed cart needs a new
@@ -2601,7 +2604,7 @@ approval.</p>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="why-an-order-asked-instead-of-going-through">Why an order asked instead of going through<a class="headerlink" href="#why-an-order-asked-instead-of-going-through" title="Permanent link">&para;</a></h2>
+<h2 id="why-an-order-asked-instead-of-going-through">Why an order asked instead of going through</h2>
 <p>The policy engine gives its reasons, all from the shopper's own mandate:</p>
 <table>
 <thead>
@@ -2641,7 +2644,7 @@ approval.</p>
 merchant, a failed authenticity check, or a pause the shopper pulled.</p>
 <p>To see one, revoke the mandate (<code>POST /magister/v1/mandates/{mandateId}/revoke</code>) and order again, as the curl script
 does. A store or category outside the mandate shows up earlier: step 3 leaves its offers out, so <code>proposals</code> is empty.</p>
-<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<h2 id="next">Next</h2>
 <ul>
 <li><a href="../check-a-decision/">Check a decision</a>: the signed evidence behind any order</li>
 <li><a href="../webhooks/">Listen for order events</a></li>

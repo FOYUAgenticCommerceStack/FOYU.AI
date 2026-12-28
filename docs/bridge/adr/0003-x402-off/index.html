@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,17 +2278,17 @@
 
 
 
-<h1 id="adr-0003-x402-and-crypto-rails-stay-off">ADR 0003: x402 and crypto rails stay off<a class="headerlink" href="#adr-0003-x402-and-crypto-rails-stay-off" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0003-x402-and-crypto-rails-stay-off">ADR 0003: x402 and crypto rails stay off</h1>
 <p>Date: 25 Nov 2026. Status: accepted (owner's brief).</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <p>x402 and every crypto payment method (including the crypto methods of the Machine Payments Protocol) are disabled behind <code>BRIDGE_ENABLE_X402=false</code>. Bridge refuses to start if the flag is set to anything else. x402 is on the version-drift watch only.</p>
-<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<h2 id="why">Why</h2>
 <ul>
 <li>FOYU Pay works only through licensed payment partners and never holds funds (G1). No FOYU partner contract covers stablecoin or on-chain settlement.</li>
 <li>Counsel has not reviewed acting as an intermediary for crypto payments in any FOYU market.</li>
 <li>Crypto settlement is not reversible the way card payments are, so Pay-on-Proof and refunds would not hold.</li>
 </ul>
-<h2 id="what-would-change-it">What would change it<a class="headerlink" href="#what-would-change-it" title="Permanent link">&para;</a></h2>
+<h2 id="what-would-change-it">What would change it</h2>
 <p>A signed partner contract that covers the rail, counsel's sign-off for each market, and the owner's explicit go-ahead. Until then the flag stays off and the code path is not built.</p>
 
 

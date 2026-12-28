@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -953,9 +956,9 @@
 
 
 
-<h1 id="onboard-a-script-or-ci-job">Onboard a script or CI job<a class="headerlink" href="#onboard-a-script-or-ci-job" title="Permanent link">&para;</a></h1>
+<h1 id="onboard-a-script-or-ci-job">Onboard a script or CI job</h1>
 <p>A script has no passkey, so it uses a developer API key. You can start before you have one.</p>
-<h2 id="no-account">1. Try it with no account<a class="headerlink" href="#no-account" title="Permanent link">&para;</a></h2>
+<h2 id="no-account">1. Try it with no account</h2>
 <p>Four tools answer with no key: docs search, the API reference, the sandbox and the manifest check. This one checks an agent manifest:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://foyu.ai/developers/mcp?tools=check_agent_manifest"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
@@ -964,7 +967,7 @@
 </code></pre></div>
 <p>It worked when the answer holds <code>"valid":true</code>. If not, <code>problems</code> says what to change.</p>
 <p>There is one manifest format, and this check, the submit route and the Agent Store all use it: the <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/json/agent-manifest.schema.json"><code>AgentManifest</code> schema</a>, with an <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas/blob/main/examples/agent-manifest.json">example</a>. A field the format does not know is refused, not ignored.</p>
-<h2 id="key">2. Get a key<a class="headerlink" href="#key" title="Permanent link">&para;</a></h2>
+<h2 id="key">2. Get a key</h2>
 <ol>
 <li>Ask for an invitation: <a href="/business/developers/register-interest">register your interest</a>.</li>
 <li>Sign in to the <a href="/developers/app/">developer console</a> with the invited email and open <a href="/developers/app/#home/keys"><strong>API keys</strong></a>.</li>
@@ -1005,7 +1008,7 @@
 </tbody>
 </table>
 <p>Keep the secret in your CI provider's secret store, never in the repository.</p>
-<h2 id="first-call">3. Make your first call<a class="headerlink" href="#first-call" title="Permanent link">&para;</a></h2>
+<h2 id="first-call">3. Make your first call</h2>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">FOYU_API_KEY</span><span class="o">=</span>&lt;your<span class="w"> </span>key&gt;
 curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/developer/directory<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_API_KEY</span><span class="s2">"</span>
@@ -1018,7 +1021,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json, text/event-stream"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</span>
 </code></pre></div>
-<h2 id="ci">4. Put it in CI<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h2>
+<h2 id="ci">4. Put it in CI</h2>
 <p>A GitHub Actions job that stops a pull request when the agent manifest is not valid. It needs no key:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">agent-manifest</span>
 <span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pull_request</span>
@@ -1039,7 +1042,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 <span class="w">          </span><span class="no">| jq -e '.result.structuredContent | if .valid then "valid" else (.problems | halt_error) end'</span>
 </code></pre></div>
 <p>For a step that needs the key, add <code>env: { FOYU_API_KEY: "${{ secrets.FOYU_API_KEY }}" }</code> to it.</p>
-<h2 id="writes">5. Change something<a class="headerlink" href="#writes" title="Permanent link">&para;</a></h2>
+<h2 id="writes">5. Change something</h2>
 <p>A key alone changes nothing in a store. Sign a connection once in the console under <strong>Build</strong>, then <strong>Commerce Tools</strong>: you choose the tool, what it may write and the caps, and sign with your passkey. After that a key with <code>tools:write</code> can use it:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/developer/tools/call<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
@@ -1047,7 +1050,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"connection":"tc_…","action":"stock.update","input":{"sku":"sbx-oat-1l","inStock":true},"idempotencyKey":"restock-oat-2026-12-24"}'</span>
 </code></pre></div>
 <p>The answer's <code>decision.outcome</code> is <code>allow</code>, <code>ask</code> or <code>deny</code>. <code>ask</code> waits for you in the console. Sending the same idempotency key again never writes twice.</p>
-<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<h2 id="limits">Limits</h2>
 <table>
 <thead>
 <tr>
@@ -1070,7 +1073,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 </tr>
 </tbody>
 </table>
-<h2 id="help">If something stops you<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
+<h2 id="help">If something stops you</h2>
 <table>
 <thead>
 <tr>
@@ -1097,7 +1100,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>https://foyu.ai/api/v1/dev
 </tr>
 </tbody>
 </table>
-<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<h2 id="next">Next</h2>
 <ul>
 <li>Clients for <a href="https://github.com/FOYUAgenticCommerceStack/foyu-typescript">TypeScript</a> and <a href="https://github.com/FOYUAgenticCommerceStack/foyu-python">Python</a>, and <a href="https://github.com/FOYUAgenticCommerceStack/foyu-examples">examples</a></li>
 <li><a href="../../api/reference/">Every route a key can call</a></li>

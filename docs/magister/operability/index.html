@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1603,13 +1606,13 @@
 
 
 
-<h1 id="operability">Operability<a class="headerlink" href="#operability" title="Permanent link">&para;</a></h1>
+<h1 id="operability">Operability</h1>
 <p>What an operator gets: traces, metrics and logs with no personal data, a dashboard, alerts with error budgets
 for each service-level objective, a runbook for each way Magister is expected to fail, and a backup and
 restore drill that proves the event log survives a restore intact.</p>
 <div class="highlight"><pre><span></span><code>docker compose --profile observability up      # Grafana http://localhost:3000, Prometheus http://localhost:9090
 </code></pre></div>
-<h2 id="telemetry">Telemetry<a class="headerlink" href="#telemetry" title="Permanent link">&para;</a></h2>
+<h2 id="telemetry">Telemetry</h2>
 <table>
 <thead>
 <tr>
@@ -1645,7 +1648,7 @@ mandate id, the API key, the URL, the tracking reference and the intent text app
 logs or metrics. <code>TelemetryRefusedPersonalData</code> pages if production code ever tries.</p>
 <p>Every exported metric is listed with its meaning in <code>MAGISTER_METRICS</code> (<code>src/telemetry/instrument.ts</code>), and a test
 fails if the dashboard or an alert uses a name that is not in that list, or if Magister exports one that is not.</p>
-<h2 id="objectives-and-alerts">Objectives and alerts<a class="headerlink" href="#objectives-and-alerts" title="Permanent link">&para;</a></h2>
+<h2 id="objectives-and-alerts">Objectives and alerts</h2>
 <p><code>ops/prometheus/alerts.yml</code>, 16 rules, checked with <code>promtool</code> in CI. Burn-rate alerts over two windows
 (14.4x over 1 h and 5 m pages; 1x over 3 days opens a ticket).</p>
 <table>
@@ -1718,11 +1721,11 @@ fails if the dashboard or an alert uses a name that is not in that list, or if M
 </tbody>
 </table>
 <p>Developer results (99% within declared latency) are metered by FOYU Pay, so their alert belongs there.</p>
-<h2 id="runbooks">Runbooks<a class="headerlink" href="#runbooks" title="Permanent link">&para;</a></h2>
+<h2 id="runbooks">Runbooks</h2>
 <p><code>docs/runbooks/</code>: <a href="../runbooks/partner-outage/">partner outage</a>, <a href="../runbooks/model-outage/">model outage</a>,
 <a href="../runbooks/ledger-break/">ledger break</a>, <a href="../runbooks/injection-spike/">injection spike</a>. Each starts with what
 the shopper sees and why money is or is not at risk, then the checks in order, then what to do and what not to do.</p>
-<h2 id="backup-and-restore-drill">Backup and restore drill<a class="headerlink" href="#backup-and-restore-drill" title="Permanent link">&para;</a></h2>
+<h2 id="backup-and-restore-drill">Backup and restore drill</h2>
 <p><code>scripts/restore-drill.sh</code> dumps the database (<code>pg_dump</code>, one consistent snapshot), restores it into a new
 database, and runs <code>dist/ops/verify-restore.js</code>, which checks for every cell that the chain verifies end to end,
 that the restored log is a prefix of the live one (same hash at the same sequence number), and that no
@@ -1731,11 +1734,11 @@ CI runs it against the compose database on every push, after <code>scripts/smoke
 sandbox order over HTTP, so the drill always has a real order log to restore (an empty database fails it).</p>
 <p>Last local run: dump 105 ms, restore 164 ms, verify 113 ms, three cells intact. The same drill with one event
 altered in the restored copy fails at that event (<code>brokenAt: 7</code>). Output: <code>docs/evidence/restore-drill.txt</code>.</p>
-<h2 id="seen-working">Seen working<a class="headerlink" href="#seen-working" title="Permanent link">&para;</a></h2>
+<h2 id="seen-working">Seen working</h2>
 <p><code>docs/evidence/observability-stack.txt</code> and <code>docs/evidence/grafana-magister.png</code>: the full profile up, 63 sandbox
 orders driven through the API, Prometheus scraping Magister with all 16 rules healthy and none firing, the
 dashboard drawing every panel, and the collector receiving traces, metrics and logs.</p>
-<h2 id="not-done">Not done<a class="headerlink" href="#not-done" title="Permanent link">&para;</a></h2>
+<h2 id="not-done">Not done</h2>
 <ul>
 <li>Traces and logs go to the collector's own output. Pointing it at Tempo, Loki or a vendor is a configuration
   change in <code>ops/otel-collector.yaml</code>, not made here because none is chosen.</li>

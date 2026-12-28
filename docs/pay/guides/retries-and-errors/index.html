@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1839,10 +1842,10 @@
 
 
 
-<h1 id="retries-and-errors">Retries and errors<a class="headerlink" href="#retries-and-errors" title="Permanent link">&para;</a></h1>
+<h1 id="retries-and-errors">Retries and errors</h1>
 <p>Networks fail in the middle of a payment. Pay is built so that you can always retry: the same request never
 charges twice.</p>
-<h2 id="run-the-whole-guide">Run the whole guide<a class="headerlink" href="#run-the-whole-guide" title="Permanent link">&para;</a></h2>
+<h2 id="run-the-whole-guide">Run the whole guide</h2>
 <p>One script does every step, with new orders and new signed evidence on every run. Start Pay, then run it:</p>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>scripts/sandbox.mjs<span class="w">       </span><span class="c1"># http://localhost:8080, kept in memory, no Docker</span>
 node<span class="w"> </span>examples/guides/retries-and-errors.mjs<span class="w">   </span><span class="c1"># in a second terminal</span>
@@ -1920,7 +1923,7 @@ node<span class="w"> </span>examples/guides/retries-and-errors.mjs<span class="w
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`an unknown charge: </span><span class="si">${</span><span class="nx">missing</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">missing</span><span class="p">.</span><span class="nx">type</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
 </code></pre></div>
 </details>
-<h2 id="send-an-idempotency-key-with-every-post">Send an Idempotency-Key with every POST<a class="headerlink" href="#send-an-idempotency-key-with-every-post" title="Permanent link">&para;</a></h2>
+<h2 id="send-an-idempotency-key-with-every-post">Send an Idempotency-Key with every POST</h2>
 <p>Make one key per operation (a UUID is fine) and send it again on every retry of that operation.</p>
 <table>
 <thead>
@@ -1958,7 +1961,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$FOYU_PAY_URL</span><span class="s2">/pay/v1/refunds"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$FOYU_PAY_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"chargeId":"'</span><span class="nv">$CHARGE_ID</span><span class="s1">'"}'</span>
 </code></pre></div>
-<h2 id="read-errors-as-problem-documents">Read errors as problem documents<a class="headerlink" href="#read-errors-as-problem-documents" title="Permanent link">&para;</a></h2>
+<h2 id="read-errors-as-problem-documents">Read errors as problem documents</h2>
 <p>Every error is an RFC 9457 problem document (<code>application/problem+json</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://foyu.ai/pay/problems/instruction-refused"</span><span class="p">,</span>
@@ -2047,7 +2050,7 @@ problem:</p>
 </tr>
 </tbody>
 </table>
-<h2 id="amounts">Amounts<a class="headerlink" href="#amounts" title="Permanent link">&para;</a></h2>
+<h2 id="amounts">Amounts</h2>
 <p>Amounts are integers in minor units, with their currency: <code>{ "amountMinor": 15900, "currency": "SGD" }</code> is
 S$159.00. There are no floating-point amounts anywhere in the API.</p>
 

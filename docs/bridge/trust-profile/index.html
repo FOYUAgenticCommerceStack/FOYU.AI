@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2297,13 +2300,13 @@
 
 
 
-<h1 id="foyu-commerce-trust-profile-v01-test-mode">FOYU Commerce Trust Profile v0.1 (test mode)<a class="headerlink" href="#foyu-commerce-trust-profile-v01-test-mode" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-commerce-trust-profile-v01-test-mode">FOYU Commerce Trust Profile v0.1 (test mode)</h1>
 <p>This page records FOYU-POC ADR 0005, "The FOYU Commerce Trust Profile is the contract every door must pass" (28 Nov 2026 ADR A15).</p>
 <p>FOYU Bridge is FOYU's reach into every assistant. Every door reaches FOYU Magister and FOYU Pay only through the order path, and the order path asks one gateway first. The doors are MCP, A2A, UCP/AP2, ACP, MPP, Visa TAP, the web order door and Connected Assistants. The gateway is <code>apps/bridge-edge/src/trust/profile.ts</code>.</p>
 <p>The gateway never decides and never relaxes a decision. It only refuses a call that does not meet the profile, and it records which checks each order passed.</p>
 <p><strong>How a check "holds":</strong> a check holds only while its named test in <code>test/trust-profile.test.ts</code> passes. FOYU never calls the system "secure" in general.</p>
 <p><strong>Who sees it:</strong> the profile stays in this private repository until the owner's decision 3 on what to publish.</p>
-<h2 id="the-eight-checks">The eight checks<a class="headerlink" href="#the-eight-checks" title="Permanent link">&para;</a></h2>
+<h2 id="the-eight-checks">The eight checks</h2>
 <table>
 <thead>
 <tr>
@@ -2365,7 +2368,7 @@
 </tbody>
 </table>
 <p>When the gateway refuses to pay, the order is cancelled and the event log gets a <code>trust.refused</code> row naming the check. The order is never paid.</p>
-<h2 id="evidence-pack-foyu-trust-profile01">Evidence pack (<code>foyu-trust-profile/0.1</code>)<a class="headerlink" href="#evidence-pack-foyu-trust-profile01" title="Permanent link">&para;</a></h2>
+<h2 id="evidence-pack-foyu-trust-profile01">Evidence pack (<code>foyu-trust-profile/0.1</code>)</h2>
 <p>The pack holds identifiers, hashes and numbers only.</p>
 <div class="highlight"><pre><span></span><code>{
   profile: "foyu-trust-profile/0.1",
@@ -2390,7 +2393,7 @@
 </ul>
 <p>Anyone else gets "unknown order".
 - <strong>Shared contract:</strong> the pack is a shared contract, so its schema belongs in <code>@foyu/schemas</code> (FOYU-POC).</p>
-<h2 id="profile-10-the-trust-claim-on-every-door-29-nov-2026">Profile 1.0: the trust claim on every door (29 Nov 2026)<a class="headerlink" href="#profile-10-the-trust-claim-on-every-door-29-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="profile-10-the-trust-claim-on-every-door-29-nov-2026">Profile 1.0: the trust claim on every door (29 Nov 2026)</h2>
 <p>Every door's answer now carries one <strong>trust claim</strong> (<code>foyu-trust-profile/1.0</code>), the same object on each protocol, built from the order's signed Magister decision (<code>packages/canonical/src/trust-claim.ts</code>, a mirror of <code>@foyu/trust</code> in FOYU-POC <code>services/trust/src/claim.ts</code>, where the contract and reference verifier live). It holds the agent, the mandate (<code>narrowsOnly: true</code>), the decision (id, outcome, signer, token hash, cart hash, expiry) and <code>ranking.paidPlacement: false</code>. It is a pointer to proof: it holds only against Magister's signed token.</p>
 <table>
 <thead>
@@ -2419,7 +2422,7 @@
 </tbody>
 </table>
 <p>Test: <code>test/trust-claim.test.ts</code> (each answer still validates against its pinned schema). Not yet: the agent risk score in the claim (Magister returns it; the canonical order does not carry it yet), the UCP business-profile capability entry, AP2 mandates.</p>
-<h2 id="what-is-not-covered-yet">What is not covered yet<a class="headerlink" href="#what-is-not-covered-yet" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-not-covered-yet">What is not covered yet</h2>
 <ul>
 <li>Refunds and disputes do not flow back to Bridge yet, so a pack shows the payment instruction only.</li>
 <li>A door that signs agents with HTTP signatures (Visa TAP, MPP) or UCP profiles carries no OAuth scopes. TP-2 applies to OAuth doors.</li>

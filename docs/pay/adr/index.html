@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1795,7 +1798,7 @@
 
 
 
-<h1 id="architecture-decision-records">Architecture decision records<a class="headerlink" href="#architecture-decision-records" title="Permanent link">&para;</a></h1>
+<h1 id="architecture-decision-records">Architecture decision records</h1>
 <p>Each record states one decision as the code already implements it, why, and which files and tests hold it.
 They were written on 1 Dec 2026 from the code on <code>main</code> (commit <code>ed84b12</code>), so they describe what is, not a plan.</p>
 <table>
@@ -1844,12 +1847,12 @@ They were written on 1 Dec 2026 from the code on <code>main</code> (commit <code
 </tr>
 </tbody>
 </table>
-<h2 id="how-these-relate-to-docsdecisions">How these relate to <code>docs/decisions/</code><a class="headerlink" href="#how-these-relate-to-docsdecisions" title="Permanent link">&para;</a></h2>
+<h2 id="how-these-relate-to-docsdecisions">How these relate to <code>docs/decisions/</code></h2>
 <p><code>docs/decisions/</code> holds the earlier decision records (DR 0001-0008, 25-30 Nov 2026), each written when a milestone
 made the choice: direct charges, Pay-on-Proof, developer payouts, the Result Dividend, Trust Score, x402, bank rails
 and the ledger at scale. The ADRs here cover the four foundations those records assume. Where they overlap, the ADR
 links to the DR.</p>
-<h2 id="writing-a-new-one">Writing a new one<a class="headerlink" href="#writing-a-new-one" title="Permanent link">&para;</a></h2>
+<h2 id="writing-a-new-one">Writing a new one</h2>
 <p>Copy the shape of 0001: Status, Date, Context, Decision, Consequences, Where it lives (files), How it is tested.
 Number in order and never reuse a number. A decision that changes an accepted one is a new ADR that marks the old
 one "Superseded by ADR n".</p>

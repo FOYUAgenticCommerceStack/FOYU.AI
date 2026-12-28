@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,7 +1864,7 @@
 
 
 
-<h1 id="payment-gateways-30-nov-2026">Payment gateways (30 Nov 2026)<a class="headerlink" href="#payment-gateways-30-nov-2026" title="Permanent link">&para;</a></h1>
+<h1 id="payment-gateways-30-nov-2026">Payment gateways (30 Nov 2026)</h1>
 <p>FOYU Pay can now route a payment to any of five gateways. Each one is an adapter behind the same
 <code>PaymentPartner</code> interface, so the kernel, the ledger, Pay-on-Proof and the dispute desk work the same whichever
 gateway carries the payment. The register in <code>src/providers/registry.ts</code> says what each gateway can do, and the
@@ -1870,7 +1873,7 @@ one definitely did not take the request.</p>
 <p><strong>Sandbox hosts only.</strong> Every adapter accepts its gateway's sandbox host only, and <code>src/runtime/config.ts</code> refuses live
 hosts, live keys and <code>PAY_MODE=live</code>. The live switch (gate E7 in <code>config/live-readiness.json</code>) is written only after
 the partner contract, counsel's sign-off and the owner's written go-ahead (CLAUDE.md rule 3).</p>
-<h2 id="what-each-gateway-does">What each gateway does<a class="headerlink" href="#what-each-gateway-does" title="Permanent link">&para;</a></h2>
+<h2 id="what-each-gateway-does">What each gateway does</h2>
 <table>
 <thead>
 <tr>
@@ -1931,7 +1934,7 @@ the partner contract, counsel's sign-off and the owner's written go-ahead (CLAUD
 - the order of preference is <code>PAY_ROUTE_ORDER</code> (provider ids), else the <code>PAY_PARTNERS</code> order;
 - the market and currency lists in the register are a starting list. Check them with each provider before routing a
   store in a new market to it.</p>
-<h2 id="webhooks">Webhooks<a class="headerlink" href="#webhooks" title="Permanent link">&para;</a></h2>
+<h2 id="webhooks">Webhooks</h2>
 <table>
 <thead>
 <tr>
@@ -1976,7 +1979,7 @@ the partner contract, counsel's sign-off and the owner's written go-ahead (CLAUD
 </table>
 <p>Each secret may hold the old and the new value, comma-separated, during a roll. Every event is applied once
 (duplicates are recognised by event id).</p>
-<h2 id="to-confirm-in-each-sandbox-verify">To confirm in each sandbox (VERIFY)<a class="headerlink" href="#to-confirm-in-each-sandbox-verify" title="Permanent link">&para;</a></h2>
+<h2 id="to-confirm-in-each-sandbox-verify">To confirm in each sandbox (VERIFY)</h2>
 <p>The adapters follow the providers' official docs as read on 30 Nov 2026 (sources below). These points were not
 stated on the pages read, so the first sandbox call must confirm them. Each one is gate <code>&lt;GATEWAY&gt;-3</code> in
 <code>config/live-readiness.json</code>.</p>
@@ -1993,7 +1996,7 @@ stated on the pages read, so the first sandbox call must confirm them. Each one 
   HitPay OAuth instead of typed business keys.</li>
 <li><strong>Adyen:</strong> field names against the current API reference, and the refund split shape.</li>
 </ul>
-<h2 id="what-only-the-owner-can-do-per-gateway">What only the owner can do, per gateway<a class="headerlink" href="#what-only-the-owner-can-do-per-gateway" title="Permanent link">&para;</a></h2>
+<h2 id="what-only-the-owner-can-do-per-gateway">What only the owner can do, per gateway</h2>
 <ul>
 <li><strong>Checkout.com:</strong> apply for a Checkout.com for Platforms sandbox; create a processing channel; type
   <code>CHECKOUT_SANDBOX_SECRET_KEY</code>, <code>CHECKOUT_PROCESSING_CHANNEL_ID</code>, <code>CHECKOUT_API_BASE</code> (your
@@ -2007,7 +2010,7 @@ stated on the pages read, so the first sandbox call must confirm them. Each one 
 <li>Then add the gateway to <code>PAY_PARTNERS</code> on Render. Nothing else changes.</li>
 </ul>
 <p>Live keys are never typed until every gate for that gateway and gates L1-L4 are done.</p>
-<h2 id="sources-read-30-nov-2026">Sources read (30 Nov 2026)<a class="headerlink" href="#sources-read-30-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="sources-read-30-nov-2026">Sources read (30 Nov 2026)</h2>
 <ul>
 <li>Checkout.com: accept-payments/accept-a-payment-using-the-payments-api, accept-payments/authorize-a-payment,
   manage-payments/capture-a-payment, manage-payments/void-a-payment, refund-a-payment-with-a-reference,

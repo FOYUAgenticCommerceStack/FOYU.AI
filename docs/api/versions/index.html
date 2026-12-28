@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -943,9 +946,9 @@
 
 
 
-<h1 id="platform-api-versions">Platform API versions<a class="headerlink" href="#platform-api-versions" title="Permanent link">&para;</a></h1>
+<h1 id="platform-api-versions">Platform API versions</h1>
 <p>The version is in the address: <code>https://foyu.ai/api/v1</code>. A program written for <code>v1</code> keeps working for as long as <code>v1</code> is served. These rules hold from version 0.2.0 of the reference.</p>
-<h2 id="additions">What can change inside v1<a class="headerlink" href="#additions" title="Permanent link">&para;</a></h2>
+<h2 id="additions">What can change inside v1</h2>
 <p>These come at any time, so write your program to accept them:</p>
 <ul>
 <li>A new route, a new optional field in a request, or a new field in an answer</li>
@@ -954,7 +957,7 @@
 <li>The words in <code>message</code>, <code>hint</code> and <code>reasons</code>, and the order of fields</li>
 </ul>
 <p>Ignore what you don't know. Don't refuse an answer because it holds an extra field.</p>
-<h2 id="breaking">What can't<a class="headerlink" href="#breaking" title="Permanent link">&para;</a></h2>
+<h2 id="breaking">What can't</h2>
 <p>These come only in a new version, such as <code>/api/v2</code>:</p>
 <ul>
 <li>Removing or renaming a route, a field or an error code</li>
@@ -962,14 +965,14 @@
 <li>Making an optional field required</li>
 <li>Refusing a request that was valid</li>
 </ul>
-<h2 id="deprecation">How a breaking change happens<a class="headerlink" href="#deprecation" title="Permanent link">&para;</a></h2>
+<h2 id="deprecation">How a breaking change happens</h2>
 <ol>
 <li>The new version opens beside the old one.</li>
 <li>The change is listed <a href="#changes">on this page</a>, with the last day of the old version. The <a href="/api/v1/openapi.json">OpenAPI file</a> marks the old routes <code>deprecated</code>.</li>
 <li>The old version keeps working for <strong>at least 90 days</strong> after that.</li>
 </ol>
 <p>One exception: a hole that puts a person's money or data at risk is closed at once, and listed here the same day.</p>
-<h2 id="current">Which version am I using<a class="headerlink" href="#current" title="Permanent link">&para;</a></h2>
+<h2 id="current">Which version am I using</h2>
 <table>
 <thead>
 <tr>
@@ -997,15 +1000,15 @@
 </tbody>
 </table>
 <p>Magister, Pay, Bridge and Trust have versions and changelogs of their own: <a href="/docs/magister/changelog/">Magister</a>, <a href="/docs/pay/changelog/">Pay</a>, <a href="/docs/bridge/changelog/">Bridge</a>, <a href="/docs/trust/changelog/">Trust</a>.</p>
-<h2 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h2>
-<h3 id="020-26-december-2026">0.2.0, 26 December 2026<a class="headerlink" href="#020-26-december-2026" title="Permanent link">&para;</a></h3>
+<h2 id="changes">Changes</h2>
+<h3 id="020-26-december-2026">0.2.0, 26 December 2026</h3>
 <ul>
 <li><strong>One format for an agent.</strong> The submit route, the manifest check and the <a href="https://github.com/FOYUAgenticCommerceStack/foyu-schemas">public schema</a> now follow the same rules. A manifest with a field or a skill the format does not know used to be accepted with that part dropped; it is now refused, and <code>problems</code> names it.</li>
 <li>The answer of <code>developer/trust/preview</code> calls what an agent runs with <code>setup</code>. It was <code>manifest</code>.</li>
 <li><code>x-error-codes</code> in the OpenAPI file lists every error code, with what to do next.</li>
 <li><code>agents/status</code> lists the <code>owner</code> stage, and orders list what <code>undone</code> means. Both already existed.</li>
 </ul>
-<h3 id="010-2-december-2026">0.1.0, 2 December 2026<a class="headerlink" href="#010-2-december-2026" title="Permanent link">&para;</a></h3>
+<h3 id="010-2-december-2026">0.1.0, 2 December 2026</h3>
 <ul>
 <li>The first <code>v1</code> reference.</li>
 </ul>

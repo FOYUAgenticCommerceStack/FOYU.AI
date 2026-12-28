@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1817,11 +1820,11 @@
 
 
 
-<h1 id="dr-0006-x402-and-stablecoin-rails-stay-disabled">DR 0006: x402 and stablecoin rails stay disabled<a class="headerlink" href="#dr-0006-x402-and-stablecoin-rails-stay-disabled" title="Permanent link">&para;</a></h1>
+<h1 id="dr-0006-x402-and-stablecoin-rails-stay-disabled">DR 0006: x402 and stablecoin rails stay disabled</h1>
 <p>Status: accepted, 25 Nov 2026.
 Source: the v1.0 brief, "x402 behind a flag, disabled, with a written reason". CLAUDE.md rule 3 (no
 switch for real money without a contract, counsel and the owner). Guardrail G1 (FOYU never holds funds).</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li>FOYU Pay recognises an x402 or wallet-address credential (<code>classifyCredential</code> gives <code>stablecoin_x402</code>) and
    <strong>refuses it</strong> before any partner call (<code>assertRailAllowed</code>, <code>DISABLED_RAILS</code>).</li>
@@ -1829,7 +1832,7 @@ switch for real money without a contract, counsel and the owner). Guardrail G1 (
    Any other value <strong>stops FOYU Pay from starting</strong> (<code>assertX402Off</code>, checked in <code>loadConfig</code>). There is no code
    path that turns the rail on. Turning it on later is a code change, reviewed like any other.</li>
 </ol>
-<h2 id="why-plain-words">Why (plain words)<a class="headerlink" href="#why-plain-words" title="Permanent link">&para;</a></h2>
+<h2 id="why-plain-words">Why (plain words)</h2>
 <ul>
 <li><strong>No chargebacks.</strong> An x402 payment settles on a blockchain, outside card dispute rules. Pay-on-Proof and the
   dispute desk protect shoppers through the partner's refund and chargeback process; x402 has none
@@ -1839,7 +1842,7 @@ switch for real money without a contract, counsel and the owner). Guardrail G1 (
 <li><strong>Licensing.</strong> Handling digital payment tokens is regulated in Singapore (Payment Services Act), the EU (MiCA)
   and the US (state money-transmitter rules). That is counsel's question, not an engineering one (VERIFY).</li>
 </ul>
-<h2 id="what-would-change-it">What would change it<a class="headerlink" href="#what-would-change-it" title="Permanent link">&para;</a></h2>
+<h2 id="what-would-change-it">What would change it</h2>
 <p>A signed partner contract that covers stablecoin settlement, counsel's written sign-off for each market, and the
 owner's explicit go-ahead. Then: a partner adapter for the rail, its own posting rules, and this record superseded.</p>
 

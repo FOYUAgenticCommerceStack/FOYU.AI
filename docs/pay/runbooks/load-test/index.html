@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1883,10 +1886,10 @@
 
 
 
-<h1 id="runbook-load-test">Runbook: load test<a class="headerlink" href="#runbook-load-test" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-load-test">Runbook: load test</h1>
 <p>The load test drives a running stack with real HTTP and a real Postgres, then checks the books.
 It talks only to the partner simulator and the trust simulator. Never point it at a real partner.</p>
-<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
+<h2 id="what-it-does">What it does</h2>
 <ol>
 <li>Resets the partner simulator's counters.</li>
 <li><strong>Steady phase</strong>: starts orders at a fixed rate (open loop: a new order starts on time even if earlier ones are
@@ -1898,7 +1901,7 @@ It talks only to the partner simulator and the trust simulator. Never point it a
    hash chain intact, ledger entries per second in each phase, latency percentiles per phase.</li>
 <li>Writes a JSON report and exits with 0 only if every target is met.</li>
 </ol>
-<h2 id="targets-dod-item-5">Targets (DoD item 5)<a class="headerlink" href="#targets-dod-item-5" title="Permanent link">&para;</a></h2>
+<h2 id="targets-dod-item-5">Targets (DoD item 5)</h2>
 <table>
 <thead>
 <tr>
@@ -1931,7 +1934,7 @@ It talks only to the partner simulator and the trust simulator. Never point it a
 </table>
 <p>The latency is measured end to end at the client and <strong>includes</strong> the partner simulator's time, so it is stricter
 than the target. Set the simulator's base latency to 0 (the default) for this run.</p>
-<h2 id="how-to-run-it">How to run it<a class="headerlink" href="#how-to-run-it" title="Permanent link">&para;</a></h2>
+<h2 id="how-to-run-it">How to run it</h2>
 <p>With Docker:
 <div class="highlight"><pre><span></span><code>docker compose up -d --build
 pnpm install &amp;&amp; pnpm build
@@ -1943,13 +1946,13 @@ Use the database URL from your <code>.env</code>. Without <code>--db</code> the 
 <code>worker reconciliation</code> with <code>node dist/bin/foyu-pay.js &lt;name&gt;</code> and the variables from <code>.env.example</code>
 (<code>PAY_DATABASE_URL</code> pointing at your Postgres).</p>
 <p>Options: <code>--pay</code>, <code>--trust</code>, <code>--sim</code> (base URLs), <code>--ship-share 0.9</code>, <code>--refund-share 0.1</code>.</p>
-<h2 id="reading-a-failure">Reading a failure<a class="headerlink" href="#reading-a-failure" title="Permanent link">&para;</a></h2>
+<h2 id="reading-a-failure">Reading a failure</h2>
 <p><code>errors</code> counts responses of 400 and above by kind. Any <code>charge 500</code> means a bug: check the API log for
   <code>[pay-api] internal error</code>.
 - A <code>drainSeconds</code> much above 1 means the stack fell behind the rate. Look at CPU first: the load generator,
   both simulators, the API and Postgres share the machine.
 <code>chainIntact: false</code> or a non-zero trial balance is a stop-everything event: do not continue, page the owner.</p>
-<h2 id="what-the-first-runs-found-25-nov-2026">What the first runs found (25 Nov 2026)<a class="headerlink" href="#what-the-first-runs-found-25-nov-2026" title="Permanent link">&para;</a></h2>
+<h2 id="what-the-first-runs-found-25-nov-2026">What the first runs found (25 Nov 2026)</h2>
 <ul>
 <li>Charges failed with Postgres serialisation errors under parallel load, and concurrent requests could mix their
   ledger entries in memory, so an entry could be marked saved without being written (reproduced by
@@ -1961,7 +1964,7 @@ Use the database URL from your <code>.env</code>. Without <code>--db</code> the 
   alive. Pay now sets isolation per connection (read committed per statement, serialisable for multi-statement
   writes) and docker compose gives Postgres room for predicate locks (<code>max_pred_locks_per_transaction=256</code>).</li>
 </ul>
-<h2 id="two-cautions">Two cautions<a class="headerlink" href="#two-cautions" title="Permanent link">&para;</a></h2>
+<h2 id="two-cautions">Two cautions</h2>
 <ul>
 <li>The tool resets the partner simulator's counters at the start of each run, but the database keeps every earlier
   order. Reconciliation against the simulator is therefore only meaningful on a fresh database: earlier orders

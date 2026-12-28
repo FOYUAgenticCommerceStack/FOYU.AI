@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,17 +1864,17 @@
 
 
 
-<h1 id="adr-0001-double-entry-ledger-in-integer-minor-units-append-only-and-hash-chained">ADR 0001: Double-entry ledger in integer minor units, append-only and hash-chained<a class="headerlink" href="#adr-0001-double-entry-ledger-in-integer-minor-units-append-only-and-hash-chained" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0001-double-entry-ledger-in-integer-minor-units-append-only-and-hash-chained">ADR 0001: Double-entry ledger in integer minor units, append-only and hash-chained</h1>
 <ul>
 <li>Status: Accepted</li>
 <li>Date: 1 Dec 2026</li>
 <li>Related: DR 0008 (ledger at scale), <code>docs/posting-rules.md</code>, <code>docs/runbooks/ledger.md</code></li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>FOYU Pay keeps the books for FOYU's own fee. It must be possible to prove, at any
 time and to an outsider, that every posting balanced, that nothing was edited after the fact, and that no client
 money ever appears in FOYU's books (G1). Floating-point money and mutable rows would make all three unprovable.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>Double entry.</strong> Every entry is a list of lines on the chart of accounts in <code>ACCOUNTS</code>. <code>Ledger.post</code> refuses an
    entry whose debits and credits differ (<code>entry does not balance</code>).</li>
@@ -1891,7 +1894,7 @@ money ever appears in FOYU's books (G1). Floating-point money and mutable rows w
 <li><strong>One writer at a time.</strong> An in-process lock plus a Postgres advisory lock (<code>LEDGER_LOCK</code>) serialise ledger
    commits, so two requests cannot interleave entries (found by the load test).</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Any copy of the ledger can be checked offline: chain, balance per currency, anchors. The restore check
   (<code>src/tools/restore-check.ts</code>) does exactly that on a restored backup.</li>
@@ -1901,11 +1904,11 @@ money ever appears in FOYU's books (G1). Floating-point money and mutable rows w
 <li>Rounding is a business rule, not an accident: refunds reverse the fee pro rata, rounded once, as the partner
   rounds (<code>src/posting-model.ts</code>).</li>
 </ul>
-<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h2 id="where-it-lives">Where it lives</h2>
 <p><code>src/ledger.ts</code> (accounts, <code>post</code>, <code>verifyChain</code>, <code>trialBalance</code>, posting <code>rules</code>), <code>src/posting-model.ts</code>,
 <code>src/postgres.ts</code> (append-only triggers, partitions, advisory lock), <code>src/anchor.ts</code>, <code>src/receipts.ts</code> (Merkle),
 <code>src/hash.ts</code> (canonical JSON and SHA-256).</p>
-<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-is-tested">How it is tested</h2>
 <p><code>test/pay.test.ts</code> "rejects unbalanced entries and is idempotent".
 <code>test/v02.test.ts</code> "detects tampering through the hash chain and blocks writes to a frozen account";
   "trial balance is zero and 1100 is predicted exactly after many random event sequences".

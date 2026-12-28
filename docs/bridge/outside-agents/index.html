@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,11 +2278,11 @@
 
 
 
-<h1 id="prove-who-your-agent-is">Prove who your agent is<a class="headerlink" href="#prove-who-your-agent-is" title="Permanent link">&para;</a></h1>
+<h1 id="prove-who-your-agent-is">Prove who your agent is</h1>
 <p>An agent that FOYU did not build can prove which domain it belongs to, without a secret shared with FOYU and without
 waiting for FOYU to type in its keys. It signs its requests with Web Bot Auth, publishes its public keys on its own
 domain, and gives Bridge that domain once.</p>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<h2 id="steps">Steps</h2>
 <ol>
 <li><strong>Publish your keys</strong> at <code>https://your-domain/.well-known/http-message-signatures-directory</code>, as a JSON key set with
    the media type <code>application/http-message-signatures-directory+json</code>. Ed25519 and P-256 keys work, up to 20.</li>
@@ -2295,7 +2298,7 @@ domain, and gives Bridge that domain once.</p>
    the same later. Send your domain again after you change your keys, at most once in 30 seconds.
 4. <strong>Sign your requests</strong> with a proven key and name the directory in <code>Signature-Agent</code>, as in
    <a href="../protocols/mpp-and-tap-doors/">the MPP and Visa TAP doors</a>.</p>
-<h2 id="what-each-status-allows">What each status allows<a class="headerlink" href="#what-each-status-allows" title="Permanent link">&para;</a></h2>
+<h2 id="what-each-status-allows">What each status allows</h2>
 <table>
 <thead>
 <tr>
@@ -2327,7 +2330,7 @@ domain, and gives Bridge that domain once.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h2 id="rules">Rules</h2>
 <ul>
 <li>The proof says one thing: whoever runs this domain holds these keys. It does not say the agent is good, so ordering
   needs a review by FOYU, and FOYU Magister still decides every order.</li>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1537,10 +1540,10 @@
 
 
 
-<h1 id="runbook-backup-restore-drill-on-render-staging">Runbook: backup restore drill on Render (staging)<a class="headerlink" href="#runbook-backup-restore-drill-on-render-staging" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-backup-restore-drill-on-render-staging">Runbook: backup restore drill on Render (staging)</h1>
 <p>Two drills. The first checks that a copy of the database can be made and read back. The second checks Render's own backup. Do the first one monthly and the second one each quarter, and save each output in <code>docs/evidence/</code>.</p>
 <p>Both drills only read the live database. They never write to it.</p>
-<h2 id="drill-a-dump-and-restore-inside-render-about-2-minutes-one-command">Drill A: dump and restore inside Render (about 2 minutes, one command)<a class="headerlink" href="#drill-a-dump-and-restore-inside-render-about-2-minutes-one-command" title="Permanent link">&para;</a></h2>
+<h2 id="drill-a-dump-and-restore-inside-render-about-2-minutes-one-command">Drill A: dump and restore inside Render (about 2 minutes, one command)</h2>
 <ol>
 <li>Go to Render &gt; foyu-magister &gt; Shell.</li>
 <li>Type <code>scripts/restore-drill.sh</code> and press Enter.</li>
@@ -1552,7 +1555,7 @@
 <li>The last line must say <code>drill passed</code>. The <code>total</code> line gives the time it took; the target is under 15 minutes.</li>
 </ol>
 <p>If the database user is not allowed to create databases, the script stops at <code>CREATE DATABASE</code>. Use drill B instead.</p>
-<h2 id="drill-b-renders-own-backup-owner-clicks-restore">Drill B: Render's own backup (owner clicks Restore)<a class="headerlink" href="#drill-b-renders-own-backup-owner-clicks-restore" title="Permanent link">&para;</a></h2>
+<h2 id="drill-b-renders-own-backup-owner-clicks-restore">Drill B: Render's own backup (owner clicks Restore)</h2>
 <ol>
 <li>Go to Render &gt; foyu-magister-db &gt; Recovery. Render shows how far back it can restore, and the price of the new database.</li>
 <li>Pick a time about 10 minutes ago and click Restore. Name the new database <code>foyu-magister-db-drill</code>. Render creates it as a separate database; the live one is not touched.</li>
@@ -1564,7 +1567,7 @@
 <code>prefixOfSource: true</code>, meaning the backup matches the live chain up to that point.</li>
 <li>Delete <code>foyu-magister-db-drill</code> (its page &gt; Settings &gt; Delete), so it stops costing money.</li>
 </ol>
-<h2 id="what-a-failure-means">What a failure means<a class="headerlink" href="#what-a-failure-means" title="Permanent link">&para;</a></h2>
+<h2 id="what-a-failure-means">What a failure means</h2>
 <table>
 <thead>
 <tr>

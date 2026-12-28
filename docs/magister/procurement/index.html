@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1659,14 +1662,14 @@
 
 
 
-<h1 id="procurement-and-pooled-demand">Procurement and pooled demand<a class="headerlink" href="#procurement-and-pooled-demand" title="Permanent link">&para;</a></h1>
+<h1 id="procurement-and-pooled-demand">Procurement and pooled demand</h1>
 <p>Dimension 1 (parametric procurement) and dimension 7 (demand pooling). The model ranks nothing and decides
 nothing here: every number below is computed by deterministic code, and every award still goes through the
 policy engine and the shopper's own approval.</p>
 <p>Code: <code>src/procurement.ts</code> (utility, landed cost, bargaining strategies), <code>src/rfq.ts</code> (lifecycle, record, replay),
 <code>src/reverse-auction.ts</code> (pools), <code>src/collusion.ts</code> (collusion signals), the service in <code>src/app/service/rfqs.ts</code>
 (<code>createRfq</code>... <code>replayRfq</code>, <code>submitPoolBid</code>, <code>closeSealedPool</code>, <code>getPoolAward</code>). Proofs: <code>AUDIT.md</code> section 5, procurement rows.</p>
-<h2 id="1-request-for-quotes">1. Request for quotes<a class="headerlink" href="#1-request-for-quotes" title="Permanent link">&para;</a></h2>
+<h2 id="1-request-for-quotes">1. Request for quotes</h2>
 <p><code>POST /magister/v1/rfqs</code> with the parameter card:</p>
 <table>
 <thead>
@@ -1718,7 +1721,7 @@ policy engine and the shopper's own approval.</p>
 category, not excluded), best response score first, then store id. Never by what a store pays (G5). Each store
 answers with signed Relay <code>offer</code> envelopes carrying <code>quantity</code>, <code>deliveryFee</code>, <code>tax</code> and <code>negotiable</code>; a quote
 that does not verify, or whose numbers are not whole amounts, is dropped.</p>
-<h2 id="2-the-utility-weights-procurement-v1">2. The utility (weights <code>procurement-v1</code>)<a class="headerlink" href="#2-the-utility-weights-procurement-v1" title="Permanent link">&para;</a></h2>
+<h2 id="2-the-utility-weights-procurement-v1">2. The utility (weights <code>procurement-v1</code>)</h2>
 <p>Feasible set first, then utility:</p>
 <div class="highlight"><pre><span></span><code>landed L(q)   = unit x quantity + delivery + tax                 (in the quote's currency)
                 x fx[currency], rounded up                        (only when converted)
@@ -1738,7 +1741,7 @@ U(q) = 0.60 x L_min / L(q)                       cost: 1 for the cheapest landed
   proof wraps every quote in a proxy that throws if one is read.
 - Every term is returned (<code>terms.cost</code>, <code>terms.arrival</code>, <code>terms.trust</code>) with reasons, so the explanation is the
   arithmetic.</p>
-<h3 id="worked-example-testprocurementtestts">Worked example (<code>test/procurement.test.ts</code>)<a class="headerlink" href="#worked-example-testprocurementtestts" title="Permanent link">&para;</a></h3>
+<h3 id="worked-example-testprocurementtestts">Worked example (<code>test/procurement.test.ts</code>)</h3>
 <p>Two lamps, limit SGD 200.00, deadline 5 days.</p>
 <table>
 <thead>
@@ -1799,7 +1802,7 @@ U(q) = 0.60 x L_min / L(q)                       cost: 1 for the cheapest landed
 </tbody>
 </table>
 <p>C has the highest utility but its tax is unknown, so A and B rank first: A, B, C.</p>
-<h2 id="3-bargaining-only-where-the-stores-rules-allow-it">3. Bargaining (only where the store's rules allow it)<a class="headerlink" href="#3-bargaining-only-where-the-stores-rules-allow-it" title="Permanent link">&para;</a></h2>
+<h2 id="3-bargaining-only-where-the-stores-rules-allow-it">3. Bargaining (only where the store's rules allow it)</h2>
 <p>The default mechanism is verified fixed-price comparison. A store takes counter-offers only when its rules say
 <code>procurement.bargaining: { concessionShare, maxRounds &lt;= 5 }</code> and the item has a floor below its price. Otherwise
 <code>POST /rfqs/{id}/counter</code> answers 409 <code>fixed-price</code>.</p>
@@ -1834,7 +1837,7 @@ an answer that does not verify ends its negotiation (<code>no_deal</code>) or dr
 cost above the limit is refused (409 <code>over-limit</code>). The award is a proposal under the shopper's mandate; with
 <code>placeOrder</code> the service runs <code>POST /orders</code> on it, so the order machine, the policy engine (allow, ask, deny) and
 the decision token decide as for any order. The proposal's line carries the quantity and the landed total.</p>
-<h2 id="4-pools-sealed-reverse-auction">4. Pools: sealed reverse auction<a class="headerlink" href="#4-pools-sealed-reverse-auction" title="Permanent link">&para;</a></h2>
+<h2 id="4-pools-sealed-reverse-auction">4. Pools: sealed reverse auction</h2>
 <ol>
 <li>Members join with their own limit and a signed cart mandate for the pool (unchanged).</li>
 <li>Stores lodge one sealed bid each: <code>POST /pools/{id}/bids</code> <code>{ store, unitPrice, deliveryPerMember, deliveryDays }</code>.
@@ -1859,7 +1862,7 @@ the decision token decide as for any order. The proposal's line carries the quan
 with sealed bids (422).</p>
 <p>FOYU never holds funds (G1): a pool produces orders under members' own mandates, and money moves only through FOYU
 Pay with the licensed partner.</p>
-<h2 id="5-collusion-signals">5. Collusion signals<a class="headerlink" href="#5-collusion-signals" title="Permanent link">&para;</a></h2>
+<h2 id="5-collusion-signals">5. Collusion signals</h2>
 <p><code>detectCollusion</code> (<code>src/collusion.ts</code>) runs at every sealed close over every sealed auction in the cell, and reports
 flags that involve the closing pool's bidders. For each pair of stores, over the auctions both bid in, oldest first:</p>
 <table>
@@ -1884,14 +1887,14 @@ flags that involve the closing pool's bidders. For each pair of stores, over the
 store matching different rivals in different auctions; only one store moving. A flag is written as a
 <code>collusion_flagged</code> event and shown to FOYU's operator in the close result. It never changes who wins: the rule was
 announced before the bids, and a heuristic does not silently move it.</p>
-<h2 id="6-events-and-replay">6. Events and replay<a class="headerlink" href="#6-events-and-replay" title="Permanent link">&para;</a></h2>
+<h2 id="6-events-and-replay">6. Events and replay</h2>
 <p>Every step writes an event with the mandate id (<code>pool:&lt;id&gt;</code> for bids and awards) and an idempotency key:
 <code>rfq_created</code>, <code>rfq_quote</code>, <code>rfq_ranked</code> (with the trust records and the time used), <code>rfq_move</code> (every agent and
 store move), <code>rfq_requoted</code>, <code>rfq_awarded</code>, <code>rfq_state</code> (every lifecycle change); <code>pool_bid</code> (hash only),
 <code>pool_awarded</code> (bids revealed), <code>collusion_flagged</code>, <code>pool_closed</code>.</p>
 <p><code>GET /rfqs/{id}/replay</code> folds those events alone (<code>foldRfq</code>) and compares terms, quotes, ranking, utilities, every
 negotiation, the award, the status and the history with the stored record.</p>
-<h2 id="7-metrics-that-show-the-shift-measure-do-not-invent-targets">7. Metrics that show the shift (measure, do not invent targets)<a class="headerlink" href="#7-metrics-that-show-the-shift-measure-do-not-invent-targets" title="Permanent link">&para;</a></h2>
+<h2 id="7-metrics-that-show-the-shift-measure-do-not-invent-targets">7. Metrics that show the shift (measure, do not invent targets)</h2>
 <p>Counters: <code>rfqs</code> by status, <code>rfq_rounds</code>, <code>rfq_awards</code> by mechanism, <code>pools_closed</code> by status. To measure: landed-cost
 saving of the award vs the best single fixed-price quote, rounds per deal, pool fill rate, saving vs the single-buyer
 price. No targets are set here.</p>

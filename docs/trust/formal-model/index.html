@@ -200,6 +200,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -770,7 +773,7 @@
 
 
 
-<h1 id="formal-specs">Formal specs<a class="headerlink" href="#formal-specs" title="Permanent link">&para;</a></h1>
+<h1 id="formal-specs">Formal specs</h1>
 <p>Small <a href="https://quint-lang.org">Quint</a> models of the safety rules the agent guard is built on. Each model is about a
 hundred lines: it states the rule as an invariant, describes every step that could break it (retries, crashes,
 a hostile model, a late tap), and Quint checks the invariant after every step of thousands of random runs.
@@ -779,7 +782,7 @@ CI runs them on every pull request (<code>.github/workflows/formal-specs.yml</co
 (<code>spec/quint/traces.mjs</code>), and <code>test/model-traces.test.ts</code> takes the same steps in the real code: after every step both
 must agree. 60 walks are kept in <code>test/model-traces/</code> and run with the other tests; CI adds 200 fresh ones on every pull
 request. <code>test/conformance.test.ts</code> proves the same rules against the real engine.</p>
-<h2 id="what-guardqnt-proves">What <code>guard.qnt</code> proves<a class="headerlink" href="#what-guardqnt-proves" title="Permanent link">&para;</a></h2>
+<h2 id="what-guardqnt-proves">What <code>guard.qnt</code> proves</h2>
 <table>
 <thead>
 <tr>
@@ -822,7 +825,7 @@ request. <code>test/conformance.test.ts</code> proves the same rules against the
 </tbody>
 </table>
 <p><code>allInvariants</code> is all of them together. The <code>...Test</code> runs are fixed scenarios that must pass.</p>
-<h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
+<h2 id="run-it">Run it</h2>
 <div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>test/model-traces.test.ts<span class="w"> </span><span class="c1">#  the code against the walks kept here</span>
 pnpm<span class="w"> </span>model:walks<span class="w">                          </span><span class="c1"># new walks, after a change to a model</span>
 make<span class="w"> </span>specs<span class="w">                                </span><span class="c1"># or: spec/quint/check-specs.sh</span>

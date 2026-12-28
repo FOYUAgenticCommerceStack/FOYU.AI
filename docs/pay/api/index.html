@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1927,10 +1930,10 @@
 
 
 
-<h1 id="foyu-pay-api-v1">FOYU Pay API v1<a class="headerlink" href="#foyu-pay-api-v1" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-pay-api-v1">FOYU Pay API v1</h1>
 <p>The contract is <code>openapi/pay-v1.json</code> (OpenAPI 3.1), generated from
 <code>src/api/spec.ts</code>. The server is also its own reference: <code>GET /pay/v1/openapi.json</code>.</p>
-<h2 id="rules-every-call-follows">Rules every call follows<a class="headerlink" href="#rules-every-call-follows" title="Permanent link">&para;</a></h2>
+<h2 id="rules-every-call-follows">Rules every call follows</h2>
 <ul>
 <li><strong>No real money yet.</strong> Every object says <code>livemode: false</code>, and there is no switch for real money in the code.</li>
 <li><strong>Amounts</strong> are integers in minor units (<code>{ "amountMinor": 15900, "currency": "SGD" }</code> is S$159.00).</li>
@@ -1948,13 +1951,13 @@
 <li>FOYU ID's signed intent mandate and cart mandate.</li>
 </ul>
 <p>Pay checks every signature against FOYU ID's published keys. A charge without valid evidence is refused with <code>422 instruction-refused</code>, and nothing reaches the partner.</p>
-<h2 id="money-flow-zero-custody">Money flow (zero custody)<a class="headerlink" href="#money-flow-zero-custody" title="Permanent link">&para;</a></h2>
+<h2 id="money-flow-zero-custody">Money flow (zero custody)</h2>
 <ul>
 <li>Charges are <strong>direct charges</strong> on the merchant's own partner account.</li>
 <li>FOYU's fee is an application fee (Route A).
 <code>POST /pay/v1/fee-quotes</code> shows every fee before anything is authorised. The same quote is attached to the instruction and the receipt.</li>
 </ul>
-<h2 id="pay-on-proof-and-pools">Pay-on-Proof and pools<a class="headerlink" href="#pay-on-proof-and-pools" title="Permanent link">&para;</a></h2>
+<h2 id="pay-on-proof-and-pools">Pay-on-Proof and pools</h2>
 <ul>
 <li>A charge with <code>orderId</code> and <code>cartHash</code> is held (<code>hold.releaseOn: "shipment"</code>). <code>POST /charges/{id}/capture</code> answers
   409 for it. Submit the signed proof from FOYU Promise or Magister to <code>POST /pay/v1/proofs</code> (scope <code>proofs:write</code>).
@@ -1964,7 +1967,7 @@
 <code>POST /pay/v1/pools</code> (scope <code>pools:write</code>), <code>POST /pay/v1/pools/{id}/members</code> with <code>{ chargeId }</code>, <code>GET /pay/v1/pools/{id}</code>.
   Other shoppers' charge ids in a pool are hidden.</li>
 </ul>
-<h2 id="shopper">Shopper<a class="headerlink" href="#shopper" title="Permanent link">&para;</a></h2>
+<h2 id="shopper">Shopper</h2>
 <p>The consumer app's key reads one shopper's records with <code>?principal=&lt;FOYU ID principal&gt;</code>. It answers 404 unless that
 shopper ordered through the same key. Nothing here has a balance or a total.
 <code>GET /pay/v1/wallet</code> (scope <code>wallet:read</code>): mandates with spend, orders, Result Dividend grants and claims.
@@ -1976,20 +1979,20 @@ shopper ordered through the same key. Nothing here has a balance or a total.
 <code>GET /pay/v1/claims</code> (scope <code>claims:read</code>).
 <code>GET /pay/v1/vault</code> and <code>GET /pay/v1/vault/export</code> (scope <code>vault:read</code>). Verify an item: hash the record
   (receipts: the receipt hash; others: sha256 of canonical JSON), fold the proof steps, compare with <code>root</code>.</p>
-<h2 id="merchant-and-partner">Merchant and partner<a class="headerlink" href="#merchant-and-partner" title="Permanent link">&para;</a></h2>
+<h2 id="merchant-and-partner">Merchant and partner</h2>
 <p><code>GET /pay/v1/trust</code>, <code>/trust/merchants/{id}</code>, <code>/trust/agents/{id}</code> (scope <code>trust:read</code>: the licensed partner's
   risk key and FOYU's operator only). Every score has <code>use: "partner_risk_signal_only"</code>.
 <code>GET /pay/v1/disputes/{id}/evidence-pack</code> previews the pack; <code>POST /pay/v1/disputes/{id}/evidence</code> submits it
   through the partner now (409 if already submitted). The worker submits by itself 72 h before the deadline.
 <code>POST /pay/v1/referrals</code> with <code>{ referee }</code> (scope <code>referrals:write</code>) and <code>GET /pay/v1/referrals</code>. Event
   <code>referral.qualified</code> goes to the referrer.</p>
-<h2 id="reach">Reach<a class="headerlink" href="#reach" title="Permanent link">&para;</a></h2>
+<h2 id="reach">Reach</h2>
 <p><code>POST /pay/v1/fee-quotes</code> takes <code>shopperCurrency</code>. The answer adds <code>fx</code>: mid rate, applied rate, spread (80 bps),
   the shopper's amount in their minor units (rounded up), the rate source and when the quote expires (60 s).
 - Charges on bank rails: PayNow answers <code>202</code> with <code>needs_shopper</code> and a QR link in <code>nextAction.url</code>; ACH and SEPA
   answer <code>201</code> with <code>sent_to_partner</code> while the debit settles. The partner's <code>payment_intent.succeeded</code> books the
   capture; <code>payment_intent.payment_failed</code> voids it. <code>POST /charges/{id}/capture</code> is refused for a settling debit.</p>
-<h2 id="webhooks-out">Webhooks out<a class="headerlink" href="#webhooks-out" title="Permanent link">&para;</a></h2>
+<h2 id="webhooks-out">Webhooks out</h2>
 <ul>
 <li>Register an https endpoint with <code>POST /pay/v1/webhook-endpoints</code>. The signing secret is shown once.</li>
 <li>Deliveries carry <code>FOYU-Signature: t=&lt;unix&gt;,v1=&lt;hex HMAC-SHA256(secret, "&lt;t&gt;.&lt;body&gt;")&gt;</code> and <code>FOYU-Event-Id</code>. Reject anything older than 5 minutes.</li>
@@ -2039,7 +2042,7 @@ shopper ordered through the same key. Nothing here has a balance or a total.
 </tr>
 </tbody>
 </table>
-<h2 id="sdks">SDKs<a class="headerlink" href="#sdks" title="Permanent link">&para;</a></h2>
+<h2 id="sdks">SDKs</h2>
 <p>The SDKs are generated by <code>pnpm gen</code>, and CI fails if they are out of date.
 - TypeScript: <code>sdk/typescript</code>, using fetch with no dependencies. <code>new FoyuPayClient({ baseUrl, apiKey })</code>, plus <code>verifyFoyuWebhook</code>.
 - Python: <code>sdk/python</code>, standard library only. <code>FoyuPayClient(base_url, api_key)</code>, plus <code>verify_webhook</code>.</p>

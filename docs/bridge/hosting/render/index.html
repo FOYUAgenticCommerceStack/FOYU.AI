@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2363,12 +2366,12 @@
 
 
 
-<h1 id="foyu-bridge-on-render-staging-test-mode">FOYU Bridge on Render (staging, test mode)<a class="headerlink" href="#foyu-bridge-on-render-staging-test-mode" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-bridge-on-render-staging-test-mode">FOYU Bridge on Render (staging, test mode)</h1>
 <p>FOYU Bridge runs on Render next to FOYU Magister and FOYU Pay, in the same Singapore region. <strong>Test mode only:</strong>
 Bridge refuses to start with <code>BRIDGE_MODE</code> other than <code>test</code>, with x402 on, or with a live Stripe key in any
 variable. Bridge never decides and never moves money: every order goes to Magister's policy engine, and only a
 decision Magister signed reaches FOYU Pay.</p>
-<h2 id="what-runs-where">What runs where<a class="headerlink" href="#what-runs-where" title="Permanent link">&para;</a></h2>
+<h2 id="what-runs-where">What runs where</h2>
 <table>
 <thead>
 <tr>
@@ -2401,7 +2404,7 @@ decision Magister signed reaches FOYU Pay.</p>
 </tbody>
 </table>
 <p>The blueprint is <code>render.yaml</code> at the top of this repository. It deploys <code>main</code> on every merge.</p>
-<h2 id="how-the-parts-trust-each-other-nobody-copies-a-key">How the parts trust each other (nobody copies a key)<a class="headerlink" href="#how-the-parts-trust-each-other-nobody-copies-a-key" title="Permanent link">&para;</a></h2>
+<h2 id="how-the-parts-trust-each-other-nobody-copies-a-key">How the parts trust each other (nobody copies a key)</h2>
 <table>
 <thead>
 <tr>
@@ -2428,7 +2431,7 @@ decision Magister signed reaches FOYU Pay.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="first-deploy-owner-about-5-minutes-no-typing-of-secrets">First deploy (owner, about 5 minutes, no typing of secrets)<a class="headerlink" href="#first-deploy-owner-about-5-minutes-no-typing-of-secrets" title="Permanent link">&para;</a></h2>
+<h2 id="first-deploy-owner-about-5-minutes-no-typing-of-secrets">First deploy (owner, about 5 minutes, no typing of secrets)</h2>
 <ol>
 <li>Make sure the matching pull requests in FOYU-MAGISTER and FOYU-PAY are merged. Their blueprints then create
    the groups <code>foyu-bridge-magister</code> and <code>foyu-bridge-pay</code> (Render &gt; Blueprints &gt; each one &gt; the last sync says
@@ -2440,14 +2443,14 @@ decision Magister signed reaches FOYU Pay.</p>
    (Basic 256 MB), with their monthly prices. Nothing asks for a value. Click <strong>Apply</strong>.</li>
 <li>Wait for the first deploy to go green (about 5 to 8 minutes; the image build runs the conformance report).</li>
 </ol>
-<h2 id="check-it-works">Check it works<a class="headerlink" href="#check-it-works" title="Permanent link">&para;</a></h2>
+<h2 id="check-it-works">Check it works</h2>
 <p><code>https://foyu-bridge.onrender.com/healthz</code> answers <code>{"ok":true,"service":"bridge-edge","mode":"test"}</code>.
 <code>https://foyu-bridge.onrender.com/bridge/v1/info</code> shows <code>"policy":"magister:http"</code>,
   <code>"payments":"pay:http"</code>, <code>"storage":"postgres"</code>, <code>"x402":"disabled"</code>.
 <code>https://foyu-bridge.onrender.com/bridge/v1/health/downstream</code> shows <code>"auth":"ok"</code> for Magister and Pay and
   <code>"policyKey":"loaded"</code>. This makes read-only calls only; nothing is decided or placed.
 - GitHub Actions &gt; <strong>staging-smoke</strong> &gt; Run workflow runs all of the above from outside Render.</p>
-<h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h2>
+<h2 id="monitoring">Monitoring</h2>
 <ul>
 <li>Render restarts the service when <code>/healthz</code> fails.</li>
 <li>FOYU-MAGISTER's <code>uptime</code> workflow checks Bridge's health and its links every 15 minutes, next to Magister and
@@ -2456,14 +2459,14 @@ decision Magister signed reaches FOYU Pay.</p>
   (Render &gt; foyu-bridge &gt; Environment; read it there, never paste it in chat).</li>
 <li>What to do for each alert: <code>docs/runbooks/</code>.</li>
 </ul>
-<h2 id="roll-back">Roll back<a class="headerlink" href="#roll-back" title="Permanent link">&para;</a></h2>
+<h2 id="roll-back">Roll back</h2>
 <ul>
 <li>Code: Render &gt; <code>foyu-bridge</code> &gt; Events &gt; the last good deploy &gt; <strong>Rollback</strong>. Or revert the pull request on
   GitHub; the blueprint redeploys <code>main</code>.</li>
 <li>Back to the labelled test doubles (Bridge stops calling Magister and Pay): Render &gt; <code>foyu-bridge</code> &gt;
   Environment &gt; delete <code>MAGISTER_URL</code> and <code>PAY_URL</code> &gt; Save. <code>/bridge/v1/info</code> then shows <code>test-double:*</code>.</li>
 </ul>
-<h2 id="known-limits-honest">Known limits (honest)<a class="headerlink" href="#known-limits-honest" title="Permanent link">&para;</a></h2>
+<h2 id="known-limits-honest">Known limits (honest)</h2>
 <ul>
 <li><strong>Agent carts need a linked assistant.</strong> A shopper links an assistant once in the FOYU app (see
   <code>docs/connected-assistants.md</code>). After that, Magister decides that assistant's orders under the shopper's own

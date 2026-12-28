@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2309,10 +2312,10 @@
 
 
 
-<h1 id="connected-assistants-test-mode">Connected Assistants (test mode)<a class="headerlink" href="#connected-assistants-test-mode" title="Permanent link">&para;</a></h1>
+<h1 id="connected-assistants-test-mode">Connected Assistants (test mode)</h1>
 <p>The owner chose this on 28 Nov 2026 ("Link once, shop within limits").</p>
 <p>An outside assistant (ChatGPT, Gemini, Claude, a bank's assistant) is <strong>never a FOYU user</strong>. The shopper is the FOYU user. The assistant is a tool the shopper uses. Bridge carries the assistant's order into FOYU. Magister decides whether the order is allowed. FOYU Pay pays only with the shopper's signed "yes". Bridge never decides and never moves money.</p>
-<h2 id="the-flow">The flow<a class="headerlink" href="#the-flow" title="Permanent link">&para;</a></h2>
+<h2 id="the-flow">The flow</h2>
 <ol>
 <li><strong>The assistant asks to link.</strong> It calls <code>POST /bridge/v1/links</code> with its own OAuth credential, or it simply tries to order. Bridge answers with a code and a link to the FOYU app, <code>https://foyu.ai/app/connect?code=K7Q2MZ4P</code>. The code is valid for 15 minutes and works once.</li>
 <li><strong>The shopper links it in the FOYU app.</strong></li>
@@ -2333,9 +2336,9 @@
 <li><strong>New limits.</strong> The shopper signs a new mandate and <code>{type: "AssistantLinkUpdate", linkId, mandateId, at}</code>, and the app posts them to <code>POST /bridge/v1/links/{id}/mandate</code>. Bridge lodges the new mandate and revokes the old one at Magister.</li>
 <li><strong>Switch off.</strong> The shopper signs <code>{type: "AssistantUnlink", linkId, at}</code> and the app posts it to <code>POST /bridge/v1/links/{id}/revoke</code>. Bridge revokes the mandate at Magister. After that, nothing more can be decided under it.</li>
 </ol>
-<h2 id="the-shoppers-list">The shopper's list<a class="headerlink" href="#the-shoppers-list" title="Permanent link">&para;</a></h2>
+<h2 id="the-shoppers-list">The shopper's list</h2>
 <p>The app reads <code>GET /bridge/v1/links</code> with a fresh shopper-signed <code>{type: "LinkList", principal, at}</code> in the <code>x-foyu-shopper-proof</code> header. Bridge is the one place that holds links.</p>
-<h3 id="what-each-assistant-spent-this-week-mock-up-27">What each assistant spent this week (mock-up 27)<a class="headerlink" href="#what-each-assistant-spent-this-week-mock-up-27" title="Permanent link">&para;</a></h3>
+<h3 id="what-each-assistant-spent-this-week-mock-up-27">What each assistant spent this week (mock-up 27)</h3>
 <p>Each link in the list carries <code>spentThisWeek</code>:</p>
 <div class="highlight"><pre><span></span><code>spentThisWeek: { amountMinor: number, currency: string, orders: number, weekStart: string, weekEnd: string }
 </code></pre></div>
@@ -2350,7 +2353,7 @@
 <li><strong>New limits:</strong> Bridge revokes the old mandate with <code>replacedBy</code>, so Magister carries this week's spend over to the new one.</li>
 </ul>
 <p>Every linked order also has an evidence pack under the Trust Profile (<code>docs/trust-profile.md</code>).</p>
-<h2 id="what-bridge-checks-and-what-it-does-not">What Bridge checks, and what it does not<a class="headerlink" href="#what-bridge-checks-and-what-it-does-not" title="Permanent link">&para;</a></h2>
+<h2 id="what-bridge-checks-and-what-it-does-not">What Bridge checks, and what it does not</h2>
 <ul>
 <li><strong>Bridge checks:</strong></li>
 <li>who the assistant is (its OAuth credential, G4);</li>

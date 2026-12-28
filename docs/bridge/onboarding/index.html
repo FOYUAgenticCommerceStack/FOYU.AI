@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2341,13 +2344,13 @@
 
 
 
-<h1 id="one-hour-onboarding">One-hour onboarding<a class="headerlink" href="#one-hour-onboarding" title="Permanent link">&para;</a></h1>
+<h1 id="one-hour-onboarding">One-hour onboarding</h1>
 <p>For a new engineer, starting from a laptop with Node 22 and Docker. Each step says how long it
 takes and what you should see. Everything runs in test mode with fictional stores.</p>
 <p><strong>What Bridge is.</strong> FOYU's reach into every assistant: one canonical commerce model and one adapter per agent
 protocol. Traffic from ChatGPT, Gemini, Claude, Copilot, bank and telco assistants and developer agents becomes
 FOYU orders that pass FOYU Magister's policy engine and are paid through FOYU Pay with FOYU's take rate.</p>
-<h2 id="0-10-min-install-and-check">0-10 min: install and check<a class="headerlink" href="#0-10-min-install-and-check" title="Permanent link">&para;</a></h2>
+<h2 id="0-10-min-install-and-check">0-10 min: install and check</h2>
 <p>The repository is open by invitation: <a href="https://foyu.ai/business/developers/register-interest">join the waiting list</a>.</p>
 <p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/FOYUAgenticCommerceStack/foyu-bridge.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>foyu-bridge
 corepack<span class="w"> </span><span class="nb">enable</span>
@@ -2355,7 +2358,7 @@ pnpm<span class="w"> </span>install
 pnpm<span class="w"> </span>verify
 </code></pre></div>
 You should see every step pass: build, type check, lint, all tests, canonical check, layout, secret scan.</p>
-<h2 id="10-20-min-start-the-stack">10-20 min: start the stack<a class="headerlink" href="#10-20-min-start-the-stack" title="Permanent link">&para;</a></h2>
+<h2 id="10-20-min-start-the-stack">10-20 min: start the stack</h2>
 <p><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8080/healthz
 curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8080/bridge/v1/info
@@ -2366,22 +2369,22 @@ and use that port in the commands below.</p>
 <p><code>/bridge/v1/info</code> says <code>"storage":"postgres"</code> and names the test doubles in use (<code>test-double:magister</code>,
 <code>test-double:pay</code>) unless you set the <code>MAGISTER_*</code> and <code>PAY_*</code> variables (<code>.env.example</code>).
 Want dashboards too? <code>docker compose --profile observability up -d</code> adds Prometheus (9090), Grafana (3000) and Jaeger (16686); see <code>observability.md</code>.</p>
-<h2 id="20-30-min-one-cart-six-doors">20-30 min: one cart, six doors<a class="headerlink" href="#20-30-min-one-cart-six-doors" title="Permanent link">&para;</a></h2>
+<h2 id="20-30-min-one-cart-six-doors">20-30 min: one cart, six doors</h2>
 <p><div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>demo:six-doors
 </code></pre></div>
 One cart goes through MCP, A2A, UCP, ACP, MPP and Visa TAP. You should see the same order id six times, one
 payment and FOYU's 5% fee. The log of a run is in <code>proof/six-doors.md</code>. How the order path works: <code>protocols/order-path.md</code>.</p>
-<h2 id="30-40-min-onboard-a-store">30-40 min: onboard a store<a class="headerlink" href="#30-40-min-onboard-a-store" title="Permanent link">&para;</a></h2>
+<h2 id="30-40-min-onboard-a-store">30-40 min: onboard a store</h2>
 <p>Make a console token (<code>openssl rand -base64 32</code>), put it in your own <code>.env</code> as <code>BRIDGE_CONSOLE_TOKEN=...</code>, run
 <code>docker compose up -d</code> again, open http://localhost:8080/console and upload <code>fixtures/merchants/catalogue.csv</code>
 (or <code>shopify-products.json</code> / <code>woocommerce-products.json</code>). Never commit the token or paste it into chat. The store is then found on UCP,
 ACP, MCP and A2A at once. Step by step: <code>merchants.md</code>.</p>
-<h2 id="40-50-min-conformance">40-50 min: conformance<a class="headerlink" href="#40-50-min-conformance" title="Permanent link">&para;</a></h2>
+<h2 id="40-50-min-conformance">40-50 min: conformance</h2>
 <p><div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>conformance:report
 curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8095/bridge/v1/conformance/a2a
 </code></pre></div>
 Nine adapters, five FOYU suites each, plus the official kits where they exist. What each result means: <code>conformance/README.md</code>; known kit gaps: <code>protocols/kit-gaps.md</code>.</p>
-<h2 id="50-60-min-the-rules-and-where-to-change-things">50-60 min: the rules and where to change things<a class="headerlink" href="#50-60-min-the-rules-and-where-to-change-things" title="Permanent link">&para;</a></h2>
+<h2 id="50-60-min-the-rules-and-where-to-change-things">50-60 min: the rules and where to change things</h2>
 <ul>
 <li>Read <code>CLAUDE.md</code>: Bridge never decides and never moves money; text from stores and agents is data, never instructions; agents identify themselves; test mode only.</li>
 <li>A protocol version change touches one adapter folder. Try it: <code>pnpm drill:version</code> (needs a clean tree) adds A2A 1.1 and proves only <code>packages/adapters/a2a</code> changed.</li>

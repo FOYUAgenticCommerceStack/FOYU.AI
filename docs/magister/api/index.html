@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1603,14 +1606,14 @@
 
 
 
-<h1 id="using-the-foyu-magister-api">Using the FOYU Magister API<a class="headerlink" href="#using-the-foyu-magister-api" title="Permanent link">&para;</a></h1>
+<h1 id="using-the-foyu-magister-api">Using the FOYU Magister API</h1>
 <p>The full reference is <code>openapi/magister.v1.yaml</code> (OpenAPI 3.1). Clients: <code>sdk/typescript</code>, <code>sdk/python</code>.</p>
-<h2 id="start-it">Start it<a class="headerlink" href="#start-it" title="Permanent link">&para;</a></h2>
+<h2 id="start-it">Start it</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w">            </span><span class="c1"># http://localhost:8080, three fictional demo stores</span>
 ./scripts/smoke.sh<span class="w">           </span><span class="c1"># health, signed agent card, authentication, listing orders</span>
 </code></pre></div>
 <p>Sandbox API keys are in <code>compose.yaml</code> (<code>MAGISTER_API_KEYS</code>). Replace them for anything but a local demo.</p>
-<h2 id="every-call">Every call<a class="headerlink" href="#every-call" title="Permanent link">&para;</a></h2>
+<h2 id="every-call">Every call</h2>
 <p><code>Authorization: Bearer &lt;api key&gt;</code>. The key fixes your role, your cell and, for an agent, its agent id.
   Nothing in a request body can change them.
 <code>Idempotency-Key</code> on every POST. The same key with the same body replays the first answer, with
@@ -1618,7 +1621,7 @@
 - Errors are RFC 9457 problems. Branch on <code>type</code>, for example
   <code>https://foyu.ai/problems/policy-denied</code>, never on <code>detail</code>.
 <code>429</code> carries <code>Retry-After</code>. Limits apply per mandate, agent, partner and merchant.</p>
-<h2 id="a-shoppers-first-order">A shopper's first order<a class="headerlink" href="#a-shoppers-first-order" title="Permanent link">&para;</a></h2>
+<h2 id="a-shoppers-first-order">A shopper's first order</h2>
 <p><code>node examples/guides/place-an-order.mjs</code> runs these calls start to finish with its own key, mandate and ids
 (<a href="../guides/place-an-order/">the guide</a> explains each one). The shape of each call:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">B</span><span class="o">=</span>http://localhost:8080/magister/v1
@@ -1643,7 +1646,7 @@ or, in the sandbox, with a signed body:</p>
 <span class="w">              </span><span class="nt">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:foyu:shopper:ana#passkey-1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;base64&gt;"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <p>The cart hash binds the approval to that exact cart, so a changed cart invalidates it.</p>
-<h2 id="why-an-order-asked-instead-of-going-through">Why an order asked instead of going through<a class="headerlink" href="#why-an-order-asked-instead-of-going-through" title="Permanent link">&para;</a></h2>
+<h2 id="why-an-order-asked-instead-of-going-through">Why an order asked instead of going through</h2>
 <p>The policy engine gives its reasons. Common ones, all from the shopper's own mandate:</p>
 <table>
 <thead>
@@ -1681,13 +1684,13 @@ or, in the sandbox, with a signed body:</p>
 </table>
 <p><code>deny</code> is different: a revoked or expired mandate, a category or merchant outside the mandate, an excluded
 merchant, a failed authenticity check, or the kill switch. A denied order never reaches FOYU Pay.</p>
-<h2 id="webhooks">Webhooks<a class="headerlink" href="#webhooks" title="Permanent link">&para;</a></h2>
+<h2 id="webhooks">Webhooks</h2>
 <p><code>POST /magister/v1/webhooks</code> returns a signing secret once. Each delivery carries</p>
 <div class="highlight"><pre><span></span><code>Foyu-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256 of "&lt;t&gt;.&lt;raw body&gt;"&gt;
 </code></pre></div>
 <p>Check it with the raw body, reject a timestamp more than 5 minutes old, and answer 2xx. Deliveries retry up
 to 8 times with exponential backoff. <a href="../guides/webhooks/">Listen for order events</a> has the check in Node and Python.</p>
-<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<h2 id="evidence">Evidence</h2>
 <p><code>GET /magister/v1/orders/{id}/evidence</code> returns the signed decision, the decision token, the approval, every
 event for that order, the Merkle root of those events, the chain head and whether the chain verifies. The
 target is under 60 seconds; in practice it answers in milliseconds.</p>

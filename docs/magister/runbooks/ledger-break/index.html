@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,24 +1562,24 @@
 
 
 
-<h1 id="runbook-event-log-chain-break">Runbook: event log chain break<a class="headerlink" href="#runbook-event-log-chain-break" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-event-log-chain-break">Runbook: event log chain break</h1>
 <p><strong>Alerts:</strong> <code>EventLogChainBroken</code> (page), <code>EventLogNotVerified</code> (ticket).
 <strong>Objective:</strong> zero unreconciled breaks. Magister's ledger is its hash-chained,
 append-only event log. FOYU Pay owns the money ledger and its daily reconciliation.</p>
-<h2 id="what-a-break-means">What a break means<a class="headerlink" href="#what-a-break-means" title="Permanent link">&para;</a></h2>
+<h2 id="what-a-break-means">What a break means</h2>
 <p>Every event's hash covers the previous event's hash (<code>src/eventlog.ts</code>). <code>magister_event_log_breaks</code> is 1 when
 the chain, recomputed from the database, does not match: a row was changed or deleted after it was written,
 or a write was half-applied. Replay (<code>src/app/replay.ts</code>) and order evidence from the break onwards cannot be
 trusted until it is explained. <strong>Money is not at risk from the break itself:</strong> FOYU Pay's ledger is separate and
 FOYU Pay checks every token and proof on its own.</p>
-<h2 id="do-first">Do first<a class="headerlink" href="#do-first" title="Permanent link">&para;</a></h2>
+<h2 id="do-first">Do first</h2>
 <ol>
 <li><strong>Do not "repair" the chain</strong> by recomputing hashes. That would erase the evidence of what happened.</li>
 <li>Take a snapshot now: <code>scripts/restore-drill.sh</code> with <code>DRILL_KEEP=1</code> keeps a dump and a restored copy.</li>
 <li>Find the first broken sequence number. The verification log line is <code>event_log.chain_broken</code>; or run
    <code>node dist/ops/verify-restore.js "$MAGISTER_DATABASE_URL" "$MAGISTER_DATABASE_URL"</code>, which prints it per tenant.</li>
 </ol>
-<h2 id="then">Then<a class="headerlink" href="#then" title="Permanent link">&para;</a></h2>
+<h2 id="then">Then</h2>
 <ul>
 <li>Compare the broken row with the same <code>seq</code> in the last good backup. A changed <code>payload</code> is tampering or a
   bad manual fix: escalate as a security incident (STRIDE "tampering", <code>docs/threat-model.md</code>).</li>
@@ -1588,7 +1591,7 @@ FOYU Pay checks every token and proof on its own.</p>
 <li>Keep serving: new events chain from the current head. Do not pause trading for a break unless the
   investigation shows writes are still being altered.</li>
 </ul>
-<h2 id="policy-engine">Policy engine<a class="headerlink" href="#policy-engine" title="Permanent link">&para;</a></h2>
+<h2 id="policy-engine">Policy engine</h2>
 <p><strong>Alerts:</strong> <code>PolicyEngineSlow</code>, <code>PolicyEngineBudgetBurnFast</code>. The engine is pure code with no I/O, measured at
 p99 under 0.01 ms locally against the 20 ms objective. If it is slow, the process is starved: check CPU and
 event-loop lag, and look for a deploy that put I/O inside <code>evaluatePolicy</code> (it must not have any). 5xx on

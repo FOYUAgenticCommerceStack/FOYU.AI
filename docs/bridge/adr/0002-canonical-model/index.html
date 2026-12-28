@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,11 +2278,11 @@
 
 
 
-<h1 id="adr-0002-one-canonical-model-owned-by-foyuschemas">ADR 0002: One canonical model, owned by @foyu/schemas<a class="headerlink" href="#adr-0002-one-canonical-model-owned-by-foyuschemas" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0002-one-canonical-model-owned-by-foyuschemas">ADR 0002: One canonical model, owned by @foyu/schemas</h1>
 <p>Status: accepted (25 Nov 2026)</p>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>Bridge speaks nine agent protocols. If services spoke them directly, every protocol change would ripple through the order path. The answer is one internal model with one adapter per protocol. Magister and FOYU Pay already share contracts through <code>@foyu/schemas</code> in the PoC repo (FOYU-POC).</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li>Bridge defines the canonical commerce model <code>canonical/1.0</code> in <code>packages/canonical/src/model.ts</code> and <code>model/</code> (TypeBox). JSON Schema files and TypeScript types are generated into <code>packages/canonical/schema/</code> by <code>pnpm canonical:generate</code>.</li>
 <li>The model is proposed upstream to <code>@foyu/schemas</code> by pull request to FOYU-POC. Once merged and published, Bridge imports it from there. Until then the copy here is temporary, and <code>pnpm canonical:check</code> fails if it drifts from what the generator writes.</li>
@@ -2289,7 +2292,7 @@
 <li>A field with no canonical home travels as a registered typed extension (<code>packages/canonical/src/extensions.ts</code>). The share of extensions is measured per protocol in <code>docs/canonical/mapping-matrix.md</code> and must stay under 5%.</li>
 <li>When the real Magister or FOYU Pay packages can't be installed (they are private), Bridge uses test doubles that implement the same contract. They are labelled "test double" in every log line and report.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>A protocol version change touches one adapter folder. If it needs more, the canonical model is wrong and is fixed upstream first.</li>
 <li>A new extension needs a reason in the registry and keeps the share under 5%.</li>

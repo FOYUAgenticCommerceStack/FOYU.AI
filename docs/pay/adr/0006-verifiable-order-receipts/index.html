@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1861,7 +1864,7 @@
 
 
 
-<h1 id="adr-0006-every-completed-order-has-a-receipt-signed-with-ed25519-that-anyone-can-check-with-public-keys-only">ADR 0006: Every completed order has a receipt signed with Ed25519 that anyone can check with public keys only<a class="headerlink" href="#adr-0006-every-completed-order-has-a-receipt-signed-with-ed25519-that-anyone-can-check-with-public-keys-only" title="Permanent link">&para;</a></h1>
+<h1 id="adr-0006-every-completed-order-has-a-receipt-signed-with-ed25519-that-anyone-can-check-with-public-keys-only">ADR 0006: Every completed order has a receipt signed with Ed25519 that anyone can check with public keys only</h1>
 <ul>
 <li>Status: Accepted</li>
 <li>Date: 2 Dec 2026</li>
@@ -1869,13 +1872,13 @@
   <code>src/receipts.ts</code> (the pre-authorisation receipt and daily Merkle roots), <code>src/signed-receipt.ts</code>,
   <code>src/receipt-verify.ts</code>, <code>src/tools/receipt-verify.ts</code></li>
 </ul>
-<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<h2 id="context">Context</h2>
 <p>FOYU's trust claim (dimension 6) is that a shopper, a merchant or a dispute reviewer can check what an agent did on
 an order without trusting FOYU's word: what was asked, what was decided, what was charged and refunded. Before
 this decision, FOYU Pay wrote a receipt before authorisation (fee lines, mandate and decision ids) and signed a daily Merkle
 root of those receipts, but nothing signed the order's outcome (capture, refunds, returns) or tied it to the ledger,
 and there was no tool to check one offline.</p>
-<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h2 id="decision">Decision</h2>
 <ol>
 <li><strong>One signed receipt per completed order</strong> (<code>captured</code>, <code>partially_refunded</code>, <code>refunded</code>, <code>returned</code>, <code>voided</code>),
    served at <code>GET /pay/v1/receipts/{id}/signed</code>. An order still in flight gets 409.</li>
@@ -1896,7 +1899,7 @@ and there was no tool to check one offline.</p>
    export's chain is intact and contains every listed entry with the same seq, id, event and hash. Exit 0 valid, 1
    invalid, 2 bad input.</li>
 </ol>
-<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Changing any single field of a receipt fails verification (tested on every leaf field).</li>
 <li>A rotated-out key keeps verifying its receipts until its <code>notAfter</code> (8 years by default in <code>KeyRing.rotate</code>);
@@ -1909,10 +1912,10 @@ and there was no tool to check one offline.</p>
   the end is caught by the signed daily anchors, <code>src/anchor.ts</code>, not here), and it does not re-verify the mandate
   and decision-token signatures (those live in FOYU ID and Magister; the receipt names their ids).</li>
 </ul>
-<h2 id="where-it-lives">Where it lives<a class="headerlink" href="#where-it-lives" title="Permanent link">&para;</a></h2>
+<h2 id="where-it-lives">Where it lives</h2>
 <p><code>src/signed-receipt.ts</code> (<code>receiptBody</code>, <code>signReceipt</code>), <code>src/receipt-verify.ts</code> (<code>verifySignedReceipt</code>),
 <code>src/tools/receipt-verify.ts</code> (CLI), <code>src/api/handlers/charges.ts</code> (<code>getSignedReceipt</code>), <code>src/keys/signer.ts</code> (key ring).</p>
-<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-is-tested">How it is tested</h2>
 <p><code>test/wc.receipts.test.ts</code>: content and verification with the ledger; determinism; every single-field tampering
 refused (57 fields on the sample order); unknown, expired, impostor, back-dated and future keys or times refused;
 signed-but-inconsistent receipts and mismatched ledger exports refused; returns and exchanges covered; the CLI's exit

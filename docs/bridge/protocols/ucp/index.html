@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2319,13 +2322,13 @@
 
 
 
-<h1 id="ucp-door">UCP door<a class="headerlink" href="#ucp-door" title="Permanent link">&para;</a></h1>
+<h1 id="ucp-door">UCP door</h1>
 <p><strong>Pinned:</strong> UCP v2026-08-25, REST transport. Adapter: <code>packages/adapters/ucp</code>. Routes: <code>apps/bridge-edge/src/doors/ucp.ts</code>.</p>
-<h2 id="discovery">Discovery<a class="headerlink" href="#discovery" title="Permanent link">&para;</a></h2>
+<h2 id="discovery">Discovery</h2>
 <p>Each FOYU merchant has a business profile at <code>/m/{merchant}/.well-known/ucp</code>. It names the shopping service (<code>/ucp/{merchant}</code>), the checkout and catalog capabilities, the AP2 mandate capability, the FOYU Pay payment handler (<code>ai.foyu.pay</code>, test mode) and the ES256 key that signs checkouts.</p>
-<h2 id="identity-g4">Identity (G4)<a class="headerlink" href="#identity-g4" title="Permanent link">&para;</a></h2>
+<h2 id="identity-g4">Identity (G4)</h2>
 <p>Every request is signed with RFC 9421 HTTP Message Signatures and names the agent's profile in <code>UCP-Agent: profile="https://…/.well-known/ucp"</code>. Covered: <code>@method</code>, <code>@authority</code>, <code>@path</code>, <code>ucp-agent</code>, and <code>content-digest</code> (RFC 9530) when there is a body. A nonce is required; a replay is refused. Bridge only reads profiles that are registered in test mode; it never fetches an arbitrary URL.</p>
-<h2 id="routes">Routes<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
+<h2 id="routes">Routes</h2>
 <table>
 <thead>
 <tr>
@@ -2356,7 +2359,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="requests">The requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h2>
+<h2 id="requests">The requests</h2>
 <p>Create a checkout with items and quantities:</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST /ucp/m_demo_grocer/checkout-sessions</span>
 <span class="err">UCP-Agent: profile="https://agent.example/.well-known/ucp"</span>
@@ -2376,7 +2379,7 @@ checkout mandate, or both:</p>
 </code></pre></div>
 <p>Without a mandate, send <code>FOYU-End-User</code> (your own id for the shopper), so Bridge finds the limits that shopper signed for
 your assistant. <code>pnpm demo:six-doors</code> signs and sends these requests; the code is in <code>demo/six-doors.ts</code>.</p>
-<h2 id="status-map">Status map<a class="headerlink" href="#status-map" title="Permanent link">&para;</a></h2>
+<h2 id="status-map">Status map</h2>
 <table>
 <thead>
 <tr>

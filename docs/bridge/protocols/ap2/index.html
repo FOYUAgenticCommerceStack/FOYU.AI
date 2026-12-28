@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2275,9 +2278,9 @@
 
 
 
-<h1 id="ap2-adapter-and-the-universal-cart-path">AP2 adapter and the Universal Cart path<a class="headerlink" href="#ap2-adapter-and-the-universal-cart-path" title="Permanent link">&para;</a></h1>
+<h1 id="ap2-adapter-and-the-universal-cart-path">AP2 adapter and the Universal Cart path</h1>
 <p><strong>Pinned:</strong> AP2 v0.2.0 (SD-JWT mandates). Adapter: <code>packages/adapters/ap2</code>.</p>
-<h2 id="mandates">Mandates<a class="headerlink" href="#mandates" title="Permanent link">&para;</a></h2>
+<h2 id="mandates">Mandates</h2>
 <table>
 <thead>
 <tr>
@@ -2305,9 +2308,9 @@
 </tbody>
 </table>
 <p>The schema constants end in <code>.1</code>; the spec text omits it. Bridge accepts both. <code>risk_data</code> is refused, because an opaque blob could carry instructions (G6). Bridge keeps the mandate exactly as received in <code>Mandate.raw</code> and never rewrites it.</p>
-<h2 id="verifying-a-presentation">Verifying a presentation<a class="headerlink" href="#verifying-a-presentation" title="Permanent link">&para;</a></h2>
+<h2 id="verifying-a-presentation">Verifying a presentation</h2>
 <p><code>verifyAp2Presentation</code> checks the issuer's signature (FOYU ID or the shopper's trusted surface), every disclosure, the key-binding JWT signed by the <code>cnf</code> key, its audience, its age (5 minutes) and its nonce (one use). The <code>cnf</code> key thumbprint is the agent's identity (G4).</p>
-<h2 id="universal-cart-path-ucp-checkout-ap2-mandate">Universal Cart path (UCP checkout + AP2 mandate)<a class="headerlink" href="#universal-cart-path-ucp-checkout-ap2-mandate" title="Permanent link">&para;</a></h2>
+<h2 id="universal-cart-path-ucp-checkout-ap2-mandate">Universal Cart path (UCP checkout + AP2 mandate)</h2>
 <ol>
 <li>The agent creates a UCP checkout. Bridge prices it from the merchant and signs it (<code>ap2.merchant_authorization</code>, ES256, detached JWS over the checkout without <code>ap2</code>).</li>
 <li>The shopper's trusted surface issues a closed checkout mandate whose <code>checkout_jwt</code> is that signed checkout and whose <code>checkout_hash</code> is its SHA-256.</li>

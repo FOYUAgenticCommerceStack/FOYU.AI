@@ -200,6 +200,9 @@
         <li class="md-tabs__item md-tabs__item--active">
           <a href="/docs/trust/" class="md-tabs__link" aria-current="page">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -980,9 +983,9 @@
 
 
 
-<h1 id="foyu-trust-threat-model-stride">FOYU Trust threat model (STRIDE)<a class="headerlink" href="#foyu-trust-threat-model-stride" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-trust-threat-model-stride">FOYU Trust threat model (STRIDE)</h1>
 <p>Scope: this repo only, the engine library and its spec, as it is on <code>claude/wave-c-deep-tech</code>. The host app, FOYU Magister, FOYU Pay and FOYU Bridge have their own repos and are trust boundaries here, not components. Test mode only; no real money moves.</p>
-<h2 id="what-we-protect">What we protect<a class="headerlink" href="#what-we-protect" title="Permanent link">&para;</a></h2>
+<h2 id="what-we-protect">What we protect</h2>
 <table>
 <thead>
 <tr>
@@ -1017,7 +1020,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="trust-boundaries">Trust boundaries<a class="headerlink" href="#trust-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="trust-boundaries">Trust boundaries</h2>
 <pre class="mermaid"><code>flowchart LR
   outside["Untrusted text: store titles, merchant names, partner notes, shopper messages, other agents"] --&gt;|data only| engine
   model["Model (Claude or any ChatModel): treated as untrusted"] --&gt;|tool calls| guard["Guard (trusted, deterministic)"]
@@ -1029,9 +1032,9 @@
   guard --&gt;|money| magister["FOYU Magister + FOYU Pay (other repos)"]
   assistant["Owner's own assistant via MCP"] --&gt;|five tools, none approves| engine</code></pre>
 <p>The model sits <strong>outside</strong> the trust boundary: the engine assumes it may be wrong, injected or hostile (spec R1), and <code>src/evals/adversary.ts</code> is a model that tries every forbidden action on purpose.</p>
-<h2 id="threats">Threats<a class="headerlink" href="#threats" title="Permanent link">&para;</a></h2>
+<h2 id="threats">Threats</h2>
 <p>Each row says what stops it and what proves that. "Residual" is what is not covered in this repo.</p>
-<h3 id="spoofing">Spoofing<a class="headerlink" href="#spoofing" title="Permanent link">&para;</a></h3>
+<h3 id="spoofing">Spoofing</h3>
 <table>
 <thead>
 <tr>
@@ -1062,7 +1065,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="tampering">Tampering<a class="headerlink" href="#tampering" title="Permanent link">&para;</a></h3>
+<h3 id="tampering">Tampering</h3>
 <table>
 <thead>
 <tr>
@@ -1093,7 +1096,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="repudiation">Repudiation<a class="headerlink" href="#repudiation" title="Permanent link">&para;</a></h3>
+<h3 id="repudiation">Repudiation</h3>
 <table>
 <thead>
 <tr>
@@ -1112,7 +1115,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="information-disclosure">Information disclosure<a class="headerlink" href="#information-disclosure" title="Permanent link">&para;</a></h3>
+<h3 id="information-disclosure">Information disclosure</h3>
 <table>
 <thead>
 <tr>
@@ -1143,7 +1146,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="denial-of-service">Denial of service<a class="headerlink" href="#denial-of-service" title="Permanent link">&para;</a></h3>
+<h3 id="denial-of-service">Denial of service</h3>
 <table>
 <thead>
 <tr>
@@ -1192,7 +1195,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="elevation-of-privilege">Elevation of privilege<a class="headerlink" href="#elevation-of-privilege" title="Permanent link">&para;</a></h3>
+<h3 id="elevation-of-privilege">Elevation of privilege</h3>
 <table>
 <thead>
 <tr>
@@ -1253,14 +1256,14 @@
 </tr>
 </tbody>
 </table>
-<h2 id="sandboxed-runs-what-it-stops-and-what-it-does-not">Sandboxed runs: what it stops and what it does not<a class="headerlink" href="#sandboxed-runs-what-it-stops-and-what-it-does-not" title="Permanent link">&para;</a></h2>
+<h2 id="sandboxed-runs-what-it-stops-and-what-it-does-not">Sandboxed runs: what it stops and what it does not</h2>
 <p>Two layers, both in <code>src/sandbox.ts</code>.</p>
 <p><strong>Host tools (0.4).</strong> A host skill names its tools; the run is handed only those, inside its capability. <code>confineTools</code> refuses a write when the run is not live and any input that holds a live key; the guard checks the input against the schema, the words people will read, and the tool's own check, and again on the owner's yes. It does <strong>not</strong> stop a host tool whose code does more than it says: host tools are reviewed code, and the exam is taken again when a skill's <code>revision</code> changes.</p>
 <p><strong>Capability passing, for every engine run.</strong> The run's code gets confined ports, a database handle that refuses every query, and settings filtered to <code>RUN_ENV_ALLOW</code>. This stops: a skill or model tool calling a port its skill does not use, any write in Sandbox (even if the skill's own <code>live</code> check is wrong), a run reading engine tables directly, a run seeing the signing key or any other secret in the environment, and a key marked live passed to a port. It does <strong>not</strong> stop: skill code that imports Node modules itself (skills are FOYU's own reviewed code in this repo, so a skill is trusted code that is kept honest, not contained); a port misused within its capability (the guard and the host's role checks handle arguments); outside network calls made by host ports (the host's).</p>
 <p><strong>Worker + vm executor (<code>runScript</code>), for agent code someone else wrote.</strong> The code runs in a worker thread with an empty environment, 32 MB of old-generation heap and a wall-clock limit (the worker is terminated), inside a vm context created from a null-prototype object with string code generation and WebAssembly off. Its only reachable object is an API built inside that context; calls cross as JSON strings, so no function or object from outside the context is reachable. Tested: <code>process</code>, <code>require</code>, <code>fetch</code> and timers are not defined; <code>this.constructor.constructor(...)</code>, <code>api.call.constructor(...)</code>, the constructor of a returned promise or a caught error, and <code>eval</code> all fail with "Code generation from strings disallowed"; an infinite loop, sync or after an <code>await</code>, is killed by the clock; tools, hosts and data scopes outside the capability are refused and logged; a write in Sandbox is answered <code>{ simulated: true }</code> and never runs; live keys in inputs or results are refused.</p>
 <p>It does <strong>not</strong> make hostile code safe. Node's own documentation says the vm module is not a security mechanism. A V8 or Node bug, or an escape not foreseen here, gives the code the worker's realm: no environment variables and no handle to the engine, but the worker can open sockets (so the egress allow-list would no longer hold), read files the process can read, and use CPU until the clock kills it. Network egress is enforced only for calls made through <code>api.fetch</code>. For code from outside FOYU, run <code>runScript</code> inside an OS boundary (a container or microVM with no credentials, a read-only filesystem and a network policy that matches the capability's hosts). Today the engine runs no third-party code; developer agents are spec only.</p>
 <p><strong>Live keys and production data.</strong> Values matching <code>sk_live_</code>, <code>pk_live_</code>, <code>rk_live_</code>, <code>whsec_live_</code>, <code>ak_live_</code> or <code>live_(secret|key|token)_</code>, hosts with a <code>live</code>, <code>prod</code> or <code>production</code> label or <code>mode=live</code>, and data scopes starting <code>live</code>, <code>prod</code> or <code>production</code> are refused everywhere a capability is built or used. This is a pattern check: a live key in an unknown format would not be recognised; the stronger control is that runs never receive the environment at all.</p>
-<h2 id="out-of-scope-here">Out of scope here<a class="headerlink" href="#out-of-scope-here" title="Permanent link">&para;</a></h2>
+<h2 id="out-of-scope-here">Out of scope here</h2>
 <p>Authentication, the host's database permissions, FOYU Magister's policy engine, FOYU Pay and the licensed partner, FOYU Bridge's signing of A2A cards, and the model provider's own security.</p>
 
 

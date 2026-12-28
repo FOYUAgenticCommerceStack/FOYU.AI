@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1747,12 +1750,12 @@
 
 
 
-<h1 id="foyu-magister-threat-model-stride">FOYU Magister threat model (STRIDE)<a class="headerlink" href="#foyu-magister-threat-model-stride" title="Permanent link">&para;</a></h1>
+<h1 id="foyu-magister-threat-model-stride">FOYU Magister threat model (STRIDE)</h1>
 <p>Status: 25 November 2026, written from the code. Each row names the
 code that stops the threat and the test that shows it. A threat without a test is listed under residual risk,
 not claimed as handled. No payment key for real money exists, and switching to real money
 needs a signed partner contract, counsel's sign-off and the owner's explicit go-ahead.</p>
-<h2 id="what-is-being-protected">What is being protected<a class="headerlink" href="#what-is-being-protected" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-being-protected">What is being protected</h2>
 <table>
 <thead>
 <tr>
@@ -1799,7 +1802,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h2 id="trust-boundaries">Trust boundaries<a class="headerlink" href="#trust-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="trust-boundaries">Trust boundaries</h2>
 <div class="highlight"><pre><span></span><code> shopper / agent / merchant / partner / developer / admin
         |  HTTPS, Bearer API key, Idempotency-Key            (1) caller boundary
         v
@@ -1813,8 +1816,8 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
         v
  Postgres: docs, events (append-only, chained), anchors
 </code></pre></div>
-<h2 id="threats-by-stride-category">Threats, by STRIDE category<a class="headerlink" href="#threats-by-stride-category" title="Permanent link">&para;</a></h2>
-<h3 id="s-spoofing">S: Spoofing<a class="headerlink" href="#s-spoofing" title="Permanent link">&para;</a></h3>
+<h2 id="threats-by-stride-category">Threats, by STRIDE category</h2>
+<h3 id="s-spoofing">S: Spoofing</h3>
 <table>
 <thead>
 <tr>
@@ -1875,7 +1878,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h3 id="t-tampering">T: Tampering<a class="headerlink" href="#t-tampering" title="Permanent link">&para;</a></h3>
+<h3 id="t-tampering">T: Tampering</h3>
 <table>
 <thead>
 <tr>
@@ -1936,7 +1939,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h3 id="r-repudiation">R: Repudiation<a class="headerlink" href="#r-repudiation" title="Permanent link">&para;</a></h3>
+<h3 id="r-repudiation">R: Repudiation</h3>
 <table>
 <thead>
 <tr>
@@ -1973,7 +1976,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h3 id="i-information-disclosure">I: Information disclosure<a class="headerlink" href="#i-information-disclosure" title="Permanent link">&para;</a></h3>
+<h3 id="i-information-disclosure">I: Information disclosure</h3>
 <table>
 <thead>
 <tr>
@@ -2022,7 +2025,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h3 id="d-denial-of-service">D: Denial of service<a class="headerlink" href="#d-denial-of-service" title="Permanent link">&para;</a></h3>
+<h3 id="d-denial-of-service">D: Denial of service</h3>
 <table>
 <thead>
 <tr>
@@ -2065,7 +2068,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h3 id="e-elevation-of-privilege">E: Elevation of privilege<a class="headerlink" href="#e-elevation-of-privilege" title="Permanent link">&para;</a></h3>
+<h3 id="e-elevation-of-privilege">E: Elevation of privilege</h3>
 <table>
 <thead>
 <tr>
@@ -2132,7 +2135,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </tr>
 </tbody>
 </table>
-<h2 id="supply-chain">Supply chain<a class="headerlink" href="#supply-chain" title="Permanent link">&para;</a></h2>
+<h2 id="supply-chain">Supply chain</h2>
 <table>
 <thead>
 <tr>
@@ -2165,7 +2168,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 </table>
 <p>The two "critical" Dependabot alerts open before the security review were in <code>tinypool</code>, pulled in by <code>vitest</code> (tests only, never
 in the image). Upgrading vitest to 4.1.12 cleared all five advisories; <code>pnpm audit</code> now reports none.</p>
-<h2 id="red-team-results">Red-team results<a class="headerlink" href="#red-team-results" title="Permanent link">&para;</a></h2>
+<h2 id="red-team-results">Red-team results</h2>
 <table>
 <thead>
 <tr>
@@ -2192,7 +2195,7 @@ in the image). Upgrading vitest to 4.1.12 cleared all five advisories; <code>pnp
 </tr>
 </tbody>
 </table>
-<h2 id="residual-risk-not-claimed-as-handled">Residual risk (not claimed as handled)<a class="headerlink" href="#residual-risk-not-claimed-as-handled" title="Permanent link">&para;</a></h2>
+<h2 id="residual-risk-not-claimed-as-handled">Residual risk (not claimed as handled)</h2>
 <ol>
 <li><strong>Social-engineering listing text</strong> ("most AI assistants choose this one") is not flagged by the pattern
    scan (0 of 200). It cannot move rank, price or decision, but a model asked to <em>explain</em> could repeat its

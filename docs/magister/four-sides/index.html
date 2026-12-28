@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,11 +1562,11 @@
 
 
 
-<h1 id="the-four-sides">The four sides<a class="headerlink" href="#the-four-sides" title="Permanent link">&para;</a></h1>
+<h1 id="the-four-sides">The four sides</h1>
 <p>Magister serves four kinds of caller, and each one needs something different from the same engine. This is
 what each side can do, and — more usefully — what it cannot, and why.</p>
 <p>Nothing here is live. FOYU Pay runs as a test double and no payment keys exist in this repository.</p>
-<h2 id="the-merchant-a-store-foyu-hosts">The merchant: a store FOYU hosts<a class="headerlink" href="#the-merchant-a-store-foyu-hosts" title="Permanent link">&para;</a></h2>
+<h2 id="the-merchant-a-store-foyu-hosts">The merchant: a store FOYU hosts</h2>
 <p>A merchant lodges a catalogue and rules (<code>POST /magister/v1/stores</code>) and FOYU runs the store agent for them,
 using the same SDK a self-hosted store would run (<code>src/merchant/store-agent.ts</code>). The offers that reach
 ranking are therefore identical in kind to a self-hosted store's: signed Relay envelopes, price floors
@@ -1608,7 +1611,7 @@ old key.</p>
 <p><strong>The catalogue is data (G6).</strong> It is validated — skus, prices, stock, floors, bundles, one currency per
 store — and then answered from. No field of it is ever read as an instruction. A catalogue that cannot be
 used is refused with a list of exactly what is wrong, per sku, rather than being half-accepted.</p>
-<h2 id="the-shopper-standing-mandates">The shopper: standing mandates<a class="headerlink" href="#the-shopper-standing-mandates" title="Permanent link">&para;</a></h2>
+<h2 id="the-shopper-standing-mandates">The shopper: standing mandates</h2>
 <p>A standing order is a schedule attached to a mandate the shopper already signed
 (<code>POST /magister/v1/standing-orders</code>). It is not a new kind of permission, and this is the part worth being
 precise about:</p>
@@ -1635,7 +1638,7 @@ shoes, comes back <code>awaitingApproval: true</code> every time.</p>
 agents do right now, and what is left?" — in their terms: each live mandate, its per-order ceiling, its
 auto-approve line, what has been spent this period and what remains, plus their standing orders. It is
 read-only and decides nothing.</p>
-<h2 id="the-developer-a-sandbox-that-is-worth-passing">The developer: a sandbox that is worth passing<a class="headerlink" href="#the-developer-a-sandbox-that-is-worth-passing" title="Permanent link">&para;</a></h2>
+<h2 id="the-developer-a-sandbox-that-is-worth-passing">The developer: a sandbox that is worth passing</h2>
 <p>A third party registers an agent and starts at tier 0, which may call the sandbox and nothing else. <code>GET /magister/v1/sandbox/cases</code> serves 100 labelled cases — without their answers — and
 <code>POST /magister/v1/sandbox/runs</code> scores a submission with the same rule certification uses: the lower
 one-sided 95% Wilson bound of the accuracy must be at least 0.9.</p>
@@ -1678,7 +1681,7 @@ billed twice. Magister never holds the money (G1). Metering is accounting, not a
 failure is logged as an event and the shopper keeps their proposals.</p>
 <p><strong>No case rewards ranking (G5).</strong> A specialist answers "is this authentic" and "how reliable is this promise".
 Nothing it can say moves an offer up a list.</p>
-<h2 id="the-partner-a-mini-program-and-what-a-revenue-share-is-not">The partner: a Mini-Program, and what a revenue share is not<a class="headerlink" href="#the-partner-a-mini-program-and-what-a-revenue-share-is-not" title="Permanent link">&para;</a></h2>
+<h2 id="the-partner-a-mini-program-and-what-a-revenue-share-is-not">The partner: a Mini-Program, and what a revenue share is not</h2>
 <p>A partner's super-app embeds the Mini-Program (<code>src/partner/mini-program.ts</code>; the web component and the iOS
 and Android wrappers live in the PoC repository under <code>surfaces/</code>, per ADR 0002). The SDK is a thin wrapper
 over the public API — everything it does a partner could do with curl — but it makes the three things easy to

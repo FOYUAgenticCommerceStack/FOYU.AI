@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1053,9 +1056,9 @@
 
 
 
-<h1 id="platform-api-errors">Platform API errors<a class="headerlink" href="#platform-api-errors" title="Permanent link">&para;</a></h1>
+<h1 id="platform-api-errors">Platform API errors</h1>
 <p>A refused call answers with a 4xx or 5xx status and a short, stable code. Test the code. The words beside it are for people and can change.</p>
-<h2 id="shape">What an error looks like<a class="headerlink" href="#shape" title="Permanent link">&para;</a></h2>
+<h2 id="shape">What an error looks like</h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proposal_gone"</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <table>
@@ -1091,7 +1094,7 @@
 </table>
 <p>A few codes bring a field of their own, such as <code>website</code> with <code>store_orders_on_site</code>. The table names it.</p>
 <p>An order that the policy engine refuses is not an error. It answers 200 with <code>order.status</code> <code>denied</code> and the reasons.</p>
-<h2 id="retries">When to try again<a class="headerlink" href="#retries" title="Permanent link">&para;</a></h2>
+<h2 id="retries">When to try again</h2>
 <table>
 <thead>
 <tr>
@@ -1181,13 +1184,13 @@
 </div>
 </div>
 </div>
-<h2 id="unknown">A code you don't know<a class="headerlink" href="#unknown" title="Permanent link">&para;</a></h2>
+<h2 id="unknown">A code you don't know</h2>
 <p>New codes can be added at any time, so give your program a default. The status is enough: 400 means the request, 401 the sign-in, 403 a permission, 404 a missing thing, 409 the state it is in, 410 something that ended, 413 or 415 the file, 423 a pause, 429 too many calls, and 5xx our side. The endings help too: <code>…_invalid</code> is a wrong value, <code>…_missing</code> and <code>…_required</code> a field you left out, <code>…_not_found</code> an id you can't see.</p>
-<h2 id="codes">Every code<a class="headerlink" href="#codes" title="Permanent link">&para;</a></h2>
+<h2 id="codes">Every code</h2>
 <p>The same list is in the <a href="/api/v1/openapi.json">OpenAPI file</a> as <code>x-error-codes</code>, for a program to read. "One step earlier" means a fresh search, code or token first.</p>
 <style>.md-typeset td:first-child code { white-space: nowrap }</style>
 
-<h3 id="any-route">Any route<a class="headerlink" href="#any-route" title="Permanent link">&para;</a></h3>
+<h3 id="any-route">Any route</h3>
 <table>
 <thead>
 <tr>
@@ -1260,7 +1263,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="sign-in-and-accounts">Sign-in and accounts<a class="headerlink" href="#sign-in-and-accounts" title="Permanent link">&para;</a></h3>
+<h3 id="sign-in-and-accounts">Sign-in and accounts</h3>
 <table>
 <thead>
 <tr>
@@ -1357,7 +1360,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="shopping-and-orders">Shopping and orders<a class="headerlink" href="#shopping-and-orders" title="Permanent link">&para;</a></h3>
+<h3 id="shopping-and-orders">Shopping and orders</h3>
 <table>
 <thead>
 <tr>
@@ -1442,7 +1445,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="developer-keys-and-commerce-tools">Developer keys and Commerce Tools<a class="headerlink" href="#developer-keys-and-commerce-tools" title="Permanent link">&para;</a></h3>
+<h3 id="developer-keys-and-commerce-tools">Developer keys and Commerce Tools</h3>
 <table>
 <thead>
 <tr>
@@ -1545,7 +1548,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="agents-you-publish-or-run">Agents you publish or run<a class="headerlink" href="#agents-you-publish-or-run" title="Permanent link">&para;</a></h3>
+<h3 id="agents-you-publish-or-run">Agents you publish or run</h3>
 <table>
 <thead>
 <tr>
@@ -1678,7 +1681,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="stores-and-products">Stores and products<a class="headerlink" href="#stores-and-products" title="Permanent link">&para;</a></h3>
+<h3 id="stores-and-products">Stores and products</h3>
 <table>
 <thead>
 <tr>
@@ -1919,7 +1922,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="programmes-and-partners">Programmes and partners<a class="headerlink" href="#programmes-and-partners" title="Permanent link">&para;</a></h3>
+<h3 id="programmes-and-partners">Programmes and partners</h3>
 <table>
 <thead>
 <tr>
@@ -2070,7 +2073,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="organisations-households-and-chats">Organisations, households and chats<a class="headerlink" href="#organisations-households-and-chats" title="Permanent link">&para;</a></h3>
+<h3 id="organisations-households-and-chats">Organisations, households and chats</h3>
 <table>
 <thead>
 <tr>

@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -2253,12 +2256,12 @@
 
 
 
-<h1 id="sign-your-part-of-an-order">Sign your part of an order<a class="headerlink" href="#sign-your-part-of-an-order" title="Permanent link">&para;</a></h1>
+<h1 id="sign-your-part-of-an-order">Sign your part of an order</h1>
 <p>Every paid order that carried a shopper's mandate has one order file. Each party signs only what it did: the shopper
 "approved", your assistant "asked", FOYU Magister "decided", FOYU Pay "paid". FOYU Magister checks each signature, chains
 the parts and seals the list, so nobody can change or remove a part later without the seal breaking.</p>
 <p>Signing your part is optional. The order stands without it.</p>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<h2 id="steps">Steps</h2>
 <ol>
 <li><strong>Find the file.</strong> A placed order carries two extensions: <code>ai.foyu.order_file</code> (the file's id) and
    <code>ai.foyu.order_cart_hash</code> (the exact cart). An order without them has no file.</li>
@@ -2281,7 +2284,7 @@ the parts and seals the list, so nobody can change or remove a part later withou
    <code>{ "part": { "body": {...}, "verificationMethod": "...", "signature": "..." } }</code>, with your OAuth token.</li>
 </ol>
 <p><code>GET /bridge/v1/orders/{id}/file</code> returns the file as it stands, with FOYU Pay's newest part.</p>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h2 id="rules">Rules</h2>
 <ul>
 <li>Only the assistant that placed the order, and the shopper it was placed for, can read the file or add to it. Anyone
   else gets the same answer as for an order that does not exist.</li>

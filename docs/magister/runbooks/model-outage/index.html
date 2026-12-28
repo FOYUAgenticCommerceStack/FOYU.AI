@@ -200,6 +200,9 @@
         <li class="md-tabs__item">
           <a href="/docs/trust/" class="md-tabs__link">Trust</a>
         </li>
+        <li class="md-tabs__item">
+          <a href="/docs/foundry/" class="md-tabs__link">Foundry</a>
+        </li>
     </ul>
   </div>
 </nav>
@@ -1559,16 +1562,16 @@
 
 
 
-<h1 id="runbook-model-outage">Runbook: model outage<a class="headerlink" href="#runbook-model-outage" title="Permanent link">&para;</a></h1>
+<h1 id="runbook-model-outage">Runbook: model outage</h1>
 <p><strong>Alerts:</strong> <code>ModelServingBudgetBurnFast</code>, <code>ModelFallbackCarryingTraffic</code>.
 <strong>Objective:</strong> 99.95% of model calls answered by the in-house model or the fallback (22 min a month).
 <strong>Drill:</strong> "Fail the in-house model", quarterly. Pass: fallback takes over; cost alarm fires.</p>
-<h2 id="why-this-is-never-a-money-incident">Why this is never a money incident<a class="headerlink" href="#why-this-is-never-a-money-incident" title="Permanent link">&para;</a></h2>
+<h2 id="why-this-is-never-a-money-incident">Why this is never a money incident</h2>
 <p>The model picks a task graph, reads a listing and writes a sentence. It never decides and never moves money
 (<code>docs/intelligence.md</code>). When no model answers, the deterministic classifier does, explanations use our own
 template, and extraction answers "not read". Orders keep flowing; intent accuracy drops toward the measured
 baseline (0.63 against 0.90).</p>
-<h2 id="check">Check<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check</h2>
 <ol>
 <li><code>max(magister_model_providers)</code>: how many providers are configured. 0 is a supported setup, and the alerts
    stay quiet there.</li>
@@ -1577,7 +1580,7 @@ baseline (0.63 against 0.90).</p>
    in-house endpoint (<code>MAGISTER_OPEN_MODEL_BASE_URL</code>) is down or slow.</li>
 <li>The model gateway logs every call with the provider id and latency; there is no key in any log.</li>
 </ol>
-<h2 id="act">Act<a class="headerlink" href="#act" title="Permanent link">&para;</a></h2>
+<h2 id="act">Act</h2>
 <ul>
 <li>In-house model down: nothing to switch. The chain falls back on every call. Tell the model-serving owner.</li>
 <li>Hosted model down too: nothing to switch either. The deterministic path answers. Expect more "ask" outcomes
@@ -1585,7 +1588,7 @@ baseline (0.63 against 0.90).</p>
 <li><strong>Never</strong> set a key in a running container's environment by hand to "fix" it; keys live in the provider's
   settings and arrive by redeploy.</li>
 </ul>
-<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<h2 id="cost">Cost</h2>
 <p><code>ModelFallbackCarryingTraffic</code> is a cost alarm: the hosted fallback costs more per call than the in-house model. <code>magister_model_cost_usd_micros_total</code> is an estimate from a price table, not a bill. If the
 fallback will carry traffic for days, decide with the owner whether to accept the cost or let the
 deterministic path carry more.</p>
