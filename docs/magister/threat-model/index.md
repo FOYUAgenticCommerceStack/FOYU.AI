@@ -9,7 +9,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 
 | Asset | Why it matters | Where it lives |
 |---|---|---|
-| A shopper's money | Magister instructs FOYU Pay; a wrong instruction is a wrong charge | `src/app/service.ts` (saga), `src/app/pay.ts` (port) |
+| A shopper's money | Magister instructs FOYU Pay; a wrong instruction is a wrong charge | `src/app/service/orders.ts` (saga), `src/app/pay.ts` (port) |
 | A shopper's limits (mandates) | They are the only authority any agent has | `docs` rows of kind `mandate`, signed by the shopper |
 | The decision | allow / ask / deny decides whether money moves | `src/policy.ts`, `src/decision-token.ts` |
 | The ranking | G5: no one can pay to move up | `src/ranking.ts`, `src/utility.ts`, `src/no-paid-ranking.ts` |
@@ -69,7 +69,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 | R1 | A shopper says they never approved | The approval is a passkey signature over order id and cart hash, kept in the order and the log | `test/api.test.ts` "stops at ask and resumes on the shopper's signed approval" |
 | R2 | A merchant says the parcel was never sent, or the shopper says it never arrived | The delivery proof records source, carrier, reference, observation time and reporter, and is signed | `test/pay-contract.test.ts`; `docs/delivery-proof.md` |
 | R3 | Magister says it decided differently | Every decision is signed, stored, and replayable from the log (`src/app/replay.ts`) | `test/durable.test.ts` replay tests |
-| R4 | An operator says they did not pull the kill switch | `kill_switch_on/off` events carry the admin id | `src/app/service.ts` `killSwitch` |
+| R4 | An operator says they did not pull the kill switch | `kill_switch_on/off` events carry the admin id | `src/app/service/pauses.ts` `killSwitch` |
 
 ### I: Information disclosure
 

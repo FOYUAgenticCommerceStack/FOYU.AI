@@ -1765,7 +1765,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 <tr>
 <td>A shopper's money</td>
 <td>Magister instructs FOYU Pay; a wrong instruction is a wrong charge</td>
-<td><code>src/app/service.ts</code> (saga), <code>src/app/pay.ts</code> (port)</td>
+<td><code>src/app/service/orders.ts</code> (saga), <code>src/app/pay.ts</code> (port)</td>
 </tr>
 <tr>
 <td>A shopper's limits (mandates)</td>
@@ -1969,7 +1969,7 @@ needs a signed partner contract, counsel's sign-off and the owner's explicit go-
 <td>R4</td>
 <td>An operator says they did not pull the kill switch</td>
 <td><code>kill_switch_on/off</code> events carry the admin id</td>
-<td><code>src/app/service.ts</code> <code>killSwitch</code></td>
+<td><code>src/app/service/pauses.ts</code> <code>killSwitch</code></td>
 </tr>
 </tbody>
 </table>

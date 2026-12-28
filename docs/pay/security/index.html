@@ -1899,12 +1899,12 @@ own: use <code>docker compose up</code> locally (see AUDIT.md). The staging serv
 <tr>
 <td>Consent</td>
 <td>Every charge needs a signed cart mandate and a signed policy decision under 60 s old (strict mode)</td>
-<td><code>src/mandates.ts</code>, <code>src/decision-token.ts</code>, <code>src/kernel.ts</code></td>
+<td><code>src/mandates.ts</code>, <code>src/decision-token.ts</code>, <code>src/kernel/checks.ts</code></td>
 </tr>
 <tr>
 <td>Replay</td>
 <td>Idempotency-Key on every POST; cart nonce, decision id and proof id each used once</td>
-<td><code>src/api/idempotency.ts</code>, <code>src/kernel.ts</code></td>
+<td><code>src/api/idempotency.ts</code>, <code>src/kernel/instructions.ts</code></td>
 </tr>
 <tr>
 <td>Integrity</td>

@@ -11,12 +11,12 @@ A model checks the design, not the code: it mirrors the files named below. `test
 
 | Rule | Invariant | Mirrors |
 |---|---|---|
-| Sandbox changes nothing (conformance rule 1) | `sandboxChangesNothing` | `src/engine.ts`, `src/agent/guard.ts` |
-| Outside Sandbox the agent runs the version promotion reviewed, with a clean run on it (rule 2) | `promotedVersionOnly` | `src/engine.ts`, `src/agent/guard.ts` |
-| The same slot never runs twice (rule 3) | `slotRunsOnce` | `src/engine.ts`, `src/agent/guard.ts` |
-| An agent limit stops an action before Magister is called; Magister's answer is never widened (rule 4) | `limitsBeforeMagister`, `magisterNeverWidened` | `src/engine.ts`, `src/agent/guard.ts` |
-| No money action without a policy decision id (rule 5) | `moneyNeedsDecisionId` | `src/engine.ts`, `src/agent/guard.ts` |
-| In the Owner stage every change is the owner's yes, and a card acts at most once (rules 6, 11) | `ownerStageAsksEveryTime`, `cardActsOnce` | `src/engine.ts`, `src/agent/guard.ts` |
+| Sandbox changes nothing (conformance rule 1) | `sandboxChangesNothing` | `src/engine/`, `src/agent/guard.ts` |
+| Outside Sandbox the agent runs the version promotion reviewed, with a clean run on it (rule 2) | `promotedVersionOnly` | `src/engine/`, `src/agent/guard.ts` |
+| The same slot never runs twice (rule 3) | `slotRunsOnce` | `src/engine/`, `src/agent/guard.ts` |
+| An agent limit stops an action before Magister is called; Magister's answer is never widened (rule 4) | `limitsBeforeMagister`, `magisterNeverWidened` | `src/engine/`, `src/agent/guard.ts` |
+| No money action without a policy decision id (rule 5) | `moneyNeedsDecisionId` | `src/engine/`, `src/agent/guard.ts` |
+| In the Owner stage every change is the owner's yes, and a card acts at most once (rules 6, 11) | `ownerStageAsksEveryTime`, `cardActsOnce` | `src/engine/`, `src/agent/guard.ts` |
 
 `allInvariants` is all of them together. The `...Test` runs are fixed scenarios that must pass.
 

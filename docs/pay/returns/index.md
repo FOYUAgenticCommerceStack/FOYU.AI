@@ -1,7 +1,7 @@
 # Returns and exchanges
 
 FOYU Pay instructs the licensed partner to refund; it never holds the money
-(G1). Code: `src/returns.ts` (planning and the restocking-fee rule), `src/kernel.ts` (`returnLines`, `exchange`),
+(G1). Code: `src/returns.ts` (planning and the restocking-fee rule), `src/kernel/returning.ts` (`returnLines`, `exchange`),
 the `return_*` and `exchange_*` rows of `src/lifecycle.ts` ([docs/lifecycle.md](https://foyu.ai/docs/pay/lifecycle/)). Decision:
 nothing new; returns reuse the ledger's refund postings.
 

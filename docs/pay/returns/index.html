@@ -1841,7 +1841,7 @@
 
 <h1 id="returns-and-exchanges">Returns and exchanges<a class="headerlink" href="#returns-and-exchanges" title="Permanent link">&para;</a></h1>
 <p>FOYU Pay instructs the licensed partner to refund; it never holds the money
-(G1). Code: <code>src/returns.ts</code> (planning and the restocking-fee rule), <code>src/kernel.ts</code> (<code>returnLines</code>, <code>exchange</code>),
+(G1). Code: <code>src/returns.ts</code> (planning and the restocking-fee rule), <code>src/kernel/returning.ts</code> (<code>returnLines</code>, <code>exchange</code>),
 the <code>return_*</code> and <code>exchange_*</code> rows of <code>src/lifecycle.ts</code> (<a href="../lifecycle/">docs/lifecycle.md</a>). Decision:
 nothing new; returns reuse the ledger's refund postings.</p>
 <h2 id="what-a-caller-can-do">What a caller can do<a class="headerlink" href="#what-a-caller-can-do" title="Permanent link">&para;</a></h2>

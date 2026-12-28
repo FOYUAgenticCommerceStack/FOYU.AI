@@ -6,7 +6,7 @@ Status: accepted (25 Nov 2026)
 Bridge speaks nine agent protocols. If services spoke them directly, every protocol change would ripple through the order path. The answer is one internal model with one adapter per protocol. Magister and FOYU Pay already share contracts through `@foyu/schemas` in the PoC repo (FOYU-POC).
 
 ## Decision
-1. Bridge defines the canonical commerce model `canonical/1.0` in `packages/canonical/src/model.ts` (TypeBox). JSON Schema files and TypeScript types are generated into `packages/canonical/schema/` by `pnpm canonical:generate`.
+1. Bridge defines the canonical commerce model `canonical/1.0` in `packages/canonical/src/model.ts` and `model/` (TypeBox). JSON Schema files and TypeScript types are generated into `packages/canonical/schema/` by `pnpm canonical:generate`.
 2. The model is proposed upstream to `@foyu/schemas` by pull request to FOYU-POC. Once merged and published, Bridge imports it from there. Until then the copy here is temporary, and `pnpm canonical:check` fails if it drifts from what the generator writes.
 3. `packages/canonical/src/contracts.ts` is a verbatim copy of `schemas/src/contracts.ts` (FOYU-POC main at `af251df`). A test checks its hash. It is never edited on its own.
 4. Canonical JSON, SHA-256 and Ed25519 signing match Magister and FOYU Pay byte for byte. The proof is `packages/canonical/test/vectors/magister-pay.json`, generated with their own code by `scripts/vectors/gen-magister-pay.ts`.
